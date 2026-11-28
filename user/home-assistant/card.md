@@ -54,9 +54,9 @@ Then declare the card as a dashboard resource:
   <text class="zs-diagram-small" x="528" y="168" text-anchor="middle">turned on in the profile</text>
 </svg>
 
-<svg class="zs-diagram" viewBox="0 0 640 290" role="img" aria-label="The Add resource dialog: the URL /local/zilloscope/zilloscope-card.js?v=1 and the JavaScript module type.">
+<svg class="zs-diagram" viewBox="0 0 640 290" role="img" aria-label="The Add new resource dialog: the URL /local/zilloscope/zilloscope-card.js?v=1 and the JavaScript module type.">
   <rect class="zs-diagram-page zs-diagram-lit" x="100" y="10" width="440" height="270" rx="12" />
-  <text class="zs-diagram-text" x="124" y="46">Add resource</text>
+  <text class="zs-diagram-text" x="124" y="46">Add new resource</text>
   <text class="zs-diagram-small" x="124" y="80">URL</text>
   <rect class="zs-diagram-box" x="124" y="88" width="392" height="34" rx="4" />
   <text class="zs-diagram-text" x="136" y="110">/local/zilloscope/zilloscope-card.js?v=1</text>

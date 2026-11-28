@@ -1,0 +1,102 @@
+# L’add-on Cast
+
+L’add-on Zilloscope Cast est facultatif. Un afficheur marche sans lui ; il ajoute, pour chaque afficheur :
+
+- **un lecteur DLNA** (`media_player.megazillo`), pour diffuser une vidéo, une image, un GIF animé, un flux de
+  caméra ou la pochette d’un morceau, depuis Home Assistant ou une appli de téléphone ;
+- **un relais E1.31**, qui reçoit les flux de pixels, choisit la source montrée par priorité, la renvoie à
+  l’afficheur et passe ses images aux [cartes](./card).
+
+Un seul add-on sert tous les afficheurs de la maison. Il tourne sur Home Assistant OS ou Supervised, sur un
+processeur **amd64** (PC, machine virtuelle) : il n’existe pas encore pour Raspberry Pi.
+
+Dans Home Assistant 2026, les add-ons s’appellent des **applications** : **Paramètres → Applications**.
+
+## L’installer
+
+L’add-on n’est pas encore publié dans un dépôt d’add-ons : il s’installe comme application locale.
+
+1. Récupérez le dossier `zilloscope_cast/`, construit depuis le dépôt : voir
+   [L’add-on Cast, côté outils](/fr/dev/tools/cast-addon) dans le guide développeur.
+2. Copiez-le dans le dossier `addons` de Home Assistant, par l’application **Samba share** (partage `addons`) ou
+   **Terminal & SSH** (`/addons/zilloscope_cast/`).
+3. Ouvrez **Paramètres → Applications → Installer une application**, puis le menu **⋮ → Rechercher des mises à
+   jour**. Zilloscope Cast apparaît dans la section **Local apps**.
+
+   ![Le magasin d’applications, son menu et Zilloscope Cast dans Local apps](/media/home-assistant/cast-store-fr.webp)
+
+4. Ouvrez-le, puis **Installer**.
+5. Dans l’onglet **Configuration**, décrivez vos afficheurs (plus bas), puis enregistrez.
+
+   ![L’onglet Configuration de l’add-on, avec deux afficheurs](/media/home-assistant/cast-config-fr.webp)
+
+6. Dans l’onglet **Info**, **Démarrer**. L’onglet **Journal** dit ce que l’add-on a compris de ses options.
+
+   ![L’onglet Info de l’add-on, démarré](/media/home-assistant/cast-info-fr.webp)
+
+Pour une nouvelle version, copiez le nouveau dossier à la place de l’ancien, puis **Rechercher des mises à jour** :
+la mise à jour apparaît dans **Paramètres**. Les options sont gardées.
+
+## Décrire les afficheurs
+
+Une entrée par afficheur dans `displays` :
+
+```yaml
+displays:
+  - name: Megazillo
+    target: megazillo.local
+    width: 192
+    height: 64
+    universe: 1
+  - name: Zillominee
+    target: zillominee.local
+    width: 35
+    height: 25
+    universe: 101
+    device_universe: 1
+```
+
+| Option | Défaut | Rôle |
+|---|---|---|
+| `name` | — | le nom du lecteur DLNA ; en minuscules, la fin de l’adresse du relais pour la carte (`/ws/megazillo`) |
+| `target` | aucune | l’afficheur, `hôte` ou `hôte:port` (port 5568 par défaut) ; vide, le relais ne lui renvoie rien |
+| `width`, `height` | — | la taille de l’afficheur, en pixels |
+| `universe` | — | le premier univers E1.31 de l’afficheur **à l’entrée du relais** |
+| `device_universe` | `universe` | le premier univers des paquets renvoyés à l’afficheur : celui réglé dans son firmware (`e131_universe`) |
+| `cast` | oui | un lecteur DLNA pour cet afficheur |
+| `priority`, `fps`, `fit` | ceux des options communes | les réglages de diffusion propres à cet afficheur |
+
+Un afficheur occupe un univers par tranche de 170 pixels : Megazillo, 192 × 64 pixels, prend 73 univers, de 1 à
+73 ; la Zillominee, 35 × 25, en prend 6. Chaque afficheur a sa plage, sans chevauchement : c’est pourquoi la
+Zillominee commence à 101 à l’entrée du relais, puis reçoit ses paquets à partir de l’univers 1 (`device_universe`).
+
+Deux plages qui se chevauchent, ou deux afficheurs du même nom : l’add-on refuse de démarrer, et le journal dit
+pourquoi.
+
+## Les options communes
+
+| Option | Défaut | Rôle |
+|---|---|---|
+| `listen_port` | 5568 | le port UDP où le relais reçoit les flux E1.31 (le port standard) |
+| `multicast` | non | le relais reçoit aussi la multidiffusion des univers |
+| `ws_port` | 8771 | le port des cartes (`ws://…:8771/ws/<nom>`) et de l’état du relais (`/status`) |
+| `max_fps` | 30 | les images par seconde envoyées aux cartes, au plus |
+| `cast` | oui | les lecteurs DLNA ; coupé, l’add-on n’est que le relais |
+| `priority` | 150 | la priorité E1.31 de ce qui est diffusé, de 0 à 200 |
+| `fps` | 30 | les images par seconde d’une diffusion |
+| `fit` | `fit` | le cadrage d’une image d’une autre forme : `fit` (bandes noires), `fill` (rognée), `stretch` (déformée) |
+| `http_port` | 8772 | le port du premier lecteur DLNA ; les suivants prennent 8773, 8774… dans l’ordre des afficheurs |
+
+L’add-on utilise le réseau de l’hôte : ces ports, et le port UDP 1900 de la découverte DLNA, doivent être libres
+sur la machine de Home Assistant.
+
+## Diffuser des images
+
+L’add-on installé, ses lecteurs DLNA et son relais servent dans la partie « Diffuser des images » :
+
+- [Envoyer des pixels (E1.31)](/fr/user/streaming/e131) : xLights, pixel-cast et les autres émetteurs, vers le
+  relais ;
+- [Plusieurs sources](/fr/user/streaming/priorities) : les priorités, quand plusieurs émetteurs visent le même
+  afficheur ;
+- [Relais et DLNA](/fr/user/streaming/relay-and-dlna) : les lecteurs DLNA, depuis Home Assistant ou un téléphone, et
+  le relais pour la carte.

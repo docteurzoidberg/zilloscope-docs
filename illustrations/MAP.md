@@ -49,7 +49,8 @@ LED look (`web/common/display.ts`, `devices/megazillo.simulator.json`) and the r
 | the repository's skills (`.claude/skills/`) | `ZsVisual:agent` (`SKILLS`) | — |
 | `E/plasma.cpp` | `ZsVisual:code`, `ZsVisual:editor` (code excerpts) | — |
 | `tools/new_display.py` | `ZsVisual:terminal` (its output) | — |
-| Home Assistant's interface (labels, layout) | the mock-ups of `user/home-assistant/device` and `card`, the dashboard screenshots | — |
+| the add-on's options, name, description or version (`addon/zilloscope_cast/config.yaml`, `translations/`) | the add-on screenshots (`home-assistant/cast-…`) | the option tables of `user/home-assistant/cast-addon` (text) |
+| Home Assistant's interface (labels, layout) | the mock-ups of `user/home-assistant/device` and `card`, the dashboard and add-on screenshots | — |
 
 ## Recordings of Megazillo
 
@@ -78,11 +79,11 @@ LED look (`web/common/display.ts`, `devices/megazillo.simulator.json`) and the r
 | `megazillo/views/clock` | the clock mode's view | `user/start/what-is-zilloscope`, `index` | `S/clock_view.cpp` |
 | `megazillo/views/weather` | the weather mode's view | `user/start/everyday-use`, `user/home-assistant/automations`, `index` | `S/weather_view.cpp`, `S/weather_icons.cpp` |
 | `megazillo/screens/splash` | the start screen | `index` | `S/splash.cpp` |
-| `megazillo/screens/waiting` | the waiting screen: Wi-Fi, Home Assistant, time | `user/home-assistant/device`, `index` | `S/waiting.cpp` |
+| `megazillo/screens/waiting` | the waiting screen: Wi-Fi, Home Assistant, time | `user/home-assistant/device`, `user/home-assistant/troubleshooting`, `index` | `S/waiting.cpp` |
 | `megazillo/screens/ota` | an update's progress | `user/start/everyday-use`, `index`, `_stubs` | `S/ota_stream.cpp` |
 | `megazillo/screens/stream-waiting` | the stream mode, no stream yet | — | `S/ota_stream.cpp` |
 | `megazillo/screens/stream-remote` | the card during a stream, without relay | `user/home-assistant/card` | `S/ota_stream.cpp` |
-| `megazillo/screens/offline` | the card when the device is offline | `user/home-assistant/card`, `index` | `S/offline.cpp` |
+| `megazillo/screens/offline` | the card when the device is offline | `user/home-assistant/card`, `user/home-assistant/troubleshooting`, `index` | `S/offline.cpp` |
 | `megazillo/scenarios/boot` | power-on: the splash, the wait, the clock | `user/start/everyday-use`, `index` | `S/splash.cpp`, `S/waiting.cpp`, `controller.cpp` |
 | `megazillo/scenarios/ota` | an update from the clock to the reboot | — | `S/ota_stream.cpp`, `controller.cpp` |
 | `megazillo/scenarios/stream` | a pixel stream arriving and ending | `user/start/everyday-use`, `index` | `S/ota_stream.cpp`, `controller.cpp`, `web/simulator/tools/record.ts` (the pattern) |
@@ -99,6 +100,12 @@ LED look (`web/common/display.ts`, `devices/megazillo.simulator.json`) and the r
 |---|---|---|---|
 | `home-assistant/dashboard-fr` | Megazillo's dashboard in Home Assistant, in French, the aurora effect on the card | `user/home-assistant/dashboard` | `projects/megazillo/home-assistant/dashboard.py`, `web/card/`, Home Assistant's interface |
 | `home-assistant/dashboard-en` | the same in English | `user/home-assistant/dashboard` | the same |
+| `home-assistant/cast-store-fr` | the app store with its menu open (Check for updates) and Zilloscope Cast alone under Local apps, in French | `user/home-assistant/cast-addon` | `addon/zilloscope_cast/config.yaml` (name, description), Home Assistant's interface |
+| `home-assistant/cast-store-en` | the same in English | `user/home-assistant/cast-addon` | the same |
+| `home-assistant/cast-config-fr` | the add-on's Configuration tab: Zillominee and Megazillo, the first common options, in French | `user/home-assistant/cast-addon` | `addon/zilloscope_cast/config.yaml` (schema), `translations/fr.yaml`, Home Assistant's interface |
+| `home-assistant/cast-config-en` | the same in English | `user/home-assistant/cast-addon` | the same, `translations/en.yaml` |
+| `home-assistant/cast-info-fr` | the add-on's Info tab, running: version, description, controls, in French | `user/home-assistant/cast-addon` | `addon/zilloscope_cast/config.yaml` (version, description), Home Assistant's interface |
+| `home-assistant/cast-info-en` | the same in English | `user/home-assistant/cast-addon` | the same |
 
 ## Diagrams and mock-ups in pages
 
@@ -176,3 +183,21 @@ skills `simulator` and `card-deploy` of `zilloscope-common`, and a driven Chrome
    `home-assistant` element), take `/zs-doc-en/megazillo`, then switch back to the noted language.
 6. `python3 scripts/ha-dashboard.py crop <screenshot> fr` (and `en`) writes `public/media/home-assistant/`.
 7. Delete both dashboards (`lovelace/dashboards/delete`), and stop the simulator if it was started for this.
+
+The add-on's screenshots (`cast-store`, `cast-config`, `cast-info`) are taken in the same Home Assistant, with the
+add-on installed (skill `cast-addon` of `zilloscope-common`). Nothing of the user's Home Assistant shows: the other
+apps and the simulators' displays (whose target is the PC's address) are hidden in the page only, and the sidebar
+is cropped away. Nothing is saved in Home Assistant.
+
+1. Emulate a 1100 x 760 viewport (`emulate`, `1100x760x1`).
+2. `/config/apps/available`: hide every `supervisor-apps-repository` but the first (Local apps), and in it every
+   `ha-card` but Zilloscope Cast; hide its `div.installed` badge (`visibility: hidden`); open the `ha-dropdown` menu
+   of the header. Screenshot: `store`.
+3. `/config/app/local_zilloscope_cast/config`: hide the `ha-list-item-base` rows of the simulators (`Sim ·`).
+   Screenshot: `config`.
+4. `/config/app/local_zilloscope_cast/info`, once the loading screen is gone. Screenshot: `info`.
+5. Switch to English as for the dashboard, redo 2 to 4, then switch back to the noted language and clear the
+   emulation.
+6. Crop each one, sidebar and scrollbar left out:
+   `python3 scripts/crop-screenshot.py <screenshot> public/media/home-assistant/cast-<name>-<language>.webp 57 0 1088 <bottom>`,
+   with `<bottom>` 300 for `store`, 700 for `config`, 620 for `info`.

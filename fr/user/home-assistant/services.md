@@ -16,7 +16,7 @@ par `esphome.` et par le nom ESPHome de l’afficheur : sur Megazillo, `esphome.
 | `start_stream` | — | garde le mode `stream` |
 | `stop_stream` | — | quitte le mode `stream` |
 
-Pour en essayer un, ouvrez **Outils de développement → Actions** et cherchez `esphome.megazillo_`.
+Pour en essayer un, ouvrez **Paramètres → Outils → Actions** et cherchez `esphome.megazillo_`.
 
 ## Les modes
 

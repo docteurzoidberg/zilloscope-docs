@@ -1,0 +1,148 @@
+# Troubleshooting
+
+Common problems, sorted by what you see. The names are Megazillo's.
+
+Two logs help almost every time:
+
+- **the display's**, in the **ESPHome Device Builder** app (the device's **LOGS** button): a refused service shows
+  there as `Service start_effect refused`;
+- **the add-on's**, in **Settings → Apps → Zilloscope Cast → Log**.
+
+## The display
+
+### It does not appear in Devices & services
+
+Home Assistant discovers ESPHome devices by mDNS, on the local network.
+
+- The display and Home Assistant must be on the same network; a guest network or a separate VLAN blocks discovery.
+- Add it by hand: **Add integration → ESPHome**, with its IP address and port `6053`. The IP address can be read in
+  your router, or in the display's log at start.
+
+See [Adding the device](./device).
+
+### The encryption key is refused
+
+The key is the firmware's (`api: encryption: key:`), to be copied whole, without spaces. If the firmware was
+flashed again with another key, delete the device from Home Assistant, then add it again.
+
+### It stays on the waiting screen
+
+The waiting screen lasts as long as the display does not have the time. It gets it from Home Assistant, once added:
+
+| The screen shows | What is missing |
+|---|---|
+| `SYNCING TIME` | the time: the display is not added to Home Assistant yet, or does not connect to it (key, network) |
+| `STARTING` | nothing: the time is there, the default mode is coming |
+
+![Megazillo's waiting screen](/media/megazillo/screens/waiting.webp)
+
+### The screen is black
+
+| Cause | What to do |
+|---|---|
+| the screen is off | turn on **Display** (`switch.megazillo_display`) |
+| the brightness is at 0 % | raise **Brightness** |
+| the `effects` mode without an effect, after `stop_effect` | start an effect: `start_effect`, or `next_effect` |
+| the `stream` mode held by `start_stream`, without a stream | `stop_stream`, or choose another mode |
+
+The **Current Display Mode** and **Current Display Effect** entities tell which case it is: see
+[Entities](./entities).
+
+### A service does nothing
+
+Home Assistant shows no error when the display refuses a service: the display's log tells it. The causes: an
+unknown mode or effect name, or one written in uppercase (`Fire` instead of `fire`), `next_effect` outside the
+`effects` mode, a notification without text. See [Services](./services#a-refused-service).
+
+### The weather mode shows "--"
+
+The weather entity set in the firmware does not exist in your Home Assistant (`weather.home` on Megazillo). The
+entity's name is changed in the firmware: the display must be flashed again.
+
+### A notification does not show
+
+- The screen is off, or the brightness at 0 %: the notification goes by unseen.
+- The text is empty: the service is refused.
+- Other notifications wait before it: they go one by one, and beyond 16 waiting, the oldest is dropped.
+
+See [Notifications](./notifications).
+
+## The card
+
+### Home Assistant does not know the card
+
+The dashboard says that the `zilloscope-card` element does not exist: the resource is not declared, or the browser
+has not loaded it yet. Check the resource `/local/zilloscope/zilloscope-card.js?v=…` (**Settings → Dashboards → ⋮ →
+Resources**), then reload the browser's page. See [Installing the card](./card#installing-the-card).
+
+### The card shows a message
+
+| Message | What to do |
+|---|---|
+| `Megazillo: no such device with a display_state sensor` | the `device` option matches no device that publishes the display's state: check the device's name, or give the entity with `entity` |
+| `sensor.megazillo_display_state: not found` | the entity of the `entity` option does not exist, or it is disabled in Home Assistant |
+| `…: waiting for the device's display state` | the display has not published its state yet: wait for the end of its start |
+| `megazillo: mirror module not loaded (…)` | the `megazillo.js` module is missing from `/config/www/zilloscope/`: copy it with the card |
+| `megazillo: the card's module (…) was built from another configuration or code than the device (…)` | the module copied to Home Assistant does not come from the same code as the firmware: copy the module built with the display's firmware |
+
+### The card shows the offline screen
+
+The display is unavailable in Home Assistant: it is off, out of Wi-Fi, or restarting. The screen tells since when.
+The card picks up as soon as the display is back.
+
+![Megazillo's offline screen, in the card](/media/megazillo/screens/offline.webp)
+
+### The card still shows the old version
+
+After a new `zilloscope-card.js`, browsers keep the old one as long as the resource's address does not change: raise
+its version number (`?v=2`, then `?v=3`…), then reload the page.
+
+### During a stream, the card does not show its frames
+
+The card computes by itself everything the display shows, except pixel streams, which come from outside.
+
+- Without the `relay` option, the card shows a screen that announces the stream: this is normal. See
+  [Pixel streams](./card#pixel-streams).
+- With `relay`, the sender must aim at the relay (Home Assistant's address, port 5568), not at the display.
+- A Home Assistant page in HTTPS refuses a `ws://` address: open the dashboard by Home Assistant's local HTTP
+  address.
+
+## The Cast add-on
+
+### It does not appear among the apps
+
+- The folder must be `addons/zilloscope_cast/`, with its `config.yaml` at the root.
+- After the copy, **Settings → Apps → Install app → ⋮ → Check for updates**.
+- The add-on only exists for amd64 processors: on a Raspberry Pi, it is not offered.
+
+### It does not start
+
+The add-on's log tells why:
+
+| Log | What to do |
+|---|---|
+| `Megazillo (universes 1-73) and Zillominee (universes 50-55) overlap: give each its own range` | give each display its own range of universes (`universe`) |
+| `two displays named Megazillo` | give each display a different name |
+| `a program ended by itself: the add-on stops` | one of the two programs stopped; the lines before tell which, and why (a port already taken, for instance) |
+
+### No DLNA player in Home Assistant
+
+- The player must be added once: **Settings → Devices & services**, discovered device **DLNA Digital Media
+  Renderer**.
+- Discovery goes through multicast (UDP 1900): it does not cross separate networks.
+- The `cast` option off, for the add-on or for the display, starts no player.
+
+### A cast does not show on the display
+
+- `target` is empty, or does not reach the display: the relay sends it nothing.
+- `device_universe` is not the first universe set in the display's firmware.
+- Another source sends to the same display with a higher priority than the cast's (150): the highest wins. The
+  relay's state, `http://homeassistant.local:8771/status`, lists the sources.
+- A song without a cover shows nothing: the player answers "nothing to show".
+
+See [The Cast add-on](./cast-addon).
+
+## The simulator
+
+The simulator is a development tool: to add it to Home Assistant and troubleshoot it, see
+[Adding the simulator](/dev/simulator-ha/simulator) in the developer guide.

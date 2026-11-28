@@ -6,13 +6,15 @@
    The navigation and the sidebar come from the table of contents (toc.ts); its pages not written yet are served as
    "under construction" pages (stubs.ts). */
 import { execSync } from 'node:child_process';
-import { dirname } from 'node:path';
+import { utimesSync } from 'node:fs';
+import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import type { Plugin } from 'vite';
 import { defineConfig, type DefaultTheme, type HeadConfig } from 'vitepress';
 
 import { languageScript, LANGUAGES, pagePath, twinPath, type Language } from './language';
 import { link, STUBS, writeStubs, written } from './stubs';
-import { GUIDES, TOC, type Guide, type TocPage, type TocSection } from './toc';
+import { allPages, GUIDES, TOC, type Guide, type TocPage, type TocSection } from './toc';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 writeStubs(ROOT);
@@ -95,6 +97,30 @@ function address(path: string): string {
   return siteUrl ? `${siteUrl}${url.slice(base.length - 1)}` : url;
 }
 
+/* Dev server: a page of the table of contents created or deleted changes its stub and the "not written" marks of
+   the sidebar, both computed when the configuration loads. Touching this file makes VitePress reload it, as after an
+   edit, so the new page shows without restarting the server by hand. Edits of a page's content need nothing: they
+   are reloaded as they are. */
+function restartOnNewPage(): Plugin {
+  const pages = new Set(allPages().map(({ page }) => page.path));
+  const config = join(ROOT, '.vitepress', 'config.ts');
+  const onAddOrDelete = (file: string) => {
+    const path = relative(ROOT, file).replace(/\\/g, '/');
+    if (!path.endsWith('.md') || path.startsWith(`${STUBS}/`)) return;
+    if (!pages.has(path.replace(/^fr\//, '').replace(/\.md$/, ''))) return;
+    const now = new Date();
+    utimesSync(config, now, now);
+  };
+  return {
+    name: 'zs-restart-on-new-page',
+    apply: 'serve',
+    configureServer(server) {
+      server.watcher.on('add', onAddOrDelete);
+      server.watcher.on('unlink', onAddOrDelete);
+    },
+  };
+}
+
 export default defineConfig<DefaultTheme.Config & { version: string }>({
   base,
   cleanUrls: true,
@@ -103,6 +129,7 @@ export default defineConfig<DefaultTheme.Config & { version: string }>({
   srcExclude: ['**/README.md', '**/CLAUDE*.md', 'plans/**', 'scripts/**', 'node_modules/**', 'illustrations/**'],
   // The "under construction" pages at their own address
   rewrites: { [`${STUBS}/:page(.*)`]: ':page' },
+  vite: { plugins: [restartOnNewPage()] },
   sitemap: siteUrl ? { hostname: `${siteUrl}/` } : undefined,
   head: [
     // The pixel font of the displays' own texts, the text and code fonts (theme/style.css)

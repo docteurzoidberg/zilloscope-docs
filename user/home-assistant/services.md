@@ -15,7 +15,7 @@ A display offers 11 services to Home Assistant, the same on every Zilloscope dis
 | `start_stream` | — | holds the `stream` mode |
 | `stop_stream` | — | leaves the `stream` mode |
 
-To try one, open **Developer tools → Actions** and look for `esphome.megazillo_`.
+To try one, open **Settings → Tools → Actions** and look for `esphome.megazillo_`.
 
 ## Modes
 

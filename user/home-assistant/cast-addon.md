@@ -1,0 +1,99 @@
+# The Cast add-on
+
+The Zilloscope Cast add-on is optional. A display works without it; for each display, it adds:
+
+- **a DLNA player** (`media_player.megazillo`), to cast a video, a picture, an animated GIF, a camera stream or the
+  cover of a song, from Home Assistant or a phone app;
+- **an E1.31 relay**, which receives pixel streams, chooses the source shown by priority, sends it on to the display
+  and passes its frames to the [cards](./card).
+
+A single add-on serves every display of the house. It runs on Home Assistant OS or Supervised, on an **amd64**
+processor (PC, virtual machine): it does not exist for Raspberry Pi yet.
+
+In Home Assistant 2026, add-ons are called **apps**: **Settings → Apps**.
+
+## Installing it
+
+The add-on is not published in an add-on repository yet: it is installed as a local app.
+
+1. Get the `zilloscope_cast/` folder, built from the repository: see
+   [The Cast add-on, tools side](/dev/tools/cast-addon) in the developer guide.
+2. Copy it into Home Assistant's `addons` folder, with the **Samba share** app (`addons` share) or **Terminal & SSH**
+   (`/addons/zilloscope_cast/`).
+3. Open **Settings → Apps → Install app**, then the menu **⋮ → Check for updates**. Zilloscope Cast appears in the
+   **Local apps** section.
+
+   ![The app store, its menu and Zilloscope Cast under Local apps](/media/home-assistant/cast-store-en.webp)
+
+4. Open it, then **Install**.
+5. In the **Configuration** tab, describe your displays (below), then save.
+
+   ![The add-on's Configuration tab, with two displays](/media/home-assistant/cast-config-en.webp)
+
+6. In the **Info** tab, **Start**. The **Log** tab tells what the add-on understood of its options.
+
+   ![The add-on's Info tab, started](/media/home-assistant/cast-info-en.webp)
+
+For a new version, copy the new folder in place of the old one, then **Check for updates**: the update appears in
+**Settings**. The options are kept.
+
+## Describing the displays
+
+One entry per display in `displays`:
+
+```yaml
+displays:
+  - name: Megazillo
+    target: megazillo.local
+    width: 192
+    height: 64
+    universe: 1
+  - name: Zillominee
+    target: zillominee.local
+    width: 35
+    height: 25
+    universe: 101
+    device_universe: 1
+```
+
+| Option | Default | Role |
+|---|---|---|
+| `name` | — | the name of the DLNA player; in lowercase, the end of the relay's address for the card (`/ws/megazillo`) |
+| `target` | none | the display, `host` or `host:port` (port 5568 by default); empty, the relay sends it nothing |
+| `width`, `height` | — | the size of the display, in pixels |
+| `universe` | — | the display's first E1.31 universe **at the relay's input** |
+| `device_universe` | `universe` | the first universe of the packets sent on to the display: the one set in its firmware (`e131_universe`) |
+| `cast` | yes | a DLNA player for this display |
+| `priority`, `fps`, `fit` | those of the common options | the casting settings of this display |
+
+A display takes one universe per 170 pixels: Megazillo, 192 × 64 pixels, takes 73 universes, from 1 to 73; the
+Zillominee, 35 × 25, takes 6. Each display has its own range, without overlap: this is why the Zillominee starts at
+101 at the relay's input, then receives its packets from universe 1 (`device_universe`).
+
+Two ranges that overlap, or two displays with the same name: the add-on refuses to start, and the log tells why.
+
+## Common options
+
+| Option | Default | Role |
+|---|---|---|
+| `listen_port` | 5568 | the UDP port where the relay receives E1.31 streams (the standard port) |
+| `multicast` | no | the relay also receives the universes' multicast |
+| `ws_port` | 8771 | the port of the cards (`ws://…:8771/ws/<name>`) and of the relay's state (`/status`) |
+| `max_fps` | 30 | the frames per second sent to the cards, at most |
+| `cast` | yes | the DLNA players; off, the add-on is only the relay |
+| `priority` | 150 | the E1.31 priority of what is cast, from 0 to 200 |
+| `fps` | 30 | the frames per second of a cast |
+| `fit` | `fit` | how a picture of another shape fills the display: `fit` (black bars), `fill` (cropped), `stretch` (distorted) |
+| `http_port` | 8772 | the port of the first DLNA player; the next ones take 8773, 8774… in the order of the displays |
+
+The add-on uses the host's network: these ports, and UDP port 1900 of DLNA discovery, must be free on Home
+Assistant's machine.
+
+## Streaming images
+
+Once the add-on is installed, its DLNA players and its relay are used in the "Streaming images" part:
+
+- [Sending pixels (E1.31)](/user/streaming/e131): xLights, pixel-cast and the other senders, to the relay;
+- [Several sources](/user/streaming/priorities): priorities, when several senders aim at the same display;
+- [Relay and DLNA](/user/streaming/relay-and-dlna): the DLNA players, from Home Assistant or a phone, and the relay
+  for the card.

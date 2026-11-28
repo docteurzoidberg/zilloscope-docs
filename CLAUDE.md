@@ -17,7 +17,8 @@ Plan and status: see `CLAUDE.local.md` (kept out of git).
 
 - **Table of contents**: `.vitepress/toc.ts` is authoritative (paths, titles, planned content). A page not written
   yet is served as an "under construction" page (`_stubs/`, generated). The "not written" marks of the sidebar are
-  computed when the configuration loads: restart the dev server after adding a page.
+  computed when the configuration loads; the dev server reloads it by itself when a page of the table is
+  created or deleted (`restartOnNewPage` in `config.ts`), and a page's content is reloaded as it is edited.
 - **Both languages kept in step**: same file names in both trees. Pages are drafted in French, then translated.
   `npm test` rejects a page without its twin or changed without the other; `npm run languages:accept` once both
   are up to date.

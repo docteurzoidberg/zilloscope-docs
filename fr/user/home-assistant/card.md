@@ -54,9 +54,9 @@ Déclarez ensuite la carte comme ressource du tableau de bord :
   <text class="zs-diagram-small" x="528" y="168" text-anchor="middle">activé dans le profil</text>
 </svg>
 
-<svg class="zs-diagram" viewBox="0 0 640 290" role="img" aria-label="La fenêtre Ajouter une ressource : l’URL /local/zilloscope/zilloscope-card.js?v=1 et le type Module JavaScript.">
+<svg class="zs-diagram" viewBox="0 0 640 290" role="img" aria-label="La fenêtre Ajouter une nouvelle ressource : l’URL /local/zilloscope/zilloscope-card.js?v=1 et le type Module JavaScript.">
   <rect class="zs-diagram-page zs-diagram-lit" x="100" y="10" width="440" height="270" rx="12" />
-  <text class="zs-diagram-text" x="124" y="46">Ajouter une ressource</text>
+  <text class="zs-diagram-text" x="124" y="46">Ajouter une nouvelle ressource</text>
   <text class="zs-diagram-small" x="124" y="80">URL</text>
   <rect class="zs-diagram-box" x="124" y="88" width="392" height="34" rx="4" />
   <text class="zs-diagram-text" x="136" y="110">/local/zilloscope/zilloscope-card.js?v=1</text>

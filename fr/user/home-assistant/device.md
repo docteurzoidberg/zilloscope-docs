@@ -5,7 +5,7 @@ avec son Wi-Fi et sa clé d’API. Pour le construire et le flasher, voir le [gu
 
 ## La découverte
 
-<svg class="zs-diagram" viewBox="0 0 640 300" role="img" aria-label="La page Appareils et services de Home Assistant : sous Découvert, une carte Megazillo, ESPHome, avec les boutons Ignorer et Ajouter.">
+<svg class="zs-diagram" viewBox="0 0 640 300" role="img" aria-label="La page Appareils et services de Home Assistant : sous Découvertes, une carte Megazillo, ESPHome, avec les boutons Ignorer et Ajouter.">
   <defs>
     <marker id="zs-arrow-dev-fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path class="zs-diagram-head" d="M0 0 L10 5 L0 10 z" />
@@ -19,7 +19,7 @@ avec son Wi-Fi et sa clé d’API. Pour le construire et le flasher, voir le [gu
   <text class="zs-diagram-small" x="330" y="76">Entrées</text>
   <path class="zs-diagram-line" d="M30 84 H126" />
   <path class="zs-diagram-box" d="M10 85 H630" />
-  <text class="zs-diagram-small" x="30" y="114">Découvert</text>
+  <text class="zs-diagram-small" x="30" y="114">Découvertes</text>
   <rect class="zs-diagram-box zs-diagram-lit" x="30" y="126" width="220" height="146" rx="8" />
   <rect class="zs-diagram-box" x="138" y="138" width="44" height="28" rx="3" />
   <rect class="zs-diagram-head" x="146" y="145" width="4" height="4" />

@@ -8,8 +8,12 @@
     "fr": "1aa0871d5dd00dc1"
   },
   "user/home-assistant/card.md": {
-    "en": "905103cd7b8b9fae",
-    "fr": "3e1f44b4a328d386"
+    "en": "9a835165e1b2df02",
+    "fr": "b5b4470de62197e2"
+  },
+  "user/home-assistant/cast-addon.md": {
+    "en": "cd72ec374c03737e",
+    "fr": "39cf713f9c3bb287"
   },
   "user/home-assistant/dashboard.md": {
     "en": "7714c46724f77db3",
@@ -17,7 +21,7 @@
   },
   "user/home-assistant/device.md": {
     "en": "0050ef5ef0a9a7fa",
-    "fr": "74010ba3e37d9fd2"
+    "fr": "a9a3d0111c0cb98c"
   },
   "user/home-assistant/entities.md": {
     "en": "b3fea987fedb6981",
@@ -32,8 +36,12 @@
     "fr": "97de8c1902965d89"
   },
   "user/home-assistant/services.md": {
-    "en": "716a29c2ca07df11",
-    "fr": "62ddb592518e6043"
+    "en": "f497cc090e85d7d5",
+    "fr": "f048dcecfe697a59"
+  },
+  "user/home-assistant/troubleshooting.md": {
+    "en": "05b2448ed1fb9e55",
+    "fr": "749d2a496ab2ecf0"
   },
   "user/start/everyday-use.md": {
     "en": "ce530ace7be6c6a8",
