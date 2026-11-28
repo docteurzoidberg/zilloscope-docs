@@ -5,6 +5,7 @@ import type { Theme } from 'vitepress';
 import { languageOf, STORAGE_KEY } from '../language';
 import Layout from './Layout.vue';
 import ZsConstruction from './ZsConstruction.vue';
+import ZsGuides from './ZsGuides.vue';
 import ZsHome from './ZsHome.vue';
 import './style.css';
 
@@ -33,6 +34,7 @@ export default {
   enhanceApp({ app, siteData }) {
     app.component('ZsHome', ZsHome);
     app.component('ZsConstruction', ZsConstruction);
+    app.component('ZsGuides', ZsGuides);
     if (typeof window !== 'undefined') keepLanguageChoice(siteData.value.base);
   },
 } satisfies Theme;

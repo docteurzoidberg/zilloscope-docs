@@ -59,7 +59,7 @@ home:
       - { title: Your effects and screens, text: "In C++ as a component, drawn the same on the device, the simulator and the card.", visual: editor }
       - { title: Your Home Assistant, text: "Entities, services, a card and an add-on for E1.31 and DLNA.", visual: card }
       - { title: Use your favorite LLM, text: "Ready-made skills in the repository guide your coding agent: a new display, the simulator, the card, the add-on. Coming soon: drive the display itself over MCP.", visual: agent }
-    action: { text: Read the docs, link: /dev/start/overview }
+    action: { text: Read the docs, link: /guides }
 ---
 
 <ZsHome />

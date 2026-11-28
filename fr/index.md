@@ -59,7 +59,7 @@ home:
       - { title: Vos effets et vos écrans, text: "En C++ dans un composant, dessinés pareil sur l’appareil, le simulateur et la carte.", visual: editor }
       - { title: Votre Home Assistant, text: "Des entités, des services, une carte et un add-on pour l’E1.31 et le DLNA.", visual: card }
       - { title: Avec votre LLM préféré, text: "Des skills prêts dans le dépôt guident votre agent de code : un nouvel afficheur, le simulateur, la carte, l’add-on. Bientôt : piloter l’afficheur lui-même par MCP.", visual: agent }
-    action: { text: Lire la documentation, link: /fr/dev/start/overview }
+    action: { text: Lire la documentation, link: /fr/guides }
 ---
 
 <ZsHome />
