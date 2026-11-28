@@ -7,3 +7,5 @@ _stubs/
 /plans/
 # Local notes
 /CLAUDE.local.md
+# Python
+__pycache__/
