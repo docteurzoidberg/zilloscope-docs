@@ -11,6 +11,8 @@ export interface TocPage {
   title: Text;
   about: Text;    // what the page will cover
   toSort?: boolean;
+  // While the page is not written: the list of what will be added, shown on its "under construction" page
+  planned?: { en: string[]; fr: string[] };
 }
 
 export type Guide = 'user' | 'dev';
@@ -106,18 +108,88 @@ export const TOC: TocSection[] = [
     guide: 'user',
     title: { en: 'Projects using Zilloscope', fr: 'Projets avec Zilloscope' },
     pages: [
-      page('user/projects/index', 'All projects', 'Tous les projets',
-        'The list of the projects, each with a card: image, name, size, hardware, creator, link to its page.',
-        'La liste des projets, chacun avec une carte : image, nom, taille, matériel, créateur, lien vers sa page.'),
-      page('user/projects/zillominee', 'Zillominee', 'Zillominee',
-        '35 × 25 (WS2812, ESP32): creator, story, hardware, YAML, screens and their styles.',
-        '35 × 25 (WS2812, ESP32) : créateur, histoire, matériel, YAML, écrans et leurs styles.'),
-      page('user/projects/megazillo', 'Megazillo', 'Megazillo',
-        '192 × 64 (HUB75, ESP32-S3): creator, story, hardware, YAML, screens, effects.',
-        '192 × 64 (HUB75, ESP32-S3) : créateur, histoire, matériel, YAML, écrans, effets.'),
-      page('user/projects/add-your-project', 'Add your project', 'Ajouter votre projet',
-        'What to send (name, creator, size, hardware, images, repository) and how.',
-        'Les renseignements attendus (nom, créateur, taille, matériel, images, dépôt) et la façon de les envoyer.'),
+      {
+        ...page('user/projects/index', 'All projects', 'Tous les projets',
+          'The list of the projects, each with a card: image, name, size, hardware, creator, link to its page.',
+          'La liste des projets, chacun avec une carte : image, nom, taille, matériel, créateur, lien vers sa page.'),
+        planned: {
+          en: [
+            'A card for each project: animated image, name, size, hardware, creator, link to its page.',
+            'To begin with, the Zillominee and Megazillo; other projects will be added.',
+            'The list builds itself from the header of each project page: a new project is one more page.',
+          ],
+          fr: [
+            'Une carte par projet : image animée, nom, taille, matériel, créateur, lien vers sa page.',
+            'Pour commencer, la Zillominee et Megazillo ; d’autres projets s’ajouteront.',
+            'La liste se construit seule à partir de l’en-tête de chaque page de projet : un nouveau projet n’est qu’une page de plus.',
+          ],
+        },
+      },
+      {
+        ...page('user/projects/zillominee', 'Zillominee', 'Zillominee',
+          '35 × 25 (WS2812, ESP32): creator, story, hardware, YAML, screens and their styles.',
+          '35 × 25 (WS2812, ESP32) : créateur, histoire, matériel, YAML, écrans et leurs styles.'),
+        planned: {
+          en: [
+            'Its creator, DrZoid, and the story of the display.',
+            'The hardware: an ESP32 and a 35 × 25 WS2812 matrix (875 LEDs) wired as a serpentine, the picture turned by 180°, a power relay.',
+            'Its YAML on the Zilloscope base.',
+            'Its screens and views, with their styles; its modes (time, meteo, effects) and its effects.',
+            'An image from its simulator; photos of the display later.',
+            'Links to its repositories, once they are public.',
+          ],
+          fr: [
+            'Son créateur, DrZoid, et l’histoire de l’afficheur.',
+            'Le matériel : un ESP32 et une matrice WS2812 de 35 × 25 (875 LED) câblée en serpentin, l’image tournée de 180°, un relais d’alimentation.',
+            'Son YAML sur le socle Zilloscope.',
+            'Ses écrans et ses vues, avec leurs styles ; ses modes (time, meteo, effects) et ses effets.',
+            'Une image tirée de son simulateur ; des photos de l’afficheur plus tard.',
+            'Les liens vers ses dépôts, quand ils seront publics.',
+          ],
+        },
+      },
+      {
+        ...page('user/projects/megazillo', 'Megazillo', 'Megazillo',
+          '192 × 64 (HUB75, ESP32-S3): creator, story, hardware, YAML, screens, effects.',
+          '192 × 64 (HUB75, ESP32-S3) : créateur, histoire, matériel, YAML, écrans, effets.'),
+        planned: {
+          en: [
+            'A project in progress: the feasibility study is done, the build has not started yet.',
+            'Its creator, DrZoid, and the story of the display.',
+            'The planned hardware: six 64 × 32 HUB75 panels with a 2.5 mm pitch (192 × 64 pixels, 480 × 160 mm), a Waveshare ESP32-S3-RGB-Matrix board.',
+            'The planned enclosure: 3D printed, retro military style, khaki frame, smoked acrylic front with a grid (one square per pixel).',
+            'Its YAML on the Zilloscope base; the reference display of this site, shown by its simulator.',
+            'Its screens and its 12 effects, as animated images.',
+            'Links to its repositories (firmware, and design: enclosure, hardware), once they are public.',
+          ],
+          fr: [
+            'Un projet en cours : l’étude de faisabilité est faite, la construction n’a pas encore commencé.',
+            'Son créateur, DrZoid, et l’histoire de l’afficheur.',
+            'Le matériel prévu : six panneaux HUB75 de 64 × 32 au pas de 2,5 mm (192 × 64 pixels, 480 × 160 mm), une carte Waveshare ESP32-S3-RGB-Matrix.',
+            'Le boîtier prévu : imprimé en 3D, style rétro militaire, cadre kaki, façade en acrylique fumé avec une grille (un carré par pixel).',
+            'Son YAML sur le socle Zilloscope ; l’afficheur de référence de ce site, montré par son simulateur.',
+            'Ses écrans et ses 12 effets, en images animées.',
+            'Les liens vers ses dépôts (firmware, et design : boîtier, matériel), quand ils seront publics.',
+          ],
+        },
+      },
+      {
+        ...page('user/projects/add-your-project', 'Add your project', 'Ajouter votre projet',
+          'What to send (name, creator, size, hardware, images, repository) and how.',
+          'Les renseignements attendus (nom, créateur, taille, matériel, images, dépôt) et la façon de les envoyer.'),
+        planned: {
+          en: [
+            'What to send: name, creator and a link to them, size, hardware, photos or GIFs, a link to its repository.',
+            'How to send it.',
+            'The page model shared by every project, and how a new project appears in the list.',
+          ],
+          fr: [
+            'Les renseignements attendus : nom, créateur et lien vers lui, taille, matériel, photos ou GIF, lien vers son dépôt.',
+            'La façon de les envoyer.',
+            'Le modèle de page commun à tous les projets, et comment un nouveau projet apparaît dans la liste.',
+          ],
+        },
+      },
     ],
   },
   {

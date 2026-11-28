@@ -6,7 +6,8 @@ import { useData, withBase } from 'vitepress';
 
 const { frontmatter, lang } = useData();
 const page = computed(() => frontmatter.value.construction as
-  { guide: string; section: string; group: string | null; about: string; toSort: boolean });
+  { guide: string; section: string; group: string | null; about: string; toSort: boolean;
+    planned?: string[] });
 const french = computed(() => lang.value.startsWith('fr'));
 </script>
 
@@ -21,6 +22,12 @@ const french = computed(() => lang.value.startsWith('fr'));
     <p class="zs-construction-lead">{{ french ? 'Cette page n’est pas encore écrite. Elle couvrira :'
       : 'This page is not written yet. It will cover:' }}</p>
     <p class="zs-construction-about">{{ page.about }}</p>
+    <template v-if="page.planned?.length">
+      <p class="zs-construction-lead zs-construction-planned-lead">{{ french ? 'Ce qui sera ajouté :' : 'What will be added:' }}</p>
+      <ul class="zs-construction-planned">
+        <li v-for="item in page.planned" :key="item">{{ item }}</li>
+      </ul>
+    </template>
     <p v-if="page.toSort" class="zs-construction-sort">
       {{ french ? 'À trier : cette page, ou sa section, n’est pas encore retenue dans la documentation.'
         : 'To sort: this page, or its section, is not settled in the documentation yet.' }}
@@ -52,6 +59,9 @@ const french = computed(() => lang.value.startsWith('fr'));
 
 .zs-construction-lead { margin: 0; color: var(--vp-c-text-2); }
 .zs-construction-about { margin: 8px 0 0; font-size: 17px; line-height: 27px; }
+.zs-construction-planned-lead { margin-top: 24px; }
+.zs-construction-planned { margin: 8px 0 0; padding-left: 1.25em; }
+.zs-construction-planned li { margin: 6px 0; line-height: 24px; }
 
 .zs-construction-sort {
   margin-top: 24px;

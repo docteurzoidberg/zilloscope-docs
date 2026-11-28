@@ -39,6 +39,7 @@ export function writeStubs(root: string): number {
           group: group?.[lang] ?? null,
           about: page.about[lang],
           toSort: Boolean(page.toSort || section.toSort),
+          planned: page.planned?.[lang] ?? [],
         },
       };
       // JSON is YAML: the frontmatter needs no escaping of its own
