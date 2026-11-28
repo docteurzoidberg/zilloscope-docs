@@ -13,7 +13,8 @@
     "preview": "vitepress preview",
     "check": "node scripts/check-languages.mjs",
     "languages:accept": "node scripts/check-languages.mjs --accept",
-    "test": "node scripts/language-test.ts && node scripts/check-languages.mjs"
+    "test": "node scripts/language-test.ts && node scripts/check-languages.mjs && node scripts/check-illustrations.mjs",
+    "illustrations:check": "node scripts/check-illustrations.mjs"
   },
   "devDependencies": {
     "vitepress": "^1.6.4",

@@ -42,7 +42,17 @@ bash tools/build-wasm.sh                     # if the code changed
 cd web && npm run illustrate -- megazillo    # only redraws what changed (manifest)
 ```
 
-An illustration holds no text specific to one language: the same images serve both.
+An illustration holds no text specific to one language: the same images serve both. The exceptions are the doorbell
+notification of the home page and the screenshots of Home Assistant, one per language.
+
+**`illustrations/MAP.md`** maps every illustration of the site (recordings, diagrams and mock-ups in the pages, the
+home page's mock-ups, screenshots of Home Assistant, social cards): what it shows, the pages that use it, how to
+regenerate it and what in `zilloscope-common` it depends on. `npm test` checks that it matches the site
+(`npm run illustrations:check` alone).
+
+The screenshots of Megazillo's dashboard (`public/media/home-assistant/`) are taken in Home Assistant from
+Megazillo's simulator; `scripts/ha-dashboard.py` writes the dashboard's YAML into its pages, the dashboards for the
+simulator, and crops the screenshots (procedure in the map).
 
 The social cards (`public/social-card-en.png`, `public/social-card-fr.png`) are the images shown when a link to the
 site is posted on Discord, Mastodon, Slack... (Open Graph tags, `.vitepress/config.ts`). They hold the tagline, so

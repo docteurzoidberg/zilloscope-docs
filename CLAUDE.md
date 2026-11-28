@@ -25,11 +25,15 @@ Plan and status: see `CLAUDE.local.md` (kept out of git).
   1. draft in French;
   2. review by the user;
   3. translate;
-  4. illustrate;
+  4. illustrate, and update the illustration map;
   5. accept the pairs, check in the browser, in light and dark mode.
 - **Illustrations**: Megazillo is the reference display. The images are drawn from `zilloscope-common`
   (`npm run illustrate -- megazillo` in its `web/`) and committed here, in `public/media/megazillo/`. Pages call
   them by `/media/megazillo/…`.
+- **Illustration map** (`illustrations/MAP.md`): every image, diagram and mock-up of the site, what it shows, the
+  pages that use it, how it is made and what in `zilloscope-common` it depends on. Keep it up to date in the same
+  change as the pages (`npm test` checks it: `npm run illustrations:check`). When asked to regenerate illustrations
+  after a change in `zilloscope-common`, start from its table "What to regenerate when zilloscope-common changes".
 - **LED Lab theme** (`.vitepress/theme/`):
   - colors: cyan for the user guide, magenta for the developer guide, amber for the home page;
   - the Tiny5 pixel font, in sizes that are multiples of 8 px;
