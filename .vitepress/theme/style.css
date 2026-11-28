@@ -275,3 +275,7 @@ html.zs-home-snap {
 /* Mock-ups of an interface inside a diagram: the page behind the cards, and a text button. */
 .zs-diagram-page { fill: var(--vp-c-bg); stroke: var(--vp-c-divider); stroke-width: 1; }
 .zs-diagram-action { font-family: var(--vp-font-family-base); font-size: 13px; font-weight: 600; letter-spacing: 0.04em; fill: var(--vp-c-brand-1); }
+
+/* Code blocks stay dark in both modes (--vp-code-block-bg): their syntax colours are the dark theme's in light mode
+   too, or github-light's dark blues and greens would sit on a near-black background. */
+html:not(.dark) .vp-code span { color: var(--shiki-dark, inherit); }
