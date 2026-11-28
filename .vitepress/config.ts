@@ -104,12 +104,18 @@ function address(path: string): string {
 function restartOnNewPage(): Plugin {
   const pages = new Set(allPages().map(({ page }) => page.path));
   const config = join(ROOT, '.vitepress', 'config.ts');
+  // Pages written together (a translation, a move) arrive within moments: one reload once they have all landed,
+  // since the files added while the server restarts would be missed.
+  let timer: ReturnType<typeof setTimeout> | undefined;
   const onAddOrDelete = (file: string) => {
     const path = relative(ROOT, file).replace(/\\/g, '/');
     if (!path.endsWith('.md') || path.startsWith(`${STUBS}/`)) return;
     if (!pages.has(path.replace(/^fr\//, '').replace(/\.md$/, ''))) return;
-    const now = new Date();
-    utimesSync(config, now, now);
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      const now = new Date();
+      utimesSync(config, now, now);
+    }, 1500);
   };
   return {
     name: 'zs-restart-on-new-page',

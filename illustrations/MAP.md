@@ -79,8 +79,8 @@ LED look (`web/common/display.ts`, `devices/megazillo.simulator.json`) and the r
 | `megazillo/views/clock` | the clock mode's view | `user/start/what-is-zilloscope`, `index` | `S/clock_view.cpp` |
 | `megazillo/views/weather` | the weather mode's view | `user/start/everyday-use`, `user/home-assistant/automations`, `index` | `S/weather_view.cpp`, `S/weather_icons.cpp` |
 | `megazillo/screens/splash` | the start screen | `index` | `S/splash.cpp` |
-| `megazillo/screens/waiting` | the waiting screen: Wi-Fi, Home Assistant, time | `user/home-assistant/device`, `user/appendix/troubleshooting`, `index` | `S/waiting.cpp` |
-| `megazillo/screens/ota` | an update's progress | `user/start/everyday-use`, `user/appendix/troubleshooting`, `index`, `_stubs` | `S/ota_stream.cpp` |
+| `megazillo/screens/waiting` | the waiting screen: Wi-Fi, Home Assistant, time | `user/home-assistant/device`, `user/appendix/troubleshooting`, `user/firmware/flash`, `index` | `S/waiting.cpp` |
+| `megazillo/screens/ota` | an update's progress | `user/start/everyday-use`, `user/appendix/troubleshooting`, `user/firmware/update`, `index`, `_stubs` | `S/ota_stream.cpp` |
 | `megazillo/screens/stream-waiting` | the stream mode, no stream yet | `user/streaming/e131` | `S/ota_stream.cpp` |
 | `megazillo/screens/stream-remote` | the card during a stream, without relay | `user/home-assistant/card` | `S/ota_stream.cpp` |
 | `megazillo/screens/offline` | the card when the device is offline | `user/home-assistant/card`, `user/appendix/troubleshooting`, `index` | `S/offline.cpp` |

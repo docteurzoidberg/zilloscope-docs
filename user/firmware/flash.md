@@ -1,0 +1,75 @@
+# Flashing the display
+
+A display's firmware is built with ESPHome, from its project's YAML. The first flash is done by USB; the next ones go
+over the network (see [Updating](./update)).
+
+::: warning Not tried on a device yet
+No display has been flashed with this firmware yet: Megazillo is being built, and the Zillominee still runs its
+original firmware. This page follows ESPHome's way of doing things and the projects' YAML; it will be revised after
+the first flash.
+:::
+
+## With ESPHome on a PC
+
+Today, the YAML files read the base from the Zilloscope repository itself: the firmware is built from a copy of this
+repository.
+
+1. Install ESPHome 2026.11 or later, for instance in a Python environment:
+
+   ```bash
+   python3 -m venv ~/esphome && ~/esphome/bin/pip install esphome
+   ```
+
+2. Get the Zilloscope repository. Each display's YAML is in `projects/<project>/esphome/devices/`:
+
+   | Display | YAML to build |
+   |---|---|
+   | Megazillo | `projects/megazillo/esphome/devices/megazillo-waveshare.yaml` |
+   | Zillominee | `projects/zillominee/esphome/devices/zillominee-esp32.yaml` |
+
+3. Write its secrets in a `secrets.yaml` file, next to this YAML (it is never committed):
+
+   ```yaml
+   wifi_ssid: "MyNetwork"
+   wifi_password: "the Wi-Fi password"
+   megazillo_api_key: "…"   # zillominee_api_key for the Zillominee
+   ```
+
+   The API key is drawn at random, once and for all:
+
+   ```bash
+   openssl rand -base64 32
+   ```
+
+   Keep it: Home Assistant asks for it when it adds the display, and it also encrypts the updates.
+
+### The first flash
+
+Plug the display's board into the PC by USB, then:
+
+```bash
+~/esphome/bin/esphome run projects/megazillo/esphome/devices/megazillo-waveshare.yaml
+```
+
+ESPHome compiles the firmware (several minutes the first time), then asks where to send it: choose the board's USB
+port. On Windows with WSL, the USB port must first be shared with WSL; flashing from a web page is then simpler:
+
+1. only compile: `esphome compile …`;
+2. open [ESPHome Web](https://web.esphome.io) in Chrome or Edge, connect the board, then **Install** with the
+   `firmware.factory.bin` file the compilation produced.
+
+## With ESPHome Device Builder, later
+
+Home Assistant's **ESPHome Device Builder** app builds and flashes devices without a PC. It cannot be used for a
+Zilloscope display yet: the YAML files would have to read the base from its public repository
+(`external_components` of `type: git`), which is not published yet. This part will be written then.
+
+## The first start
+
+Once flashed, the display restarts and shows its start screen, then its waiting screen: it looks for the Wi-Fi, then
+for Home Assistant, which will give it the time.
+
+![Megazillo's waiting screen](/media/megazillo/screens/waiting.webp)
+
+It stays on this screen until Home Assistant has added it: that is the next step,
+[Adding the device](../home-assistant/device).

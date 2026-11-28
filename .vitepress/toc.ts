@@ -44,9 +44,75 @@ export const TOC: TocSection[] = [
       page('user/start/what-is-zilloscope', 'What is Zilloscope?', 'Qu’est-ce que Zilloscope ?',
         'What a display is and does, the displays that exist, the two guides.',
         'Ce qu’est et ce que fait un afficheur, les afficheurs qui existent, les deux guides.'),
+      {
+        ...page('user/start/requirements', 'What you need', 'Ce qu’il vous faut',
+          'The hardware, Home Assistant, the tools and the network needed before starting.',
+          'Le matériel, Home Assistant, les outils et le réseau nécessaires avant de commencer.'),
+        planned: {
+          en: [
+            'The display: the hardware of a project (Megazillo, the Zillominee…), assembled.',
+            'Home Assistant, any installation: the time, the weather and the card come from it.',
+            'To flash and update: the ESPHome Device Builder app; a USB cable and a browser that can talk serial (Chrome, Edge) for the first flash.',
+            'The network: the display and Home Assistant on the same local network (mDNS discovery).',
+            'Optional, casting: the Zilloscope Cast add-on, on Home Assistant OS or Supervised, amd64.',
+            'Optional, pixel streams: an E1.31 sender (xLights, pixel-cast…).',
+            'Each line linking to the page that gives the details.',
+          ],
+          fr: [
+            'L’afficheur : le matériel d’un projet (Megazillo, la Zillominee…), monté.',
+            'Home Assistant, une installation quelconque : l’heure, la météo et la carte en viennent.',
+            'Pour flasher et mettre à jour : l’application ESPHome Device Builder ; un câble USB et un navigateur qui sait parler en série (Chrome, Edge) pour le premier flash.',
+            'Le réseau : l’afficheur et Home Assistant sur le même réseau local (découverte mDNS).',
+            'En option, la diffusion : l’add-on Zilloscope Cast, sur Home Assistant OS ou Supervised, amd64.',
+            'En option, les flux de pixels : un émetteur E1.31 (xLights, pixel-cast…).',
+            'Chaque ligne renvoyant à la page qui détaille.',
+          ],
+        },
+      },
       page('user/start/everyday-use', 'Everyday use', 'Au quotidien',
         'Modes, effects, brightness, display on and off, notifications: what a display does once in Home Assistant.',
         'Modes, effets, luminosité, écran allumé ou éteint, notifications : ce que fait un afficheur une fois dans Home Assistant.'),
+    ],
+  },
+  {
+    key: 'firmware',
+    guide: 'user',
+    title: { en: 'Installing the firmware', fr: 'Installer le firmware' },
+    pages: [
+      {
+        ...page('user/firmware/flash', 'Flashing the display', 'Flasher l’afficheur',
+          'The project’s YAML and its secrets, the first flash by USB, the first start.',
+          'Le YAML du projet et ses secrets, le premier flash par USB, le premier démarrage.'),
+        planned: {
+          en: [
+            'The YAML of the project and its secrets (Wi-Fi, the API key).',
+            'The first flash by USB, from ESPHome Device Builder or a browser (Chrome, Edge).',
+            'What the display shows at its first start, then adding it to Home Assistant.',
+          ],
+          fr: [
+            'Le YAML du projet et ses secrets (Wi-Fi, clé de l’API).',
+            'Le premier flash par USB, depuis ESPHome Device Builder ou un navigateur (Chrome, Edge).',
+            'Ce que montre l’afficheur à son premier démarrage, puis son ajout à Home Assistant.',
+          ],
+        },
+      },
+      {
+        ...page('user/firmware/update', 'Updating', 'Mettre à jour',
+          'Updates over the network (OTA), the card’s module to copy again.',
+          'Les mises à jour par le réseau (OTA), le module de la carte à recopier.'),
+        planned: {
+          en: [
+            'Updates over the network (OTA) from ESPHome Device Builder, and the update screen.',
+            'After a new firmware: copying the card’s module again, otherwise the card says “built from another configuration”.',
+            'An interrupted update.',
+          ],
+          fr: [
+            'Les mises à jour par le réseau (OTA) depuis ESPHome Device Builder, et l’écran de mise à jour.',
+            'Après un nouveau firmware : recopier le module de la carte, sinon la carte affiche « built from another configuration ».',
+            'Une mise à jour interrompue.',
+          ],
+        },
+      },
     ],
   },
   {
@@ -81,6 +147,62 @@ export const TOC: TocSection[] = [
       page('user/home-assistant/cast-addon', 'The Cast add-on', 'L’add-on Cast',
         'Add-on repository, options (displays, universes, ports, priorities), one media_player per display, updates.',
         'Dépôt d’add-ons, options (afficheurs, univers, ports, priorités), un media_player par afficheur, mise à jour.'),
+    ],
+  },
+  {
+    key: 'customize',
+    guide: 'user',
+    title: { en: 'Customizing your display', fr: 'Personnaliser votre afficheur' },
+    pages: [
+      {
+        ...page('user/customize/modes', 'Modes', 'Les modes',
+          'Choosing the modes, their order, the default mode; the clock’s and the weather’s options.',
+          'Choisir les modes, leur ordre, le mode par défaut ; les options de l’horloge et de la météo.'),
+        planned: {
+          en: [
+            'Choosing the modes, their order and the default mode, in the project’s YAML.',
+            'The clock’s options (style, colours) and the weather’s entity.',
+          ],
+          fr: [
+            'Choisir les modes, leur ordre et le mode par défaut, dans le YAML du projet.',
+            'Les options de l’horloge (style, couleurs) et l’entité de la météo.',
+          ],
+        },
+      },
+      {
+        ...page('user/customize/effects', 'Effects', 'Les effets',
+          'The list of effects, their names, their order and their options.',
+          'La liste des effets, leurs noms, leur ordre et leurs options.'),
+        planned: {
+          en: [
+            'The list of effects, their names and their order.',
+            'Each effect’s options (speed, style…).',
+          ],
+          fr: [
+            'La liste des effets, leurs noms et leur ordre.',
+            'Les options de chaque effet (vitesse, style…).',
+          ],
+        },
+      },
+      {
+        ...page('user/customize/settings', 'Names and settings', 'Noms et réglages',
+          'The names seen by Home Assistant, the maximum brightness, the first E1.31 universe.',
+          'Les noms vus par Home Assistant, la luminosité maximale, le premier univers E1.31.'),
+        planned: {
+          en: [
+            'The names seen by Home Assistant (entities).',
+            'The maximum brightness.',
+            'The first E1.31 universe.',
+            'Compiling and updating after a change; what stays in the developer guide (new effects, screens).',
+          ],
+          fr: [
+            'Les noms vus par Home Assistant (entités).',
+            'La luminosité maximale.',
+            'Le premier univers E1.31.',
+            'Compiler et mettre à jour après un changement ; ce qui reste au guide développeur (nouveaux effets, écrans).',
+          ],
+        },
+      },
     ],
   },
   {

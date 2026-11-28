@@ -15,6 +15,26 @@
     "en": "a069b7c99123f4f7",
     "fr": "fe1ace372cd6d278"
   },
+  "user/customize/effects.md": {
+    "en": "95cd83c5e3d23104",
+    "fr": "e068fc1f38e0803e"
+  },
+  "user/customize/modes.md": {
+    "en": "af3e529523429d67",
+    "fr": "a3e85d39a0b43874"
+  },
+  "user/customize/settings.md": {
+    "en": "e2fb54e4eb7a78b6",
+    "fr": "572576ed5b76a9bb"
+  },
+  "user/firmware/flash.md": {
+    "en": "3751bae916844420",
+    "fr": "feb47cb963f8a8d5"
+  },
+  "user/firmware/update.md": {
+    "en": "373058007d628a8c",
+    "fr": "a93bed6aea261bde"
+  },
   "user/home-assistant/automations.md": {
     "en": "9051fc8581dd6490",
     "fr": "1aa0871d5dd00dc1"
@@ -54,6 +74,10 @@
   "user/start/everyday-use.md": {
     "en": "ce530ace7be6c6a8",
     "fr": "76ec449e85b296e1"
+  },
+  "user/start/requirements.md": {
+    "en": "c01f94e67733327c",
+    "fr": "994dab8b601e63df"
   },
   "user/start/what-is-zilloscope.md": {
     "en": "21ee54d029fb78d3",
