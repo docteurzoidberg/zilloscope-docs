@@ -3,6 +3,10 @@
     "en": "a30dfe0cf2de570e",
     "fr": "059e80cf1b5ef84d"
   },
+  "user/home-assistant/automations.md": {
+    "en": "a0548c5a5ead26d3",
+    "fr": "2c7f241cd4500a23"
+  },
   "user/home-assistant/card.md": {
     "en": "905103cd7b8b9fae",
     "fr": "3e1f44b4a328d386"
@@ -15,9 +19,21 @@
     "en": "0050ef5ef0a9a7fa",
     "fr": "74010ba3e37d9fd2"
   },
+  "user/home-assistant/entities.md": {
+    "en": "b3fea987fedb6981",
+    "fr": "bac95444541327a9"
+  },
+  "user/home-assistant/notifications.md": {
+    "en": "b73dab10c81d2e3e",
+    "fr": "c1034dc0b22f71fd"
+  },
   "user/home-assistant/overview.md": {
     "en": "ac859835e3d561b4",
     "fr": "97de8c1902965d89"
+  },
+  "user/home-assistant/services.md": {
+    "en": "716a29c2ca07df11",
+    "fr": "62ddb592518e6043"
   },
   "user/start/everyday-use.md": {
     "en": "ce530ace7be6c6a8",

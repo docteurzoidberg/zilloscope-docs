@@ -1,0 +1,92 @@
+# Entities
+
+The Zilloscope core defines the entities a display can publish. Each display's firmware chooses which ones it keeps
+and gives them a name. The names on this page are Megazillo's.
+
+| Entity | Type | Role |
+|---|---|---|
+| `sensor.megazillo_current_display_mode` | text sensor | the current mode |
+| `sensor.megazillo_current_display_effect` | text sensor | the effect of the `effects` mode |
+| `number.megazillo_brightness` | number | the brightness, from 0 to 100 % |
+| `switch.megazillo_display` | switch | the screen, on or off |
+| `text.megazillo_notification_text` | text | the text of a notification sent by hand |
+| `select.megazillo_notification_type` | select | its type |
+| `button.megazillo_send_notification` | button | sends this notification |
+| `sensor.megazillo_display_state` | text sensor, diagnostic | the full display state, for the card |
+| `sensor.megazillo_display_notification` | text sensor, diagnostic | the notification's text, for the card |
+
+## The mode and the effect
+
+**Current Display Mode** gives the name of the mode shown: `clock`, `weather` or `effects` on Megazillo, and
+`stream` during a pixel stream. It changes as soon as the mode changes, through a service, or a stream that starts or
+ends.
+
+**Current Display Effect** gives the name of the `effects` mode's effect, `fire` for instance, or `none` when no
+effect runs (after `stop_effect`). In another mode, it keeps the name of the effect that will start again when the
+`effects` mode comes back.
+
+Both sensors work as triggers or conditions in automations:
+
+```yaml
+conditions:
+  - condition: state
+    entity_id: sensor.megazillo_current_display_mode
+    state: effects
+```
+
+## The brightness and the screen
+
+| Entity | Values | After a reboot |
+|---|---|---|
+| **Brightness** | 0 to 100 % of the maximum brightness set for the display | kept |
+| **Display** | on or off | kept; on at the first start |
+
+At 0 %, or with the screen off, the panels are black but the display keeps running: the modes, the effects and the
+notifications go on unseen.
+
+To set them from an automation, use Home Assistant's usual actions:
+
+```yaml
+actions:
+  - action: number.set_value
+    target:
+      entity_id: number.megazillo_brightness
+    data:
+      value: 30
+  - action: switch.turn_on
+    target:
+      entity_id: switch.megazillo_display
+```
+
+## The notification sent by hand
+
+Three entities send a notification without writing an automation, from a dashboard:
+
+1. write the text in **Notification Text**;
+2. choose the type in **Notification Type**: `info`, `warning`, `alert` or `text`;
+3. press **Send Notification**.
+
+The text stays in **Notification Text** after it is sent: pressing again sends the same notification. At a reboot,
+the text is emptied and the type goes back to `info`. Pressing with an empty text sends nothing.
+
+From an automation, the `notify` service does the same in a single call: see [Notifications](./notifications).
+
+## The card's entities
+
+**Display State** and **Display Notification** are filed under the diagnostic entities. The [card](./card) reads
+them to draw the display:
+
+- **Display State** is the full display state, encoded in one line: the project, the mode, the effect, the
+  notification, the brightness and the moment of each change. This format serves the card and may change from one
+  version to the next: automations should read the mode and the effect above instead.
+- **Display Notification** is the text of the last notification shown. It keeps it after the notification ends.
+
+## Depending on the display
+
+Each entity is optional in the firmware, and its name is chosen there. The Zillominee, for instance, names its own
+**Mode**, **Effect**, **Display state**…; on the device, its brightness is that of its ESPHome light, with no
+**Brightness** entity.
+
+The firmware can also add four buttons, which call `mode_next`, `mode_prev`, `next_effect` and `previous_effect`.
+Megazillo has none. The options of these entities are described in the developer guide:
+[the `zilloscope` component](/dev/architecture/components/zilloscope).

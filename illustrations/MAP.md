@@ -73,7 +73,7 @@ LED look (`web/common/display.ts`, `devices/megazillo.simulator.json`) and the r
 | `megazillo/notifications/info` | an info notification, "21°C" | `user/home-assistant/notifications` | `S/notification.cpp` |
 | `megazillo/notifications/warning` | a warning notification, "21°C" | `user/home-assistant/notifications` | `S/notification.cpp` |
 | `megazillo/notifications/alert` | an alert notification, "21°C" | `user/home-assistant/notifications` | `S/notification.cpp` |
-| `megazillo/notifications/doorbell-en` | the clock, the doorbell notification scrolling through in English, the clock | `user/start/everyday-use`, `index` | `S/notification.cpp`, `S/clock_view.cpp` |
+| `megazillo/notifications/doorbell-en` | the clock, the doorbell notification scrolling through in English, the clock | `user/start/everyday-use`, `user/home-assistant/notifications`, `user/home-assistant/automations`, `index` | `S/notification.cpp`, `S/clock_view.cpp` |
 | `megazillo/notifications/doorbell-fr` | the same in French | `user/start/everyday-use`, `user/home-assistant/notifications`, `user/home-assistant/automations`, `index` | `S/notification.cpp`, `S/clock_view.cpp` |
 | `megazillo/views/clock` | the clock mode's view | `user/start/what-is-zilloscope`, `index` | `S/clock_view.cpp` |
 | `megazillo/views/weather` | the weather mode's view | `user/start/everyday-use`, `user/home-assistant/automations`, `index` | `S/weather_view.cpp`, `S/weather_icons.cpp` |

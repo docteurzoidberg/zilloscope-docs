@@ -1,0 +1,93 @@
+# Les entités
+
+Le socle Zilloscope définit les entités qu’un afficheur peut publier. Le firmware de chaque afficheur choisit
+lesquelles il garde et leur donne un nom. Les noms de cette page sont ceux de Megazillo.
+
+| Entité | Type | Rôle |
+|---|---|---|
+| `sensor.megazillo_current_display_mode` | capteur texte | le mode courant |
+| `sensor.megazillo_current_display_effect` | capteur texte | l’effet du mode `effects` |
+| `number.megazillo_brightness` | nombre | la luminosité, de 0 à 100 % |
+| `switch.megazillo_display` | interrupteur | l’écran, allumé ou éteint |
+| `text.megazillo_notification_text` | texte | le texte d’une notification envoyée à la main |
+| `select.megazillo_notification_type` | liste | son type |
+| `button.megazillo_send_notification` | bouton | envoie cette notification |
+| `sensor.megazillo_display_state` | capteur texte, diagnostic | l’état complet de l’affichage, pour la carte |
+| `sensor.megazillo_display_notification` | capteur texte, diagnostic | le texte de la notification, pour la carte |
+
+## Le mode et l’effet
+
+**Current Display Mode** donne le nom du mode affiché : `clock`, `weather` ou `effects` sur Megazillo, et `stream`
+pendant un flux de pixels. Il change dès que le mode change, par un service, par un flux qui arrive ou qui s’arrête.
+
+**Current Display Effect** donne le nom de l’effet du mode `effects`, `fire` par exemple, ou `none` quand aucun effet
+ne tourne (après `stop_effect`). Dans un autre mode, il garde le nom de l’effet qui repartira au retour dans le mode
+`effects`.
+
+Ces deux capteurs servent de déclencheurs ou de conditions dans les automatisations :
+
+```yaml
+conditions:
+  - condition: state
+    entity_id: sensor.megazillo_current_display_mode
+    state: effects
+```
+
+## La luminosité et l’écran
+
+| Entité | Valeurs | Après un redémarrage |
+|---|---|---|
+| **Brightness** | 0 à 100 % de la luminosité maximale réglée pour l’afficheur | gardée |
+| **Display** | allumé ou éteint | gardé ; allumé au premier démarrage |
+
+À 0 %, ou écran éteint, les dalles sont noires mais l’afficheur continue de tourner : les modes, les effets et les
+notifications avancent sans être vus.
+
+Pour les régler depuis une automatisation, ce sont les actions habituelles de Home Assistant :
+
+```yaml
+actions:
+  - action: number.set_value
+    target:
+      entity_id: number.megazillo_brightness
+    data:
+      value: 30
+  - action: switch.turn_on
+    target:
+      entity_id: switch.megazillo_display
+```
+
+## La notification envoyée à la main
+
+Trois entités envoient une notification sans écrire d’automatisation, depuis un tableau de bord :
+
+1. écrire le texte dans **Notification Text** ;
+2. choisir le type dans **Notification Type** : `info`, `warning`, `alert` ou `text` ;
+3. appuyer sur **Send Notification**.
+
+Le texte reste dans **Notification Text** après l’envoi : un nouvel appui renvoie la même notification. Au
+redémarrage, le texte est vidé et le type revient à `info`. Un appui avec un texte vide n’envoie rien.
+
+Depuis une automatisation, le service `notify` fait la même chose en un seul appel : voir
+[Les notifications](./notifications).
+
+## Les entités de la carte
+
+**Display State** et **Display Notification** sont rangées dans les entités de diagnostic. La
+[carte](./card) les lit pour dessiner l’afficheur :
+
+- **Display State** est l’état complet de l’affichage, codé en une ligne : le projet, le mode, l’effet, la
+  notification, la luminosité et l’instant de chaque changement. Ce format sert à la carte et peut changer d’une
+  version à l’autre : les automatisations lisent plutôt le mode et l’effet ci-dessus.
+- **Display Notification** est le texte de la dernière notification affichée. Il le garde après la fin de la
+  notification.
+
+## Selon l’afficheur
+
+Chaque entité est facultative dans le firmware, et son nom y est choisi. La Zillominee, par exemple, nomme les
+siennes **Mode**, **Effect**, **Display state**… ; sur l’appareil, sa luminosité est celle de sa lumière ESPHome, sans
+entité **Brightness**.
+
+Le firmware peut aussi ajouter quatre boutons, qui appellent `mode_next`, `mode_prev`, `next_effect` et
+`previous_effect`. Megazillo n’en a pas. Les options de ces entités sont décrites dans le guide développeur :
+[le composant `zilloscope`](/fr/dev/architecture/components/zilloscope).

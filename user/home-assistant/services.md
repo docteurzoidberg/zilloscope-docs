@@ -1,0 +1,95 @@
+# Services
+
+A display offers 11 services to Home Assistant, the same on every Zilloscope display. ESPHome prefixes them with
+`esphome.` and the display's ESPHome name: on Megazillo, `esphome.megazillo_mode`, `esphome.megazillo_notify`…
+
+| Service | Arguments | What it does |
+|---|---|---|
+| `mode` | `name` | switches to the named mode |
+| `mode_next`, `mode_prev` | — | switches to the next or the previous mode |
+| `start_effect` | `name` | starts the named effect, in the `effects` mode |
+| `next_effect`, `previous_effect` | — | switches to the next or the previous effect |
+| `stop_effect` | — | stops the running effect |
+| `notify` | `type`, `content` | shows a notification |
+| `notify_timed` | `type`, `content`, `timeout` | shows a notification for `timeout` seconds |
+| `start_stream` | — | holds the `stream` mode |
+| `stop_stream` | — | leaves the `stream` mode |
+
+To try one, open **Developer tools → Actions** and look for `esphome.megazillo_`.
+
+## Modes
+
+```yaml
+action: esphome.megazillo_mode
+data:
+  name: weather
+```
+
+`name` is one of the display's modes: `clock`, `weather` or `effects` on Megazillo. `mode_next` and `mode_prev` go
+through these modes in the firmware's order, and come back to the first after the last.
+
+The `stream` mode is not chosen with `mode`: it comes with a pixel stream, or with `start_stream` (below).
+
+A mode asked during the start, on the start or waiting screen, is taken at the end of the start, instead of the
+default mode.
+
+## Effects
+
+```yaml
+action: esphome.megazillo_start_effect
+data:
+  name: aurora
+```
+
+| Service | Detail |
+|---|---|
+| `start_effect` | starts the named effect from its beginning, and switches to the `effects` mode if it was not there |
+| `next_effect`, `previous_effect` | in the `effects` mode only; after the last effect, comes back to the first |
+| `stop_effect` | stops the effect: the `effects` mode's screen stays black until the next effect |
+
+Megazillo's effect names are in [Everyday use](../start/everyday-use#effects).
+
+## Notifications
+
+```yaml
+action: esphome.megazillo_notify_timed
+data:
+  type: 1
+  content: "WASH DONE"
+  timeout: 10
+```
+
+| Argument | Value |
+|---|---|
+| `type` | a number: `0` info, `1` warning, `2` alert, `4` text |
+| `content` | the text shown; an empty text is refused |
+| `timeout` | `notify_timed` only: how long it is shown, in seconds |
+
+The page [Notifications](./notifications) describes the types, the duration, the scrolling and the queue.
+
+## The pixel stream
+
+An E1.31 stream that arrives switches to the `stream` mode by itself, and the mode before comes back when it ends.
+The two services change this behavior:
+
+| Service | What it does |
+|---|---|
+| `start_stream` | switches to the `stream` mode and holds it: a waiting screen as long as no stream arrives, and after the stream ends |
+| `stop_stream` | leaves the `stream` mode for the mode before, and ignores the current stream until it ends |
+
+Choosing another mode during a stream does the same as `stop_stream`. See
+[Sending pixels](/user/streaming/e131).
+
+## A refused service
+
+Home Assistant shows no error when the display refuses a service: nothing happens on the screen. The display's logs,
+in ESPHome, tell it: `Service start_effect refused`.
+
+| Service | Refused when |
+|---|---|
+| `mode` | the name is not one of the display's modes |
+| `start_effect` | the name is not one of the display's effects, or the display has no `effects` mode |
+| `next_effect`, `previous_effect` | the mode shown is not `effects` |
+| `notify`, `notify_timed` | the text is empty |
+
+Mode and effect names are written in lowercase, as in the firmware: `Fire` is refused, `fire` is accepted.
