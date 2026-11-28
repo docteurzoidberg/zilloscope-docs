@@ -1,0 +1,157 @@
+{
+  "effects/aliens": {
+    "recording": "9b90d1c2551c4c8c",
+    "frames": "2745b8fecd98b39e",
+    "render": "fc62676599005b31"
+  },
+  "effects/aurora": {
+    "recording": "1953ce6206268734",
+    "frames": "3fac78d03e3f3f37",
+    "render": "fc62676599005b31"
+  },
+  "effects/bubbles": {
+    "recording": "434371d62612bda9",
+    "frames": "c2333004964f3e11",
+    "render": "fc62676599005b31"
+  },
+  "effects/fire": {
+    "recording": "9487bfbb20dfe005",
+    "frames": "f820de7cca7b1dde",
+    "render": "fc62676599005b31"
+  },
+  "effects/fire-coarse": {
+    "recording": "c03257b95537a0ad",
+    "frames": "d7a9f1bd85853d14",
+    "render": "fc62676599005b31"
+  },
+  "effects/fire-fine": {
+    "recording": "6ed29b700adccd5a",
+    "frames": "2d30ab2f518cb361",
+    "render": "fc62676599005b31"
+  },
+  "effects/matrix": {
+    "recording": "a8a98e3383bf215e",
+    "frames": "d8f59fbb235f2d06",
+    "render": "fc62676599005b31"
+  },
+  "effects/plasma": {
+    "recording": "553ff82c68848f9f",
+    "frames": "893ba94a74a701c5",
+    "render": "fc62676599005b31"
+  },
+  "effects/snow": {
+    "recording": "b97f578349db6a0a",
+    "frames": "aa9908b9b1d64d22",
+    "render": "fc62676599005b31"
+  },
+  "effects/sunset": {
+    "recording": "461396c2d786bcb9",
+    "frames": "fc773e7138459440",
+    "render": "fc62676599005b31"
+  },
+  "effects/trees": {
+    "recording": "ed518b54c9e91228",
+    "frames": "31d42c3198a409e8",
+    "render": "fc62676599005b31"
+  },
+  "effects/warp": {
+    "recording": "89b39d0a3e7e1ac8",
+    "frames": "4150a758d58be52a",
+    "render": "fc62676599005b31"
+  },
+  "home/aurora": {
+    "recording": "5e5805bf6664bac4",
+    "frames": "1762f5a0577d84b1",
+    "render": "f01bf61daec80d25"
+  },
+  "home/matrix": {
+    "recording": "7d2c1ef7b758b38e",
+    "frames": "a7543105a33eb5f5",
+    "render": "f01bf61daec80d25"
+  },
+  "home/sunset": {
+    "recording": "87823032af6d168b",
+    "frames": "4cb5460b98aee1d0",
+    "render": "f01bf61daec80d25"
+  },
+  "notifications/alert": {
+    "recording": "94b37f69539be457",
+    "frames": "a3f766a27ded9723",
+    "render": "fc62676599005b31"
+  },
+  "notifications/doorbell-en": {
+    "recording": "7a2a54234b32aec1",
+    "frames": "4b099926c1e07057",
+    "render": "fc62676599005b31"
+  },
+  "notifications/doorbell-fr": {
+    "recording": "f608f1c054ff90bb",
+    "frames": "6ed111365b3f759e",
+    "render": "fc62676599005b31"
+  },
+  "notifications/info": {
+    "recording": "2bc1610525ee39cc",
+    "frames": "426b25bb7ae05c04",
+    "render": "fc62676599005b31"
+  },
+  "notifications/warning": {
+    "recording": "a4745e5c7d6a3c84",
+    "frames": "ec17ab74222d4f91",
+    "render": "fc62676599005b31"
+  },
+  "scenarios/boot": {
+    "recording": "e7ea4f7fdf751c7d",
+    "frames": "37c892b425b6f3bc",
+    "render": "0600d54eac7d925f"
+  },
+  "scenarios/ota": {
+    "recording": "5ac1e4ff5163b62c",
+    "frames": "f1a498fe5a7e22c9",
+    "render": "08390c94946fd3e2"
+  },
+  "scenarios/stream": {
+    "recording": "515faf15ab15fb75",
+    "frames": "3c7d01f057acc7d5",
+    "render": "21c7c15474a1cf04"
+  },
+  "screens/offline": {
+    "recording": "7685cae5d7b959ed",
+    "frames": "91ceff88854fdd05",
+    "render": "fc62676599005b31"
+  },
+  "screens/ota": {
+    "recording": "094cf62250cc2a59",
+    "frames": "d343e12148921aac",
+    "render": "fc62676599005b31"
+  },
+  "screens/splash": {
+    "recording": "a94a6d7b30c26052",
+    "frames": "b355891d820adadd",
+    "render": "fc62676599005b31"
+  },
+  "screens/stream-remote": {
+    "recording": "8ae359b4108d82dd",
+    "frames": "e4d957038accc292",
+    "render": "fc62676599005b31"
+  },
+  "screens/stream-waiting": {
+    "recording": "5a3b0b97032192d6",
+    "frames": "fd677c49809b1d57",
+    "render": "fc62676599005b31"
+  },
+  "screens/waiting": {
+    "recording": "72cf0307bff98dbe",
+    "frames": "1e299c920683b328",
+    "render": "fc62676599005b31"
+  },
+  "views/clock": {
+    "recording": "6b46828951c69c58",
+    "frames": "635d95ab75af1cda",
+    "render": "fc62676599005b31"
+  },
+  "views/weather": {
+    "recording": "5bc2ad99afc42936",
+    "frames": "2324a603775e2a12",
+    "render": "fc62676599005b31"
+  }
+}

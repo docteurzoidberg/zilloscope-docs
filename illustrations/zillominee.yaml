@@ -1,0 +1,9 @@
+# Illustrations of the Zillominee: only its cover (projects page, home page's "any size" tile); the documentation is
+# illustrated by Megazillo, the reference display (megazillo.yaml). Drawn by web/simulator/tools/illustrate.ts.
+defaults:
+  fps: 15
+  cell: 8          # pixels per LED
+  seconds: 4
+  max_mb: 2
+illustrations:
+  cover: { view: time }

@@ -1,0 +1,50 @@
+# Illustrations of Megazillo, the reference display of the documentation site, drawn by
+# web/simulator/tools/illustrate.ts into public/media/megazillo/<name>.webp (animated) and <name>.png (still).
+# Each entry is a recording of record.ts (Recording): an effect type with options, a screen slot alone, a
+# notification, a mode's view or a scenario; `still`: the time of the still image in s (default: the middle).
+# No text of one language, so that the same images serve both; the exception is the doorbell notification of the
+# home page, whose text must mean something: one per language (decision of the user, 2026-11-28).
+defaults:
+  fps: 15
+  cell: 4          # pixels per LED
+  seconds: 4
+  max_mb: 3        # above it, the LEDs are drawn one pixel smaller
+illustrations:
+  # Effects, by type, and some variants of their options
+  effects/fire: { effect_type: fire }
+  effects/fire-fine: { effect_type: fire, options: { block: "1" } }
+  effects/fire-coarse: { effect_type: fire, options: { block: "4" } }
+  effects/bubbles: { effect_type: bubbles }
+  effects/snow: { effect_type: snow }
+  effects/matrix: { effect_type: matrix }
+  effects/trees: { effect_type: trees }
+  effects/aliens: { effect_type: aliens }
+  effects/aurora: { effect_type: aurora }
+  effects/warp: { effect_type: warp }
+  effects/sunset: { effect_type: sunset }
+  effects/plasma: { effect_type: plasma }
+  # Screens, by slot
+  screens/splash: { screen: splash }
+  screens/waiting: { screen: waiting }
+  screens/ota: { screen: ota }
+  screens/stream-waiting: { screen: stream_waiting }
+  screens/stream-remote: { screen: stream_remote }
+  screens/offline: { screen: offline }
+  # Notifications: each type (0 information, 1 warning, 2 alert)
+  notifications/info: { notify: { type: 0, content: "21°C" }, seconds: 3.5 }
+  notifications/warning: { notify: { type: 1, content: "21°C" }, seconds: 3.5 }
+  notifications/alert: { notify: { type: 2, content: "21°C" }, seconds: 3.5 }
+  # The doorbell of the home page: the clock, the notification scrolling through (64 px/s, 16 px a letter), the clock
+  notifications/doorbell-en: { notify: { type: 0, content: "DING DONG! SOMEONE IS AT THE DOOR" }, lead: 2, seconds: 12 }
+  notifications/doorbell-fr: { notify: { type: 0, content: "DING DONG ! QUELQU'UN SONNE" }, lead: 2, seconds: 11 }
+  # Views of the modes
+  views/clock: { view: clock }
+  views/weather: { view: weather }
+  # Backgrounds of the home page: long seamless loops (`loop`: seconds faded into the start)
+  home/aurora: { effect_type: aurora, seconds: 12, loop: 2 }
+  home/matrix: { effect_type: matrix, seconds: 12, loop: 2 }
+  home/sunset: { effect_type: sunset, seconds: 12, loop: 2 }
+  # Scenarios
+  scenarios/boot: { scenario: boot, still: 2.5 }
+  scenarios/ota: { scenario: ota, still: 5 }
+  scenarios/stream: { scenario: stream, still: 4 }
