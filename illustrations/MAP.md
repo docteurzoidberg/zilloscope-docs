@@ -70,9 +70,9 @@ LED look (`web/common/display.ts`, `devices/megazillo.simulator.json`) and the r
 | `megazillo/home/aurora` | aurora, a 12 s seamless loop: background of the home page | `index` | `E/aurora.cpp` |
 | `megazillo/home/matrix` | matrix, a 12 s seamless loop: background of the home page | `index` | `E/matrix.cpp` |
 | `megazillo/home/sunset` | sunset, a 12 s seamless loop: background of the home page; its still is the social cards' picture | `index` | `E/sunset.cpp` |
-| `megazillo/notifications/info` | an info notification, "21°C" | `user/home-assistant/notifications` | `S/notification.cpp` |
-| `megazillo/notifications/warning` | a warning notification, "21°C" | `user/home-assistant/notifications` | `S/notification.cpp` |
-| `megazillo/notifications/alert` | an alert notification, "21°C" | `user/home-assistant/notifications` | `S/notification.cpp` |
+| `megazillo/notifications/info` | an info notification, "TAXI" | `user/home-assistant/notifications` | `S/notification.cpp` |
+| `megazillo/notifications/warning` | a warning notification, "BUS 5 MIN" | `user/home-assistant/notifications` | `S/notification.cpp` |
+| `megazillo/notifications/alert` | an alert notification, "INTRUSION" | `user/home-assistant/notifications` | `S/notification.cpp` |
 | `megazillo/notifications/doorbell-en` | the clock, the doorbell notification scrolling through in English, the clock | `user/start/everyday-use`, `user/home-assistant/notifications`, `user/home-assistant/automations`, `index` | `S/notification.cpp`, `S/clock_view.cpp` |
 | `megazillo/notifications/doorbell-fr` | the same in French | `user/start/everyday-use`, `user/home-assistant/notifications`, `user/home-assistant/automations`, `index` | `S/notification.cpp`, `S/clock_view.cpp` |
 | `megazillo/views/clock` | the clock mode's view | `user/start/what-is-zilloscope`, `index` | `S/clock_view.cpp` |

@@ -124,27 +124,27 @@ actions:
           entity_id: switch.megazillo_display
 ```
 
-## Une valeur de la maison
+## Qui rentre à la maison
 
-Le texte d’une notification peut venir d’un modèle (template) : ici la température dehors, toutes les heures.
+Le texte d’une notification peut venir d’un modèle (template) : ici le nom de la personne qui rentre à la maison.
 
 ```yaml
-alias: Température dehors
+alias: Arrivée à la maison
 triggers:
-  - trigger: time_pattern
-    minutes: 0
-conditions:
-  - condition: template
-    value_template: "{{ has_value('sensor.outdoor_temperature') }}"
+  - trigger: state
+    entity_id:
+      - person.alice
+      - person.bob
+    to: home
 actions:
   - action: esphome.megazillo_notify
     data:
       type: 4
-      content: "{{ states('sensor.outdoor_temperature') | float | round | int }}°C"
+      content: "{{ trigger.to_state.name | upper }} EST LÀ"
 ```
 
-La condition évite d’afficher une valeur absente, quand le capteur est indisponible. Le type `text` montre la valeur
-seule, sans bandeau ; un texte court, comme « 21°C », reste 4 secondes à l’écran.
+`trigger.to_state.name` est le nom de la personne dans Home Assistant. Le type `text` montre le texte seul, sans
+bandeau ; les accents sont retirés à l’affichage : « ALICE EST LA ».
 
 ## Pour aller plus loin
 

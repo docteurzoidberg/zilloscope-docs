@@ -30,10 +30,10 @@ illustrations:
   screens/stream-waiting: { screen: stream_waiting }
   screens/stream-remote: { screen: stream_remote }
   screens/offline: { screen: offline }
-  # Notifications: each type (0 information, 1 warning, 2 alert)
-  notifications/info: { notify: { type: 0, content: "21°C" }, seconds: 3.5 }
-  notifications/warning: { notify: { type: 1, content: "21°C" }, seconds: 3.5 }
-  notifications/alert: { notify: { type: 2, content: "21°C" }, seconds: 3.5 }
+  # Notifications: each type (0 information, 1 warning, 2 alert), with words read the same in English and French
+  notifications/info: { notify: { type: 0, content: "TAXI" }, seconds: 3.5 }
+  notifications/warning: { notify: { type: 1, content: "BUS 5 MIN" }, seconds: 3.5 }
+  notifications/alert: { notify: { type: 2, content: "INTRUSION" }, seconds: 3.5 }
   # The doorbell of the home page: the clock, the notification scrolling through (64 px/s, 16 px a letter), the clock
   notifications/doorbell-en: { notify: { type: 0, content: "DING DONG! SOMEONE IS AT THE DOOR" }, lead: 2, seconds: 12 }
   notifications/doorbell-fr: { notify: { type: 0, content: "DING DONG ! QUELQU'UN SONNE" }, lead: 2, seconds: 11 }

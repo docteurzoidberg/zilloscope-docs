@@ -123,27 +123,27 @@ actions:
           entity_id: switch.megazillo_display
 ```
 
-## A value from the house
+## Who is coming home
 
-A notification's text can come from a template: here the outdoor temperature, every hour.
+A notification's text can come from a template: here the name of the person coming home.
 
 ```yaml
-alias: Outdoor temperature
+alias: Coming home
 triggers:
-  - trigger: time_pattern
-    minutes: 0
-conditions:
-  - condition: template
-    value_template: "{{ has_value('sensor.outdoor_temperature') }}"
+  - trigger: state
+    entity_id:
+      - person.alice
+      - person.bob
+    to: home
 actions:
   - action: esphome.megazillo_notify
     data:
       type: 4
-      content: "{{ states('sensor.outdoor_temperature') | float | round | int }}°C"
+      content: "{{ trigger.to_state.name | upper }} IS HOME"
 ```
 
-The condition avoids showing a missing value, when the sensor is unavailable. The `text` type shows the value
-alone, without a banner; a short text, like "21°C", stays 4 seconds on the screen.
+`trigger.to_state.name` is the person's name in Home Assistant. The `text` type shows the text alone, without a
+banner: "ALICE IS HOME".
 
 ## Going further
 

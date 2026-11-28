@@ -7,7 +7,7 @@ service, or `notify_timed` to choose its duration:
 action: esphome.megazillo_notify
 data:
   type: 0
-  content: "21°C"
+  content: "MAIL'S HERE"
 ```
 
 Or by hand, from the **Notification Text**, **Notification Type** and **Send Notification** entities: see
@@ -55,7 +55,6 @@ The display draws unaccented letters, digits, common punctuation and the degree 
 
 | Written | Shown |
 |---|---|
-| `21°C` | 21°C |
 | `CAFÉ` | CAFE |
 | `IT’S` | IT'S |
 | an emoji, a letter of another alphabet | ? |

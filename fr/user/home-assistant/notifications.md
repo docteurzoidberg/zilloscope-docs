@@ -7,7 +7,7 @@ service `notify`, ou `notify_timed` pour choisir sa durée :
 action: esphome.megazillo_notify
 data:
   type: 0
-  content: "21°C"
+  content: "COURRIER !"
 ```
 
 Ou à la main, depuis les entités **Notification Text**, **Notification Type** et **Send Notification** : voir
@@ -56,7 +56,6 @@ L’afficheur dessine les lettres sans accent, les chiffres, la ponctuation cour
 
 | Écrit | Affiché |
 |---|---|
-| `21°C` | 21°C |
 | `LINGE PRÊT` | LINGE PRET |
 | `L’ÉTÉ` | L'ETE |
 | un emoji, une lettre d’un autre alphabet | ? |
