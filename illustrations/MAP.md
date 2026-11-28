@@ -79,14 +79,14 @@ LED look (`web/common/display.ts`, `devices/megazillo.simulator.json`) and the r
 | `megazillo/views/clock` | the clock mode's view | `user/start/what-is-zilloscope`, `index` | `S/clock_view.cpp` |
 | `megazillo/views/weather` | the weather mode's view | `user/start/everyday-use`, `user/home-assistant/automations`, `index` | `S/weather_view.cpp`, `S/weather_icons.cpp` |
 | `megazillo/screens/splash` | the start screen | `index` | `S/splash.cpp` |
-| `megazillo/screens/waiting` | the waiting screen: Wi-Fi, Home Assistant, time | `user/home-assistant/device`, `user/home-assistant/troubleshooting`, `index` | `S/waiting.cpp` |
-| `megazillo/screens/ota` | an update's progress | `user/start/everyday-use`, `index`, `_stubs` | `S/ota_stream.cpp` |
-| `megazillo/screens/stream-waiting` | the stream mode, no stream yet | — | `S/ota_stream.cpp` |
+| `megazillo/screens/waiting` | the waiting screen: Wi-Fi, Home Assistant, time | `user/home-assistant/device`, `user/appendix/troubleshooting`, `index` | `S/waiting.cpp` |
+| `megazillo/screens/ota` | an update's progress | `user/start/everyday-use`, `user/appendix/troubleshooting`, `index`, `_stubs` | `S/ota_stream.cpp` |
+| `megazillo/screens/stream-waiting` | the stream mode, no stream yet | `user/streaming/e131` | `S/ota_stream.cpp` |
 | `megazillo/screens/stream-remote` | the card during a stream, without relay | `user/home-assistant/card` | `S/ota_stream.cpp` |
-| `megazillo/screens/offline` | the card when the device is offline | `user/home-assistant/card`, `user/home-assistant/troubleshooting`, `index` | `S/offline.cpp` |
+| `megazillo/screens/offline` | the card when the device is offline | `user/home-assistant/card`, `user/appendix/troubleshooting`, `index` | `S/offline.cpp` |
 | `megazillo/scenarios/boot` | power-on: the splash, the wait, the clock | `user/start/everyday-use`, `index` | `S/splash.cpp`, `S/waiting.cpp`, `controller.cpp` |
 | `megazillo/scenarios/ota` | an update from the clock to the reboot | — | `S/ota_stream.cpp`, `controller.cpp` |
-| `megazillo/scenarios/stream` | a pixel stream arriving and ending | `user/start/everyday-use`, `index` | `S/ota_stream.cpp`, `controller.cpp`, `web/simulator/tools/record.ts` (the pattern) |
+| `megazillo/scenarios/stream` | a pixel stream arriving and ending | `user/start/everyday-use`, `user/streaming/e131`, `index` | `S/ota_stream.cpp`, `controller.cpp`, `web/simulator/tools/record.ts` (the pattern) |
 
 ## Recordings of the Zillominee
 
@@ -114,6 +114,7 @@ LED look (`web/common/display.ts`, `devices/megazillo.simulator.json`) and the r
 | `user/home-assistant/overview` | 1 | the display, Home Assistant (entities, services, automations, dashboard and card, the Cast add-on), a phone; native API, E1.31, DLNA | the architecture: `components/zilloscope/`, `addon/`, `web/card/` |
 | `user/home-assistant/device` | 1 | mock-up of Settings › Devices & services: the "Discovered" card of Megazillo, Add | Home Assistant's interface |
 | `user/home-assistant/card` | 2 | mock-ups of the Dashboards page with its ⋮ › Resources menu, and of the Add resource dialog | Home Assistant's interface; the resource address (`tools/deploy-card.sh`) |
+| `user/streaming/relay-and-dlna` | 1 | the add-on's flow: Home Assistant's Media and a phone (DLNA) → DLNA player → E1.31 relay, another sender → relay; relay → display (E1.31) and card (WebSocket) | `addon/` (relay, cast), the card's `relay` option |
 
 ## Mock-ups of the home page
 

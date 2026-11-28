@@ -19,7 +19,7 @@ Home Assistant découvre les appareils ESPHome par mDNS, sur le réseau local.
 - Ajoutez-le à la main : **Ajouter une intégration → ESPHome**, avec son adresse IP et le port `6053`. L’adresse IP
   se lit dans votre box, ou dans le journal de l’afficheur au démarrage.
 
-Voir [Ajouter l’appareil](./device).
+Voir [Ajouter l’appareil](../home-assistant/device).
 
 ### La clé de chiffrement est refusée
 
@@ -47,13 +47,13 @@ L’écran d’attente dure tant que l’afficheur n’a pas l’heure. Il la re
 | le mode `stream` gardé par `start_stream`, sans flux | `stop_stream`, ou choisissez un autre mode |
 
 Les entités **Current Display Mode** et **Current Display Effect** disent dans quel cas on est : voir
-[Les entités](./entities).
+[Les entités](../home-assistant/entities).
 
 ### Un service ne fait rien
 
 Home Assistant ne montre pas d’erreur quand l’afficheur refuse un service : le journal de l’afficheur le dit. Les
 causes : un nom de mode ou d’effet inconnu, ou écrit en majuscules (`Fire` au lieu de `fire`), `next_effect` hors
-du mode `effects`, une notification sans texte. Voir [Les services](./services#un-service-refuse).
+du mode `effects`, une notification sans texte. Voir [Les services](../home-assistant/services#un-service-refuse).
 
 ### Le mode weather affiche « -- »
 
@@ -67,7 +67,15 @@ nom de l’entité se change dans le firmware : il faut reflasher l’afficheur.
 - D’autres notifications attendent avant elle : elles passent une à une, et au-delà de 16 en attente, la plus
   ancienne est oubliée.
 
-Voir [Les notifications](./notifications).
+Voir [Les notifications](../home-assistant/notifications).
+
+### Une mise à jour s’est interrompue
+
+Pendant une mise à jour (OTA), l’écran montre `UPDATING` et sa progression, puis `UPDATED` avant de redémarrer.
+Une mise à jour coupée en route (réseau, compilation arrêtée) affiche `FAILED` : l’afficheur garde son firmware
+d’avant et revient à son mode après quelques secondes. Relancez simplement la mise à jour.
+
+![L’écran de mise à jour de Megazillo](/media/megazillo/screens/ota.webp)
 
 ## La carte
 
@@ -76,7 +84,7 @@ Voir [Les notifications](./notifications).
 Le tableau de bord dit que l’élément `zilloscope-card` n’existe pas : la ressource n’est pas déclarée, ou le
 navigateur ne l’a pas encore chargée. Vérifiez la ressource `/local/zilloscope/zilloscope-card.js?v=…` (**Paramètres
 → Tableaux de bord → ⋮ → Ressources**), puis rechargez la page du navigateur. Voir [Installer la
-carte](./card#installer-la-carte).
+carte](../home-assistant/card#installer-la-carte).
 
 ### La carte affiche un message
 
@@ -105,10 +113,25 @@ change pas : montez son numéro de version (`?v=2`, puis `?v=3`…), puis rechar
 La carte calcule elle-même tout ce que l’afficheur montre, sauf les flux de pixels, qui viennent de l’extérieur.
 
 - Sans l’option `relay`, la carte montre un écran qui annonce le flux : c’est normal. Voir
-  [Les flux de pixels](./card#les-flux-de-pixels).
+  [Les flux de pixels](../home-assistant/card#les-flux-de-pixels).
 - Avec `relay`, l’émetteur doit viser le relais (l’adresse de Home Assistant, port 5568), pas l’afficheur.
 - Une page de Home Assistant en HTTPS refuse une adresse `ws://` : ouvrez le tableau de bord par l’adresse HTTP
   locale de Home Assistant.
+
+## Les flux de pixels
+
+### L’afficheur ignore un flux E1.31
+
+| Cause | Ce qu’il faut faire |
+|---|---|
+| l’émetteur envoie en multidiffusion | visez l’adresse de l’afficheur (unicast) ; ou passez par le relais, avec son option `multicast` |
+| le port n’est pas le bon | le port UDP 5568 |
+| les univers ne sont pas les bons | le premier univers de l’afficheur (`e131_universe`, 1 par défaut) ; par le relais, celui de l’afficheur à l’entrée du relais |
+| une autre source a une priorité plus haute | baissez-la, ou montez celle de votre émetteur ; l’état du relais liste les sources |
+| la priorité dépasse 200 | une priorité de 0 à 200 |
+| `stop_stream`, ou un autre mode choisi pendant le flux | le flux en cours est ignoré jusqu’à sa fin : arrêtez l’émetteur, puis relancez-le |
+
+Voir [Envoyer des pixels](../streaming/e131) et [Plusieurs sources](../streaming/priorities).
 
 ## L’add-on Cast
 
@@ -143,7 +166,7 @@ Le journal de l’add-on dit pourquoi :
   haute l’emporte. L’état du relais, `http://homeassistant.local:8771/status`, liste les sources.
 - Un morceau de musique sans pochette ne montre rien : le lecteur répond « nothing to show ».
 
-Voir [L’add-on Cast](./cast-addon).
+Voir [L’add-on Cast](../home-assistant/cast-addon).
 
 ## Le simulateur
 

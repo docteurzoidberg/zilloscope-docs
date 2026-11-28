@@ -3,6 +3,18 @@
     "en": "a30dfe0cf2de570e",
     "fr": "059e80cf1b5ef84d"
   },
+  "user/appendix/faq.md": {
+    "en": "fd46026a04bbaef0",
+    "fr": "633c5b1f2bf1cd9e"
+  },
+  "user/appendix/glossary.md": {
+    "en": "4ad43da630524389",
+    "fr": "bbbdc9df04d4b5a1"
+  },
+  "user/appendix/troubleshooting.md": {
+    "en": "a069b7c99123f4f7",
+    "fr": "fe1ace372cd6d278"
+  },
   "user/home-assistant/automations.md": {
     "en": "9051fc8581dd6490",
     "fr": "1aa0871d5dd00dc1"
@@ -39,10 +51,6 @@
     "en": "f497cc090e85d7d5",
     "fr": "f048dcecfe697a59"
   },
-  "user/home-assistant/troubleshooting.md": {
-    "en": "05b2448ed1fb9e55",
-    "fr": "749d2a496ab2ecf0"
-  },
   "user/start/everyday-use.md": {
     "en": "ce530ace7be6c6a8",
     "fr": "76ec449e85b296e1"
@@ -50,5 +58,17 @@
   "user/start/what-is-zilloscope.md": {
     "en": "21ee54d029fb78d3",
     "fr": "487d636522002959"
+  },
+  "user/streaming/e131.md": {
+    "en": "2ea726a3e5d91ba6",
+    "fr": "d629fa5bc0b00aeb"
+  },
+  "user/streaming/priorities.md": {
+    "en": "028628d1c6eae2c4",
+    "fr": "3a3ccd95bf2a5ecc"
+  },
+  "user/streaming/relay-and-dlna.md": {
+    "en": "b6c8dfb00d08fd82",
+    "fr": "37b89559f4c0a391"
   }
 }

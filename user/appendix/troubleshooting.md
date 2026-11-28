@@ -18,7 +18,7 @@ Home Assistant discovers ESPHome devices by mDNS, on the local network.
 - Add it by hand: **Add integration → ESPHome**, with its IP address and port `6053`. The IP address can be read in
   your router, or in the display's log at start.
 
-See [Adding the device](./device).
+See [Adding the device](../home-assistant/device).
 
 ### The encryption key is refused
 
@@ -46,13 +46,13 @@ The waiting screen lasts as long as the display does not have the time. It gets 
 | the `stream` mode held by `start_stream`, without a stream | `stop_stream`, or choose another mode |
 
 The **Current Display Mode** and **Current Display Effect** entities tell which case it is: see
-[Entities](./entities).
+[Entities](../home-assistant/entities).
 
 ### A service does nothing
 
 Home Assistant shows no error when the display refuses a service: the display's log tells it. The causes: an
 unknown mode or effect name, or one written in uppercase (`Fire` instead of `fire`), `next_effect` outside the
-`effects` mode, a notification without text. See [Services](./services#a-refused-service).
+`effects` mode, a notification without text. See [Services](../home-assistant/services#a-refused-service).
 
 ### The weather mode shows "--"
 
@@ -65,7 +65,15 @@ entity's name is changed in the firmware: the display must be flashed again.
 - The text is empty: the service is refused.
 - Other notifications wait before it: they go one by one, and beyond 16 waiting, the oldest is dropped.
 
-See [Notifications](./notifications).
+See [Notifications](../home-assistant/notifications).
+
+### An update was interrupted
+
+During an update (OTA), the screen shows `UPDATING` and its progress, then `UPDATED` before restarting. An update
+cut on the way (network, compilation stopped) shows `FAILED`: the display keeps its firmware from before and comes
+back to its mode after a few seconds. Simply start the update again.
+
+![Megazillo's update screen](/media/megazillo/screens/ota.webp)
 
 ## The card
 
@@ -73,7 +81,7 @@ See [Notifications](./notifications).
 
 The dashboard says that the `zilloscope-card` element does not exist: the resource is not declared, or the browser
 has not loaded it yet. Check the resource `/local/zilloscope/zilloscope-card.js?v=…` (**Settings → Dashboards → ⋮ →
-Resources**), then reload the browser's page. See [Installing the card](./card#installing-the-card).
+Resources**), then reload the browser's page. See [Installing the card](../home-assistant/card#installing-the-card).
 
 ### The card shows a message
 
@@ -102,10 +110,25 @@ its version number (`?v=2`, then `?v=3`…), then reload the page.
 The card computes by itself everything the display shows, except pixel streams, which come from outside.
 
 - Without the `relay` option, the card shows a screen that announces the stream: this is normal. See
-  [Pixel streams](./card#pixel-streams).
+  [Pixel streams](../home-assistant/card#pixel-streams).
 - With `relay`, the sender must aim at the relay (Home Assistant's address, port 5568), not at the display.
 - A Home Assistant page in HTTPS refuses a `ws://` address: open the dashboard by Home Assistant's local HTTP
   address.
+
+## Pixel streams
+
+### The display ignores an E1.31 stream
+
+| Cause | What to do |
+|---|---|
+| the sender sends in multicast | aim at the display's address (unicast); or go through the relay, with its `multicast` option |
+| the port is not the right one | UDP port 5568 |
+| the universes are not the right ones | the display's first universe (`e131_universe`, 1 by default); through the relay, the display's universe at the relay's input |
+| another source has a higher priority | lower it, or raise your sender's; the relay's state lists the sources |
+| the priority is above 200 | a priority from 0 to 200 |
+| `stop_stream`, or another mode chosen during the stream | the current stream is ignored until it ends: stop the sender, then start it again |
+
+See [Sending pixels](../streaming/e131) and [Several sources](../streaming/priorities).
 
 ## The Cast add-on
 
@@ -140,7 +163,7 @@ The add-on's log tells why:
   relay's state, `http://homeassistant.local:8771/status`, lists the sources.
 - A song without a cover shows nothing: the player answers "nothing to show".
 
-See [The Cast add-on](./cast-addon).
+See [The Cast add-on](../home-assistant/cast-addon).
 
 ## The simulator
 
