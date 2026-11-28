@@ -26,6 +26,51 @@ Déclarez ensuite la carte comme ressource du tableau de bord :
 2. **Ajouter une ressource** : l’URL `/local/zilloscope/zilloscope-card.js?v=1`, de type **Module JavaScript**.
 3. Rechargez la page du navigateur.
 
+<svg class="zs-diagram" viewBox="0 0 640 210" role="img" aria-label="La page Tableaux de bord de Home Assistant, son menu ⋮ ouvert sur Ressources, visible avec le mode avancé du profil.">
+  <defs>
+    <marker id="zs-arrow-card-fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="zs-diagram-head" d="M0 0 L10 5 L0 10 z" />
+    </marker>
+  </defs>
+  <rect class="zs-diagram-page" x="10" y="10" width="620" height="190" rx="10" />
+  <text class="zs-diagram-text" x="30" y="42">Paramètres › Tableaux de bord</text>
+  <circle class="zs-diagram-head" cx="606" cy="30" r="2" />
+  <circle class="zs-diagram-head" cx="606" cy="37" r="2" />
+  <circle class="zs-diagram-head" cx="606" cy="44" r="2" />
+  <path class="zs-diagram-box" d="M10 58 H630" />
+  <text class="zs-diagram-small" x="30" y="82">Titre</text>
+  <path class="zs-diagram-box" d="M10 92 H630" />
+  <text class="zs-diagram-text" x="30" y="112">Vue d’ensemble</text>
+  <path class="zs-diagram-box" d="M10 122 H630" />
+  <text class="zs-diagram-text" x="30" y="142">Carte</text>
+  <path class="zs-diagram-box" d="M10 152 H630" />
+  <text class="zs-diagram-text" x="30" y="172">Énergie</text>
+  <path class="zs-diagram-box" d="M10 182 H630" />
+  <rect class="zs-diagram-page zs-diagram-lit" x="440" y="50" width="176" height="44" rx="4" />
+  <text class="zs-diagram-action" x="458" y="77">Ressources</text>
+  <path class="zs-diagram-line" d="M528 130 V98" marker-end="url(#zs-arrow-card-fr)" />
+  <rect class="zs-diagram-page" x="430" y="132" width="196" height="46" rx="4" />
+  <text class="zs-diagram-small" x="528" y="150" text-anchor="middle">Avec le mode avancé,</text>
+  <text class="zs-diagram-small" x="528" y="168" text-anchor="middle">activé dans le profil</text>
+</svg>
+
+<svg class="zs-diagram" viewBox="0 0 640 290" role="img" aria-label="La fenêtre Ajouter une ressource : l’URL /local/zilloscope/zilloscope-card.js?v=1 et le type Module JavaScript.">
+  <rect class="zs-diagram-page zs-diagram-lit" x="100" y="10" width="440" height="270" rx="12" />
+  <text class="zs-diagram-text" x="124" y="46">Ajouter une ressource</text>
+  <text class="zs-diagram-small" x="124" y="80">URL</text>
+  <rect class="zs-diagram-box" x="124" y="88" width="392" height="34" rx="4" />
+  <text class="zs-diagram-text" x="136" y="110">/local/zilloscope/zilloscope-card.js?v=1</text>
+  <text class="zs-diagram-small" x="124" y="150">Type de ressource</text>
+  <circle class="zs-diagram-box zs-diagram-lit" cx="132" cy="172" r="7" />
+  <circle class="zs-diagram-head" cx="132" cy="172" r="3.5" />
+  <text class="zs-diagram-text" x="148" y="177">Module JavaScript</text>
+  <circle class="zs-diagram-box" cx="132" cy="200" r="7" />
+  <text class="zs-diagram-text" x="148" y="205">Feuille de style</text>
+  <path class="zs-diagram-box" d="M100 228 H540" />
+  <text class="zs-diagram-small" x="430" y="258" text-anchor="end">ANNULER</text>
+  <text class="zs-diagram-action" x="516" y="258" text-anchor="end">CRÉER</text>
+</svg>
+
 Quand `zilloscope-card.js` change, augmentez le numéro de version de la ressource (`?v=2`, puis `?v=3`…), sinon les
 navigateurs gardent l’ancienne carte. Un module `<projet>.js` n’en a pas besoin : la carte le charge avec
 l’empreinte de la configuration de l’afficheur.

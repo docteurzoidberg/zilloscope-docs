@@ -5,6 +5,41 @@ and its API key. To build and flash it, see the [developer guide](/dev/start/ove
 
 ## Discovery
 
+<svg class="zs-diagram" viewBox="0 0 640 300" role="img" aria-label="Home Assistant's Devices & services page: under Discovered, a Megazillo card, ESPHome, with the Ignore and Add buttons.">
+  <defs>
+    <marker id="zs-arrow-dev-en" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="zs-diagram-head" d="M0 0 L10 5 L0 10 z" />
+    </marker>
+  </defs>
+  <rect class="zs-diagram-page" x="10" y="10" width="620" height="280" rx="10" />
+  <text class="zs-diagram-text" x="30" y="42">Settings › Devices & services</text>
+  <text class="zs-diagram-action" x="30" y="76">Integrations</text>
+  <text class="zs-diagram-small" x="140" y="76">Devices</text>
+  <text class="zs-diagram-small" x="240" y="76">Entities</text>
+  <text class="zs-diagram-small" x="330" y="76">Helpers</text>
+  <path class="zs-diagram-line" d="M30 84 H126" />
+  <path class="zs-diagram-box" d="M10 85 H630" />
+  <text class="zs-diagram-small" x="30" y="114">Discovered</text>
+  <rect class="zs-diagram-box zs-diagram-lit" x="30" y="126" width="220" height="146" rx="8" />
+  <rect class="zs-diagram-box" x="138" y="138" width="44" height="28" rx="3" />
+  <rect class="zs-diagram-head" x="146" y="145" width="4" height="4" />
+  <rect class="zs-diagram-head" x="160" y="145" width="4" height="4" />
+  <rect class="zs-diagram-head" x="174" y="145" width="4" height="4" />
+  <rect class="zs-diagram-head" x="153" y="152" width="4" height="4" />
+  <rect class="zs-diagram-head" x="167" y="152" width="4" height="4" />
+  <rect class="zs-diagram-head" x="146" y="159" width="4" height="4" />
+  <rect class="zs-diagram-head" x="160" y="159" width="4" height="4" />
+  <rect class="zs-diagram-head" x="174" y="159" width="4" height="4" />
+  <text class="zs-diagram-text" x="160" y="190" text-anchor="middle">Megazillo</text>
+  <text class="zs-diagram-small" x="160" y="208" text-anchor="middle">ESPHome</text>
+  <path class="zs-diagram-box" d="M30 228 H250" />
+  <text class="zs-diagram-small" x="46" y="254">IGNORE</text>
+  <text class="zs-diagram-action" x="234" y="254" text-anchor="end">ADD</text>
+  <path class="zs-diagram-line" d="M380 250 H262" marker-end="url(#zs-arrow-dev-en)" />
+  <text class="zs-diagram-text" x="392" y="244">Add, then give the API’s</text>
+  <text class="zs-diagram-text" x="392" y="264">encryption key</text>
+</svg>
+
 1. Plug in the display. It plays its start screen, then shows its waiting screen as long as Home Assistant has not
    joined it.
 2. In Home Assistant, open **Settings → Devices & services**. The display shows up there as a discovered ESPHome

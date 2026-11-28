@@ -26,6 +26,51 @@ Then declare the card as a dashboard resource:
 2. **Add resource**: the URL `/local/zilloscope/zilloscope-card.js?v=1`, of type **JavaScript module**.
 3. Reload the browser page.
 
+<svg class="zs-diagram" viewBox="0 0 640 210" role="img" aria-label="Home Assistant's Dashboards page, its ⋮ menu open on Resources, shown with the profile's advanced mode.">
+  <defs>
+    <marker id="zs-arrow-card-en" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="zs-diagram-head" d="M0 0 L10 5 L0 10 z" />
+    </marker>
+  </defs>
+  <rect class="zs-diagram-page" x="10" y="10" width="620" height="190" rx="10" />
+  <text class="zs-diagram-text" x="30" y="42">Settings › Dashboards</text>
+  <circle class="zs-diagram-head" cx="606" cy="30" r="2" />
+  <circle class="zs-diagram-head" cx="606" cy="37" r="2" />
+  <circle class="zs-diagram-head" cx="606" cy="44" r="2" />
+  <path class="zs-diagram-box" d="M10 58 H630" />
+  <text class="zs-diagram-small" x="30" y="82">Title</text>
+  <path class="zs-diagram-box" d="M10 92 H630" />
+  <text class="zs-diagram-text" x="30" y="112">Overview</text>
+  <path class="zs-diagram-box" d="M10 122 H630" />
+  <text class="zs-diagram-text" x="30" y="142">Map</text>
+  <path class="zs-diagram-box" d="M10 152 H630" />
+  <text class="zs-diagram-text" x="30" y="172">Energy</text>
+  <path class="zs-diagram-box" d="M10 182 H630" />
+  <rect class="zs-diagram-page zs-diagram-lit" x="440" y="50" width="176" height="44" rx="4" />
+  <text class="zs-diagram-action" x="458" y="77">Resources</text>
+  <path class="zs-diagram-line" d="M528 130 V98" marker-end="url(#zs-arrow-card-en)" />
+  <rect class="zs-diagram-page" x="430" y="132" width="196" height="46" rx="4" />
+  <text class="zs-diagram-small" x="528" y="150" text-anchor="middle">With advanced mode,</text>
+  <text class="zs-diagram-small" x="528" y="168" text-anchor="middle">turned on in the profile</text>
+</svg>
+
+<svg class="zs-diagram" viewBox="0 0 640 290" role="img" aria-label="The Add resource dialog: the URL /local/zilloscope/zilloscope-card.js?v=1 and the JavaScript module type.">
+  <rect class="zs-diagram-page zs-diagram-lit" x="100" y="10" width="440" height="270" rx="12" />
+  <text class="zs-diagram-text" x="124" y="46">Add resource</text>
+  <text class="zs-diagram-small" x="124" y="80">URL</text>
+  <rect class="zs-diagram-box" x="124" y="88" width="392" height="34" rx="4" />
+  <text class="zs-diagram-text" x="136" y="110">/local/zilloscope/zilloscope-card.js?v=1</text>
+  <text class="zs-diagram-small" x="124" y="150">Resource type</text>
+  <circle class="zs-diagram-box zs-diagram-lit" cx="132" cy="172" r="7" />
+  <circle class="zs-diagram-head" cx="132" cy="172" r="3.5" />
+  <text class="zs-diagram-text" x="148" y="177">JavaScript module</text>
+  <circle class="zs-diagram-box" cx="132" cy="200" r="7" />
+  <text class="zs-diagram-text" x="148" y="205">Stylesheet</text>
+  <path class="zs-diagram-box" d="M100 228 H540" />
+  <text class="zs-diagram-small" x="430" y="258" text-anchor="end">CANCEL</text>
+  <text class="zs-diagram-action" x="516" y="258" text-anchor="end">CREATE</text>
+</svg>
+
 When `zilloscope-card.js` changes, raise the resource's version number (`?v=2`, then `?v=3`…), otherwise browsers
 keep the old card. A `<project>.js` module does not need it: the card loads it with the digest of the display's
 configuration.

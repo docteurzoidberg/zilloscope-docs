@@ -271,3 +271,7 @@ html.zs-home-snap {
 .VPDoc .aside-container { scrollbar-width: none; }
 .VPSidebar::-webkit-scrollbar,
 .VPDoc .aside-container::-webkit-scrollbar { display: none; }
+
+/* Mock-ups of an interface inside a diagram: the page behind the cards, and a text button. */
+.zs-diagram-page { fill: var(--vp-c-bg); stroke: var(--vp-c-divider); stroke-width: 1; }
+.zs-diagram-action { font-family: var(--vp-font-family-base); font-size: 13px; font-weight: 600; letter-spacing: 0.04em; fill: var(--vp-c-brand-1); }

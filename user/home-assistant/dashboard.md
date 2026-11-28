@@ -9,17 +9,20 @@ It fits in one sections view:
 
 | Section | Content |
 |---|---|
-| at the top, full width | the display's card |
-| Display | the screen switch, the brightness |
-| Notification | the type, the text, the send button |
-| Modes | the current mode, one button per mode |
-| Effects | the current effect, one button per effect, a button to stop |
+| at the top, full width | the display's card, centered |
+| Megazillo | the display switch, the brightness; the type and the text of a notification, the send button |
+| Modes | the current mode, the previous and the next one, one button per mode; the E1.31 stream: keep it or leave it |
+| Effects | the current effect, the previous and the next one, one button for each of the 12 effects |
+
+![Megazillo's dashboard in Home Assistant](/media/home-assistant/dashboard-en.webp)
 
 To install it:
 
 1. **Settings → Dashboards → Add dashboard**, starting from scratch.
 2. Open it, then **⋮ → Edit dashboard → ⋮ → Raw configuration editor**.
 3. Replace all the content with this YAML, then save.
+
+::: details The dashboard's YAML (379 lines)
 
 ```yaml
 title: Megazillo
@@ -32,31 +35,58 @@ views:
       - type: grid
         column_span: 3
         cards:
+          - type: markdown
+            content: ' '
+            text_only: true
+            grid_options:
+              columns: 9
+              rows: 1
           - type: custom:zilloscope-card
             device: Megazillo
             frame: false
+            grid_options:
+              columns: 18
       - type: grid
         cards:
           - type: heading
-            heading: Display
+            heading: Megazillo
             icon: mdi:led-strip-variant
           - type: entities
+            show_header_toggle: false
+            grid_options:
+              columns: full
             entities:
               - entity: switch.megazillo_display
-                name: Screen
+                name: Display
               - entity: number.megazillo_brightness
                 name: Brightness
           - type: heading
             heading: Notification
             icon: mdi:message-text-outline
           - type: entities
+            grid_options:
+              columns: 9
+              rows: 3
             entities:
               - entity: select.megazillo_notification_type
                 name: Type
               - entity: text.megazillo_notification_text
                 name: Text
-              - entity: button.megazillo_send_notification
-                name: Send
+          - type: button
+            entity: button.megazillo_send_notification
+            name: Send
+            icon: mdi:send
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.megazillo_send_notification
+            hold_action:
+              action: none
+            grid_options:
+              columns: 3
+              rows: 3
       - type: grid
         cards:
           - type: heading
@@ -65,30 +95,107 @@ views:
           - type: tile
             entity: sensor.megazillo_current_display_mode
             name: Mode
+            icon: mdi:view-carousel
+            tap_action:
+              action: none
+            icon_tap_action:
+              action: none
+            grid_options:
+              columns: 8
+              rows: 1
           - type: button
-            name: Clock
+            icon: mdi:skip-previous
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: esphome.megazillo_mode_prev
+            hold_action:
+              action: none
+            grid_options:
+              columns: 2
+              rows: 1
+            show_name: false
+          - type: button
+            icon: mdi:skip-next
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: esphome.megazillo_mode_next
+            hold_action:
+              action: none
+            grid_options:
+              columns: 2
+              rows: 1
+            show_name: false
+          - type: button
             icon: mdi:clock-outline
+            show_state: false
             tap_action:
               action: perform-action
               perform_action: esphome.megazillo_mode
               data:
                 name: clock
+            hold_action:
+              action: none
+            grid_options:
+              columns: 4
+              rows: 2
+            name: Clock
           - type: button
-            name: Weather
             icon: mdi:weather-partly-cloudy
+            show_state: false
             tap_action:
               action: perform-action
               perform_action: esphome.megazillo_mode
               data:
                 name: weather
+            hold_action:
+              action: none
+            grid_options:
+              columns: 4
+              rows: 2
+            name: Weather
           - type: button
-            name: Effects
             icon: mdi:auto-fix
+            show_state: false
             tap_action:
               action: perform-action
               perform_action: esphome.megazillo_mode
               data:
                 name: effects
+            hold_action:
+              action: none
+            grid_options:
+              columns: 4
+              rows: 2
+            name: Effects
+          - type: heading
+            heading: E1.31 stream
+            icon: mdi:play-network
+          - type: button
+            icon: mdi:play-network
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: esphome.megazillo_start_stream
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: 2
+            name: Start
+          - type: button
+            icon: mdi:stop-circle-outline
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: esphome.megazillo_stop_stream
+            hold_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: 2
+            name: Stop
       - type: grid
         cards:
           - type: heading
@@ -97,37 +204,209 @@ views:
           - type: tile
             entity: sensor.megazillo_current_display_effect
             name: Effect
+            icon: mdi:auto-fix
+            tap_action:
+              action: none
+            icon_tap_action:
+              action: none
+            grid_options:
+              columns: 8
+              rows: 1
           - type: button
-            name: fire
+            icon: mdi:skip-previous
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: esphome.megazillo_previous_effect
+            hold_action:
+              action: none
+            grid_options:
+              columns: 2
+              rows: 1
+            show_name: false
+          - type: button
+            icon: mdi:skip-next
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: esphome.megazillo_next_effect
+            hold_action:
+              action: none
+            grid_options:
+              columns: 2
+              rows: 1
+            show_name: false
+          - type: button
             icon: mdi:fire
+            show_state: false
             tap_action:
               action: perform-action
               perform_action: esphome.megazillo_start_effect
               data:
                 name: fire
+            hold_action:
+              action: none
+            grid_options:
+              columns: 3
+              rows: 2
+            name: fire
           - type: button
-            name: aurora
+            icon: mdi:chart-bubble
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: esphome.megazillo_start_effect
+              data:
+                name: bubbles
+            hold_action:
+              action: none
+            grid_options:
+              columns: 3
+              rows: 2
+            name: bubbles
+          - type: button
+            icon: mdi:snowflake
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: esphome.megazillo_start_effect
+              data:
+                name: snow
+            hold_action:
+              action: none
+            grid_options:
+              columns: 3
+              rows: 2
+            name: snow
+          - type: button
+            icon: mdi:matrix
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: esphome.megazillo_start_effect
+              data:
+                name: matrix
+            hold_action:
+              action: none
+            grid_options:
+              columns: 3
+              rows: 2
+            name: matrix
+          - type: button
+            icon: mdi:pine-tree
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: esphome.megazillo_start_effect
+              data:
+                name: trees
+            hold_action:
+              action: none
+            grid_options:
+              columns: 3
+              rows: 2
+            name: trees
+          - type: button
+            icon: mdi:alien
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: esphome.megazillo_start_effect
+              data:
+                name: aliens
+            hold_action:
+              action: none
+            grid_options:
+              columns: 3
+              rows: 2
+            name: aliens
+          - type: button
             icon: mdi:weather-night
+            show_state: false
             tap_action:
               action: perform-action
               perform_action: esphome.megazillo_start_effect
               data:
                 name: aurora
+            hold_action:
+              action: none
+            grid_options:
+              columns: 3
+              rows: 2
+            name: aurora
           - type: button
-            name: plasma
+            icon: mdi:rocket-launch
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: esphome.megazillo_start_effect
+              data:
+                name: warp
+            hold_action:
+              action: none
+            grid_options:
+              columns: 3
+              rows: 2
+            name: warp
+          - type: button
+            icon: mdi:weather-sunset
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: esphome.megazillo_start_effect
+              data:
+                name: sunset
+            hold_action:
+              action: none
+            grid_options:
+              columns: 3
+              rows: 2
+            name: sunset
+          - type: button
             icon: mdi:blur
+            show_state: false
             tap_action:
               action: perform-action
               perform_action: esphome.megazillo_start_effect
               data:
                 name: plasma
+            hold_action:
+              action: none
+            grid_options:
+              columns: 3
+              rows: 2
+            name: plasma
           - type: button
-            name: Stop
-            icon: mdi:stop-circle-outline
+            icon: mdi:fire-circle
+            show_state: false
             tap_action:
               action: perform-action
-              perform_action: esphome.megazillo_stop_effect
+              perform_action: esphome.megazillo_start_effect
+              data:
+                name: fire_fine
+            hold_action:
+              action: none
+            grid_options:
+              columns: 3
+              rows: 2
+            name: fire_fine
+          - type: button
+            icon: mdi:campfire
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: esphome.megazillo_start_effect
+              data:
+                name: fire_coarse
+            hold_action:
+              action: none
+            grid_options:
+              columns: 3
+              rows: 2
+            name: fire_coarse
 ```
+
+:::
 
 ## Adapting it
 
@@ -136,12 +415,13 @@ views:
 | another display | the card's `device:`, the prefix of the entities (`megazillo_`) and that of the services (`esphome.megazillo_`): see [Adding the device](./device) |
 | other effects | one button per effect, with its name in `data: name:`; Megazillo's effects are listed in [Everyday use](../start/everyday-use#effects) |
 | seeing the pixel streams | the card's `relay:` option: see [The card](./card#pixel-streams) |
+| the card's place | its width (`grid_options: columns: 18`, out of 36); the empty card before it centers it |
 | the look of the LEDs | the card's `led:` option |
 
 The buttons call the display's services; the same call works in an automation. See [Services](./services).
 
-::: tip The projects' dashboard
-Each project of the repository has a script, `projects/<project>/home-assistant/dashboard.py`, that writes its
-dashboard with all its effects. It is mostly used during development, with the simulator: see the
+::: tip The projects' dashboards
+This dashboard comes from the repository's script `projects/megazillo/home-assistant/dashboard.py`. Each project
+has its own, which writes its simulator's dashboard, during development: see the
 [developer guide](/dev/start/overview).
 :::
