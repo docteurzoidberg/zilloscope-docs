@@ -264,3 +264,10 @@ html.zs-home-snap {
 .zs-diagram-title { font-family: var(--zs-font-pixel); font-size: 16px; letter-spacing: 0.06em; fill: var(--vp-c-brand-1); }
 .zs-diagram-text { font-family: var(--vp-font-family-base); font-size: 14px; fill: var(--vp-c-text-1); }
 .zs-diagram-small { font-family: var(--vp-font-family-base); font-size: 12px; fill: var(--vp-c-text-2); }
+
+/* Only the page's scrollbar shows, at the right edge of the screen: the sidebar and the outline scroll in their own
+   boxes, whose scrollbars Windows draws in the middle of a wide screen. They still scroll with the wheel. */
+.VPSidebar,
+.VPDoc .aside-container { scrollbar-width: none; }
+.VPSidebar::-webkit-scrollbar,
+.VPDoc .aside-container::-webkit-scrollbar { display: none; }
