@@ -83,6 +83,12 @@ function nav(lang: Language): DefaultTheme.NavItem[] {
   });
 }
 
+const SITE_NAME = 'Zilloscope';
+const DESCRIPTIONS: Record<Language, string> = {
+  en: 'LED matrix displays for Home Assistant, built on ESPHome',
+  fr: 'Des afficheurs à matrice de LED pour Home Assistant, sur ESPHome',
+};
+
 /* The address of a page path ("fr/guide/x"), absolute when DOCS_SITE_URL is given */
 function address(path: string): string {
   const url = `${base}${path}`;
@@ -93,7 +99,7 @@ export default defineConfig<DefaultTheme.Config & { version: string }>({
   base,
   cleanUrls: true,
   lastUpdated: true,
-  title: 'Zilloscope',
+  title: SITE_NAME,
   srcExclude: ['**/README.md', '**/CLAUDE*.md', 'plans/**', 'scripts/**', 'node_modules/**', 'illustrations/**'],
   // The "under construction" pages at their own address
   rewrites: { [`${STUBS}/:page(.*)`]: ':page' },
@@ -104,6 +110,8 @@ export default defineConfig<DefaultTheme.Config & { version: string }>({
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
     ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Tiny5&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap' }],
     ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` }],
+    // The color of the link previews (Discord's embed border): the amber of the logo
+    ['meta', { name: 'theme-color', content: '#f5b83d' }],
     // Before the first paint: the page in the language chosen, or else in the browser's (language.ts).
     ['script', {}, languageScript(base)],
   ],
@@ -114,10 +122,30 @@ export default defineConfig<DefaultTheme.Config & { version: string }>({
     const twin = twinPath(own);
     const english = own.startsWith('fr/') || own === 'fr' ? twin : own;
     const french = english === own ? twin : own;
+    // The preview of a link posted on Discord, Mastodon, Slack... (Open Graph): the page's title and description,
+    // and the social card of its language (scripts/social-card.py); the image needs an absolute address.
+    const lang: Language = own === english ? 'en' : 'fr';
+    const title = pageData.title && pageData.title !== SITE_NAME ? `${pageData.title} | ${SITE_NAME}` : SITE_NAME;
+    const description = pageData.description || DESCRIPTIONS[lang];
+    const meta = (property: string, content: string): HeadConfig => ['meta', { property, content }];
     return [
       ['link', { rel: 'alternate', hreflang: 'en', href: address(english) }],
       ['link', { rel: 'alternate', hreflang: 'fr', href: address(french) }],
       ['link', { rel: 'alternate', hreflang: 'x-default', href: address(english) }],
+      meta('og:type', 'website'),
+      meta('og:site_name', SITE_NAME),
+      meta('og:title', title),
+      meta('og:description', description),
+      meta('og:url', address(own)),
+      meta('og:locale', lang === 'en' ? 'en_US' : 'fr_FR'),
+      meta('og:locale:alternate', lang === 'en' ? 'fr_FR' : 'en_US'),
+      meta('og:image', address(`social-card-${lang}.png`)),
+      meta('og:image:type', 'image/png'),
+      meta('og:image:width', '1200'),
+      meta('og:image:height', '630'),
+      meta('og:image:alt', lang === 'en' ? `${SITE_NAME}: ${DESCRIPTIONS.en}`
+        : `${SITE_NAME} : ${DESCRIPTIONS.fr.charAt(0).toLowerCase()}${DESCRIPTIONS.fr.slice(1)}`),
+      ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ];
   },
   themeConfig: {
@@ -148,14 +176,14 @@ export default defineConfig<DefaultTheme.Config & { version: string }>({
     root: {
       label: LANGUAGES.en.label,
       lang: 'en',
-      description: 'LED matrix displays for Home Assistant, built on ESPHome',
+      description: DESCRIPTIONS.en,
       themeConfig: { nav: nav('en'), sidebar: sidebars('en') },
     },
     fr: {
       label: LANGUAGES.fr.label,
       lang: 'fr',
       link: '/fr/',
-      description: 'Des afficheurs à matrice de LED pour Home Assistant, sur ESPHome',
+      description: DESCRIPTIONS.fr,
       themeConfig: {
         nav: nav('fr'),
         sidebar: sidebars('fr'),

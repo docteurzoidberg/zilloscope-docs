@@ -44,6 +44,14 @@ cd web && npm run illustrate -- megazillo    # only redraws what changed (manife
 
 An illustration holds no text specific to one language: the same images serve both.
 
+The social cards (`public/social-card-en.png`, `public/social-card-fr.png`) are the images shown when a link to the
+site is posted on Discord, Mastodon, Slack... (Open Graph tags, `.vitepress/config.ts`). They hold the tagline, so
+there is one per language. Redraw them with the site's fonts (Google Fonts) and Pillow:
+
+```sh
+python3 scripts/social-card.py --tiny5 'Tiny5[BLED,JITT,ROND,wdth,wght].ttf' --inter 'Inter[opsz,wght].ttf'
+```
+
 ## License
 
 - The code of the site (`.vitepress/`, `scripts/`, `.github/`): MIT License, see `LICENSE`.
