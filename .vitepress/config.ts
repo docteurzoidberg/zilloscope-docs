@@ -1,0 +1,179 @@
+/* The user documentation site of Zilloscope (VitePress): English at the root, French under /fr/, the same page
+   names in both trees (scripts/check-languages.mjs).
+   DOCS_BASE: the path the site is served under ("/<repository>/" on GitHub Pages, "/" by default).
+   DOCS_SITE_URL: its absolute address, for the hreflang links and the sitemap (optional).
+   DOCS_VERSION: the version of the Zilloscope base the site is written for (else the last git tag, else "dev").
+   The navigation and the sidebar come from the table of contents (toc.ts); its pages not written yet are served as
+   "under construction" pages (stubs.ts). */
+import { execSync } from 'node:child_process';
+import { dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { defineConfig, type DefaultTheme, type HeadConfig } from 'vitepress';
+
+import { languageScript, LANGUAGES, pagePath, twinPath, type Language } from './language';
+import { link, STUBS, writeStubs, written } from './stubs';
+import { GUIDES, TOC, type Guide, type TocPage, type TocSection } from './toc';
+
+const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
+writeStubs(ROOT);
+
+const base = normalizeBase(process.env.DOCS_BASE ?? '/');
+const siteUrl = (process.env.DOCS_SITE_URL ?? '').replace(/\/$/, '');
+const version = process.env.DOCS_VERSION ?? gitVersion();
+
+function normalizeBase(path: string): string {
+  return `/${path.replace(/^\/+|\/+$/g, '')}/`.replace(/^\/\/$/, '/');
+}
+
+function gitVersion(): string {
+  try {
+    return execSync('git describe --tags --abbrev=0', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+  } catch {
+    return 'dev';
+  }
+}
+
+/* ---- navigation, from the table of contents */
+const LABELS = {
+  en: { toSort: 'to sort', construction: 'under construction' },
+  fr: { toSort: 'à trier', construction: 'en construction' },
+};
+function sidebarItem(page: TocPage, lang: Language, prefix: string): DefaultTheme.SidebarItem {
+  const marks = [
+    written(ROOT, page.path, prefix) ? ''
+      : `<span class="zs-wip" title="${LABELS[lang].construction}" aria-label="${LABELS[lang].construction}"></span>`,
+    page.toSort ? `<span class="zs-to-sort">${LABELS[lang].toSort}</span>` : '',
+  ].join('');
+  return { text: `${page.title[lang]}${marks}`, link: link(page.path, prefix) };
+}
+
+/* One sidebar per guide: /user/ and /dev/ (/fr/user/, /fr/dev/) */
+function sidebar(lang: Language, guide: Guide): DefaultTheme.SidebarItem[] {
+  const prefix = lang === 'fr' ? 'fr/' : '';
+  return TOC.filter((section) => section.guide === guide).map((section: TocSection) => ({
+    text: section.title[lang] + (section.toSort ? `<span class="zs-to-sort">${LABELS[lang].toSort}</span>` : ''),
+    collapsed: false,
+    items: [
+      ...(section.pages ?? []).map((page) => sidebarItem(page, lang, prefix)),
+      ...(section.groups ?? []).map((group) => ({
+        text: group.title[lang],
+        collapsed: false,
+        items: group.pages.map((page) => sidebarItem(page, lang, prefix)),
+      })),
+    ],
+  }));
+}
+
+function sidebars(lang: Language): DefaultTheme.Sidebar {
+  const prefix = lang === 'fr' ? 'fr/' : '';
+  return Object.fromEntries((Object.keys(GUIDES) as Guide[]).map((guide) =>
+    [`/${prefix}${guide}/`, sidebar(lang, guide)]));
+}
+
+/* The navigation bar: one entry per guide, to its first page */
+function nav(lang: Language): DefaultTheme.NavItem[] {
+  const prefix = lang === 'fr' ? 'fr/' : '';
+  return (Object.keys(GUIDES) as Guide[]).map((guide) => {
+    const section = TOC.find((s) => s.guide === guide)!;
+    return {
+      text: GUIDES[guide].title[lang],
+      link: link((section.pages ?? section.groups![0].pages)[0].path, prefix),
+      activeMatch: `^/${prefix}${guide}/`,
+    };
+  });
+}
+
+/* The address of a page path ("fr/guide/x"), absolute when DOCS_SITE_URL is given */
+function address(path: string): string {
+  const url = `${base}${path}`;
+  return siteUrl ? `${siteUrl}${url.slice(base.length - 1)}` : url;
+}
+
+export default defineConfig<DefaultTheme.Config & { version: string }>({
+  base,
+  cleanUrls: true,
+  lastUpdated: true,
+  title: 'Zilloscope',
+  srcExclude: ['**/README.md', '**/CLAUDE*.md', 'plans/**', 'scripts/**', 'node_modules/**', 'illustrations/**'],
+  // The "under construction" pages at their own address
+  rewrites: { [`${STUBS}/:page(.*)`]: ':page' },
+  sitemap: siteUrl ? { hostname: `${siteUrl}/` } : undefined,
+  head: [
+    // The pixel font of the displays' own texts, the text and code fonts (theme/style.css)
+    ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
+    ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
+    ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Tiny5&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` }],
+    // Before the first paint: the page in the language chosen, or else in the browser's (language.ts).
+    ['script', {}, languageScript(base)],
+  ],
+  // One address per language, each page pointing at its twin.
+  transformHead({ pageData }): HeadConfig[] {
+    if (pageData.isNotFound) return [];
+    const own = pagePath(pageData.relativePath);
+    const twin = twinPath(own);
+    const english = own.startsWith('fr/') || own === 'fr' ? twin : own;
+    const french = english === own ? twin : own;
+    return [
+      ['link', { rel: 'alternate', hreflang: 'en', href: address(english) }],
+      ['link', { rel: 'alternate', hreflang: 'fr', href: address(french) }],
+      ['link', { rel: 'alternate', hreflang: 'x-default', href: address(english) }],
+    ];
+  },
+  themeConfig: {
+    // Shown in the navigation bar (theme/Layout.vue)
+    version,
+    logo: { light: '/logo-light.svg', dark: '/logo-dark.svg', alt: '' },
+    search: {
+      provider: 'local',
+      options: {
+        locales: {
+          fr: {
+            translations: {
+              button: { buttonText: 'Rechercher', buttonAriaLabel: 'Rechercher' },
+              modal: {
+                displayDetails: 'Afficher la liste détaillée',
+                resetButtonTitle: 'Effacer la recherche',
+                backButtonTitle: 'Fermer la recherche',
+                noResultsText: 'Aucun résultat pour',
+                footer: { selectText: 'choisir', navigateText: 'naviguer', closeText: 'fermer' },
+              },
+            },
+          },
+        },
+      },
+    },
+  },
+  locales: {
+    root: {
+      label: LANGUAGES.en.label,
+      lang: 'en',
+      description: 'LED matrix displays for Home Assistant, built on ESPHome',
+      themeConfig: { nav: nav('en'), sidebar: sidebars('en') },
+    },
+    fr: {
+      label: LANGUAGES.fr.label,
+      lang: 'fr',
+      link: '/fr/',
+      description: 'Des afficheurs à matrice de LED pour Home Assistant, sur ESPHome',
+      themeConfig: {
+        nav: nav('fr'),
+        sidebar: sidebars('fr'),
+        langMenuLabel: 'Changer de langue',
+        returnToTopLabel: 'Retour en haut',
+        sidebarMenuLabel: 'Menu',
+        darkModeSwitchLabel: 'Apparence',
+        lightModeSwitchTitle: 'Passer au thème clair',
+        darkModeSwitchTitle: 'Passer au thème sombre',
+        outline: { label: 'Sur cette page' },
+        docFooter: { prev: 'Page précédente', next: 'Page suivante' },
+        lastUpdated: { text: 'Mis à jour le' },
+        notFound: {
+          title: 'PAGE INTROUVABLE',
+          quote: 'Cette adresse ne mène à aucune page de la documentation.',
+          linkText: 'Retour à l’accueil',
+        },
+      },
+    },
+  },
+});

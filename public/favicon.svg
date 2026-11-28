@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30" width="30" height="30">
+<!-- The Zilloscope logo: a 5 x 5 LED matrix showing a Z (site/docs/public) -->
+<defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="0.9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="30" height="30" rx="6" fill="#0b0b0d"/>
+<circle cx="3" cy="9" r="2.1" fill="#271d0b"/>
+<circle cx="9" cy="9" r="2.1" fill="#271d0b"/>
+<circle cx="15" cy="9" r="2.1" fill="#271d0b"/>
+<circle cx="27" cy="9" r="2.1" fill="#271d0b"/>
+<circle cx="3" cy="15" r="2.1" fill="#271d0b"/>
+<circle cx="9" cy="15" r="2.1" fill="#271d0b"/>
+<circle cx="21" cy="15" r="2.1" fill="#271d0b"/>
+<circle cx="27" cy="15" r="2.1" fill="#271d0b"/>
+<circle cx="3" cy="21" r="2.1" fill="#271d0b"/>
+<circle cx="15" cy="21" r="2.1" fill="#271d0b"/>
+<circle cx="21" cy="21" r="2.1" fill="#271d0b"/>
+<circle cx="27" cy="21" r="2.1" fill="#271d0b"/>
+<g fill="#f5b83d" filter="url(#glow)"><circle cx="3" cy="3" r="2.3"/><circle cx="9" cy="3" r="2.3"/><circle cx="15" cy="3" r="2.3"/><circle cx="21" cy="3" r="2.3"/><circle cx="27" cy="3" r="2.3"/><circle cx="21" cy="9" r="2.3"/><circle cx="15" cy="15" r="2.3"/><circle cx="9" cy="21" r="2.3"/><circle cx="3" cy="27" r="2.3"/><circle cx="9" cy="27" r="2.3"/><circle cx="15" cy="27" r="2.3"/><circle cx="21" cy="27" r="2.3"/><circle cx="27" cy="27" r="2.3"/></g>
+</svg>

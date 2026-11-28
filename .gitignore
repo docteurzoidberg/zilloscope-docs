@@ -1,0 +1,9 @@
+node_modules/
+.vitepress/cache/
+.vitepress/dist/
+# The "under construction" pages, written by .vitepress/stubs.ts
+_stubs/
+# Plans, kept on the PC, out of git
+/plans/
+# Local notes
+/CLAUDE.local.md

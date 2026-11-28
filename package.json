@@ -1,0 +1,22 @@
+{
+  "name": "zilloscope-docs",
+  "private": true,
+  "license": "MIT",
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vitepress dev",
+    "build": "vitepress build",
+    "preview": "vitepress preview",
+    "check": "node scripts/check-languages.mjs",
+    "languages:accept": "node scripts/check-languages.mjs --accept",
+    "test": "node scripts/language-test.ts && node scripts/check-languages.mjs"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.4",
+    "vue": "^3.5.46"
+  }
+}

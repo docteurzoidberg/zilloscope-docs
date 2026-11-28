@@ -1,0 +1,15 @@
+Copyright (c) 2026 DrZoid
+
+The content of this documentation site is licensed under the Creative Commons Attribution 4.0 International
+License (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+The full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+This covers:
+- the pages of the site, in both languages (the .md files at the root, in user/, dev/ and fr/);
+- the illustrations and images (public/, except the code they may embed).
+
+You may share and adapt this content for any purpose, even commercially, provided you give appropriate credit
+("Zilloscope documentation, by DrZoid"), link to the license, and indicate if changes were made.
+
+The code of the site (.vitepress/, scripts/, .github/) is licensed under the MIT License: see LICENSE.
+Code snippets shown in the pages (YAML, C++, shell) may also be used under the MIT License.
