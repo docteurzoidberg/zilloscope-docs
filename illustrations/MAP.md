@@ -1,7 +1,7 @@
 # Illustration map
 
 Every illustration of the site: what it shows, where it is used, how it is made, and what in the
-`zilloscope-common` repository it depends on. When something changes there, this map says what to regenerate; ask a
+`zilloscope-sdk` repository it depends on. When something changes there, this map says what to regenerate; ask a
 Claude session "regenerate the illustrations affected by <the change>" and it starts here.
 
 **Keep it up to date in the same change as the pages**: a new image, a new diagram, an image used by one more page
@@ -14,16 +14,16 @@ How to read the tables:
   `.png`; the pages show the `.webp`.
 - **Used in**: the pages, by their English path (the French twin is included). `index` is the home page
   (`ZsHome.vue`, `ZsVisual.vue`), `_stubs` the "under construction" pages (`ZsConstruction.vue`), `—` nowhere.
-- **Depends on**: paths in `zilloscope-common`. `E/` is `projects/megazillo/esphome/components/megazillo_effects/`,
+- **Depends on**: paths in `zilloscope-sdk`. `E/` is `projects/megazillo/esphome/components/megazillo_effects/`,
   `S/` is `projects/megazillo/esphome/components/megazillo_screens/`.
 
 ## How each kind is made
 
 | Kind | Made by | To regenerate |
 |---|---|---|
-| Recording of a display | `illustrations/<project>.yaml` (the list), drawn by `web/simulator/tools/illustrate.ts` in `zilloscope-common` | [Recordings](#regenerating-recordings) |
+| Recording of a display | `illustrations/<project>.yaml` (the list), drawn by `web/simulator/tools/illustrate.ts` in `zilloscope-sdk` | [Recordings](#regenerating-recordings) |
 | Diagram or mock-up in a page | inline SVG in the page and its French twin, `zs-diagram-*` classes (`.vitepress/theme/style.css`) | edit both pages, check in light and dark mode |
-| Mock-up of the home page | Vue in `.vitepress/theme/ZsVisual.vue` and `ZsHome.vue` | edit the component; data and code excerpts are copied from `zilloscope-common` |
+| Mock-up of the home page | Vue in `.vitepress/theme/ZsVisual.vue` and `ZsHome.vue` | edit the component; data and code excerpts are copied from `zilloscope-sdk` |
 | Screenshot of Home Assistant | the Megazillo simulator in a real Home Assistant, `scripts/ha-dashboard.py` | [Home Assistant screenshots](#regenerating-home-assistant-screenshots) |
 | Social card | `scripts/social-card.py` | the command in `README.md` |
 
@@ -33,9 +33,9 @@ LED look (`web/common/display.ts`, `devices/megazillo.simulator.json`) and the r
 (`web/simulator/tools/record.ts`, `make_gif.py`, `illustrate.ts`). The manifest
 (`illustrations/megazillo.manifest.json`) notices all of these: `npm run illustrate` only redraws what changed.
 
-## What to regenerate when zilloscope-common changes
+## What to regenerate when zilloscope-sdk changes
 
-| Change in zilloscope-common | Regenerate | Also check |
+| Change in zilloscope-sdk | Regenerate | Also check |
 |---|---|---|
 | an effect (`E/<effect>.cpp`) or its options in `megazillo.yaml` | its `megazillo/effects/…`, and `megazillo/home/…` for aurora, matrix, sunset | the social cards, if `home/sunset` changed |
 | a screen (`S/<screen>.cpp`, `S/style.cpp`) | its `megazillo/screens/…`, the scenarios that show it | the dashboard screenshots, if the card shows it |
@@ -148,11 +148,11 @@ the logo, the name, the tagline of each language (`DESCRIPTIONS` in `.vitepress/
 
 ## Regenerating recordings
 
-From `zilloscope-common`, which writes into this repository (`ZS_DOCS` of its `.env`, `../zilloscope-docs` by
+From `zilloscope-sdk`, which writes into this repository (`ZS_DOCS` of its `.env`, `../zilloscope-docs` by
 default):
 
 ```sh
-cd ../zilloscope-common
+cd ../zilloscope-sdk
 python3 tools/build_wasm.py                  # if the code changed
 cd web && npm run illustrate -- megazillo    # only what changed (manifest); "zillominee" for its cover
 ```
@@ -164,11 +164,11 @@ doorbell recordings change length, update `DOORBELL` in `ZsHome.vue`: the frame 
 ## Regenerating Home Assistant screenshots
 
 They are taken in the user's Home Assistant, from Megazillo's simulator, with temporary dashboards that are deleted
-afterwards. The address of Home Assistant is `ZS_HA_HOST` in the `.env` of `zilloscope-common` (never committed). The
-skills `simulator` and `card-deploy` of `zilloscope-common`, and a driven Chrome (the user's global skill
+afterwards. The address of Home Assistant is `ZS_HA_HOST` in the `.env` of `zilloscope-sdk` (never committed). The
+skills `simulator` and `card-deploy` of `zilloscope-sdk`, and a driven Chrome (the user's global skill
 `navigateurs-windows`), do the work.
 
-1. In `zilloscope-common`: `python3 tools/deploy_card.py --dry-run`: the card and `megazillo.js` on Home Assistant
+1. In `zilloscope-sdk`: `python3 tools/deploy_card.py --dry-run`: the card and `megazillo.js` on Home Assistant
    must be those of the code.
 2. Here: `python3 scripts/ha-dashboard.py page` writes the dashboard's YAML into both pages (it runs Megazillo's
    `dashboard.py` in each language).
@@ -187,7 +187,7 @@ skills `simulator` and `card-deploy` of `zilloscope-common`, and a driven Chrome
 7. Delete both dashboards (`lovelace/dashboards/delete`), and stop the simulator if it was started for this.
 
 The add-on's screenshots (`cast-store`, `cast-config`, `cast-info`) are taken in the same Home Assistant, with the
-add-on installed (skill `cast-addon` of `zilloscope-common`). Nothing of the user's Home Assistant shows: the other
+add-on installed (skill `cast-addon` of `zilloscope-sdk`). Nothing of the user's Home Assistant shows: the other
 apps and the simulators' displays (whose target is the PC's address) are hidden in the page only, and the sidebar
 is cropped away. Nothing is saved in Home Assistant.
 

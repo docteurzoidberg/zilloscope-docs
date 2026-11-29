@@ -3,7 +3,7 @@
 The documentation site of the Zilloscope displays: a static VitePress site, published on GitHub Pages by
 `.github/workflows/docs.yml`. This file is not a page of the site.
 
-The code of the displays (base, projects, simulator, tools) lives in the `zilloscope-common` repository; this
+The code of the displays (base, projects, simulator, tools) lives in the `zilloscope-sdk` repository; this
 repository only holds the site.
 
 ## Commands
@@ -33,11 +33,11 @@ Megazillo is the reference display: its images illustrate the whole site. The li
 `illustrations/megazillo.yaml`; the images (animated WebP and still PNG) are drawn on the PC and committed in
 `public/media/megazillo/`, and a page calls them by `/media/megazillo/effects/fire.webp`.
 
-They are drawn from the `zilloscope-common` repository, which finds this one through the `ZS_DOCS` key of its
+They are drawn from the `zilloscope-sdk` repository, which finds this one through the `ZS_DOCS` key of its
 `.env` (`../zilloscope-docs` by default, both repositories side by side):
 
 ```sh
-cd ../zilloscope-common
+cd ../zilloscope-sdk
 python3 tools/build_wasm.py                  # if the code changed
 cd web && npm run illustrate -- megazillo    # only redraws what changed (manifest)
 ```
@@ -47,7 +47,7 @@ notification of the home page and the screenshots of Home Assistant, one per lan
 
 **`illustrations/MAP.md`** maps every illustration of the site (recordings, diagrams and mock-ups in the pages, the
 home page's mock-ups, screenshots of Home Assistant, social cards): what it shows, the pages that use it, how to
-regenerate it and what in `zilloscope-common` it depends on. `npm test` checks that it matches the site
+regenerate it and what in `zilloscope-sdk` it depends on. `npm test` checks that it matches the site
 (`npm run illustrations:check` alone).
 
 The screenshots of Megazillo's dashboard (`public/media/home-assistant/`) are taken in Home Assistant from

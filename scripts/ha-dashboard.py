@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Megazillo's Home Assistant dashboard in the documentation (user/home-assistant/dashboard.md and its French twin).
 
-The dashboard comes from the zilloscope-common repository: projects/megazillo/home-assistant/dashboard.py writes it
+The dashboard comes from the zilloscope-sdk repository: projects/megazillo/home-assistant/dashboard.py writes it
 for Megazillo's simulator, in each language (--json --lang fr, --lang en). This script turns its simulator view into
 the real device's dashboard (device Megazillo, entities megazillo_*, services esphome.megazillo_*, no test bench and
 no relay), in French and in English, and helps take the screenshots of the page (illustrations/MAP.md, "Home
@@ -16,7 +16,7 @@ Usage:
   python3 scripts/ha-dashboard.py crop SCREENSHOT.png fr|en
       crops a full screenshot of a dashboard to its view and writes public/media/home-assistant/dashboard-<lang>.webp
 
-DIR: the zilloscope-common repository (default: ../zilloscope-common, next to this one).
+DIR: the zilloscope-sdk repository (default: ../zilloscope-sdk, next to this one).
 Needs PyYAML, and Pillow for crop."""
 import argparse
 import copy
@@ -127,7 +127,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     parser.add_argument('command', choices=['page', 'simulator', 'crop'])
     parser.add_argument('args', nargs='*')
-    parser.add_argument('--common', type=Path, default=ROOT.parent / 'zilloscope-common')
+    parser.add_argument('--common', type=Path, default=ROOT.parent / 'zilloscope-sdk')
     options = parser.parse_args()
     if options.command == 'page':
         write_pages(options.common)

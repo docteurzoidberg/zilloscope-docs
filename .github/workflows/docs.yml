@@ -1,6 +1,6 @@
 # Builds the documentation site of Zilloscope (VitePress) and publishes it on GitHub Pages. Only Node is needed:
 # the illustrations and generated tables are committed (drawn on the PC by web/simulator/tools/illustrate.ts of the
-# zilloscope-common repository).
+# zilloscope-sdk repository).
 # The repository's Pages source must be "GitHub Actions" (Settings > Pages).
 name: Documentation site
 
