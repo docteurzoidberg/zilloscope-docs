@@ -8,9 +8,9 @@ no relay), in French and in English, and helps take the screenshots of the page 
 Assistant screenshots").
 
 Usage:
-  python3 scripts/ha-dashboard.py page [--common DIR]
+  python3 scripts/ha-dashboard.py page [--sdk DIR]
       writes the dashboard's YAML into both pages (the folded block, and its line count)
-  python3 scripts/ha-dashboard.py simulator [--common DIR] > dashboards.json
+  python3 scripts/ha-dashboard.py simulator [--sdk DIR] > dashboards.json
       the two dashboards pointed at the simulator, {"zs-doc-fr": config, "zs-doc-en": config}, for
       lovelace/config/save
   python3 scripts/ha-dashboard.py crop SCREENSHOT.png fr|en
@@ -57,8 +57,8 @@ def device_view(simulator_view):
     return view
 
 
-def source(common, language):
-    script = common / 'projects/megazillo/home-assistant/dashboard.py'
+def source(sdk, language):
+    script = sdk / 'projects/megazillo/home-assistant/dashboard.py'
     result = subprocess.run([sys.executable, str(script), '--json', '--lang', language], capture_output=True,
                             text=True, encoding='utf-8')
     if result.returncode != 0:
@@ -66,10 +66,10 @@ def source(common, language):
     return json.loads(result.stdout)
 
 
-def dashboards(common):
+def dashboards(sdk):
     out = {}
     for language in ('fr', 'en'):
-        simulator = next(view for view in source(common, language)['views'] if view['path'] == 'simulator')
+        simulator = next(view for view in source(sdk, language)['views'] if view['path'] == 'simulator')
         out[language] = {'title': 'Megazillo', 'views': [device_view(simulator)]}
     return out
 
@@ -78,8 +78,8 @@ def to_yaml(config):
     return yaml.dump(config, Dumper=Dumper, allow_unicode=True, sort_keys=False, width=120)
 
 
-def write_pages(common):
-    for language, config in dashboards(common).items():
+def write_pages(sdk):
+    for language, config in dashboards(sdk).items():
         page = PAGES[language]
         text = page.read_text()
         block = to_yaml(config)
@@ -93,9 +93,9 @@ def write_pages(common):
         print(f'{page.relative_to(ROOT)}: {lines} lines')
 
 
-def for_simulator(common):
+def for_simulator(sdk):
     out = {}
-    for language, config in dashboards(common).items():
+    for language, config in dashboards(sdk).items():
         text = to_yaml(config).replace('esphome.megazillo_', 'esphome.megazillo_sim_')
         text = re.sub(r'\b(sensor|switch|number|text|select|button)\.megazillo_', r'\1.megazillo_simulator_', text)
         text = text.replace('device: Megazillo\n', 'device: Megazillo Simulator\n')
@@ -127,12 +127,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     parser.add_argument('command', choices=['page', 'simulator', 'crop'])
     parser.add_argument('args', nargs='*')
-    parser.add_argument('--common', type=Path, default=ROOT.parent / 'zilloscope-sdk')
+    parser.add_argument('--sdk', type=Path, default=ROOT.parent / 'zilloscope-sdk')
     options = parser.parse_args()
     if options.command == 'page':
-        write_pages(options.common)
+        write_pages(options.sdk)
     elif options.command == 'simulator':
-        for_simulator(options.common)
+        for_simulator(options.sdk)
     else:
         if len(options.args) != 2 or options.args[1] not in PAGES:
             parser.error('crop SCREENSHOT.png fr|en')

@@ -2,8 +2,9 @@
 
 The documentation site of the Zilloscope displays (VitePress), published on GitHub Pages: a **user guide**
 (`user/`) and a **developer guide** (`dev/`), in English at the root and in French under `fr/`. How to use it:
-`README.md`. The code described lives in the `zilloscope-sdk` repository, next to this one
-(`../zilloscope-sdk`): every page is written from that code and its real tools (commands tried, names checked).
+`README.md`. The code described lives in the `zilloscope-sdk` repository (`github.com/docteurzoidberg/zilloscope-sdk`,
+public), next to this one (`../zilloscope-sdk`): every page is written from that code and its real tools (commands
+tried, names checked).
 Plan and status: see `CLAUDE.local.md` (kept out of git).
 
 ## Language

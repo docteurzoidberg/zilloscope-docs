@@ -3,8 +3,8 @@
 The documentation site of the Zilloscope displays: a static VitePress site, published on GitHub Pages by
 `.github/workflows/docs.yml`. This file is not a page of the site.
 
-The code of the displays (base, projects, simulator, tools) lives in the `zilloscope-sdk` repository; this
-repository only holds the site.
+The code of the displays (base, projects, simulator, tools) lives in the
+[`zilloscope-sdk`](https://github.com/docteurzoidberg/zilloscope-sdk) repository; this repository only holds the site.
 
 ## Commands
 

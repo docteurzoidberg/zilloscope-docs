@@ -10,9 +10,10 @@ Comme le premier flash, la mise à jour n’a pas encore été faite sur un vrai
 
 ## Mettre à jour le firmware
 
-Depuis la copie du dépôt, à jour :
+Depuis la copie du dépôt, mise à jour d’abord :
 
 ```bash
+git pull
 ~/esphome/bin/esphome run projects/megazillo/esphome/devices/megazillo-waveshare.yaml --device megazillo.local
 ```
 

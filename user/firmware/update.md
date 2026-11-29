@@ -9,9 +9,10 @@ Like the first flash, the update has not been done on a real display yet: see [F
 
 ## Updating the firmware
 
-From the copy of the repository, up to date:
+From the copy of the repository, updated first:
 
 ```bash
+git pull
 ~/esphome/bin/esphome run projects/megazillo/esphome/devices/megazillo-waveshare.yaml --device megazillo.local
 ```
 

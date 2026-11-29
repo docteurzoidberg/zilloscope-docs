@@ -279,3 +279,16 @@ html.zs-home-snap {
 /* Code blocks stay dark in both modes (--vp-code-block-bg): their syntax colours are the dark theme's in light mode
    too, or github-light's dark blues and greens would sit on a near-black background. */
 html:not(.dark) .vp-code span { color: var(--shiki-dark, inherit); }
+
+/* The footer (the code's repository, the license) shows on every page: VitePress hides it beside a sidebar. There it
+   keeps clear of the sidebar, like the page's content (VPContent.has-sidebar). */
+.zs-theme footer.VPFooter.has-sidebar { display: block; }
+@media (min-width: 960px) {
+  .zs-theme footer.VPFooter.has-sidebar { padding-left: calc(var(--vp-sidebar-width) + 32px); }
+}
+@media (min-width: 1440px) {
+  .zs-theme footer.VPFooter.has-sidebar {
+    padding-left: calc((100vw - var(--vp-layout-max-width)) / 2 + var(--vp-sidebar-width) + 32px);
+    padding-right: calc((100vw - var(--vp-layout-max-width)) / 2 + 32px);
+  }
+}

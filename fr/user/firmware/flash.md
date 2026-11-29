@@ -11,7 +11,7 @@ sera reprise après le premier flash.
 
 ## Avec ESPHome sur un PC
 
-Aujourd’hui, les YAML lisent le socle depuis le dépôt Zilloscope lui-même : le firmware se construit depuis une copie
+Aujourd’hui, les YAML lisent le socle depuis le [dépôt Zilloscope](https://github.com/docteurzoidberg/zilloscope-sdk) lui-même : le firmware se construit depuis une copie
 de ce dépôt.
 
 1. Installez ESPHome 2026.11 ou plus récent, par exemple dans un environnement Python :
@@ -20,7 +20,14 @@ de ce dépôt.
    python3 -m venv ~/esphome && ~/esphome/bin/pip install esphome
    ```
 
-2. Récupérez le dépôt Zilloscope. Le YAML de chaque afficheur est dans `projects/<projet>/esphome/devices/` :
+2. Récupérez le dépôt Zilloscope, puis placez-vous à sa racine : les commandes de cette page s’y lancent.
+
+   ```bash
+   git clone https://github.com/docteurzoidberg/zilloscope-sdk.git
+   cd zilloscope-sdk
+   ```
+
+   Le YAML de chaque afficheur est dans `projects/<projet>/esphome/devices/` :
 
    | Afficheur | YAML à construire |
    |---|---|
@@ -62,8 +69,9 @@ est alors plus simple :
 ## Avec ESPHome Device Builder, plus tard
 
 L’application **ESPHome Device Builder** de Home Assistant construit et flashe les appareils sans PC. Elle ne peut
-pas encore servir pour un afficheur Zilloscope : il faudrait que les YAML lisent le socle depuis son dépôt public
-(`external_components` en `type: git`), qui n’est pas encore publié. Cette partie sera écrite à ce moment-là.
+pas encore servir pour un afficheur Zilloscope : le dépôt est public, mais ses YAML lisent le socle depuis leur copie
+du dépôt (`external_components` en `type: local`). Il faudra qu’ils le lisent depuis GitHub (`type: git`) ; cette
+partie sera écrite à ce moment-là.
 
 ## Le premier démarrage
 

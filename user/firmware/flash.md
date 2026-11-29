@@ -11,7 +11,7 @@ the first flash.
 
 ## With ESPHome on a PC
 
-Today, the YAML files read the base from the Zilloscope repository itself: the firmware is built from a copy of this
+Today, the YAML files read the base from the [Zilloscope repository](https://github.com/docteurzoidberg/zilloscope-sdk) itself: the firmware is built from a copy of this
 repository.
 
 1. Install ESPHome 2026.11 or later, for instance in a Python environment:
@@ -20,7 +20,14 @@ repository.
    python3 -m venv ~/esphome && ~/esphome/bin/pip install esphome
    ```
 
-2. Get the Zilloscope repository. Each display's YAML is in `projects/<project>/esphome/devices/`:
+2. Get the Zilloscope repository, then go to its root: the commands of this page are run from there.
+
+   ```bash
+   git clone https://github.com/docteurzoidberg/zilloscope-sdk.git
+   cd zilloscope-sdk
+   ```
+
+   Each display's YAML is in `projects/<project>/esphome/devices/`:
 
    | Display | YAML to build |
    |---|---|
@@ -61,8 +68,9 @@ port. On Windows with WSL, the USB port must first be shared with WSL; flashing 
 ## With ESPHome Device Builder, later
 
 Home Assistant's **ESPHome Device Builder** app builds and flashes devices without a PC. It cannot be used for a
-Zilloscope display yet: the YAML files would have to read the base from its public repository
-(`external_components` of `type: git`), which is not published yet. This part will be written then.
+Zilloscope display yet: the repository is public, but its YAML files read the base from their copy of the
+repository (`external_components` of `type: local`). They will have to read it from GitHub (`type: git`); this part
+will be written then.
 
 ## The first start
 

@@ -6,7 +6,7 @@ Avant de commencer, de quoi monter un afficheur, l’installer et s’en servir.
 |---|---|---|
 | l’afficheur | le matériel d’un projet (Megazillo, la Zillominee…), monté | [Projets avec Zilloscope](../projects/) |
 | Home Assistant | une installation, quelle qu’elle soit : l’heure de l’afficheur, la météo et la carte en viennent | [Ajouter l’appareil](../home-assistant/device) |
-| le firmware | un PC avec ESPHome et le dépôt Zilloscope, ou plus tard l’application ESPHome Device Builder de Home Assistant | [Flasher l’afficheur](../firmware/flash) |
+| le firmware | un PC avec ESPHome et le [dépôt Zilloscope](https://github.com/docteurzoidberg/zilloscope-sdk), ou plus tard l’application ESPHome Device Builder de Home Assistant | [Flasher l’afficheur](../firmware/flash) |
 | le premier flash | un câble USB de données (pas seulement de charge) ; pour flasher depuis une page web, Chrome ou Edge | [Flasher l’afficheur](../firmware/flash#le-premier-flash) |
 | le réseau | l’afficheur et Home Assistant sur le même réseau local, en Wi-Fi 2,4 GHz pour l’afficheur | [Dépannage](../appendix/troubleshooting#l-afficheur) |
 | en option, la diffusion | l’add-on Zilloscope Cast : Home Assistant OS ou Supervised, sur un processeur amd64 | [L’add-on Cast](../home-assistant/cast-addon) |

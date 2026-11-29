@@ -86,6 +86,19 @@ function nav(lang: Language): DefaultTheme.NavItem[] {
 }
 
 const SITE_NAME = 'Zilloscope';
+/* The repository of the code the site describes: linked from the navigation bar and the footer */
+const SDK_REPOSITORY = 'https://github.com/docteurzoidberg/zilloscope-sdk';
+const LICENSE = 'https://creativecommons.org/licenses/by/4.0/';
+const FOOTERS: Record<Language, DefaultTheme.Footer> = {
+  en: {
+    message: `The Zilloscope code is on GitHub: <a href="${SDK_REPOSITORY}">docteurzoidberg/zilloscope-sdk</a> (MIT license).`,
+    copyright: `Documentation © 2026 DrZoid, under the <a href="${LICENSE}">CC BY 4.0</a> license.`,
+  },
+  fr: {
+    message: `Le code du Zilloscope est sur GitHub : <a href="${SDK_REPOSITORY}">docteurzoidberg/zilloscope-sdk</a> (licence MIT).`,
+    copyright: `Documentation © 2026 DrZoid, sous licence <a href="${LICENSE}">CC BY 4.0</a>.`,
+  },
+};
 const DESCRIPTIONS: Record<Language, string> = {
   en: 'LED matrix displays for Home Assistant, built on ESPHome',
   fr: 'Des afficheurs à matrice de LED pour Home Assistant, sur ESPHome',
@@ -185,6 +198,7 @@ export default defineConfig<DefaultTheme.Config & { version: string }>({
     // Shown in the navigation bar (theme/Layout.vue)
     version,
     logo: { light: '/logo-light.svg', dark: '/logo-dark.svg', alt: '' },
+    socialLinks: [{ icon: 'github', link: SDK_REPOSITORY, ariaLabel: 'GitHub: zilloscope-sdk' }],
     search: {
       provider: 'local',
       options: {
@@ -210,7 +224,7 @@ export default defineConfig<DefaultTheme.Config & { version: string }>({
       label: LANGUAGES.en.label,
       lang: 'en',
       description: DESCRIPTIONS.en,
-      themeConfig: { nav: nav('en'), sidebar: sidebars('en') },
+      themeConfig: { nav: nav('en'), sidebar: sidebars('en'), footer: FOOTERS.en },
     },
     fr: {
       label: LANGUAGES.fr.label,
@@ -220,6 +234,7 @@ export default defineConfig<DefaultTheme.Config & { version: string }>({
       themeConfig: {
         nav: nav('fr'),
         sidebar: sidebars('fr'),
+        footer: FOOTERS.fr,
         langMenuLabel: 'Changer de langue',
         returnToTopLabel: 'Retour en haut',
         sidebarMenuLabel: 'Menu',
