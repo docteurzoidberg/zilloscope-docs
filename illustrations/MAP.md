@@ -46,7 +46,7 @@ LED look (`web/common/display.ts`, `devices/megazillo.simulator.json`) and the r
 | the dashboard (`projects/megazillo/home-assistant/dashboard.py`) | the dashboard YAML of the pages, the dashboard screenshots | — |
 | the card (`web/card/`) | the dashboard screenshots | — |
 | the entity names in `megazillo.yaml` | `ZsVisual:entities`, the dashboard screenshots | the entity tables of the pages (text) |
-| the repository's skills (`.claude/skills/`) | `ZsVisual:agent` (`SKILLS`) | — |
+| the skills `/setup` writes (their templates, `.claude/setup/templates/`) | `ZsVisual:agent` (`SKILLS`) | — |
 | `E/plasma.cpp` | `ZsVisual:code`, `ZsVisual:editor` (code excerpts) | — |
 | `tools/new_display.py` | `ZsVisual:terminal` (its output) | — |
 | the add-on's options, name, description or version (`addon/zilloscope_cast/config.yaml`, `translations/`) | the add-on screenshots (`home-assistant/cast-…`) | the option tables of `user/home-assistant/cast-addon` (text) |
@@ -138,7 +138,7 @@ are in the tables above (`index`).
 | `ZsVisual:terminal` | creating a display with `tools/new_display.py` | `tools/new_display.py` (its output, `CODE.terminal`) |
 | `ZsVisual:editor` | the plasma effect's code in an editor | `E/plasma.cpp` (`CODE.editor`) |
 | `ZsVisual:output` | what the editor's code draws: plasma | the recording |
-| `ZsVisual:agent` | a coding agent with the repository's skills | `.claude/skills/` (`SKILLS`) |
+| `ZsVisual:agent` | a coding agent with the skills `/setup` writes | `.claude/setup/templates/` (`SKILLS`) |
 
 ## Social cards
 
@@ -169,10 +169,10 @@ skills `simulator` and `card-deploy` of `zilloscope-common`, and a driven Chrome
 `navigateurs-windows`), do the work.
 
 1. In `zilloscope-common`: `python3 projects/megazillo/home-assistant/dashboard.py` if `dashboard.py` changed, and
-   `tools/deploy-card.sh --dry-run`: the card and `megazillo.js` on Home Assistant must be those of the code.
+   `python3 tools/deploy_card.py --dry-run`: the card and `megazillo.js` on Home Assistant must be those of the code.
 2. Here: `python3 scripts/ha-dashboard.py page` writes the dashboard's YAML into both pages.
-3. Start Megazillo's simulator (`simulator.sh megazillo run`) and check that Home Assistant is connected to it
-   (`simulator.sh status`).
+3. Start Megazillo's simulator (`python3 tools/simulator.py megazillo run`) and check that Home Assistant is connected
+   to it (`python3 tools/simulator.py status`).
 4. In a Home Assistant tab, with `hass = document.querySelector('home-assistant').hass`:
    - create two dashboards, `zs-doc-fr` and `zs-doc-en`: `lovelace/dashboards/create` with `mode: storage`,
      `show_in_sidebar: false`, `require_admin: true`;
