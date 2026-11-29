@@ -113,7 +113,7 @@ LED look (`web/common/display.ts`, `devices/megazillo.simulator.json`) and the r
 |---|---|---|---|
 | `user/home-assistant/overview` | 1 | the display, Home Assistant (entities, services, automations, dashboard and card, the Cast add-on), a phone; native API, E1.31, DLNA | the architecture: `components/zilloscope/`, `addon/`, `web/card/` |
 | `user/home-assistant/device` | 1 | mock-up of Settings › Devices & services: the "Discovered" card of Megazillo, Add | Home Assistant's interface |
-| `user/home-assistant/card` | 2 | mock-ups of the Dashboards page with its ⋮ › Resources menu, and of the Add resource dialog | Home Assistant's interface; the resource address (`tools/deploy-card.sh`) |
+| `user/home-assistant/card` | 2 | mock-ups of the Dashboards page with its ⋮ › Resources menu, and of the Add resource dialog | Home Assistant's interface; the resource address (`tools/deploy_card.py`) |
 | `user/streaming/relay-and-dlna` | 1 | the add-on's flow: Home Assistant's Media and a phone (DLNA) → DLNA player → E1.31 relay, another sender → relay; relay → display (E1.31) and card (WebSocket) | `addon/` (relay, cast), the card's `relay` option |
 
 ## Mock-ups of the home page
@@ -153,7 +153,7 @@ default):
 
 ```sh
 cd ../zilloscope-common
-bash tools/build-wasm.sh                     # if the code changed
+python3 tools/build_wasm.py                  # if the code changed
 cd web && npm run illustrate -- megazillo    # only what changed (manifest); "zillominee" for its cover
 ```
 

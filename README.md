@@ -38,7 +38,7 @@ They are drawn from the `zilloscope-common` repository, which finds this one thr
 
 ```sh
 cd ../zilloscope-common
-bash tools/build-wasm.sh                     # if the code changed
+python3 tools/build_wasm.py                  # if the code changed
 cd web && npm run illustrate -- megazillo    # only redraws what changed (manifest)
 ```
 

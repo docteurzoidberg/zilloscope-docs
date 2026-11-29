@@ -77,7 +77,8 @@ const CODE: Record<string, { lang: 'cpp' | 'yaml' | 'shell'; file?: string; line
     'write projects/demo/esphome/devices/demo.yaml',
     'write projects/demo/esphome/devices/demo.simulator.json',
     'demo: 64 x 32, simulator page 8774, API 6057, E1.31 5598',
-    '$ simulator.sh demo build && simulator.sh demo run',
+    '$ tools/simulator.py demo build',
+    '$ tools/simulator.py demo run',
   ] },
 };
 const KEYWORDS = /^(void|const|for|int|return|class|public|override|struct)$/;
