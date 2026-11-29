@@ -98,8 +98,8 @@ export const TOC: TocSection[] = [
       },
       {
         ...page('user/firmware/update', 'Updating', 'Mettre à jour',
-          'Updates over the network (OTA), the card’s module to copy again.',
-          'Les mises à jour par le réseau (OTA), le module de la carte à recopier.'),
+          'Updates over the network (OTA), from another ESPHome firmware, the card’s module to copy again.',
+          'Les mises à jour par le réseau (OTA), depuis un autre firmware ESPHome, le module de la carte à recopier.'),
         planned: {
           en: [
             'Updates over the network (OTA) from ESPHome Device Builder, and the update screen.',

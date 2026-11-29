@@ -3,10 +3,11 @@
 Le firmware d’un afficheur se construit avec ESPHome, à partir du YAML de son projet. Le premier flash se fait par
 USB ; les suivants passent par le réseau (voir [Mettre à jour](./update)).
 
-::: warning Pas encore essayé sur un appareil
-Aucun afficheur n’a encore été flashé avec ce firmware : Megazillo est en cours de construction, et la Zillominee
-tourne encore sur son firmware d’origine. Cette page suit la façon de faire d’ESPHome et le YAML des projets ; elle
-sera reprise après le premier flash.
+::: info Sur un appareil depuis novembre 2026
+La Zillominee tourne avec ce firmware : elle l’a reçu par le réseau, depuis son ancien firmware ESPHome (voir
+[Mettre à jour](./update#depuis-un-autre-firmware-esphome)). Le premier flash par USB, décrit plus bas, n’a pas encore
+été essayé : Megazillo est en cours de construction. Cette partie suit la façon de faire d’ESPHome et le YAML des
+projets ; elle sera reprise après le premier flash de Megazillo.
 :::
 
 ## Avec ESPHome sur un PC

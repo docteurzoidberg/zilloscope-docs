@@ -3,8 +3,8 @@
 Once flashed, the display is updated over the network (OTA), without a cable: after a new version of the Zilloscope
 repository, or after [customizing its YAML](../customize/modes).
 
-::: warning Not tried on a device yet
-Like the first flash, the update has not been done on a real display yet: see [Flashing the display](./flash).
+::: info Tried on a device
+The Zillominee is updated this way since November 2026, with encrypted updates.
 :::
 
 ## Updating the firmware
@@ -23,6 +23,33 @@ Meanwhile, the screen shows `UPDATING` and the progress, then `UPDATED` before r
 its default mode back.
 
 ![Megazillo's update screen](/media/megazillo/screens/ota.webp)
+
+## From another ESPHome firmware
+
+A display that already runs an ESPHome firmware (its former firmware, for instance) gets this one over the network
+as well, without a USB cable. But a firmware older than ESPHome 2026.9, or without an API key, does not offer
+encrypted updates, and ESPHome refuses to send the image in the clear:
+
+```text
+ERROR An OTA encryption key is configured but the device did not offer encryption
+```
+
+For this one install, allow it in the display's YAML:
+
+```yaml
+ota:
+  - platform: esphome
+    encryption:
+      allow_plaintext_upload: true
+```
+
+Run the update, then put `encryption: {}` back: the new firmware offers encryption, and the next updates are
+encrypted.
+
+Then add the display to Home Assistant as a new device, with its API key (see
+[Adding the device](../home-assistant/device)). If Home Assistant had known it before under the same address, it may
+bring back its former area and name the entities after it (`sensor.living_room_zillominee_mode`): rename them to the
+expected names (`sensor.zillominee_mode`), which the card and the dashboards use.
 
 ## After the update: the card
 

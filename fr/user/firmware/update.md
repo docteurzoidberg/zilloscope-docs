@@ -3,9 +3,8 @@
 Une fois flashé, l’afficheur se met à jour par le réseau (OTA), sans câble : après une nouvelle version du dépôt
 Zilloscope, ou après avoir [personnalisé son YAML](../customize/modes).
 
-::: warning Pas encore essayé sur un appareil
-Comme le premier flash, la mise à jour n’a pas encore été faite sur un vrai afficheur : voir
-[Flasher l’afficheur](./flash).
+::: info Essayé sur un appareil
+La Zillominee se met à jour ainsi depuis novembre 2026, avec des mises à jour chiffrées.
 :::
 
 ## Mettre à jour le firmware
@@ -24,6 +23,33 @@ Pendant ce temps, l’écran montre `UPDATING` et la progression, puis `UPDATED`
 reprend ensuite son mode par défaut.
 
 ![L’écran de mise à jour de Megazillo](/media/megazillo/screens/ota.webp)
+
+## Depuis un autre firmware ESPHome
+
+Un afficheur qui tourne déjà avec un firmware ESPHome (son ancien firmware, par exemple) reçoit celui-ci par le réseau
+lui aussi, sans câble USB. Mais un firmware plus ancien qu’ESPHome 2026.9, ou sans clé d’API, ne propose pas de mise à
+jour chiffrée, et ESPHome refuse d’envoyer l’image en clair :
+
+```text
+ERROR An OTA encryption key is configured but the device did not offer encryption
+```
+
+Pour cette seule installation, autorisez-le dans le YAML de l’afficheur :
+
+```yaml
+ota:
+  - platform: esphome
+    encryption:
+      allow_plaintext_upload: true
+```
+
+Lancez la mise à jour, puis remettez `encryption: {}` : le nouveau firmware propose le chiffrement, et les mises à
+jour suivantes sont chiffrées.
+
+Ajoutez ensuite l’afficheur à Home Assistant comme un nouvel appareil, avec sa clé d’API (voir
+[Ajouter l’appareil](../home-assistant/device)). Si Home Assistant l’avait déjà connu à la même adresse, il peut lui
+rendre son ancienne pièce et nommer les entités d’après elle (`sensor.salon_zillominee_mode`) : renommez-les avec les
+noms attendus (`sensor.zillominee_mode`), ceux de la carte et des tableaux de bord.
 
 ## Après la mise à jour : la carte
 

@@ -3,10 +3,11 @@
 A display's firmware is built with ESPHome, from its project's YAML. The first flash is done by USB; the next ones go
 over the network (see [Updating](./update)).
 
-::: warning Not tried on a device yet
-No display has been flashed with this firmware yet: Megazillo is being built, and the Zillominee still runs its
-original firmware. This page follows ESPHome's way of doing things and the projects' YAML; it will be revised after
-the first flash.
+::: info On a device since November 2026
+The Zillominee runs this firmware: it got it over the network, from its former ESPHome firmware (see
+[Updating](./update#from-another-esphome-firmware)). The first flash by USB, described below, has not been tried yet:
+Megazillo is being built. This part follows ESPHome's way of doing things and the projects' YAML; it will be revised
+after Megazillo's first flash.
 :::
 
 ## With ESPHome on a PC
