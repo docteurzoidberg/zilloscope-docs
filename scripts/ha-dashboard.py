@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Megazillo's Home Assistant dashboard in the documentation (user/home-assistant/dashboard.md and its French twin).
 
-The dashboard comes from the zilloscope-common repository: projects/megazillo/home-assistant/dashboard.yaml, written
-by dashboard.py for Megazillo's simulator. This script turns its simulator view into the real device's dashboard
-(device Megazillo, entities megazillo_*, services esphome.megazillo_*, no test bench and no relay), in French and in
-English, and helps take the screenshots of the page (illustrations/MAP.md, "Home Assistant screenshots").
+The dashboard comes from the zilloscope-common repository: build/dashboards/megazillo.yaml, written by
+projects/megazillo/home-assistant/dashboard.py for Megazillo's simulator. This script turns its simulator view into the
+real device's dashboard (device Megazillo, entities megazillo_*, services esphome.megazillo_*, no test bench and no
+relay), in French and in English, and helps take the screenshots of the page (illustrations/MAP.md, "Home Assistant
+screenshots").
 
 Usage:
   python3 scripts/ha-dashboard.py page [--common DIR]
@@ -68,7 +69,7 @@ def translate(node):
 
 
 def dashboards(common):
-    source = yaml.safe_load((common / 'projects/megazillo/home-assistant/dashboard.yaml').read_text())
+    source = yaml.safe_load((common / 'build/dashboards/megazillo.yaml').read_text())
     simulator = next(view for view in source['views'] if view['path'] == 'simulateur')
     french = {'title': 'Megazillo', 'views': [device_view(simulator)]}
     return {'fr': french, 'en': translate(french)}
