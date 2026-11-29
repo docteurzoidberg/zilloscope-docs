@@ -168,9 +168,10 @@ afterwards. The address of Home Assistant is `ZS_HA_HOST` in the `.env` of `zill
 skills `simulator` and `card-deploy` of `zilloscope-common`, and a driven Chrome (the user's global skill
 `navigateurs-windows`), do the work.
 
-1. In `zilloscope-common`: `python3 projects/megazillo/home-assistant/dashboard.py` if `dashboard.py` changed, and
-   `python3 tools/deploy_card.py --dry-run`: the card and `megazillo.js` on Home Assistant must be those of the code.
-2. Here: `python3 scripts/ha-dashboard.py page` writes the dashboard's YAML into both pages.
+1. In `zilloscope-common`: `python3 tools/deploy_card.py --dry-run`: the card and `megazillo.js` on Home Assistant
+   must be those of the code.
+2. Here: `python3 scripts/ha-dashboard.py page` writes the dashboard's YAML into both pages (it runs Megazillo's
+   `dashboard.py` in each language).
 3. Start Megazillo's simulator (`python3 tools/simulator.py megazillo run`) and check that Home Assistant is connected
    to it (`python3 tools/simulator.py status`).
 4. In a Home Assistant tab, with `hass = document.querySelector('home-assistant').hass`:

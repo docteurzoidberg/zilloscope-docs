@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Megazillo's Home Assistant dashboard in the documentation (user/home-assistant/dashboard.md and its French twin).
 
-The dashboard comes from the zilloscope-common repository: build/dashboards/megazillo.yaml, written by
-projects/megazillo/home-assistant/dashboard.py for Megazillo's simulator. This script turns its simulator view into the
-real device's dashboard (device Megazillo, entities megazillo_*, services esphome.megazillo_*, no test bench and no
-relay), in French and in English, and helps take the screenshots of the page (illustrations/MAP.md, "Home Assistant
-screenshots").
+The dashboard comes from the zilloscope-common repository: projects/megazillo/home-assistant/dashboard.py writes it
+for Megazillo's simulator, in each language (--json --lang fr, --lang en). This script turns its simulator view into
+the real device's dashboard (device Megazillo, entities megazillo_*, services esphome.megazillo_*, no test bench and
+no relay), in French and in English, and helps take the screenshots of the page (illustrations/MAP.md, "Home
+Assistant screenshots").
 
 Usage:
   python3 scripts/ha-dashboard.py page [--common DIR]
@@ -22,6 +22,7 @@ import argparse
 import copy
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -30,10 +31,6 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = {'fr': ROOT / 'fr/user/home-assistant/dashboard.md', 'en': ROOT / 'user/home-assistant/dashboard.md'}
 DETAILS = {'fr': r'Le YAML du tableau \((\d+) lignes\)', 'en': r"The dashboard's YAML \((\d+) lines\)"}
-# The project's labels are French; their English names.
-ENGLISH = {'Afficheur': 'Display', 'Luminosité': 'Brightness', 'Texte': 'Text', 'Envoyer': 'Send',
-           'Horloge': 'Clock', 'Météo': 'Weather', 'Effets': 'Effects', 'Effet': 'Effect', 'Démarrer': 'Start',
-           'Arrêter': 'Stop', 'Stream E1.31': 'E1.31 stream'}
 
 
 class Dumper(yaml.SafeDumper):
@@ -49,7 +46,8 @@ def device_view(simulator_view):
     view['path'] = 'megazillo'
     text = json.dumps(view, ensure_ascii=False)
     text = text.replace('esphome.megazillo_sim_', 'esphome.megazillo_').replace('.megazillo_simulator_', '.megazillo_')
-    text = text.replace('"Megazillo Simulator"', '"Megazillo"').replace('Megazillo (simulateur)', 'Megazillo')
+    text = text.replace('"Megazillo Simulator"', '"Megazillo"')
+    text = re.sub(r'Megazillo \((?:simulator|simulateur)\)', 'Megazillo', text)
     view = json.loads(text)
     for section in view['sections']:
         for card in section.get('cards', []):
@@ -59,20 +57,21 @@ def device_view(simulator_view):
     return view
 
 
-def translate(node):
-    if isinstance(node, dict):
-        return {key: ENGLISH.get(value, value) if key in ('name', 'heading') and isinstance(value, str)
-                else translate(value) for key, value in node.items()}
-    if isinstance(node, list):
-        return [translate(value) for value in node]
-    return node
+def source(common, language):
+    script = common / 'projects/megazillo/home-assistant/dashboard.py'
+    result = subprocess.run([sys.executable, str(script), '--json', '--lang', language], capture_output=True,
+                            text=True, encoding='utf-8')
+    if result.returncode != 0:
+        sys.exit(f'{script}: {result.stderr.strip() or result.stdout.strip()}')
+    return json.loads(result.stdout)
 
 
 def dashboards(common):
-    source = yaml.safe_load((common / 'build/dashboards/megazillo.yaml').read_text())
-    simulator = next(view for view in source['views'] if view['path'] == 'simulateur')
-    french = {'title': 'Megazillo', 'views': [device_view(simulator)]}
-    return {'fr': french, 'en': translate(french)}
+    out = {}
+    for language in ('fr', 'en'):
+        simulator = next(view for view in source(common, language)['views'] if view['path'] == 'simulator')
+        out[language] = {'title': 'Megazillo', 'views': [device_view(simulator)]}
+    return out
 
 
 def to_yaml(config):

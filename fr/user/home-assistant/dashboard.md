@@ -424,6 +424,6 @@ Les boutons appellent les services de l’afficheur ; le même appel marche dans
 
 ::: tip Le tableau des projets
 Ce tableau vient du script `projects/megazillo/home-assistant/dashboard.py` du dépôt. Chaque projet a le sien, qui
-écrit le tableau de bord de son simulateur, pendant le développement : voir le
-[guide développeur](/fr/dev/start/overview).
+écrit le tableau de bord de son simulateur, pendant le développement, en anglais ou en français (`--lang`, ou la clé
+`ZS_LANG` du `.env`) : voir le [guide développeur](/fr/dev/start/overview).
 :::
