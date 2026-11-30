@@ -24,7 +24,7 @@ marche sur l’autre, au nom de l’appareil près.
 | Afficheur | Taille | LED | Carte |
 |---|---|---|---|
 | **Megazillo** | 192 × 64 | six dalles HUB75 de 64 × 32 | ESP32-S3 |
-| **Zillominee** | 35 × 25 | une bande WS2812 | ESP32 |
+| **Zillominee** | 35 × 25 | une bande WS2815 | ESP32 |
 
 Les images de ce guide viennent de Megazillo. La Zillominee fait les mêmes choses, avec ses propres dessins. La
 section [Projets avec Zilloscope](/fr/user/projects/) présente chaque afficheur.

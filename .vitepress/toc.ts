@@ -245,8 +245,8 @@ export const TOC: TocSection[] = [
       },
       {
         ...page('user/projects/zillominee', 'Zillominee', 'Zillominee',
-          '35 × 25 (WS2812, ESP32): creator, story, hardware, YAML, screens and their styles.',
-          '35 × 25 (WS2812, ESP32) : créateur, histoire, matériel, YAML, écrans et leurs styles.'),
+          '35 × 25 (WS2815, ESP32): creator, story, hardware, YAML, screens and their styles.',
+          '35 × 25 (WS2815, ESP32) : créateur, histoire, matériel, YAML, écrans et leurs styles.'),
         planned: {
           en: [
             'Its creator, DrZoid, and the story of the display.',

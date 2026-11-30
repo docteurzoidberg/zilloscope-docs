@@ -23,7 +23,7 @@ from the device's name.
 | Display | Size | LEDs | Board |
 |---|---|---|---|
 | **Megazillo** | 192 × 64 | six 64 × 32 HUB75 panels | ESP32-S3 |
-| **Zillominee** | 35 × 25 | a WS2812 strip | ESP32 |
+| **Zillominee** | 35 × 25 | a WS2815 strip | ESP32 |
 
 The pictures in this guide come from Megazillo. The Zillominee does the same things, with its own drawings. The
 [Projects using Zilloscope](/user/projects/) section presents each display.
