@@ -23,8 +23,9 @@ the same pixels, without carrying them. Only pixel streams, which come from outs
 
 ## Why do my accents disappear in a notification?
 
-The display draws letters without accents: accents are removed (`É` becomes `E`). The degree sign `°` is kept; an
-emoji or a letter of another alphabet becomes `?`. See [Notifications](../home-assistant/notifications).
+The display draws letters without accents: accents are removed (`É` becomes `E`). The degree sign `°` is kept;
+typographic quotes, dashes and no-break spaces become their plain forms; an emoji or a letter of another alphabet
+becomes `?`. See [Notifications](../home-assistant/notifications).
 
 ## How many notifications can wait?
 

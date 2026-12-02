@@ -58,9 +58,13 @@ L’afficheur dessine les lettres sans accent, les chiffres, la ponctuation cour
 |---|---|
 | `LINGE PRÊT` | LINGE PRET |
 | `L’ÉTÉ` | L'ETE |
+| `« OUI »`, `“OUI”` | "OUI" |
+| `10–12`, `ATTENDEZ…` | 10-12, ATTENDEZ. |
 | un emoji, une lettre d’un autre alphabet | ? |
 
-Les accents sont retirés, et les apostrophes typographiques deviennent droites. Les exemples de Megazillo sont écrits
+Les accents sont retirés, et les apostrophes et les guillemets typographiques deviennent droits. Les espaces de la
+typographie française (insécables, et l’espace fine avant `: ; ! ?`) sont dessinées comme des espaces, les tirets
+comme `-`, les points de suspension comme `.`. Les exemples de Megazillo sont écrits
 en majuscules, qui se lisent mieux sur ses LED.
 
 ## La file d’attente

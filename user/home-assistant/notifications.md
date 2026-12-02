@@ -57,9 +57,12 @@ The display draws unaccented letters, digits, common punctuation and the degree 
 |---|---|
 | `CAFÉ` | CAFE |
 | `IT’S` | IT'S |
+| `« YES »`, `“YES”` | "YES" |
+| `10–12`, `WAIT…` | 10-12, WAIT. |
 | an emoji, a letter of another alphabet | ? |
 
-Accents are removed, and typographic apostrophes become straight. Megazillo's examples are written in capitals,
+Accents are removed, and typographic apostrophes and quotes become straight. The spaces of French typography
+(no-break spaces, the narrow one before `: ; ! ?`) are drawn as spaces, dashes as `-`, the ellipsis as `.`. Megazillo's examples are written in capitals,
 which read better on its LEDs.
 
 ## The queue
