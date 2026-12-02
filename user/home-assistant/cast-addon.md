@@ -88,6 +88,15 @@ Two ranges that overlap, or two displays with the same name: the add-on refuses 
 
 The add-on uses the host's network: these ports, and UDP port 1900 of DLNA discovery, must be free on Home
 Assistant's machine.
+A DLNA player's port cannot be `ws_port` nor `listen_port`, and a display's universes must end by 63999, the
+last of E1.31: the add-on refuses to start otherwise, and its **Log** tab says why.
+
+### Restarts and watchdog
+
+A part of the add-on that stops by itself (the relay, the casting, one display's player) is started again alone:
+the others go on. After 5 stops in 10 minutes, the add-on stops. Turn on **Watchdog** in its **Info** tab to have
+Home Assistant start it again then, and whenever the relay stops answering. The watchdog checks port 8771: keep
+`ws_port` at 8771 if you turn it on.
 
 ## Streaming images
 

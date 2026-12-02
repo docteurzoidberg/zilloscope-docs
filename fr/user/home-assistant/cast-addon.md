@@ -89,6 +89,15 @@ pourquoi.
 
 L’add-on utilise le réseau de l’hôte : ces ports, et le port UDP 1900 de la découverte DLNA, doivent être libres
 sur la machine de Home Assistant.
+Le port d’un lecteur DLNA ne peut être ni `ws_port` ni `listen_port`, et les univers d’un afficheur doivent finir
+au plus tard à 63999, le dernier d’E1.31 : sinon l’add-on refuse de démarrer, et son onglet **Journal** dit pourquoi.
+
+### Redémarrages et watchdog
+
+Une partie de l’add-on qui s’arrête d’elle-même (le relais, la diffusion, le lecteur d’un afficheur) est relancée
+seule : les autres continuent. Après 5 arrêts en 10 minutes, l’add-on s’arrête. Activez **Watchdog** dans son onglet
+**Info** pour que Home Assistant le relance alors, et chaque fois que le relais ne répond plus. Le watchdog
+interroge le port 8771 : gardez `ws_port` à 8771 si vous l’activez.
 
 ## Diffuser des images
 
