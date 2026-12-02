@@ -62,9 +62,9 @@ data:
 
 | Argument | Valeur |
 |---|---|
-| `type` | un nombre : `0` info, `1` warning, `2` alert, `4` text |
+| `type` | un nombre : `0` info, `1` warning, `2` alert, `4` text ; tout autre nombre s’affiche comme info |
 | `content` | le texte affiché ; un texte vide est refusé |
-| `timeout` | `notify_timed` seulement : la durée d’affichage, en secondes |
+| `timeout` | `notify_timed` seulement : la durée d’affichage, en secondes, 49 jours au plus |
 
 La page [Les notifications](./notifications) décrit les types, la durée, le défilement et la file d’attente.
 

@@ -61,9 +61,9 @@ data:
 
 | Argument | Value |
 |---|---|
-| `type` | a number: `0` info, `1` warning, `2` alert, `4` text |
+| `type` | a number: `0` info, `1` warning, `2` alert, `4` text; any other number is shown as info |
 | `content` | the text shown; an empty text is refused |
-| `timeout` | `notify_timed` only: how long it is shown, in seconds |
+| `timeout` | `notify_timed` only: how long it is shown, in seconds, 49 days at most |
 
 The page [Notifications](./notifications) describes the types, the duration, the scrolling and the queue.
 
