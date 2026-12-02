@@ -97,6 +97,10 @@ l’adresse HTTP locale de Home Assistant.
 L’adresse `http://homeassistant.local:8771/status` montre, pour chaque afficheur, sa plage d’univers, ses sources
 (nom, adresse, priorité, celle qui est montrée) et les cartes connectées.
 
+Le relais garde les 64 dernières sources de chaque afficheur, et en oublie une après une minute de silence. Il sert
+16 cartes par afficheur au plus ; une carte qui ne répond plus (une tablette sortie du Wi-Fi) est retirée au bout
+de 45 secondes.
+
 ## La diffusion DLNA
 
 Le lecteur réduit le média à la taille de l’afficheur, avec le cadrage de l’option `fit` de l’add-on, et l’envoie

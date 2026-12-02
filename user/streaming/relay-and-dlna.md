@@ -97,6 +97,9 @@ HTTP address.
 The address `http://homeassistant.local:8771/status` shows, for each display, its range of universes, its sources
 (name, address, priority, the one shown) and the connected cards.
 
+The relay keeps the last 64 sources of each display, and forgets one after a minute of silence. It serves 16 cards
+per display at most; a card that no longer answers (a tablet off the Wi-Fi) is dropped after 45 seconds.
+
 ## DLNA casting
 
 The player scales the media down to the display's size, with the framing of the add-on's `fit` option, and sends it
