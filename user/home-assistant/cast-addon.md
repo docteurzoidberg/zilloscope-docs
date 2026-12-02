@@ -98,6 +98,18 @@ the others go on. After 5 stops in 10 minutes, the add-on stops. Turn on **Watch
 Home Assistant start it again then, and whenever the relay stops answering. The watchdog checks port 8771: keep
 `ws_port` at 8771 if you turn it on.
 
+### Security
+
+The add-on trusts your local network, as E1.31 and DLNA do: none of its ports asks for a password. Any machine of
+the network can send a stream to a display (at a priority above 150, it takes the display), read the relay's state
+(`/status`), follow a display's frames, cast a media to a DLNA player, and read or change a gallery.
+
+A web page of another site, opened in a browser of your network, cannot read the relay's state, change a gallery
+(only the display's own page can), or have a player open a file of the add-on (only `http` and `https` addresses
+are played). Keep the add-on on a network you trust, and turn `cast` off if you do not use the DLNA players.
+
+A gallery keeps 500 images and 50 MB per display at most, each the size of the display.
+
 ## Streaming images
 
 Once the add-on is installed, its DLNA players and its relay are used in the "Streaming images" part:

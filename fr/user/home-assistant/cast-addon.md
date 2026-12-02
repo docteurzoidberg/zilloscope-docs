@@ -99,6 +99,20 @@ seule : les autres continuent. Après 5 arrêts en 10 minutes, l’add-on s’ar
 **Info** pour que Home Assistant le relance alors, et chaque fois que le relais ne répond plus. Le watchdog
 interroge le port 8771 : gardez `ws_port` à 8771 si vous l’activez.
 
+### Sécurité
+
+L’add-on fait confiance à votre réseau local, comme E1.31 et DLNA : aucun de ses ports ne demande de mot de passe.
+Toute machine du réseau peut envoyer un flux à un afficheur (au-dessus de la priorité 150, elle prend l’afficheur),
+lire l’état du relais (`/status`), suivre les images d’un afficheur, diffuser un média vers un lecteur DLNA, et lire
+ou modifier une galerie.
+
+Une page web d’un autre site, ouverte dans un navigateur de votre réseau, ne peut ni lire l’état du relais, ni
+modifier une galerie (seule la page de l’afficheur le peut), ni faire ouvrir un fichier de l’add-on par un lecteur
+(seules les adresses `http` et `https` sont lues). Gardez l’add-on sur un réseau de confiance, et désactivez `cast`
+si vous n’utilisez pas les lecteurs DLNA.
+
+Une galerie garde 500 images et 50 Mo par afficheur au plus, chacune à la taille de l’afficheur.
+
 ## Diffuser des images
 
 L’add-on installé, ses lecteurs DLNA et son relais servent dans la partie « Diffuser des images » :
