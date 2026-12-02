@@ -91,6 +91,7 @@ Resources**), then reload the browser's page. See [Installing the card](../home-
 | `sensor.megazillo_display_state: not found` | the entity of the `entity` option does not exist, or it is disabled in Home Assistant |
 | `…: waiting for the device's display state` | the display has not published its state yet: wait for the end of its start |
 | `megazillo: mirror module not loaded (…); tried again in 30 s` | the `megazillo.js` module is missing from `/config/www/zilloscope/`: copy it with the card. The card tries again after 30 s, then 1, 2, 4 minutes; **retry** tries at once |
+| `megazillo: mirror module not loaded (…): a mirror module of version 1, this code calls version 2 …` | the card was updated without the modules built with it: copy the modules too (`deploy_card.py` copies the card and the modules together) |
 | `megazillo: the card's module (…) was built from another configuration or code than the device (…)` | the module copied to Home Assistant does not come from the same code as the firmware: copy the module built with the display's firmware. The card reads it again every minute: no need to reload the page |
 | `relay: … does not answer: no such display at the relay …` | the `relay` address names no display of the add-on (its name in lower case after `/ws/`), or the add-on is not running |
 | `relay: … serves a display of 192 × 64 …, not this 35 × 25 one` | the `relay` address is another display's: its frames are not shown. Give the display's own address |
