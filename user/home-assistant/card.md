@@ -77,7 +77,8 @@ configuration.
 
 ## Adding the card to a dashboard
 
-In the dashboard editor, the card is called **Zilloscope display**. In YAML, only the display is required:
+In the dashboard editor, the card is called **Zilloscope display**. In a sections view, it takes the whole width
+of its section (half at least), and the height the display needs. In YAML, only the display is required:
 
 ```yaml
 type: custom:zilloscope-card

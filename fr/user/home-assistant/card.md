@@ -77,8 +77,9 @@ l’empreinte de la configuration de l’afficheur.
 
 ## Ajouter la carte à un tableau de bord
 
-Dans l’éditeur du tableau de bord, la carte s’appelle **Zilloscope display**. En YAML, seul l’afficheur est
-obligatoire :
+Dans l’éditeur du tableau de bord, la carte s’appelle **Zilloscope display**. Dans une vue en sections, elle prend
+toute la largeur de sa section (la moitié au moins), et la hauteur dont l’afficheur a besoin. En YAML, seul
+l’afficheur est obligatoire :
 
 ```yaml
 type: custom:zilloscope-card
