@@ -97,6 +97,8 @@ carte](../home-assistant/card#installer-la-carte).
 | `megazillo: the card's module (…) was built from another configuration or code than the device (…)` | le module copié dans Home Assistant ne vient pas du même code que le firmware : copiez le module construit avec le firmware de l’afficheur. La carte le relit chaque minute : inutile de recharger la page |
 | `relay: … does not answer: no such display at the relay …` | l’adresse `relay` ne désigne aucun afficheur de l’add-on (son nom en minuscules après `/ws/`), ou l’add-on ne tourne pas |
 | `relay: … serves a display of 192 × 64 …, not this 35 × 25 one` | l’adresse `relay` est celle d’un autre afficheur : ses images ne sont pas montrées. Donnez l’adresse de l’afficheur lui-même |
+| `paint mode: the relay cannot show the drawing: protocol version 1 on the device, 2 in the relay …` | l’afficheur et l’add-on Cast n’ont pas la même version : mettez à jour le plus ancien des deux. L’add-on réessaie seul, jusqu’à une fois par minute |
+| `paint mode: the relay cannot show the drawing: …` (autre raison) | l’add-on n’atteint pas la page web de l’afficheur : vérifiez que l’afficheur est sur le réseau, et l’option `web` de l’add-on |
 
 ### La carte montre l’écran hors ligne
 

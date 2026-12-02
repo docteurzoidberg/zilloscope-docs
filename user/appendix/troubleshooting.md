@@ -94,6 +94,8 @@ Resources**), then reload the browser's page. See [Installing the card](../home-
 | `megazillo: the card's module (…) was built from another configuration or code than the device (…)` | the module copied to Home Assistant does not come from the same code as the firmware: copy the module built with the display's firmware. The card reads it again every minute: no need to reload the page |
 | `relay: … does not answer: no such display at the relay …` | the `relay` address names no display of the add-on (its name in lower case after `/ws/`), or the add-on is not running |
 | `relay: … serves a display of 192 × 64 …, not this 35 × 25 one` | the `relay` address is another display's: its frames are not shown. Give the display's own address |
+| `paint mode: the relay cannot show the drawing: protocol version 1 on the device, 2 in the relay …` | the display and the Cast add-on do not have the same version: update the one that is older. The add-on tries again on its own, up to once a minute |
+| `paint mode: the relay cannot show the drawing: …` (another reason) | the add-on cannot reach the display's web page: check the display is on the network, and the add-on's `web` option |
 
 ### The card shows the offline screen
 
