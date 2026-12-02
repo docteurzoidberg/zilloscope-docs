@@ -105,10 +105,14 @@ playback. There is no sound.
 
 | Media | Playback |
 |---|---|
-| a video (file, HTTP, HLS), a camera stream | at real speed, to the end; pause and seeking in a video |
+| a video (a file over HTTP, HLS), a camera stream | at real speed, to the end; pause and seeking in a video |
 | an animated GIF | in a loop |
 | a picture | held until stopped |
 | a song | its cover, for the length of the song; without a cover, a "nothing to show" error |
+
+The player opens only `http://` and `https://` addresses, as Home Assistant and the phone apps give them: any other
+(a file of the add-on, `ftp://`…) is refused. It sends its events back only to the address that asked for them, and
+keeps the signature of Home Assistant's links to itself.
 
 ### From Home Assistant
 

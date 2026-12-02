@@ -105,10 +105,14 @@ Il n’y a pas de son.
 
 | Média | Lecture |
 |---|---|
-| une vidéo (fichier, HTTP, HLS), un flux de caméra | à vitesse réelle, jusqu’à la fin ; pause et déplacement dans une vidéo |
+| une vidéo (un fichier par HTTP, HLS), un flux de caméra | à vitesse réelle, jusqu’à la fin ; pause et déplacement dans une vidéo |
 | un GIF animé | en boucle |
 | une image | tenue jusqu’à l’arrêt |
 | un morceau de musique | sa pochette, le temps du morceau ; sans pochette, une erreur « nothing to show » |
+
+Le lecteur n’ouvre que des adresses `http://` et `https://`, comme Home Assistant et les applications des téléphones
+les donnent : toute autre (un fichier de l’add-on, `ftp://`…) est refusée. Il n’envoie ses évènements qu’à
+l’adresse qui les a demandés, et garde pour lui la signature des liens de Home Assistant.
 
 ### Depuis Home Assistant
 
