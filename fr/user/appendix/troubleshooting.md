@@ -100,6 +100,7 @@ carte](../home-assistant/card#installer-la-carte).
 | `relay: … serves a display of 192 × 64 …, not this 35 × 25 one` | l’adresse `relay` est celle d’un autre afficheur : ses images ne sont pas montrées. Donnez l’adresse de l’afficheur lui-même |
 | `paint mode: the relay cannot show the drawing: protocol version 1 on the device, 2 in the relay …` | l’afficheur et l’add-on Cast n’ont pas la même version : mettez à jour le plus ancien des deux. L’add-on réessaie seul, jusqu’à une fois par minute |
 | `paint mode: the relay cannot show the drawing: …` (autre raison) | l’add-on n’atteint pas la page web de l’afficheur : vérifiez que l’afficheur est sur le réseau, et l’option `web` de l’add-on |
+| `this browser's clock is 5 s ahead of the display's: the mirror follows it that late (set the clocks by NTP)` | l’horloge de la tablette ou de l’ordinateur qui montre la carte avance sur celle de l’afficheur : la carte montre l’afficheur avec ce retard, pour que l’animation reste fluide. Réglez les deux horloges par NTP (l’afficheur prend celle de Home Assistant). Au-delà de 10 s, la carte ne suit plus et l’animation saute |
 
 ### La carte montre l’écran hors ligne
 

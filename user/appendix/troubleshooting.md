@@ -97,6 +97,7 @@ Resources**), then reload the browser's page. See [Installing the card](../home-
 | `relay: … serves a display of 192 × 64 …, not this 35 × 25 one` | the `relay` address is another display's: its frames are not shown. Give the display's own address |
 | `paint mode: the relay cannot show the drawing: protocol version 1 on the device, 2 in the relay …` | the display and the Cast add-on do not have the same version: update the one that is older. The add-on tries again on its own, up to once a minute |
 | `paint mode: the relay cannot show the drawing: …` (another reason) | the add-on cannot reach the display's web page: check the display is on the network, and the add-on's `web` option |
+| `this browser's clock is 5 s ahead of the display's: the mirror follows it that late (set the clocks by NTP)` | the clock of the tablet or computer showing the card is ahead of the display's: the card shows the display that late, so that the animation stays smooth. Set both clocks by NTP (the display takes Home Assistant's). Beyond 10 s the card no longer follows, and the animation jumps |
 
 ### The card shows the offline screen
 
