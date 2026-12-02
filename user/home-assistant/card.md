@@ -155,7 +155,8 @@ HTTP address instead.
 |---|---|
 | the display's **offline** screen, with the time since when it has been offline | the device is unavailable in Home Assistant |
 | `waiting for the device's display state` | the display has not published its state yet |
-| `… was built from another configuration or code than the device` | the `<project>.js` module copied into Home Assistant does not match the display's firmware: copy the module built from the same code |
+| `… was built from another configuration or code than the device` | the `<project>.js` module copied into Home Assistant does not match the display's firmware: copy the module built from the same code (the card reads it again every minute) |
+| `relay: …` | the `relay` address does not answer, or serves another display (see [Troubleshooting](../appendix/troubleshooting)) |
 | `… not found` | the device or the entity of the `device` or `entity` option does not exist |
 
 ![Megazillo's offline screen, in the card](/media/megazillo/screens/offline.webp)

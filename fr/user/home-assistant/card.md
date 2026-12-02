@@ -156,7 +156,8 @@ l’adresse HTTP locale de Home Assistant.
 |---|---|
 | l’écran **hors ligne** de l’afficheur, avec l’heure depuis laquelle il l’est | l’appareil est indisponible dans Home Assistant |
 | `waiting for the device's display state` | l’afficheur n’a pas encore publié son état |
-| `… was built from another configuration or code than the device` | le module `<projet>.js` copié dans Home Assistant ne correspond pas au firmware de l’afficheur : copiez le module construit avec le même code |
+| `… was built from another configuration or code than the device` | le module `<projet>.js` copié dans Home Assistant ne correspond pas au firmware de l’afficheur : copiez le module construit avec le même code (la carte le relit chaque minute) |
+| `relay: …` | l’adresse `relay` ne répond pas, ou sert un autre afficheur (voir [Dépannage](../appendix/troubleshooting)) |
 | `… not found` | l’appareil ou l’entité de l’option `device` ou `entity` n’existe pas |
 
 ![L’écran hors ligne de Megazillo, dans la carte](/media/megazillo/screens/offline.webp)
