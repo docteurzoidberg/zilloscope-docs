@@ -86,7 +86,9 @@ device: Megazillo
 ```
 
 `device` est le nom de l’appareil dans Home Assistant (ou son identifiant). À la place, `entity` peut donner
-directement son entité d’état : `sensor.megazillo_display_state`.
+directement son entité d’état : `sensor.megazillo_display_state`. Avec `device`, la carte retrouve l’entité si
+l’appareil est supprimé puis ajouté de nouveau à Home Assistant (son entité s’appelle alors `…_display_state_2`) ;
+avec `entity`, il faut changer l’option.
 
 ## Les options
 
