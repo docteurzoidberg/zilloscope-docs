@@ -2,7 +2,9 @@
 
 La carte `zilloscope-card` montre un afficheur dans un tableau de bord de Home Assistant, en direct, avec ses LED.
 Elle ne reçoit pas d’images : elle lit l’état publié par l’afficheur (l’entité `…_display_state`) et fait tourner
-le même code que lui. Elle dessine donc les mêmes pixels, au même moment, sans charger le réseau.
+le même code que lui. Elle dessine donc les mêmes pixels, au même moment, sans charger le réseau. Son horloge
+montre l’heure de l’afficheur, dans le fuseau horaire de l’afficheur, quel que soit celui de la tablette ou de
+l’ordinateur qui affiche le tableau de bord.
 
 Une seule carte sert pour tous les afficheurs. Elle charge, pour chacun, un module propre à son projet
 (`megazillo.js`, `zillominee.js`) : ses écrans, ses effets, son allure.
@@ -161,7 +163,7 @@ l’adresse HTTP locale de Home Assistant.
 
 | Ce qu’on voit | Pourquoi |
 |---|---|
-| l’écran **hors ligne** de l’afficheur, avec l’heure depuis laquelle il l’est | l’appareil est indisponible dans Home Assistant |
+| l’écran **hors ligne** de l’afficheur, avec l’heure depuis laquelle il l’est (dans le fuseau de l’afficheur) | l’appareil est indisponible dans Home Assistant |
 | `waiting for the device's display state` | l’afficheur n’a pas encore publié son état |
 | `… was built from another configuration or code than the device` | le module `<projet>.js` copié dans Home Assistant ne correspond pas au firmware de l’afficheur : copiez le module construit avec le même code (la carte le relit chaque minute) |
 | `this browser's clock is … s ahead of the display's` | l’horloge de la tablette ou de l’ordinateur avance : la carte montre l’afficheur avec ce retard (jusqu’à 10 s) ; réglez les horloges par NTP |

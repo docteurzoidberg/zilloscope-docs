@@ -77,7 +77,7 @@ Depuis une automatisation, le service `notify` fait la même chose en un seul ap
 [carte](./card) les lit pour dessiner l’afficheur :
 
 - **Display State** est l’état complet de l’affichage, codé en une ligne : le projet, le mode, l’effet, la
-  notification, la luminosité et l’instant de chaque changement. Ce format sert à la carte et peut changer d’une
+  notification, la luminosité, l’écart de son heure avec UTC et l’instant de chaque changement. Ce format sert à la carte et peut changer d’une
   version à l’autre : les automatisations lisent plutôt le mode et l’effet ci-dessus.
 - **Display Notification** est le texte de la dernière notification affichée. Il le garde après la fin de la
   notification.

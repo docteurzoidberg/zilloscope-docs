@@ -2,7 +2,8 @@
 
 The `zilloscope-card` card shows a display in a Home Assistant dashboard, live, with its LEDs. It receives no
 images: it reads the state published by the display (the `…_display_state` entity) and runs the same code as the
-display. It therefore draws the same pixels, at the same moment, without loading the network.
+display. It therefore draws the same pixels, at the same moment, without loading the network. Its clock shows the
+display's time, in the display's time zone, whatever the zone of the tablet or computer that shows the dashboard.
 
 A single card serves every display. For each one, it loads a module of its own project (`megazillo.js`,
 `zillominee.js`): its screens, its effects, its look.
@@ -158,7 +159,7 @@ HTTP address instead.
 
 | What you see | Why |
 |---|---|
-| the display's **offline** screen, with the time since when it has been offline | the device is unavailable in Home Assistant |
+| the display's **offline** screen, with the time since when it has been offline (in the display's time zone) | the device is unavailable in Home Assistant |
 | `waiting for the device's display state` | the display has not published its state yet |
 | `… was built from another configuration or code than the device` | the `<project>.js` module copied into Home Assistant does not match the display's firmware: copy the module built from the same code (the card reads it again every minute) |
 | `this browser's clock is … s ahead of the display's` | the clock of the tablet or computer is ahead: the card shows the display that late (up to 10 s); set the clocks by NTP |

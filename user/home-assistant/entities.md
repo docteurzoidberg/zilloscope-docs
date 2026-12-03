@@ -77,7 +77,7 @@ From an automation, the `notify` service does the same in a single call: see [No
 them to draw the display:
 
 - **Display State** is the full display state, encoded in one line: the project, the mode, the effect, the
-  notification, the brightness and the moment of each change. This format serves the card and may change from one
+  notification, the brightness, the offset of its time from UTC and the moment of each change. This format serves the card and may change from one
   version to the next: automations should read the mode and the effect above instead.
 - **Display Notification** is the text of the last notification shown. It keeps it after the notification ends.
 
