@@ -10,6 +10,9 @@ data:
   content: "COURRIER !"
 ```
 
+Le texte est gardé à ses 255 premiers octets (environ 255 lettres, moins avec des accents) : Home Assistant ne garde
+pas d’état plus long, et le miroir de la carte y lit le texte.
+
 Ou à la main, depuis les entités **Notification Text**, **Notification Type** et **Send Notification** : voir
 [Les entités](./entities#la-notification-envoyee-a-la-main).
 

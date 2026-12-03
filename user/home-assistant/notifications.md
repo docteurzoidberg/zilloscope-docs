@@ -10,6 +10,9 @@ data:
   content: "MAIL'S HERE"
 ```
 
+The text is kept to its first 255 bytes (about 255 letters, fewer with accents): Home Assistant keeps no longer
+state, and the card's mirror reads the text from there.
+
 Or by hand, from the **Notification Text**, **Notification Type** and **Send Notification** entities: see
 [Entities](./entities#the-notification-sent-by-hand).
 
