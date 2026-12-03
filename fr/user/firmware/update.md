@@ -53,6 +53,9 @@ noms attendus (`sensor.zillominee_mode`), ceux de la carte et des tableaux de bo
 
 ## Après la mise à jour : la carte
 
+Pendant la mise à jour, l’afficheur montre lui-même sa progression, mais ne publie plus rien jusqu’à son
+redémarrage : la carte affiche « update » à la place de l’afficheur, puis le dessine de nouveau.
+
 La carte de Home Assistant dessine l’afficheur avec le module de son projet (`megazillo.js`). Ce module doit venir du
 même code et de la même configuration que le firmware : après une mise à jour, copiez le module construit avec ce
 firmware dans `/config/www/zilloscope/`, comme à l’[installation de la carte](../home-assistant/card#installer-la-carte).
