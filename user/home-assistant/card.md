@@ -167,7 +167,7 @@ HTTP address instead.
 |---|---|
 | the display's **offline** screen, with the time since when it has been offline (in the display's time zone) | the device is unavailable in Home Assistant |
 | `waiting for the device's display state` | the display has not published its state yet |
-| `… was built from another configuration or code than the device` | the `<project>.js` module copied into Home Assistant does not match the display's firmware: copy the module built from the same code (the card reads it again every minute) |
+| `… was built from another configuration or code than the device` | the `<project>.js` module copied into Home Assistant does not match the display's firmware: copy the module built from the same code (the card reads it again by itself: after a minute, then less and less often while the file stays the same, up to an hour) |
 | `this browser's clock is … s ahead of the display's` | the clock of the tablet or computer is ahead: the card shows the display that late (up to 10 s); set the clocks by NTP |
 | `relay: …` | the `relay` address does not answer, or serves another display (see [Troubleshooting](../appendix/troubleshooting)) |
 | `… not found` | the device or the entity of the `device` or `entity` option does not exist |
