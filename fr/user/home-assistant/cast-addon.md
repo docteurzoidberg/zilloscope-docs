@@ -117,6 +117,11 @@ Les flux des autres sont écartés (comptés comme `refused` dans `/status`), et
 galerie ni commander un lecteur DLNA ; elles peuvent encore lire. La machine de Home Assistant est toujours
 autorisée.
 
+Dans son conteneur, l’add-on n’utilise root qu’au démarrage, pour lire ses options : le relais et la diffusion
+tournent ensuite sous des utilisateurs à eux, ffmpeg (qui lit les médias diffusés) sous celui de la diffusion, et
+aucun ne peut écrire dans `/data`, sauf le relais dans sa galerie. Un profil AppArmor les restreint encore, ffmpeg
+surtout. Leurs ports sont donc 1024 ou plus.
+
 Une page web d’un autre site, ouverte dans un navigateur de votre réseau, ne peut ni suivre les images d’un
 afficheur (les pages de Home Assistant le peuvent, sous chacun de ses noms ou par son adresse), ni lire l’état du
 relais, ni modifier une galerie (seule la page de l’afficheur le peut), ni faire ouvrir un fichier de l’add-on par un lecteur

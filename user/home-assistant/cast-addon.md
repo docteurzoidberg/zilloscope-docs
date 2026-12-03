@@ -115,6 +115,11 @@ The add-on trusts your local network, as E1.31 and DLNA do: none of its ports as
 others' streams are dropped (counted as `refused` in `/status`), and they can no longer change a gallery or command a
 DLNA player; they can still read. Home Assistant's own machine is always allowed.
 
+Inside its container, the add-on uses root only at start, to read its options: the relay and the casting then run
+under users of their own, ffmpeg (which reads the media cast) under the casting's, and none of them can write in
+`/data` but the relay in its gallery. An AppArmor profile confines them further, ffmpeg most of all. Their ports
+are therefore 1024 or above.
+
 A web page of another site, opened in a browser of your network, cannot follow a display's frames (Home Assistant's
 pages can, under any of its names or its address), read the relay's state, change a gallery (only the display's
 own page can), or have a player open a file of the add-on (only `http` and `https` addresses
