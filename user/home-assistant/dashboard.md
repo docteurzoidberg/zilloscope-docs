@@ -423,5 +423,7 @@ The buttons call the display's services; the same call works in an automation. S
 ::: tip The projects' dashboards
 This dashboard comes from the repository's script `projects/megazillo/home-assistant/dashboard.py`. Each project
 has its own, which writes its simulator's dashboard, during development, in English or in French (`--lang`, or the
-`ZS_LANG` key of `.env`): see the [developer guide](/dev/start/overview).
+`ZS_LANG` key of `.env`): see the [developer guide](/dev/start/overview). The IDs of its entities are made of the
+names the display's YAML gives them, its effects and modes come from the same file: renamed there, renamed in the
+dashboard written again.
 :::
