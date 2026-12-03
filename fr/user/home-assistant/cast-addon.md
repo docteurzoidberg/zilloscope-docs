@@ -70,8 +70,13 @@ Un afficheur occupe un univers par tranche de 170 pixels : Megazillo, 192 × 64 
 73 ; la Zillominee, 35 × 25, en prend 6. Chaque afficheur a sa plage, sans chevauchement : c’est pourquoi la
 Zillominee commence à 101 à l’entrée du relais, puis reçoit ses paquets à partir de l’univers 1 (`device_universe`).
 
-Deux plages qui se chevauchent, ou deux afficheurs du même nom : l’add-on refuse de démarrer, et le journal dit
-pourquoi.
+Deux plages qui se chevauchent, deux afficheurs du même nom, ou une option que l’add-on ne connaît pas dans une
+entrée (un `device_universe` mal orthographié) : l’add-on refuse de démarrer, et le journal dit pourquoi.
+
+Depuis un clone du dépôt, `python3 tools/addon_options.py` écrit ces entrées depuis les fichiers des afficheurs
+eux-mêmes (taille, `e131_universe`, ports des simulateurs, galerie que nomme la page de l’appareil) : deux par
+projet, l’appareil et son simulateur. `python3 tools/addon_options.py check` compare les entrées de l’add-on à ces
+fichiers (avec le `ZS_HA_TOKEN` du `.env`), et dit ce qui diffère.
 
 ## Les options communes
 

@@ -167,7 +167,8 @@ Le journal de l’add-on dit pourquoi :
 ### Une diffusion ne s’affiche pas sur l’afficheur
 
 - `target` est vide, ou ne joint pas l’afficheur : le relais ne lui renvoie rien.
-- `device_universe` n’est pas le premier univers réglé dans le firmware de l’afficheur.
+- `device_universe` n’est pas le premier univers réglé dans le firmware de l’afficheur (`python3
+  tools/addon_options.py check` le dit).
 - Une autre source envoie au même afficheur avec une priorité plus haute que celle de la diffusion (150) : la plus
   haute l’emporte. L’état du relais, `http://homeassistant.local:8771/status`, liste les sources.
 - Un morceau de musique sans pochette ne montre rien : le lecteur répond « nothing to show ».

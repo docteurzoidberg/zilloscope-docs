@@ -70,7 +70,13 @@ A display takes one universe per 170 pixels: Megazillo, 192 × 64 pixels, takes 
 Zillominee, 35 × 25, takes 6. Each display has its own range, without overlap: this is why the Zillominee starts at
 101 at the relay's input, then receives its packets from universe 1 (`device_universe`).
 
-Two ranges that overlap, or two displays with the same name: the add-on refuses to start, and the log tells why.
+Two ranges that overlap, two displays with the same name, or an option the add-on does not know in an entry (a
+misspelt `device_universe`): the add-on refuses to start, and the log tells why.
+
+From a clone of the repository, `python3 tools/addon_options.py` writes these entries from the displays' own files
+(size, `e131_universe`, the simulators' ports, the gallery the device's page names): two per project, the device and
+its simulator. `python3 tools/addon_options.py check` compares the add-on's entries with those files (with the
+`ZS_HA_TOKEN` of `.env`), and says what differs.
 
 ## Common options
 

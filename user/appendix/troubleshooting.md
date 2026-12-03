@@ -164,7 +164,8 @@ The add-on's log tells why:
 ### A cast does not show on the display
 
 - `target` is empty, or does not reach the display: the relay sends it nothing.
-- `device_universe` is not the first universe set in the display's firmware.
+- `device_universe` is not the first universe set in the display's firmware (`python3 tools/addon_options.py check`
+  says it).
 - Another source sends to the same display with a higher priority than the cast's (150): the highest wins. The
   relay's state, `http://homeassistant.local:8771/status`, lists the sources.
 - A song without a cover shows nothing: the player answers "nothing to show".
