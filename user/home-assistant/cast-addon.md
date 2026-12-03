@@ -86,6 +86,7 @@ its simulator. `python3 tools/addon_options.py check` compares the add-on's entr
 | `multicast` | no | the relay also receives the universes' multicast |
 | `ws_port` | 8771 | the port of the cards (`ws://…:8771/ws/<name>`) and of the relay's state (`/status`) |
 | `max_fps` | 30 | the frames per second sent to the cards, at most |
+| `allowed_sources` | empty | the machines that may send streams and change things (see Security); empty, the whole network |
 | `cast` | yes | the DLNA players; off, the add-on is only the relay |
 | `priority` | 150 | the E1.31 priority of what is cast, from 0 to 200 |
 | `fps` | 30 | the frames per second of a cast |
@@ -106,12 +107,17 @@ Home Assistant start it again then, and whenever the relay stops answering. The 
 
 ### Security
 
-The add-on trusts your local network, as E1.31 and DLNA do: none of its ports asks for a password. Any machine of
-the network can send a stream to a display (at a priority above 150, it takes the display), read the relay's state
+The add-on trusts your local network, as E1.31 and DLNA do: none of its ports asks for a password. Without
+`allowed_sources`, any machine of the network can send a stream to a display (at a priority above 150, it takes the display), read the relay's state
 (`/status`), follow a display's frames, cast a media to a DLNA player, and read or change a gallery.
 
-A web page of another site, opened in a browser of your network, cannot read the relay's state, change a gallery
-(only the display's own page can), or have a player open a file of the add-on (only `http` and `https` addresses
+`allowed_sources` narrows this to the machines it lists, by address or CIDR block, such as `192.168.1.0/24`. The
+others' streams are dropped (counted as `refused` in `/status`), and they can no longer change a gallery or command a
+DLNA player; they can still read. Home Assistant's own machine is always allowed.
+
+A web page of another site, opened in a browser of your network, cannot follow a display's frames (Home Assistant's
+pages can, under any of its names or its address), read the relay's state, change a gallery (only the display's
+own page can), or have a player open a file of the add-on (only `http` and `https` addresses
 are played). Keep the add-on on a network you trust, and turn `cast` off if you do not use the DLNA players.
 
 A gallery keeps 500 images and 50 MB per display at most, each the size of the display.

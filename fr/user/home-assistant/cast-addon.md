@@ -86,6 +86,7 @@ fichiers (avec le `ZS_HA_TOKEN` du `.env`), et dit ce qui diffère.
 | `multicast` | non | le relais reçoit aussi la multidiffusion des univers |
 | `ws_port` | 8771 | le port des cartes (`ws://…:8771/ws/<nom>`) et de l’état du relais (`/status`) |
 | `max_fps` | 30 | les images par seconde envoyées aux cartes, au plus |
+| `allowed_sources` | vide | les machines qui peuvent envoyer des flux et changer quelque chose (voir Sécurité) ; vide, tout le réseau |
 | `cast` | oui | les lecteurs DLNA ; coupé, l’add-on n’est que le relais |
 | `priority` | 150 | la priorité E1.31 de ce qui est diffusé, de 0 à 200 |
 | `fps` | 30 | les images par seconde d’une diffusion |
@@ -107,12 +108,18 @@ interroge le port 8771 : gardez `ws_port` à 8771 si vous l’activez.
 ### Sécurité
 
 L’add-on fait confiance à votre réseau local, comme E1.31 et DLNA : aucun de ses ports ne demande de mot de passe.
-Toute machine du réseau peut envoyer un flux à un afficheur (au-dessus de la priorité 150, elle prend l’afficheur),
+Sans `allowed_sources`, toute machine du réseau peut envoyer un flux à un afficheur (au-dessus de la priorité 150, elle prend l’afficheur),
 lire l’état du relais (`/status`), suivre les images d’un afficheur, diffuser un média vers un lecteur DLNA, et lire
 ou modifier une galerie.
 
-Une page web d’un autre site, ouverte dans un navigateur de votre réseau, ne peut ni lire l’état du relais, ni
-modifier une galerie (seule la page de l’afficheur le peut), ni faire ouvrir un fichier de l’add-on par un lecteur
+`allowed_sources` restreint cela aux machines qu’elle liste, par adresse ou par bloc CIDR, comme `192.168.1.0/24`.
+Les flux des autres sont écartés (comptés comme `refused` dans `/status`), et elles ne peuvent plus modifier une
+galerie ni commander un lecteur DLNA ; elles peuvent encore lire. La machine de Home Assistant est toujours
+autorisée.
+
+Une page web d’un autre site, ouverte dans un navigateur de votre réseau, ne peut ni suivre les images d’un
+afficheur (les pages de Home Assistant le peuvent, sous chacun de ses noms ou par son adresse), ni lire l’état du
+relais, ni modifier une galerie (seule la page de l’afficheur le peut), ni faire ouvrir un fichier de l’add-on par un lecteur
 (seules les adresses `http` et `https` sont lues). Gardez l’add-on sur un réseau de confiance, et désactivez `cast`
 si vous n’utilisez pas les lecteurs DLNA.
 
