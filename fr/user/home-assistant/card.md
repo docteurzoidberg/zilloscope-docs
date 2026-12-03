@@ -107,6 +107,10 @@ avec `entity`, il faut changer l’option.
 | `relay` | — | l’adresse du relais de l’add-on, pour voir aussi les flux de pixels (voir plus bas) |
 | `simulator` | — | pour les développeurs : la page d’un simulateur, dont le banc de test s’ouvre dans la carte |
 
+Plusieurs cartes du même afficheur avec le même `delay`, sur un tableau de bord ou plusieurs, partagent un même
+miroir : le navigateur calcule ses images une seule fois. Une carte avec `simulator` garde le sien, que le banc de
+test modifie.
+
 ## L’allure des LED
 
 `led` part d’un préréglage et peut en changer chaque réglage :

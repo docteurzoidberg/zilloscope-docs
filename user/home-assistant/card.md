@@ -105,6 +105,9 @@ again to Home Assistant (its entity then named `…_display_state_2`); with `ent
 | `relay` | — | the address of the add-on's relay, to also see the pixel streams (see below) |
 | `simulator` | — | for developers: the page of a simulator, whose test bench opens in the card |
 
+Several cards of the same display with the same `delay`, on one dashboard or several, share one mirror: the browser
+computes its pictures once. A card with `simulator` keeps its own, which the test bench changes.
+
 ## The look of the LEDs
 
 `led` starts from a preset and can change each of its settings:
