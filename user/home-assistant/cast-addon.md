@@ -122,8 +122,8 @@ are therefore 1024 or above.
 
 A web page of another site, opened in a browser of your network, cannot follow a display's frames (Home Assistant's
 pages can, under any of its names or its address), read the relay's state, change a gallery (only the display's
-own page can), or have a player open a file of the add-on (only `http` and `https` addresses
-are played). Keep the add-on on a network you trust, and turn `cast` off if you do not use the DLNA players.
+own page can), have a player open a file of the add-on (only `http` and `https` addresses
+are played), or send commands to the DLNA players: what a browser sends for a page is refused. Keep the add-on on a network you trust, and turn `cast` off if you do not use the DLNA players.
 
 A gallery keeps 500 images and 50 MB per display at most, each the size of the display.
 

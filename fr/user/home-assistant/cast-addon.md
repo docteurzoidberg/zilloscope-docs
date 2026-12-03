@@ -125,7 +125,8 @@ surtout. Leurs ports sont donc 1024 ou plus.
 Une page web d’un autre site, ouverte dans un navigateur de votre réseau, ne peut ni suivre les images d’un
 afficheur (les pages de Home Assistant le peuvent, sous chacun de ses noms ou par son adresse), ni lire l’état du
 relais, ni modifier une galerie (seule la page de l’afficheur le peut), ni faire ouvrir un fichier de l’add-on par un lecteur
-(seules les adresses `http` et `https` sont lues). Gardez l’add-on sur un réseau de confiance, et désactivez `cast`
+(seules les adresses `http` et `https` sont lues), ni commander les lecteurs DLNA : ce qu’un navigateur envoie pour
+une page est refusé. Gardez l’add-on sur un réseau de confiance, et désactivez `cast`
 si vous n’utilisez pas les lecteurs DLNA.
 
 Une galerie garde 500 images et 50 Mo par afficheur au plus, chacune à la taille de l’afficheur.
