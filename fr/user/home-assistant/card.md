@@ -93,6 +93,12 @@ directement son entité d’état : `sensor.megazillo_display_state`. Avec `devi
 l’appareil est supprimé puis ajouté de nouveau à Home Assistant (son entité s’appelle alors `…_display_state_2`) ;
 avec `entity`, il faut changer l’option.
 
+Les identifiants des entités viennent des noms des capteurs dans le YAML de l’afficheur : `Display state` et
+`Display notification` donnent `…_display_state` et `…_display_notification`. Nommé autrement (dans une autre
+langue, par exemple), le capteur d’état est quand même trouvé par ce qu’il contient tant que l’afficheur est en
+ligne, et le capteur de notification par son icône (`mdi:message-text`, sauf si le YAML en donne une autre) ;
+`esphome config` signale de tels noms. Donnez à la carte `entity` et `notification_entity` pour être sûr.
+
 ## Les options
 
 | Option | Par défaut | Rôle |

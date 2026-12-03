@@ -90,6 +90,12 @@ device: Megazillo
 `sensor.megazillo_display_state`. With `device`, the card finds the entity again if the device is removed and added
 again to Home Assistant (its entity then named `…_display_state_2`); with `entity`, change the option.
 
+The entity ids come from the sensors' names in the display's YAML: `Display state` and `Display notification` give
+`…_display_state` and `…_display_notification`. Named otherwise (in another language, say), the state sensor is
+still found by what it holds while the display is online, and the notification sensor by its icon
+(`mdi:message-text`, unless the YAML gives another); `esphome config` warns about such names. Give the card
+`entity` and `notification_entity` to be sure.
+
 ## Options
 
 | Option | Default | Role |
