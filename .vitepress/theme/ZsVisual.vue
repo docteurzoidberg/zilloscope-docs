@@ -46,7 +46,7 @@ type Token = { text: string; kind?: 'key' | 'keyword' | 'type' | 'string' | 'num
 const CODE: Record<string, { lang: 'cpp' | 'yaml' | 'shell'; file?: string; lines: string[] }> = {
   code: { lang: 'cpp', file: 'plasma.cpp', lines: [
     'void PlasmaEffect::render(Canvas &canvas,',
-    '    uint32_t now_ms, uint32_t dt_ms, Rng &rng) {',
+    '    uint64_t now_ms, uint32_t dt_ms, Rng &rng) {',
     '  const uint32_t t = now_ms / 16;',
     '  for (int y = 0; y < canvas.height(); y++) {',
     '    …',
@@ -55,7 +55,7 @@ const CODE: Record<string, { lang: 'cpp' | 'yaml' | 'shell'; file?: string; line
     '      canvas.set(x, y, hsv(uint8_t(v + t), 230, 200));',
   ] },
   editor: { lang: 'cpp', file: 'megazillo_effects/plasma.cpp', lines: [
-    'void PlasmaEffect::render(Canvas &canvas, uint32_t now_ms, …) {',
+    'void PlasmaEffect::render(Canvas &canvas, uint64_t now_ms, …) {',
     '  const uint32_t t = now_ms / 16;',
     '  for (int y = 0; y < canvas.height(); y++) {',
     '    for (int x = 0; x < canvas.width(); x++) {',
