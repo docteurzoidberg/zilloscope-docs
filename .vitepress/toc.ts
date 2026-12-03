@@ -203,6 +203,9 @@ export const TOC: TocSection[] = [
           ],
         },
       },
+      page('user/customize/web-page', 'The display’s web page', 'La page de l’afficheur',
+        'The page each display serves: its tabs (home, paint, logs, ESPHome), the zilloscope_web options, the images kept on the display, who can connect.',
+        'La page que sert chaque afficheur : ses onglets (accueil, dessin, journaux, ESPHome), les options de zilloscope_web, les images gardées sur l’afficheur, qui peut s’y connecter.'),
     ],
   },
   {
