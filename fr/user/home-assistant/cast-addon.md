@@ -87,6 +87,7 @@ fichiers (avec le `ZS_HA_TOKEN` du `.env`), et dit ce qui diffère.
 | `ws_port` | 8771 | le port des cartes (`ws://…:8771/ws/<nom>`) et de l’état du relais (`/status`) |
 | `max_fps` | 30 | les images par seconde envoyées aux cartes, au plus |
 | `allowed_sources` | vide | les machines qui peuvent envoyer des flux et changer quelque chose (voir Sécurité) ; vide, tout le réseau |
+| `host_names` | vide | d’autres noms de la machine de Home Assistant par lesquels vos cartes ou vos pages joignent l’add-on (`ha.lan`) ; ses adresses, `localhost` et les noms en `.local` sont toujours connus |
 | `cast` | oui | les lecteurs DLNA ; coupé, l’add-on n’est que le relais |
 | `priority` | 150 | la priorité E1.31 de ce qui est diffusé, de 0 à 200 |
 | `fps` | 30 | les images par seconde d’une diffusion |
@@ -126,7 +127,9 @@ Une page web d’un autre site, ouverte dans un navigateur de votre réseau, ne 
 afficheur (les pages de Home Assistant le peuvent, sous chacun de ses noms ou par son adresse), ni lire l’état du
 relais, ni modifier une galerie (seule la page de l’afficheur le peut), ni faire ouvrir un fichier de l’add-on par un lecteur
 (seules les adresses `http` et `https` sont lues), ni commander les lecteurs DLNA : ce qu’un navigateur envoie pour
-une page est refusé. Gardez l’add-on sur un réseau de confiance, et désactivez `cast`
+une page est refusé. Un site ne peut pas non plus faire pointer son propre nom vers la machine de Home Assistant
+pour se faire passer pour elle : l’add-on ne répond que pour ses adresses, `localhost`, les noms en `.local` et ceux
+de `host_names`. Gardez l’add-on sur un réseau de confiance, et désactivez `cast`
 si vous n’utilisez pas les lecteurs DLNA.
 
 Une galerie garde 500 images et 50 Mo par afficheur au plus, chacune à la taille de l’afficheur.

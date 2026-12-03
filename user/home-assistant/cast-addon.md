@@ -87,6 +87,7 @@ its simulator. `python3 tools/addon_options.py check` compares the add-on's entr
 | `ws_port` | 8771 | the port of the cards (`ws://…:8771/ws/<name>`) and of the relay's state (`/status`) |
 | `max_fps` | 30 | the frames per second sent to the cards, at most |
 | `allowed_sources` | empty | the machines that may send streams and change things (see Security); empty, the whole network |
+| `host_names` | empty | other names of Home Assistant's machine your cards or pages use to reach the add-on (`ha.lan`); its addresses, `localhost` and the `.local` names are always known |
 | `cast` | yes | the DLNA players; off, the add-on is only the relay |
 | `priority` | 150 | the E1.31 priority of what is cast, from 0 to 200 |
 | `fps` | 30 | the frames per second of a cast |
@@ -123,7 +124,9 @@ are therefore 1024 or above.
 A web page of another site, opened in a browser of your network, cannot follow a display's frames (Home Assistant's
 pages can, under any of its names or its address), read the relay's state, change a gallery (only the display's
 own page can), have a player open a file of the add-on (only `http` and `https` addresses
-are played), or send commands to the DLNA players: what a browser sends for a page is refused. Keep the add-on on a network you trust, and turn `cast` off if you do not use the DLNA players.
+are played), or send commands to the DLNA players: what a browser sends for a page is refused. Nor can a site make
+its own name point at Home Assistant's machine to pass for it: the add-on answers only for its addresses, `localhost`,
+the `.local` names and those of `host_names`. Keep the add-on on a network you trust, and turn `cast` off if you do not use the DLNA players.
 
 A gallery keeps 500 images and 50 MB per display at most, each the size of the display.
 
