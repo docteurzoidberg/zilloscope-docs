@@ -59,7 +59,7 @@ displays:
 | Option | Défaut | Rôle |
 |---|---|---|
 | `name` | — | le nom du lecteur DLNA ; en minuscules, la fin de l’adresse du relais pour la carte (`/ws/megazillo`) |
-| `target` | aucune | l’afficheur, `hôte` ou `hôte:port` (port 5568 par défaut) ; vide, le relais ne lui renvoie rien |
+| `target` | aucune | l’afficheur, `hôte` ou `hôte:port` (port 5568 par défaut ; une adresse IPv6 entre `[ ]` devant un port) ; vide, le relais ne lui renvoie rien ; autre chose (une URL, un port qui n’est pas un nombre) arrête l’add-on avec un message qui nomme l’afficheur |
 | `width`, `height` | — | la taille de l’afficheur, en pixels |
 | `universe` | — | le premier univers E1.31 de l’afficheur **à l’entrée du relais** |
 | `device_universe` | `universe` | le premier univers des paquets renvoyés à l’afficheur : celui réglé dans son firmware (`e131_universe`) |

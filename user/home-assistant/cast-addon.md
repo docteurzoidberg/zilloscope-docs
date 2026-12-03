@@ -59,7 +59,7 @@ displays:
 | Option | Default | Role |
 |---|---|---|
 | `name` | — | the name of the DLNA player; in lowercase, the end of the relay's address for the card (`/ws/megazillo`) |
-| `target` | none | the display, `host` or `host:port` (port 5568 by default); empty, the relay sends it nothing |
+| `target` | none | the display, `host` or `host:port` (port 5568 by default; an IPv6 address within `[ ]` before a port); empty, the relay sends it nothing; anything else (a URL, a port that is not a number) stops the add-on with a message naming the display |
 | `width`, `height` | — | the size of the display, in pixels |
 | `universe` | — | the display's first E1.31 universe **at the relay's input** |
 | `device_universe` | `universe` | the first universe of the packets sent on to the display: the one set in its firmware (`e131_universe`) |
