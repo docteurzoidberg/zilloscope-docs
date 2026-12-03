@@ -46,6 +46,8 @@ use it.
 |---|---|
 | `max_brightness` | the LEDs' real brightness when Home Assistant asks for 100 %; 60 % on Megazillo |
 | `full_white_watts` | the estimated power of an all-white frame at full brightness, to estimate the power drawn |
+| `power_gamma` | for that estimate, the gamma the LED driver applies (1: none, the default; 1.8 on the Zillominee) |
+| `max_watts` | for that estimate, the most the LED driver lets the display draw, in watts, when it caps the current (0: no cap, the default) |
 
 `max_brightness` protects the power supply and the eyes: 100 % in Home Assistant never goes beyond this ceiling.
 

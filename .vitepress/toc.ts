@@ -524,8 +524,8 @@ export const TOC: TocSection[] = [
     toSort: true,
     pages: [
       page('dev/build/hardware', 'Hardware', 'Le matériel',
-        'Serpentine WS2812 and rotation, HUB75 panels, power and full_white_watts, ESP32 with or without PSRAM.',
-        'WS2812 en serpentin et rotation, dalles HUB75, alimentation et full_white_watts, ESP32 avec ou sans PSRAM.'),
+        'Serpentine WS2812 and rotation, HUB75 panels, power, full_white_watts, power_gamma and max_watts, ESP32 with or without PSRAM.',
+        'WS2812 en serpentin et rotation, dalles HUB75, alimentation, full_white_watts, power_gamma et max_watts, ESP32 avec ou sans PSRAM.'),
       page('dev/build/yaml-layout', 'The YAML files', 'Les fichiers YAML',
         'Shared YAML (what the simulator and the card see) and hardware YAML; external_components.',
         'YAML partagé (ce que voient le simulateur et la carte) et YAML du matériel ; external_components.'),

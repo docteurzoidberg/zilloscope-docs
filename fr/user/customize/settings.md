@@ -46,6 +46,8 @@ automatisations qui s’en servent.
 |---|---|
 | `max_brightness` | la luminosité réelle des LED quand Home Assistant demande 100 % ; 60 % sur Megazillo |
 | `full_white_watts` | la puissance estimée d’une image toute blanche à pleine luminosité, pour estimer la consommation |
+| `power_gamma` | pour cette estimation, le gamma qu’applique le pilote des LED (1 : aucun, par défaut ; 1,8 sur la Zillominee) |
+| `max_watts` | pour cette estimation, le plus que le pilote des LED laisse tirer à l’afficheur, en watts, quand il plafonne le courant (0 : aucun plafond, par défaut) |
 
 `max_brightness` protège l’alimentation et les yeux : 100 % dans Home Assistant ne dépasse jamais ce plafond.
 
