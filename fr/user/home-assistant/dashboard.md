@@ -23,7 +23,7 @@ Pour l’installer :
 2. Ouvrez-le, puis **⋮ → Modifier le tableau de bord → ⋮ → Éditeur de configuration**.
 3. Remplacez tout le contenu par ce YAML, puis enregistrez.
 
-::: details Le YAML du tableau (538 lignes)
+::: details Le YAML du tableau (566 lignes)
 
 ```yaml
 title: Megazillo
@@ -270,6 +270,34 @@ views:
               columns: 3
               rows: 2
             name: bubbles
+          - type: button
+            icon: mdi:fish
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: esphome.megazillo_start_effect
+              data:
+                name: aquarium
+            hold_action:
+              action: none
+            grid_options:
+              columns: 3
+              rows: 2
+            name: aquarium
+          - type: button
+            icon: mdi:jellyfish
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: esphome.megazillo_start_effect
+              data:
+                name: aquarium_full
+            hold_action:
+              action: none
+            grid_options:
+              columns: 3
+              rows: 2
+            name: aquarium_full
           - type: button
             icon: mdi:snowflake
             show_state: false

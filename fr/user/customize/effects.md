@@ -32,6 +32,7 @@ L’afficheur ne compile que les effets de sa liste : un effet retiré libère d
 | `sunset` | `cycle` : le soleil se couche et se relève en 90 s, `false` par défaut ; `background` : `mountains` (par défaut) ou `city` ; `foreground` : `grid` (par défaut) ou `sea` (elles se combinent librement) ; `speed` : de `0.25` à `4` (`1` par défaut) |
 | `matrix` | `style` : `megazillo` (la pluie de glyphes de Megazillo, par défaut) ou `origin` (l'effet d'origine de la Zillominee, des traits qui tombent sur un fond vert sombre) ; `speed` : de `0.25` à `4` (`1` par défaut) |
 | `snow`, `crystals` | `speed` : de `0.25` à `4` (`1` par défaut) |
+| `aquarium` | `depth` : un plan de devant qui passe, des rayons de lumière doux, les poissons qui battent de la queue ; `inhabitants` : une épave, une baudroie, des anguilles de jardin, des éponges et des oursins ; `life` : un deuxième poisson-clown, un banc argenté, une tortue de mer (toutes à `false` par défaut, elles se combinent librement) ; `speed` : de `0.25` à `4` (`1` par défaut) |
 | `bubbles`, `trees`, `aliens`, `aurora` | aucune |
 
 Les images de chaque effet sont dans [Au quotidien](../start/everyday-use#les-effets).
