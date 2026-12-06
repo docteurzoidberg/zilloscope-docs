@@ -128,6 +128,47 @@ Les kits de dessin évitent de tout réécrire : `zilloscope_gfx` (le canevas, s
 (`fx.h` : table de sinus, `Fb`, sprites, dégradés), et ceux des projets (`kit.h` de la Zillominee, `cycles.h` et
 `palette.h` de Megazillo). Les effets existants du projet sont les meilleurs modèles.
 
+### Un effet qui se sert de capabilities
+
+Un effet qui se sert d’une capability (voir [Noms et réglages](/user/customize/settings)) la déclare en C++ comme
+dans son enregistrement Python, et dessine dans `draw_step` au lieu de `render` :
+
+```cpp
+// Sand that slides with the tilt (motion, required), brighter with the room's light (light, optional).
+class SandEffect : public zilloscope::Effect {
+ public:
+  const char *type() const override { return "sand"; }
+  zilloscope::EffectCapabilities capabilities() const override {
+    using zilloscope::Capability;
+    const auto motion = zilloscope::capability_bit(Capability::MOTION);
+    const auto light = zilloscope::capability_bit(Capability::LIGHT);
+    return {motion, light, motion | light};  // required, optional, live (values drawn)
+  }
+  void draw_step(zilloscope::Canvas &canvas, const zilloscope::EffectContext &ctx) override {
+    const float tilt = ctx.sensed.acceleration[0];               // in g, taken at the start of the step
+    const float lux = ctx.has(zilloscope::Capability::LIGHT) ? ctx.sensed.lux : 200.0f;
+    // ...
+  }
+};
+```
+
+| Membre | Rôle |
+|---|---|
+| `capabilities()` | `required` : sans elles, l’effet montre son écran d’indisponibilité ; `optional` : il tourne sans, privé de ce qui en dépend ; `live` : celles dont il **dessine** les valeurs |
+| `draw_step(canvas, ctx)` | dessine un pas ; `ctx.now_ms`, `ctx.rng` comme `render`, plus `ctx.has(…)` (la capability est-elle là à ce pas) et `ctx.sensed` (ses valeurs, arrondies) |
+| `render_unavailable(canvas, ctx, missing)` | dessine un pas quand une capability obligatoire manque ; par défaut l’écran du socle (« NO » et les capabilities manquantes, `unavailable.h`), dont les morceaux (`draw_missing_labels`, `draw_crossed_circle`, `unavailable_color`) servent à un écran maison |
+
+Le socle garde ces effets déterministes :
+
+- les valeurs ne se lisent que dans `ctx.sensed`, relevées une fois au début du pas : jamais le capteur lui-même ;
+- quand une capability dont l’effet se sert (obligatoire ou optionnelle) arrive ou disparaît, le contrôleur
+  **redémarre** l’effet à ce pas : son état ne dépend jamais du moment du changement, et un miroir le rejoue depuis
+  ce pas, avec la présence que lui donne l’état de l’afficheur ;
+- un effet `live` dessine des valeurs que les miroirs ne reçoivent pas : tant que ses capabilities sont là, la carte
+  et la page montrent un remplaçant, comme pour le mode `paint`. Son écran d’indisponibilité, lui, est reflété.
+
+Un nom de méthode à part (`draw_step`, pas `draw`) : une fonction `draw()` de l’effet la masquerait.
+
 ## 2. L’enregistrement
 
 Le type s’enregistre deux fois, sous le même nom.

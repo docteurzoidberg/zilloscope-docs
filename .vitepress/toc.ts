@@ -482,8 +482,8 @@ export const TOC: TocSection[] = [
         title: { en: 'With a component', fr: 'Avec un composant' },
         pages: [
           page('dev/custom/component-effect', 'An effect, step by step', 'Un effet, pas à pas',
-            'The project’s component, the Effect class, registration, register_effect (sizes, schema, sources, capabilities required or optional), the simulator’s test bench, the measurement on the PC and on the display’s chip (the bench firmware), YAML, dashboard icon, tests, image.',
-            'Composant du projet, classe Effect, enregistrement, register_effect (tailles, schéma, sources, capabilities obligatoires ou optionnelles), banc du simulateur, mesure sur le PC et sur la puce de l’afficheur (le firmware de banc), YAML, icône du tableau de bord, tests, image.'),
+            'The project’s component, the Effect class (and an effect using capabilities: draw_step, its context, the unavailable screen), registration, register_effect (sizes, schema, sources, capabilities required or optional), the simulator’s test bench, the measurement on the PC and on the display’s chip (the bench firmware), YAML, dashboard icon, tests, image.',
+            'Composant du projet, classe Effect (et un effet qui se sert de capabilities : draw_step, son contexte, l’écran d’indisponibilité), enregistrement, register_effect (tailles, schéma, sources, capabilities obligatoires ou optionnelles), banc du simulateur, mesure sur le PC et sur la puce de l’afficheur (le firmware de banc), YAML, icône du tableau de bord, tests, image.'),
           page('dev/custom/component-mode', 'A mode and its view', 'Un mode et sa vue',
             'Data, Home Assistant inputs, one view per project.',
             'Données, entrées Home Assistant, vue par projet.'),
