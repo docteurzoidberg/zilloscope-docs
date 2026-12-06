@@ -109,7 +109,7 @@ ligne, et le capteur de notification par son icône (`mdi:message-text`, sauf si
 | `led` | l’allure du projet | l’allure des LED : un préréglage et des réglages, voir plus bas |
 | `frame` | `true` | le boîtier autour des LED |
 | `frame_color` | — | la couleur du boîtier, en `#rrggbb` |
-| `delay` | `500` | le retard minimal de l’affichage sur l’afficheur, en millisecondes ; la carte l’augmente toute seule si l’afficheur est en retard |
+| `delay` | `500` | le retard minimal de l’affichage sur l’afficheur, en millisecondes ; la carte l’augmente toute seule si l’afficheur est en retard, ou si les valeurs d’un effet live arrivent plus tard |
 | `controls` | `false` | des boutons pour les services de l’afficheur, pour faire des essais |
 | `services` | — | le nom ESPHome de l’afficheur pour ces boutons, si la carte ne le trouve pas seule |
 | `relay` | — | l’adresse du relais de l’add-on, pour voir aussi les flux de pixels (voir plus bas) |
@@ -165,6 +165,27 @@ montre un écran qui annonce le flux. Voir [L’add-on Cast](./cast-addon).
 Une page de Home Assistant servie en HTTPS refuse une adresse `ws://` : ouvrez alors le tableau de bord par
 l’adresse HTTP locale de Home Assistant.
 
+## Les effets live
+
+Un effet **live** dessine ce que l’afficheur capte : `marbles` de Megazillo fait rouler ses billes selon l’IMU de la
+carte. La carte ne reçoit pas ces mesures de Home Assistant, et ne peut donc pas calculer l’effet seule.
+
+Avec l’option `relay`, elle le suit quand même. Tant qu’elle montre un effet live, le relais de l’add-on Zilloscope
+Cast s’abonne à l’afficheur et lui fait passer, depuis la page web de l’afficheur, l’état de l’effet à un pas (un
+instantané, envoyé à l’arrivée d’une carte puis toutes les 10 secondes), puis les valeurs captées à chaque pas. La
+carte repart de cet état et rejoue les pas avec ces valeurs : elle dessine les mêmes pixels que l’afficheur, avec
+quelques centaines de millisecondes de retard. Le relais ne se branche à l’afficheur que tant qu’une carte montre un
+tel effet à l’écran.
+
+Il faut pour cela :
+
+- un afficheur avec sa page web (`zilloscope_web`), et l’option `web` de l’afficheur dans l’add-on si sa page n’est
+  pas à l’adresse par défaut (voir [L’add-on Cast](./cast-addon)) ;
+- un effet qui sait se sauver ; `marbles` le sait.
+
+Sans `relay`, ou en attendant le premier instantané, la carte montre un remplaçant, « LIVE », sur un écran sombre.
+Une carte reliée à un simulateur (option `simulator`) suit l’effet par la page du simulateur, sans relais.
+
 ## Ce que la carte peut afficher
 
 | Ce qu’on voit | Pourquoi |
@@ -173,6 +194,7 @@ l’adresse HTTP locale de Home Assistant.
 | `waiting for the device's display state` | l’afficheur n’a pas encore publié son état |
 | `… was built from another configuration or code than the device` | le module `<projet>.js` copié dans Home Assistant ne correspond pas au firmware de l’afficheur : copiez le module construit avec le même code (la carte le relit seule : après une minute, puis de moins en moins souvent tant que le fichier ne change pas, jusqu’à une heure) |
 | `this browser's clock is … s ahead of the display's` | l’horloge de la tablette ou de l’ordinateur avance : la carte montre l’afficheur avec ce retard (jusqu’à 10 s) ; réglez les horloges par NTP |
+| `LIVE` sur un écran sombre | l’afficheur fait tourner un effet live et la carte n’a pas d’option `relay`, ou n’a pas encore reçu l’état de l’effet (quelques secondes au plus) ; s’il reste, voir [Les effets live](#les-effets-live) |
 | `relay: …` | l’adresse `relay` ne répond pas, ou sert un autre afficheur (voir [Dépannage](../appendix/troubleshooting)) |
 | `… not found` | l’appareil ou l’entité de l’option `device` ou `entity` n’existe pas |
 

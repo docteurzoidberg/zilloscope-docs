@@ -160,17 +160,75 @@ Le socle garde ces effets déterministes :
 - quand une capability dont l’effet se sert (obligatoire ou optionnelle) arrive ou disparaît, le contrôleur
   **redémarre** l’effet à ce pas : son état ne dépend jamais du moment du changement, et un miroir le rejoue depuis
   ce pas, avec la présence que lui donne l’état de l’afficheur ;
-- un effet `live` dessine des valeurs que les miroirs ne reçoivent pas : tant que ses capabilities sont là, la carte
-  montre un remplaçant (« LIVE ») sur un écran sombre ; la page du simulateur, et une carte reliée à un simulateur
-  (option `simulator:`), montrent les images de l’appareil simulé. Son écran d’indisponibilité, lui, est reflété.
-  Il peut donc garder un état d’un pas à l’autre (une petite simulation : les billes de `marbles`, dans
-  `megazillo_effects/marbles.cpp`) ;
+- un effet `live` dessine des valeurs que les miroirs ne calculent pas : il peut donc garder un état d’un pas à
+  l’autre (une petite simulation : les billes de `marbles`, dans `megazillo_effects/marbles.cpp`). Les miroirs le
+  suivent s’il sait **se sauver** (plus bas) ; sinon, tant que ses capabilities sont là, la carte montre un
+  remplaçant (« LIVE ») sur un écran sombre. Son écran d’indisponibilité, lui, est reflété ;
 - `ctx.sensed.acceleration` suit les axes d’un téléphone (x à droite, y en haut, z vers celui qui regarde ; la mesure
   de l’accéléromètre, `(0, 1, 0)` debout) : la gravité sur la toile, dont l’axe y descend, est `(-x, y)` ;
 - un effet qui se sert de motion reçoit les tapes (`ctx.sensed.taps` change) : l’`on_tap` du YAML ne joue pas tant
   qu’il tourne.
 
 Un nom de méthode à part (`draw_step`, pas `draw`) : une fonction `draw()` de l’effet la masquerait.
+
+### Un effet live qui se sauve
+
+Pour suivre un effet live, un miroir (la carte, la page du simulateur) part d’un **instantané** pris par l’appareil
+à un pas, puis rejoue les pas suivants avec les valeurs que l’appareil a captées : les mêmes pixels, au même pas.
+L’appareil les envoie par la fonction `live` de sa page web (`zilloscope_web`) ; le relais de l’add-on les passe aux
+cartes, le simulateur à sa page. L’instantané garde le pas, le générateur et les valeurs captées ; l’effet, lui,
+écrit et relit son propre état :
+
+```cpp
+bool saves_state() const override { return true; }
+
+void MarblesEffect::save_state(zilloscope::StateWriter &out) const {
+  out.u16(uint16_t(marbles_.size()));
+  for (const Marble &m : marbles_) {
+    out.f32(m.x);
+    out.f32(m.y);
+    out.f32(m.vx);
+    out.f32(m.vy);
+  }
+  out.u32(taps_);
+  out.u8(taps_known_ ? 1 : 0);
+}
+
+bool MarblesEffect::load_state(zilloscope::StateReader &in) {
+  if (in.u16() != marbles_.size())
+    return false;  // another count: another configuration
+  std::vector<Marble> loaded = marbles_;
+  for (Marble &m : loaded) {
+    m.x = in.f32();
+    m.y = in.f32();
+    m.vx = in.f32();
+    m.vy = in.f32();
+  }
+  const uint32_t taps = in.u32();
+  const bool known = in.u8() != 0;
+  if (!in.ok() || !in.at_end())
+    return false;
+  // ... refuse a value that is not finite, then keep what was read
+  marbles_ = loaded;
+  taps_ = taps;
+  taps_known_ = known;
+  return true;
+}
+```
+
+| Membre | Rôle |
+|---|---|
+| `saves_state()` | vrai : l’effet sait se sauver, les miroirs le suivent |
+| `save_state(out)` | écrit, après un pas, tout ce dont ses pas suivants dépendent, hors du générateur et des valeurs captées (le contrôleur les garde) |
+| `load_state(in)` | relit ce que `save_state` a écrit, sur un effet du même type et des mêmes options, démarré de la même façon ; `false` s’il ne peut pas (rien de changé alors) |
+
+`StateWriter` et `StateReader` (`components/zilloscope/live_state.h`) écrivent et lisent `u8`, `u16`, `u32`, `i16`,
+`f32` et `text`, petit-boutistes. Les flottants passent **bit pour bit** : une simulation s’écarte de la moindre
+erreur. Au-delà de la fin, toute lecture donne 0 et `ok()` devient faux : `load_state` vérifie `ok()` et `at_end()`
+une fois, à la fin, et refuse une valeur qui n’est pas un nombre fini avant qu’elle n’atteigne un `int`.
+
+`tests/live_effects_test.cpp` vérifie qu’un miroir parti d’un instantané pris à un pas quelconque, nourri des mêmes
+valeurs, dessine les images de l’appareil ; `tests/join_test.cpp` compte les effets live suivis ainsi.
 
 ## 2. L’enregistrement
 

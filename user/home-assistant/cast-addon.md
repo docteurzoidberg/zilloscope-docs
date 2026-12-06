@@ -65,6 +65,7 @@ displays:
 | `device_universe` | `universe` | the first universe of the packets sent on to the display: the one set in its firmware (`e131_universe`) |
 | `cast` | yes | a DLNA player for this display |
 | `priority`, `fps`, `fit` | those of the common options | the casting settings of this display |
+| `web` | `target`'s host, port 80 | the display's web page (`host[:port]`, not a URL: no `http://`; `zilloscope_web`): the relay takes from it the paint mode's drawing, and what the card replays of a live effect (see [The card](./card#live-effects)), while a card shows them |
 
 A display takes one universe per 170 pixels: Megazillo, 192 × 64 pixels, takes 73 universes, from 1 to 73; the
 Zillominee, 35 × 25, takes 6. Each display has its own range, without overlap: this is why the Zillominee starts at

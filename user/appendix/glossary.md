@@ -14,7 +14,8 @@ The words of this documentation, and what they mean in Zilloscope.
 | **E1.31**, **sACN** | the lighting protocol that carries pixels over the network; the display receives it on UDP port 5568. See [Sending pixels](../streaming/e131). |
 | **Effect** | an animation of the `effects` mode: `aurora`, `fire`, `aliens`… See [Everyday use](../start/everyday-use#effects). |
 | **Fingerprint** | the code that identifies a display's configuration and the version of the code that draws it. The card compares its own with the display's: when they differ, it says so ("built from another configuration"). |
-| **Mirror** | the display's drawing done again elsewhere, pixel for pixel: in the card and in the simulator page. The mirror receives the display's state, not its frames. |
+| **Live effect** | an effect that draws what the display senses, like `marbles` and Megazillo's IMU; the card follows it through the relay. See [The card](../home-assistant/card#live-effects). |
+| **Mirror** | the display's drawing done again elsewhere, pixel for pixel: in the card and in the simulator page. The mirror receives the display's state, not its frames; for a live effect, the values sensed too. |
 | **Mode** | what the display shows in normal times: `clock`, `weather`, `effects`, and `stream` during a stream. See [Services](../home-assistant/services#modes). |
 | **Notification** | a text that goes in front of the mode, with a banner depending on its type, then hands back. See [Notifications](../home-assistant/notifications). |
 | **OTA** | updating the firmware over the network, without a cable; the display shows its progress. |

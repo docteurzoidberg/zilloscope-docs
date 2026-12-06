@@ -95,7 +95,9 @@ HTTP address.
 ### The relay's state
 
 The address `http://homeassistant.local:8771/status` shows, for each display, its range of universes, its sources
-(name, address, priority, the one shown) and the connected cards.
+(name, address, priority, the one shown) and the connected cards; for the paint mode and live effects, the cards
+that follow them (`paint.watchers`, `live.watchers`) and, for a live effect, the messages kept for a card that
+arrives (`live.kept`).
 
 The relay keeps the last 64 sources of each display, and forgets one after a minute of silence. It serves 16 cards
 per display at most; a card that no longer answers (a tablet off the Wi-Fi) is dropped after 45 seconds.

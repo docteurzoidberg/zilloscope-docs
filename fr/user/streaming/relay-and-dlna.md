@@ -95,7 +95,9 @@ l’adresse HTTP locale de Home Assistant.
 ### L’état du relais
 
 L’adresse `http://homeassistant.local:8771/status` montre, pour chaque afficheur, sa plage d’univers, ses sources
-(nom, adresse, priorité, celle qui est montrée) et les cartes connectées.
+(nom, adresse, priorité, celle qui est montrée) et les cartes connectées ; pour le mode paint et les effets live, les
+cartes qui les suivent (`paint.watchers`, `live.watchers`) et, pour un effet live, les messages gardés pour une carte
+qui arrive (`live.kept`).
 
 Le relais garde les 64 dernières sources de chaque afficheur, et en oublie une après une minute de silence. Il sert
 16 cartes par afficheur au plus ; une carte qui ne répond plus (une tablette sortie du Wi-Fi) est retirée au bout

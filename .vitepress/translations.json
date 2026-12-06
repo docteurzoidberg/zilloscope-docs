@@ -1,7 +1,7 @@
 {
   "dev/custom/component-effect.md": {
-    "en": "157cd8a13018014b",
-    "fr": "949222f8ba446e41"
+    "en": "9e39c77d74c5d681",
+    "fr": "eaeb9724dd382036"
   },
   "guides.md": {
     "en": "115577347fa4be4a",
@@ -16,8 +16,8 @@
     "fr": "1a759568b76bba0b"
   },
   "user/appendix/glossary.md": {
-    "en": "4ad43da630524389",
-    "fr": "bbbdc9df04d4b5a1"
+    "en": "effdf1b92b24ddba",
+    "fr": "63ae6c8d9d1403ac"
   },
   "user/appendix/troubleshooting.md": {
     "en": "955ff2546386c4cd",
@@ -52,12 +52,12 @@
     "fr": "1aa0871d5dd00dc1"
   },
   "user/home-assistant/card.md": {
-    "en": "f4ec8b1a4638d59d",
-    "fr": "bc6ae7f10c9d3975"
+    "en": "40f274f1641df609",
+    "fr": "97bea2dcd25501dc"
   },
   "user/home-assistant/cast-addon.md": {
-    "en": "99a6f6506b36fc04",
-    "fr": "8dd7fc758af7a058"
+    "en": "11b32af108c11b98",
+    "fr": "2d0b23d1b8dec401"
   },
   "user/home-assistant/dashboard.md": {
     "en": "53ab299a57c46047",
@@ -104,7 +104,7 @@
     "fr": "3a3ccd95bf2a5ecc"
   },
   "user/streaming/relay-and-dlna.md": {
-    "en": "8de1679cc63576ab",
-    "fr": "60f6b1c18f62365b"
+    "en": "bfdd635a84abad25",
+    "fr": "b2dbca6e614548c4"
   }
 }

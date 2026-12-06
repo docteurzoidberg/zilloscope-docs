@@ -12,11 +12,12 @@ Les mots de cette documentation, et ce qu’ils désignent dans Zilloscope.
 | **E1.31**, **sACN** | le protocole d’éclairage qui transporte des pixels par le réseau ; l’afficheur le reçoit sur le port UDP 5568. Voir [Envoyer des pixels](../streaming/e131). |
 | **Écran** | ce que l’afficheur montre en dehors de ses modes : démarrage, attente, notification, mise à jour, attente d’un flux, hors ligne. |
 | **Effet** | une animation du mode `effects` : `aurora`, `fire`, `aliens`… Voir [Au quotidien](../start/everyday-use#les-effets). |
+| **Effet live** | un effet qui dessine ce que capte l’afficheur, comme `marbles` et l’IMU de Megazillo ; la carte le suit par le relais. Voir [La carte](../home-assistant/card#les-effets-live). |
 | **Emplacement** | l’une des sept places d’écran que chaque projet remplit : démarrage, attente, notification, mise à jour, attente d’un flux, flux vu de la carte, hors ligne. |
 | **Empreinte** | le code qui identifie la configuration d’un afficheur et la version du code qui la dessine. La carte compare la sienne à celle de l’afficheur : différentes, elle le dit (« built from another configuration »). |
 | **État d’affichage** | le capteur `display_state` que l’afficheur publie dans Home Assistant : son mode, son effet, son heure… La carte en recalcule les images. |
 | **Flux de pixels** | des images toutes faites envoyées en E1.31 ; l’afficheur passe au mode `stream` le temps du flux. |
-| **Miroir** | le dessin de l’afficheur refait ailleurs, pixel pour pixel : dans la carte et dans la page du simulateur. Le miroir reçoit l’état de l’afficheur, pas ses images. |
+| **Miroir** | le dessin de l’afficheur refait ailleurs, pixel pour pixel : dans la carte et dans la page du simulateur. Le miroir reçoit l’état de l’afficheur, pas ses images ; pour un effet live, aussi les valeurs captées. |
 | **Mode** | ce que l’afficheur montre en temps normal : `clock`, `weather`, `effects`, et `stream` pendant un flux. Voir [Les services](../home-assistant/services#les-modes). |
 | **Notification** | un texte qui passe devant le mode, avec un bandeau selon son type, puis rend la main. Voir [Les notifications](../home-assistant/notifications). |
 | **OTA** | la mise à jour du firmware par le réseau, sans câble ; l’afficheur en montre la progression. |

@@ -106,7 +106,7 @@ still found by what it holds while the display is online, and the notification s
 | `led` | the project's look | the look of the LEDs: a preset and settings, see below |
 | `frame` | `true` | the enclosure around the LEDs |
 | `frame_color` | — | the enclosure's color, as `#rrggbb` |
-| `delay` | `500` | the minimum delay of the picture behind the display, in milliseconds; the card raises it by itself if the display lags behind |
+| `delay` | `500` | the minimum delay of the picture behind the display, in milliseconds; the card raises it by itself if the display lags behind, or if a live effect's values arrive later |
 | `controls` | `false` | buttons for the display's services, to try things out |
 | `services` | — | the display's ESPHome name for these buttons, if the card does not find it by itself |
 | `relay` | — | the address of the add-on's relay, to also see the pixel streams (see below) |
@@ -161,6 +161,26 @@ announces the stream. See [The Cast add-on](./cast-addon).
 A Home Assistant page served over HTTPS refuses a `ws://` address: open the dashboard through Home Assistant's local
 HTTP address instead.
 
+## Live effects
+
+A **live** effect draws what the display senses: Megazillo's `marbles` rolls its marbles with the board's IMU. The
+card does not receive these values from Home Assistant, so it cannot compute the effect on its own.
+
+With the `relay` option, it follows it all the same. While it shows a live effect, the relay of the Zilloscope Cast
+add-on subscribes to the display and passes on, from the display's web page, the effect's state at a step (a
+snapshot, sent when a card arrives, then every 10 seconds), then the values sensed at each step. The card starts
+again from that state and replays the steps with those values: it draws the same pixels as the display, a few
+hundred milliseconds behind. The relay connects to the display only while a card shows such an effect on screen.
+
+This needs:
+
+- a display with its web page (`zilloscope_web`), and the display's `web` option in the add-on if its page is not at
+  the default address (see [The Cast add-on](./cast-addon));
+- an effect that can save itself; `marbles` can.
+
+Without `relay`, or while waiting for the first snapshot, the card shows a placeholder, "LIVE", on a dark screen. A
+card linked to a simulator (`simulator` option) follows the effect through the simulator's page, without a relay.
+
 ## What the card can show
 
 | What you see | Why |
@@ -169,6 +189,7 @@ HTTP address instead.
 | `waiting for the device's display state` | the display has not published its state yet |
 | `… was built from another configuration or code than the device` | the `<project>.js` module copied into Home Assistant does not match the display's firmware: copy the module built from the same code (the card reads it again by itself: after a minute, then less and less often while the file stays the same, up to an hour) |
 | `this browser's clock is … s ahead of the display's` | the clock of the tablet or computer is ahead: the card shows the display that late (up to 10 s); set the clocks by NTP |
+| `LIVE` on a dark screen | the display runs a live effect and the card has no `relay` option, or has not received the effect's state yet (a few seconds at most); if it stays, see [Live effects](#live-effects) |
 | `relay: …` | the `relay` address does not answer, or serves another display (see [Troubleshooting](../appendix/troubleshooting)) |
 | `… not found` | the device or the entity of the `device` or `entity` option does not exist |
 

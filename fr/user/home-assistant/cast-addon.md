@@ -65,6 +65,7 @@ displays:
 | `device_universe` | `universe` | le premier univers des paquets renvoyés à l’afficheur : celui réglé dans son firmware (`e131_universe`) |
 | `cast` | oui | un lecteur DLNA pour cet afficheur |
 | `priority`, `fps`, `fit` | ceux des options communes | les réglages de diffusion propres à cet afficheur |
+| `web` | l’hôte de `target`, port 80 | la page web de l’afficheur (`hôte[:port]`, pas une URL : sans `http://` ; `zilloscope_web`) : le relais y prend le dessin du mode paint, et ce que la carte rejoue d’un effet live (voir [La carte](./card#les-effets-live)), tant qu’une carte les montre |
 
 Un afficheur occupe un univers par tranche de 170 pixels : Megazillo, 192 × 64 pixels, prend 73 univers, de 1 à
 73 ; la Zillominee, 35 × 25, en prend 6. Chaque afficheur a sa plage, sans chevauchement : c’est pourquoi la
