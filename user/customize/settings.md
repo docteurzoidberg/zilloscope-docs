@@ -193,7 +193,12 @@ zilloscope_sound:
 ```
 
 Megazillo's hardware YAML has the whole chain (codec, speaker, media player, three short chimes, the amplifier off
-while nothing plays). A sound on the memory card cannot be played yet: ESPHome's player reads only built-in files
+while nothing plays). Two things it learned on the board, worth keeping with another one:
+
+- an amplifier switched on as the player starts takes a moment to wake: a file built into the firmware starts at
+  once, so it should begin with about 0.4 s of silence (a URL has its download first);
+- with an ES8311 codec, the player's volume goes straight to its register, where 75 % is 0 dB and more a digital gain
+  that clips: `volume_min: 0.55` and `volume_max: 0.75` keep Home Assistant's 0-100 % between -26 and 0 dB. A sound on the memory card cannot be played yet: ESPHome's player reads only built-in files
 and URLs.
 
 ### In the simulator

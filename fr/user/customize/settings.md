@@ -196,7 +196,12 @@ zilloscope_sound:
 ```
 
 Le YAML du matériel de Megazillo a toute la chaîne (codec, haut-parleur, lecteur, trois carillons courts, l’ampli coupé
-quand rien ne joue). Un son sur la carte mémoire ne se joue pas encore : le lecteur d’ESPHome ne lit que les fichiers
+quand rien ne joue). Deux leçons tirées de la carte, à garder pour une autre :
+
+- un ampli allumé au démarrage du lecteur met un instant à s’éveiller : un fichier intégré au firmware démarre aussitôt,
+  il doit donc commencer par environ 0,4 s de silence (une URL a d’abord son téléchargement) ;
+- avec un codec ES8311, le volume du lecteur va droit dans son registre, où 75 % vaut 0 dB et au-delà un gain numérique
+  qui écrête : `volume_min: 0.55` et `volume_max: 0.75` gardent le 0-100 % de Home Assistant entre -26 et 0 dB. Un son sur la carte mémoire ne se joue pas encore : le lecteur d’ESPHome ne lit que les fichiers
 intégrés et les URL.
 
 ### Dans le simulateur
