@@ -1,8 +1,8 @@
 # Noms et réglages
 
-Le reste de ce qui se règle sans code : les noms vus par Home Assistant, la luminosité, le démarrage, l’E1.31. Les
-réglages sont dans la section `zilloscope:` du YAML partagé du projet, sauf le nom de l’appareil, dans son YAML
-matériel.
+Le reste de ce qui se règle sans code : les noms vus par Home Assistant, la luminosité, le démarrage, l’E1.31, les
+capabilities. Les réglages sont dans la section `zilloscope:` du YAML partagé du projet, sauf le nom de l’appareil,
+dans son YAML matériel.
 
 ## Le nom de l’appareil
 
@@ -63,6 +63,32 @@ automatisations qui s’en servent.
 | Clé | Rôle |
 |---|---|
 | `e131_universe` | le premier univers des flux de pixels (1 par défaut) : voir [Envoyer des pixels](../streaming/e131) |
+
+## Les capabilities
+
+Les fonctions matérielles optionnelles d’un afficheur, activées à la compilation dans la section `zilloscope:` du
+YAML partagé :
+
+```yaml
+zilloscope:
+  capabilities:
+    sd: {}
+    motion: {}
+```
+
+| Clé | Fonction |
+|---|---|
+| `clock` | une horloge temps réel sur pile |
+| `light` | un capteur de luminosité |
+| `motion` | un capteur de mouvement (accéléromètre, gyroscope) |
+| `presence` | un capteur de présence |
+| `sd` | une carte microSD |
+| `sound` | un haut-parleur |
+| `sound_level` | le niveau sonore d’un micro |
+
+Un effet qui exige une capability, ou une de ses options qui en a besoin, est refusé par `esphome config` sur un
+afficheur qui ne l’a pas. Les capabilities sont en construction : aucune n’est encore liée au matériel, et les pages
+de chacune diront comment.
 
 ## Après un changement
 

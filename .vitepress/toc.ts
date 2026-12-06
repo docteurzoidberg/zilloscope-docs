@@ -186,8 +186,8 @@ export const TOC: TocSection[] = [
       },
       {
         ...page('user/customize/settings', 'Names and settings', 'Noms et réglages',
-          'The names seen by Home Assistant, the maximum brightness, the first E1.31 universe.',
-          'Les noms vus par Home Assistant, la luminosité maximale, le premier univers E1.31.'),
+          'The names seen by Home Assistant, the maximum brightness, the first E1.31 universe, the capabilities (optional hardware functions).',
+          'Les noms vus par Home Assistant, la luminosité maximale, le premier univers E1.31, les capabilities (fonctions matérielles optionnelles).'),
         planned: {
           en: [
             'The names seen by Home Assistant (entities).',
@@ -482,8 +482,8 @@ export const TOC: TocSection[] = [
         title: { en: 'With a component', fr: 'Avec un composant' },
         pages: [
           page('dev/custom/component-effect', 'An effect, step by step', 'Un effet, pas à pas',
-            'The project’s component, the Effect class, registration, register_effect (sizes, schema, sources), the simulator’s test bench, the measurement on the PC and on the display’s chip (the bench firmware), YAML, dashboard icon, tests, image.',
-            'Composant du projet, classe Effect, enregistrement, register_effect (tailles, schéma, sources), banc du simulateur, mesure sur le PC et sur la puce de l’afficheur (le firmware de banc), YAML, icône du tableau de bord, tests, image.'),
+            'The project’s component, the Effect class, registration, register_effect (sizes, schema, sources, capabilities required or optional), the simulator’s test bench, the measurement on the PC and on the display’s chip (the bench firmware), YAML, dashboard icon, tests, image.',
+            'Composant du projet, classe Effect, enregistrement, register_effect (tailles, schéma, sources, capabilities obligatoires ou optionnelles), banc du simulateur, mesure sur le PC et sur la puce de l’afficheur (le firmware de banc), YAML, icône du tableau de bord, tests, image.'),
           page('dev/custom/component-mode', 'A mode and its view', 'Un mode et sa vue',
             'Data, Home Assistant inputs, one view per project.',
             'Données, entrées Home Assistant, vue par projet.'),
@@ -491,8 +491,8 @@ export const TOC: TocSection[] = [
             'A slot screen, and a notification screen.',
             'Un écran d’emplacement, et un écran de notification.'),
           page('dev/custom/component-options', 'Options', 'Les options',
-            'The options’ schema, the kinds the test bench knows (option_kind) and the bounds it checks, values as text (Params: a float that is not finite is the default).',
-            'Schéma des options, types reconnus par le banc (option_kind) et bornes qu’il vérifie, valeurs en texte (Params : un flottant non fini vaut le défaut).'),
+            'The options’ schema, the kinds the test bench knows (option_kind) and the bounds it checks, an option that needs a capability (registry.needs), values as text (Params: a float that is not finite is the default).',
+            'Schéma des options, types reconnus par le banc (option_kind) et bornes qu’il vérifie, option qui a besoin d’une capability (registry.needs), valeurs en texte (Params : un flottant non fini vaut le défaut).'),
           page('dev/custom/component-rules', 'The rules', 'Les règles',
             'Determinism, Rng only, no millis(), declared sizes, platform-free code, flat components.',
             'Déterminisme, Rng seulement, pas de millis(), tailles déclarées, code sans plateforme, composants à plat.'),

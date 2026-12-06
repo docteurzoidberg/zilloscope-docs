@@ -149,6 +149,22 @@ _effect("sweep", cv.Schema({cv.Optional("speed"): cv.float_range(0.25, 4)}))
 `_effect` appelle `registry.register_effect` avec la taille du projet (`registry.exactly(192, 64)` : ESPHome refuse
 l’effet sur un afficheur d’une autre taille) et les fichiers `sweep.cpp` et `sweep.h`. Le schéma valide les options du
 YAML et donne ses champs au banc du simulateur (voir [Les options](/fr/dev/custom/component-options)).
+Un effet qui se sert d’une **capability** (une fonction matérielle optionnelle de l’afficheur : carte SD, capteur
+de mouvement, de présence, de luminosité, son…, voir [Noms et réglages](/fr/user/customize/settings)) la déclare,
+obligatoire ou optionnelle, et une option qui en a besoin passe par `registry.needs` :
+
+```python
+registry.register_effect("sand", "megazillo::register_sand", sizes=_SIZE,
+                         capabilities={"motion": registry.REQUIRED, "sound_level": registry.OPTIONAL},
+                         schema=cv.Schema({cv.Optional("tilt"): registry.needs("motion", cv.boolean)}))
+```
+
+| Déclaration | Sur un afficheur qui n’a pas la capability |
+|---|---|
+| `REQUIRED` | `esphome config` refuse l’effet |
+| `OPTIONAL` | l’effet est accepté, et tourne sans ce qui en dépend |
+| `needs(…)` sur une option | `esphome config` refuse l’option écrite dans le YAML (sa valeur par défaut ne demande rien) |
+
 `FILTER_SOURCE_FILES = registry.source_filter(__name__)` ne laisse compiler sur l’appareil que les effets que son YAML
 nomme. Le test natif, lui, prend tous les `.cpp` des projets : rien à y ajouter.
 

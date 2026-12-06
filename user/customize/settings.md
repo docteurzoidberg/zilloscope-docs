@@ -1,8 +1,8 @@
 # Names and settings
 
-The rest of what can be set without code: the names seen by Home Assistant, the brightness, the start, E1.31. The
-settings are in the `zilloscope:` section of the project's shared YAML, except the device's name, in its hardware
-YAML.
+The rest of what can be set without code: the names seen by Home Assistant, the brightness, the start, E1.31, the
+capabilities. The settings are in the `zilloscope:` section of the project's shared YAML, except the device's name, in
+its hardware YAML.
 
 ## The device's name
 
@@ -63,6 +63,31 @@ use it.
 | Key | Role |
 |---|---|
 | `e131_universe` | the first universe of pixel streams (1 by default): see [Sending pixels](../streaming/e131) |
+
+## Capabilities
+
+Optional hardware functions a display has, enabled at build time in the `zilloscope:` section of the shared YAML:
+
+```yaml
+zilloscope:
+  capabilities:
+    sd: {}
+    motion: {}
+```
+
+| Key | Function |
+|---|---|
+| `clock` | a battery-backed real-time clock |
+| `light` | an illuminance sensor |
+| `motion` | a motion sensor (accelerometer, gyroscope) |
+| `presence` | a presence sensor |
+| `sd` | a microSD card |
+| `sound` | a speaker |
+| `sound_level` | a microphone's sound level |
+
+An effect that needs a capability, or one of its options that needs one, is refused by `esphome config` on a display
+without it. The capabilities are being built: none is bound to the hardware yet, and the pages of each one will say
+how.
 
 ## After a change
 
