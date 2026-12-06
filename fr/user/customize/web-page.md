@@ -50,6 +50,13 @@ l’image d’usine, comme le [premier flash](../firmware/flash). Les mises à j
 la partition (un firmware avec `storage` envoyé par le réseau), la page n’a simplement pas d’images sur l’afficheur.
 512 Ko tiennent environ 120 dessins de la Zillominee, 4 Mo une centaine de Megazillo.
 
+Un afficheur qui a la [capability](settings#les-capabilities) `sd` garde aussi des images sur sa **carte mémoire**, un
+second volume. Le tiroir liste alors les images des deux, celles de la carte marquées **SD**, avec la place de
+chacun ; **Save** va sur la carte tant qu’elle est là, sur la partition sinon. Carte retirée, ses images sortent de la
+liste jusqu’à ce qu’elle revienne ; rien n’est copié d’un volume à l’autre. La liaison de la carte sur l’appareil
+viendra avec le composant de la capability `sd` ; le simulateur a déjà la sienne (la carte **Capabilities** de sa page
+l’insère ou la retire).
+
 ## Qui peut s’y connecter
 
 La page et ses requêtes HTTP sont celles du `web_server` d’ESPHome : son `auth:` (un mot de passe) et sa règle sur

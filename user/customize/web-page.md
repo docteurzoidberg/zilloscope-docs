@@ -48,6 +48,13 @@ factory image, as the [first flash](../firmware/flash). The updates over the net
 partition (a firmware with `storage` sent over the network), the page simply has no images on the display. 512 KB
 hold about 120 drawings of the Zillominee, 4 MB about a hundred of Megazillo's.
 
+A display with the `sd` [capability](settings#capabilities) also keeps images on its **memory card**, a second
+volume. The drawer then lists the images of both, those of the card marked **SD**, with the room of each; **Save**
+goes to the card while it is in, to the partition otherwise. Taken out, the card's images leave the list until it is
+put back; nothing is copied from one volume to the other. The card's binding on the device comes with the `sd`
+capability's component; the simulator has its card already (its page's **Capabilities** card puts it in or takes it
+out).
+
 ## Who can connect
 
 The page and its HTTP requests are those of ESPHome's `web_server`: its `auth:` (a password) and its rule on other
