@@ -161,7 +161,8 @@ Le socle garde ces effets déterministes :
   **redémarre** l’effet à ce pas : son état ne dépend jamais du moment du changement, et un miroir le rejoue depuis
   ce pas, avec la présence que lui donne l’état de l’afficheur ;
 - un effet `live` dessine des valeurs que les miroirs ne reçoivent pas : tant que ses capabilities sont là, la carte
-  et la page montrent un remplaçant, comme pour le mode `paint`. Son écran d’indisponibilité, lui, est reflété.
+  montre un remplaçant (« LIVE ») sur un écran sombre ; la page du simulateur, et une carte reliée à un simulateur
+  (option `simulator:`), montrent les images de l’appareil simulé. Son écran d’indisponibilité, lui, est reflété.
   Il peut donc garder un état d’un pas à l’autre (une petite simulation : les billes de `marbles`, dans
   `megazillo_effects/marbles.cpp`) ;
 - `ctx.sensed.acceleration` suit les axes d’un téléphone (x à droite, y en haut, z vers celui qui regarde ; la mesure

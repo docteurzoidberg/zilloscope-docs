@@ -165,13 +165,14 @@ Le socle garde ces effets déterministes :
   **redémarre** l’effet à ce pas : son état ne dépend jamais du moment du changement, et un miroir le rejoue depuis
   ce pas, avec la présence que lui donne l’état de l’afficheur ;
 - un effet `live` dessine des valeurs que les miroirs ne reçoivent pas : tant que ses capabilities sont là, la carte
-  et la page montrent un remplaçant, comme pour le mode `paint`. Son écran d’indisponibilité, lui, est reflété.
-  It may therefore keep state from step to step (a small simulation: the marbles of `marbles`, in
-  `megazillo_effects/marbles.cpp`);
-- `ctx.sensed.acceleration` follows a phone's axes (x right, y up, z towards the viewer; the accelerometer's reading,
-  `(0, 1, 0)` upright): the gravity on the canvas, whose y axis goes down, is `(-x, y)`;
-- an effect that uses motion gets the taps (`ctx.sensed.taps` changes): the YAML's `on_tap` does not play while it
-  runs.
+  montre un remplaçant (« LIVE ») sur un écran sombre ; la page du simulateur, et une carte reliée à un simulateur
+  (option `simulator:`), montrent les images de l’appareil simulé. Son écran d’indisponibilité, lui, est reflété.
+  Il peut donc garder un état d’un pas à l’autre (une petite simulation : les billes de `marbles`, dans
+  `megazillo_effects/marbles.cpp`) ;
+- `ctx.sensed.acceleration` suit les axes d’un téléphone (x à droite, y en haut, z vers celui qui regarde ; la mesure
+  de l’accéléromètre, `(0, 1, 0)` debout) : la gravité sur la toile, dont l’axe y descend, est `(-x, y)` ;
+- un effet qui se sert de motion reçoit les tapes (`ctx.sensed.taps` change) : l’`on_tap` du YAML ne joue pas tant
+  qu’il tourne.
 
 Un nom de méthode à part (`draw_step`, pas `draw`) : une fonction `draw()` de l’effet la masquerait.
 
