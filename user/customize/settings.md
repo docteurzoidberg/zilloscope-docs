@@ -95,6 +95,7 @@ refused by `esphome config`.
 
 | Capability | Binding | Takes |
 |---|---|---|
+| `clock` | `zilloscope_clock` | `time_id`: an ESPHome time source of a chip (PCF85063, PCF8563, DS1307…), which keeps the time without the network |
 | `light` | `zilloscope_light` | `sensor_id`: an ESPHome sensor in lux (BH1750, VEML7700, a sensor of another device…) |
 | `sd` | `zilloscope_sd` | the pins of a microSD slot in SDMMC mode, 1 line: `clk_pin`, `cmd_pin`, `d0_pin`, `d3_pin` (held high); needs `zilloscope_web` |
 
@@ -105,7 +106,12 @@ zilloscope_light:
     name: Light sensor present
 ```
 
-The light capability is present while its sensor has a value; a sensor that stops sending can be made absent after a
+The clock capability is present once its time source has given a valid time: not with a halted oscillator (no
+battery, or a dead one), which ESPHome refuses to read. The display then starts at the right time without the Wi-Fi or
+Home Assistant; when Home Assistant's time comes, the scenes go on where they were. The time source is read at start
+(`esphome: on_boot:` with its `read_time` action), and Home Assistant's time written into it at each sync
+(`on_time_sync:` with its `write_time` action), as Megazillo's hardware YAML does. The light capability is present
+while its sensor has a value; a sensor that stops sending can be made absent after a
 while with its own `timeout:` filter. The sd capability is present while a card is in: the display looks for it every
 2 s, and never formats it (a card formatted on a computer in FAT32; exFAT, common on cards of 64 GB and more, is not read). ESPHome has no component for memory cards:
 `zilloscope_sd` drives the card itself, in a task of its own, so that writing an image never slows the display down. The other bindings come with their capabilities. In the simulator, the
