@@ -32,9 +32,9 @@ de l’afficheur : `mode` avec le nom du mode, ou `mode_next` et `mode_prev` pou
 
 ## Les effets
 
-Le mode `effects` joue un effet à la fois. Megazillo en a quatorze : `fire`, `bubbles`, `snow`, `matrix`, `trees`,
-`aliens`, `aurora`, `warp`, `sunset`, `plasma`, deux variantes du feu, `fire_fine` et `fire_coarse`, et deux styles
-du plasma, `plasma_lava` et `plasma_neon`.
+Le mode `effects` joue un effet à la fois. Megazillo en a dix-sept : `fire`, `bubbles`, `snow`, `matrix`, `trees`,
+`aliens`, `aurora`, `warp`, `sunset`, `plasma`, deux variantes du feu, `fire_fine` et `fire_coarse`, trois du warp,
+`hyperspace`, `warp_tunnel` et `warp_rainbow`, et deux styles du plasma, `plasma_lava` et `plasma_neon`.
 
 ![L’effet aliens sur Megazillo](/media/megazillo/effects/aliens.webp)
 
