@@ -87,8 +87,27 @@ zilloscope:
 | `sound_level` | le niveau sonore d’un micro |
 
 Un effet qui exige une capability, ou une de ses options qui en a besoin, est refusé par `esphome config` sur un
-afficheur qui ne l’a pas. Les capabilities sont en construction : aucune n’est encore liée au matériel, et les pages
-de chacune diront comment.
+afficheur qui ne l’a pas.
+
+Une capability activée a aussi besoin, dans le YAML matériel, de sa **liaison** : le composant qui dit à l’afficheur
+ce que le matériel mesure, par un composant ESPHome générique (n’importe quel capteur de luminosité, n’importe quelle
+IMU…). Sans elle, la capability reste absente, et les effets qui l’exigent montrent leur écran « NO … ». Une liaison
+sans sa capability activée est refusée par `esphome config`.
+
+| Capability | Liaison | Prend |
+|---|---|---|
+| `light` | `zilloscope_light` | `sensor_id` : un capteur ESPHome en lux (BH1750, VEML7700, un capteur d’un autre appareil…) |
+
+```yaml
+zilloscope_light:
+  sensor_id: room_lux
+  present:  # facultatif : une entité de diagnostic, allumée tant que la capability est présente
+    name: Light sensor present
+```
+
+La capability light est présente tant que son capteur a une valeur ; un capteur qui cesse d’envoyer peut être rendu
+absent au bout d’un temps par son propre filtre `timeout:`. Les autres liaisons viendront avec leurs capabilities.
+Dans le simulateur, les capabilities sont absentes pour l’instant.
 
 ## Après un changement
 

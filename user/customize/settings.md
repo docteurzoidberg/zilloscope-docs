@@ -86,8 +86,27 @@ zilloscope:
 | `sound_level` | a microphone's sound level |
 
 An effect that needs a capability, or one of its options that needs one, is refused by `esphome config` on a display
-without it. The capabilities are being built: none is bound to the hardware yet, and the pages of each one will say
-how.
+without it.
+
+An enabled capability also needs, in the hardware YAML, its **binding**: the component that tells the display what
+the hardware senses, through a generic ESPHome component (any light sensor, any IMU…). Without it the capability
+stays absent, and the effects that require it show their "NO …" screen. A binding without its capability enabled is
+refused by `esphome config`.
+
+| Capability | Binding | Takes |
+|---|---|---|
+| `light` | `zilloscope_light` | `sensor_id`: an ESPHome sensor in lux (BH1750, VEML7700, a sensor of another device…) |
+
+```yaml
+zilloscope_light:
+  sensor_id: room_lux
+  present:  # optional: a diagnostic entity, on while the capability is present
+    name: Light sensor present
+```
+
+The light capability is present while its sensor has a value; a sensor that stops sending can be made absent after a
+while with its own `timeout:` filter. The other bindings come with their capabilities. In the simulator, the
+capabilities are absent for now.
 
 ## After a change
 
