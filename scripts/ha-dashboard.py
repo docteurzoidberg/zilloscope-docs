@@ -49,12 +49,26 @@ def device_view(simulator_view):
     text = text.replace('"Megazillo Simulator"', '"Megazillo"')
     text = re.sub(r'Megazillo \((?:simulator|simulateur)\)', 'Megazillo', text)
     view = json.loads(text)
+    point_web_page(view)
     for section in view['sections']:
         for card in section.get('cards', []):
             if card.get('type') == 'custom:zilloscope-card':
                 card.pop('simulator', None)  # the simulator's test bench
                 card.pop('relay', None)      # the add-on is optional: the page tells how to add it
     return view
+
+
+def point_web_page(node):
+    """The display's web page: the device's own address, never the simulator's on the PC (a private address, from
+    the .env of zilloscope-sdk)."""
+    if isinstance(node, dict):
+        if node.get('type') == 'weblink' and node.get('icon') == 'mdi:web':
+            node['url'] = 'http://megazillo.local/'
+        for value in node.values():
+            point_web_page(value)
+    elif isinstance(node, list):
+        for value in node:
+            point_web_page(value)
 
 
 def source(sdk, language):

@@ -31,8 +31,9 @@ display: `mode` with the mode's name, or `mode_next` and `mode_prev` to go to th
 
 ## Effects
 
-The `effects` mode plays one effect at a time. Megazillo has twelve: `fire`, `bubbles`, `snow`, `matrix`, `trees`,
-`aliens`, `aurora`, `warp`, `sunset`, `plasma`, and two variants of the fire, `fire_fine` and `fire_coarse`.
+The `effects` mode plays one effect at a time. Megazillo has fourteen: `fire`, `bubbles`, `snow`, `matrix`, `trees`,
+`aliens`, `aurora`, `warp`, `sunset`, `plasma`, two variants of the fire, `fire_fine` and `fire_coarse`, and two
+styles of the plasma, `plasma_lava` and `plasma_neon`.
 
 ![The aliens effect on Megazillo](/media/megazillo/effects/aliens.webp)
 

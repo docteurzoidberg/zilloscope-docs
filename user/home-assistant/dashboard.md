@@ -22,7 +22,7 @@ To install it:
 2. Open it, then **⋮ → Edit dashboard → ⋮ → Raw configuration editor**.
 3. Replace all the content with this YAML, then save.
 
-::: details The dashboard's YAML (379 lines)
+::: details The dashboard's YAML (412 lines)
 
 ```yaml
 title: Megazillo
@@ -60,6 +60,11 @@ views:
                 name: Display
               - entity: number.megazillo_brightness
                 name: Brightness
+              - type: weblink
+                name: Web page
+                url: http://megazillo.local/
+                icon: mdi:web
+                new_tab: true
           - type: heading
             heading: Notification
             icon: mdi:message-text-outline
@@ -376,6 +381,34 @@ views:
               columns: 3
               rows: 2
             name: plasma
+          - type: button
+            icon: mdi:lava-lamp
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: esphome.megazillo_start_effect
+              data:
+                name: plasma_lava
+            hold_action:
+              action: none
+            grid_options:
+              columns: 3
+              rows: 2
+            name: plasma_lava
+          - type: button
+            icon: mdi:sine-wave
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: esphome.megazillo_start_effect
+              data:
+                name: plasma_neon
+            hold_action:
+              action: none
+            grid_options:
+              columns: 3
+              rows: 2
+            name: plasma_neon
           - type: button
             icon: mdi:fire-circle
             show_state: false

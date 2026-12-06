@@ -27,7 +27,8 @@ display only compiles the effects of its list: a removed effect frees room in me
 | Type | Options |
 |---|---|
 | `fire` | `block`: the size of the fire's cells, `1`, `2` (default) or `4` pixels |
-| `bubbles`, `snow`, `matrix`, `trees`, `aliens`, `aurora`, `warp`, `sunset`, `plasma` | none |
+| `plasma` | `style`: `megazillo` (Megazillo's own plasma, the default), `lava` (a lava lamp in a wide tank) or `neon` (the contour lines of a plasma, in neon); `speed`: the pace of the animation, `0.25` to `4` (`1` by default) |
+| `bubbles`, `snow`, `matrix`, `trees`, `aliens`, `aurora`, `warp`, `sunset` | none |
 
 The pictures of each effect are in [Everyday use](../start/everyday-use#effects).
 

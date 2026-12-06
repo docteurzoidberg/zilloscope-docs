@@ -27,7 +27,8 @@ L’afficheur ne compile que les effets de sa liste : un effet retiré libère d
 | Type | Options |
 |---|---|
 | `fire` | `block` : la taille des cellules du feu, `1`, `2` (par défaut) ou `4` pixels |
-| `bubbles`, `snow`, `matrix`, `trees`, `aliens`, `aurora`, `warp`, `sunset`, `plasma` | aucune |
+| `plasma` | `style` : `megazillo` (le plasma propre à Megazillo, par défaut), `lava` (une lampe à lave dans une grande cuve) ou `neon` (les lignes de niveau d’un plasma, en néon) ; `speed` : le rythme de l’animation, de `0.25` à `4` (`1` par défaut) |
+| `bubbles`, `snow`, `matrix`, `trees`, `aliens`, `aurora`, `warp`, `sunset` | aucune |
 
 Les images de chaque effet sont dans [Au quotidien](../start/everyday-use#les-effets).
 

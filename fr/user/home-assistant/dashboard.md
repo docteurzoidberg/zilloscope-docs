@@ -23,7 +23,7 @@ Pour l’installer :
 2. Ouvrez-le, puis **⋮ → Modifier le tableau de bord → ⋮ → Éditeur de configuration**.
 3. Remplacez tout le contenu par ce YAML, puis enregistrez.
 
-::: details Le YAML du tableau (379 lignes)
+::: details Le YAML du tableau (412 lignes)
 
 ```yaml
 title: Megazillo
@@ -61,6 +61,11 @@ views:
                 name: Afficheur
               - entity: number.megazillo_brightness
                 name: Luminosité
+              - type: weblink
+                name: Page web
+                url: http://megazillo.local/
+                icon: mdi:web
+                new_tab: true
           - type: heading
             heading: Notification
             icon: mdi:message-text-outline
@@ -377,6 +382,34 @@ views:
               columns: 3
               rows: 2
             name: plasma
+          - type: button
+            icon: mdi:lava-lamp
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: esphome.megazillo_start_effect
+              data:
+                name: plasma_lava
+            hold_action:
+              action: none
+            grid_options:
+              columns: 3
+              rows: 2
+            name: plasma_lava
+          - type: button
+            icon: mdi:sine-wave
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: esphome.megazillo_start_effect
+              data:
+                name: plasma_neon
+            hold_action:
+              action: none
+            grid_options:
+              columns: 3
+              rows: 2
+            name: plasma_neon
           - type: button
             icon: mdi:fire-circle
             show_state: false

@@ -20,6 +20,14 @@ mesure sur la puce de l’afficheur, avec un exemple réel : `sweep`, une barre 
 
 Les commandes de cette page se lancent à la racine du dépôt `zilloscope-sdk`.
 
+::: tip Avant de concevoir un effet
+Lisez la fiche du socle sur les effets rapides, [`components/zilloscope_fx/PERFORMANCE.md`](https://github.com/docteurzoidberg/zilloscope-sdk/blob/main/components/zilloscope_fx/PERFORMANCE.md) : ce qui coûte sur
+l’ESP32 (flottants, divisions, racines, appels de bibliothèque), les façons de réduire ce coût (tables par ligne et par
+colonne, tables construites une fois dans `start()`, entiers dans la boucle des pixels, objets dessinés seulement à
+leur portée, écriture directe du canevas), la table de sinus, et le budget de chaque afficheur. Sur Megazillo, 1 µs
+par pixel fait déjà 12 ms par image.
+:::
+
 ## 1. La classe et son dessin
 
 Les effets d’un projet sont dans son composant `projects/<projet>/esphome/components/<projet>_effects/` : une paire
@@ -166,7 +174,7 @@ l’effet s’applique sur l’appareil simulé et sur le miroir de la page, et 
 Sur l’appareil, un effet dessine à chaque pas de 33 ms, avec la sortie des LED et le réseau dans la même boucle.
 Trop lent, il fait sauter des pas et l’image saccade. La mesure se fait en trois étages, du moins cher au plus
 lourd ; les deux premiers sont ici, le troisième et le budget de chaque puce sont dans
-[Rapide sur l’ESP32](/dev/custom/component-performance).
+[Rapide sur l’ESP32](/dev/custom/component-performance) et dans [la fiche du socle](https://github.com/docteurzoidberg/zilloscope-sdk/blob/main/components/zilloscope_fx/PERFORMANCE.md).
 
 ### Sur le PC
 
