@@ -102,6 +102,7 @@ sans sa capability activée est refusée par `esphome config`.
 | `presence` | `zilloscope_presence` | `binary_sensor_id` : un capteur binaire ESPHome, allumé tant que quelqu’un est là (la présence d’un radar : LD2410, LD2450… ; un PIR ; un capteur d’un autre appareil) |
 | `sd` | `zilloscope_sd` | les broches d’un lecteur microSD en mode SDMMC, 1 ligne : `clk_pin`, `cmd_pin`, `d0_pin`, `d3_pin` (tenue haute) ; demande `zilloscope_web` |
 | `sound` | `zilloscope_sound` | `media_player_id` : un lecteur multimédia ESPHome à haut-parleur (`media_player: platform: speaker`) ; `sounds` : pour chaque type de notification, un `file` (un id des `files:` du lecteur) ou une `url` |
+| `sound_level` | `zilloscope_sound_level` | `sensor_id` : un capteur ESPHome en dBFS, d’ordinaire le `rms` d’un capteur `sound_level` sur un micro |
 
 ```yaml
 zilloscope_light:
@@ -223,11 +224,46 @@ quand rien ne joue). Deux leçons tirées de la carte, à garder pour une autre 
   qui écrête : `volume_min: 0.55` et `volume_max: 0.75` gardent le 0-100 % de Home Assistant entre -26 et 0 dB. Un son sur la carte mémoire ne se joue pas encore : le lecteur d’ESPHome ne lit que les fichiers
 intégrés et les URL.
 
+### sound_level
+
+Présente tant que son capteur a une valeur : le niveau sonore de la pièce, en dBFS (0 est le plus fort que le micro
+accepte, plus bas est négatif : vers -70 dans une pièce calme). Il sert aux effets qui réagissent au son : aucune règle
+du YAML partagé ne s’en sert, et les miroirs (la carte, la page du simulateur) ne le reçoivent pas, si bien qu’un tel
+effet y montre sa propre image.
+
+La liaison prend n’importe quel capteur en dBFS. Le capteur `sound_level` d’ESPHome mesure un micro sur une fenêtre de
+50 ms ou plus ; 100 ms donne aux effets dix valeurs par seconde. Garder ce capteur `internal` et donner à Home
+Assistant une copie plus lente :
+
+```yaml
+sensor:
+  - platform: sound_level
+    passive: false               # garde le micro en marche
+    measurement_duration: 100ms
+    microphone: board_microphone
+    rms:
+      id: room_sound
+      internal: true
+  - platform: copy
+    source_id: room_sound
+    name: Sound Level
+    filters:
+      - throttle_average: 5s
+
+zilloscope_sound_level:
+  sensor_id: room_sound
+```
+
+Sur une carte qui a aussi un haut-parleur (celle de Megazillo : un ES7210 pour les micros, un ES8311 pour le
+haut-parleur, sur un même bus I2S), `full_duplex: true` sur le bus `i2s_audio` laisse le micro écouter pendant que le
+haut-parleur joue ; tous deux prennent alors la même fréquence et la même taille d’échantillon.
+
 ### Dans le simulateur
 
 La carte **Capabilities** de sa page a une case par capability que le YAML active (présente ou non), un curseur de
 lux pour la capability light et une case « someone there » pour la capability presence, ainsi
-que des curseurs d’inclinaison et un bouton **tap** pour la capability motion. Avec la capability sound
+que des curseurs d’inclinaison et un bouton **tap** pour la capability motion, et un curseur de niveau sonore (dBFS)
+pour la capability sound_level. Avec la capability sound
 présente, une notification qui sonne joue un bref son dans la page (une fois la page cliquée : règle du navigateur) et
 écrit `sound:` dans le journal du simulateur. Elles partent absentes.
 

@@ -101,6 +101,7 @@ refused by `esphome config`.
 | `presence` | `zilloscope_presence` | `binary_sensor_id`: an ESPHome binary sensor, on while someone is there (a radar's presence: LD2410, LD2450…; a PIR; a sensor of another device) |
 | `sd` | `zilloscope_sd` | the pins of a microSD slot in SDMMC mode, 1 line: `clk_pin`, `cmd_pin`, `d0_pin`, `d3_pin` (held high); needs `zilloscope_web` |
 | `sound` | `zilloscope_sound` | `media_player_id`: an ESPHome speaker media player (`media_player: platform: speaker`); `sounds`: for each notification type, a `file` (an id of the player's `files:`) or a `url` |
+| `sound_level` | `zilloscope_sound_level` | `sensor_id`: an ESPHome sensor in dBFS, usually the `rms` of a `sound_level` sensor over a microphone |
 
 ```yaml
 zilloscope_light:
@@ -218,11 +219,45 @@ while nothing plays). Two things it learned on the board, worth keeping with ano
   that clips: `volume_min: 0.55` and `volume_max: 0.75` keep Home Assistant's 0-100 % between -26 and 0 dB. A sound on the memory card cannot be played yet: ESPHome's player reads only built-in files
 and URLs.
 
+### sound_level
+
+Present while its sensor has a value: the room's sound level, in dBFS (0 is the loudest the microphone takes, quieter
+is negative: about -70 in a quiet room). It is for the effects that react to sound: no rule of the shared YAML uses
+it, and the mirrors (the card, the simulator's page) do not get it, so such an effect shows its own picture there.
+
+The binding takes any sensor in dBFS. ESPHome's `sound_level` sensor measures a microphone over a window of 50 ms or
+more; 100 ms gives the effects ten values a second. Keep that sensor `internal` and give Home Assistant a slower
+copy:
+
+```yaml
+sensor:
+  - platform: sound_level
+    passive: false               # keeps the microphone running
+    measurement_duration: 100ms
+    microphone: board_microphone
+    rms:
+      id: room_sound
+      internal: true
+  - platform: copy
+    source_id: room_sound
+    name: Sound Level
+    filters:
+      - throttle_average: 5s
+
+zilloscope_sound_level:
+  sensor_id: room_sound
+```
+
+On a board with a speaker too (Megazillo's: an ES7210 for the microphones, an ES8311 for the speaker, on one I2S bus),
+`full_duplex: true` on the `i2s_audio` bus lets the microphone listen while the speaker plays; both then use the same
+sample rate and sample size.
+
 ### In the simulator
 
 The **Capabilities** card of its page has a box for each capability the YAML enables (present or not), a lux
 slider for the light capability and a "someone there" box for the presence capability, and tilt
-sliders and a **tap** button for the motion capability. With the sound capability
+sliders and a **tap** button for the motion capability, and a sound level slider (dBFS) for the sound_level
+capability. With the sound capability
 present, a notification that sounds plays a short tone in the page (once the page has been clicked: the browser's
 rule) and writes `sound:` in the simulator's log. They start absent.
 
