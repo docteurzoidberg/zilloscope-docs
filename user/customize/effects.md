@@ -30,7 +30,9 @@ display only compiles the effects of its list: a removed effect frees room in me
 | `plasma` | `style`: `megazillo` (Megazillo's own plasma, the default), `lava` (a lava lamp in a wide tank) or `neon` (the contour lines of a plasma, in neon); `speed`: the pace of the animation, `0.25` to `4` (`1` by default) |
 | `warp` | `hud`: Megazillo's HUD, `true` by default; `tunnel`: rings rushing past during the jump; `colors`: rainbow streaks during the jump (they combine freely); `speed`: `0.25` to `4` (`1` by default) |
 | `sunset` | `cycle`: the sun sets and rises again over 90 s, `false` by default; `background`: `mountains` (default) or `city`; `foreground`: `grid` (default) or `sea` (they combine freely); `speed`: `0.25` to `4` (`1` by default) |
-| `bubbles`, `snow`, `matrix`, `trees`, `aliens`, `aurora` | none |
+| `matrix` | `style`: `megazillo` (Megazillo's glyph rain, the default) or `origin` (the Zillominee's original effect, lines falling over a dark green background); `speed`: `0.25` to `4` (`1` by default) |
+| `snow`, `crystals` | `speed`: `0.25` to `4` (`1` by default) |
+| `bubbles`, `trees`, `aliens`, `aurora` | none |
 
 The pictures of each effect are in [Everyday use](../start/everyday-use#effects).
 

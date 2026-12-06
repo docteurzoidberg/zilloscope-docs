@@ -22,7 +22,7 @@ To install it:
 2. Open it, then **⋮ → Edit dashboard → ⋮ → Raw configuration editor**.
 3. Replace all the content with this YAML, then save.
 
-::: details The dashboard's YAML (510 lines)
+::: details The dashboard's YAML (538 lines)
 
 ```yaml
 title: Megazillo
@@ -284,6 +284,20 @@ views:
               rows: 2
             name: snow
           - type: button
+            icon: mdi:snowflake-variant
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: esphome.megazillo_start_effect
+              data:
+                name: crystals
+            hold_action:
+              action: none
+            grid_options:
+              columns: 3
+              rows: 2
+            name: crystals
+          - type: button
             icon: mdi:matrix
             show_state: false
             tap_action:
@@ -297,6 +311,20 @@ views:
               columns: 3
               rows: 2
             name: matrix
+          - type: button
+            icon: mdi:view-column
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: esphome.megazillo_start_effect
+              data:
+                name: matrix_origin
+            hold_action:
+              action: none
+            grid_options:
+              columns: 3
+              rows: 2
+            name: matrix_origin
           - type: button
             icon: mdi:pine-tree
             show_state: false

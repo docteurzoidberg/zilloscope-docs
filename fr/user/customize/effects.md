@@ -30,7 +30,9 @@ L’afficheur ne compile que les effets de sa liste : un effet retiré libère d
 | `plasma` | `style` : `megazillo` (le plasma propre à Megazillo, par défaut), `lava` (une lampe à lave dans une grande cuve) ou `neon` (les lignes de niveau d’un plasma, en néon) ; `speed` : le rythme de l’animation, de `0.25` à `4` (`1` par défaut) |
 | `warp` | `hud` : le HUD de Megazillo, `true` par défaut ; `tunnel` : des anneaux qui défilent pendant le saut ; `colors` : des traînées arc-en-ciel pendant le saut (elles se combinent librement) ; `speed` : de `0.25` à `4` (`1` par défaut) |
 | `sunset` | `cycle` : le soleil se couche et se relève en 90 s, `false` par défaut ; `background` : `mountains` (par défaut) ou `city` ; `foreground` : `grid` (par défaut) ou `sea` (elles se combinent librement) ; `speed` : de `0.25` à `4` (`1` par défaut) |
-| `bubbles`, `snow`, `matrix`, `trees`, `aliens`, `aurora` | aucune |
+| `matrix` | `style` : `megazillo` (la pluie de glyphes de Megazillo, par défaut) ou `origin` (l'effet d'origine de la Zillominee, des traits qui tombent sur un fond vert sombre) ; `speed` : de `0.25` à `4` (`1` par défaut) |
+| `snow`, `crystals` | `speed` : de `0.25` à `4` (`1` par défaut) |
+| `bubbles`, `trees`, `aliens`, `aurora` | aucune |
 
 Les images de chaque effet sont dans [Au quotidien](../start/everyday-use#les-effets).
 

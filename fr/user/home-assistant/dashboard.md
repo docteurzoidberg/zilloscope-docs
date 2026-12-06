@@ -23,7 +23,7 @@ Pour l’installer :
 2. Ouvrez-le, puis **⋮ → Modifier le tableau de bord → ⋮ → Éditeur de configuration**.
 3. Remplacez tout le contenu par ce YAML, puis enregistrez.
 
-::: details Le YAML du tableau (510 lignes)
+::: details Le YAML du tableau (538 lignes)
 
 ```yaml
 title: Megazillo
@@ -285,6 +285,20 @@ views:
               rows: 2
             name: snow
           - type: button
+            icon: mdi:snowflake-variant
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: esphome.megazillo_start_effect
+              data:
+                name: crystals
+            hold_action:
+              action: none
+            grid_options:
+              columns: 3
+              rows: 2
+            name: crystals
+          - type: button
             icon: mdi:matrix
             show_state: false
             tap_action:
@@ -298,6 +312,20 @@ views:
               columns: 3
               rows: 2
             name: matrix
+          - type: button
+            icon: mdi:view-column
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: esphome.megazillo_start_effect
+              data:
+                name: matrix_origin
+            hold_action:
+              action: none
+            grid_options:
+              columns: 3
+              rows: 2
+            name: matrix_origin
           - type: button
             icon: mdi:pine-tree
             show_state: false
