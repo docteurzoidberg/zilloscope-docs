@@ -97,6 +97,7 @@ sans sa capability activée est refusée par `esphome config`.
 | Capability | Liaison | Prend |
 |---|---|---|
 | `light` | `zilloscope_light` | `sensor_id` : un capteur ESPHome en lux (BH1750, VEML7700, un capteur d’un autre appareil…) |
+| `sd` | `zilloscope_sd` | les broches d’un lecteur microSD en mode SDMMC, 1 ligne : `clk_pin`, `cmd_pin`, `d0_pin`, `d3_pin` (tenue haute) ; demande `zilloscope_web` |
 
 ```yaml
 zilloscope_light:
@@ -106,7 +107,10 @@ zilloscope_light:
 ```
 
 La capability light est présente tant que son capteur a une valeur ; un capteur qui cesse d’envoyer peut être rendu
-absent au bout d’un temps par son propre filtre `timeout:`. Les autres liaisons viendront avec leurs capabilities.
+absent au bout d’un temps par son propre filtre `timeout:`. La capability sd est présente tant qu’une carte est
+insérée : l’afficheur la cherche toutes les 2 s, et ne la formate jamais (une carte formatée sur un ordinateur en FAT32 ;
+l’exFAT, courant sur les cartes de 64 Go et plus, n’est pas lu). ESPHome n’a pas de composant pour les cartes mémoire : `zilloscope_sd` pilote la carte lui-même, dans une tâche
+à part, pour que l’enregistrement d’une image ne ralentisse jamais l’afficheur. Les autres liaisons viendront avec leurs capabilities.
 Dans le simulateur, les capabilities sont absentes pour l’instant.
 
 ## Après un changement

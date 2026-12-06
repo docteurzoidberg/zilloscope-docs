@@ -96,6 +96,7 @@ refused by `esphome config`.
 | Capability | Binding | Takes |
 |---|---|---|
 | `light` | `zilloscope_light` | `sensor_id`: an ESPHome sensor in lux (BH1750, VEML7700, a sensor of another device…) |
+| `sd` | `zilloscope_sd` | the pins of a microSD slot in SDMMC mode, 1 line: `clk_pin`, `cmd_pin`, `d0_pin`, `d3_pin` (held high); needs `zilloscope_web` |
 
 ```yaml
 zilloscope_light:
@@ -105,7 +106,9 @@ zilloscope_light:
 ```
 
 The light capability is present while its sensor has a value; a sensor that stops sending can be made absent after a
-while with its own `timeout:` filter. The other bindings come with their capabilities. In the simulator, the
+while with its own `timeout:` filter. The sd capability is present while a card is in: the display looks for it every
+2 s, and never formats it (a card formatted on a computer in FAT32; exFAT, common on cards of 64 GB and more, is not read). ESPHome has no component for memory cards:
+`zilloscope_sd` drives the card itself, in a task of its own, so that writing an image never slows the display down. The other bindings come with their capabilities. In the simulator, the
 capabilities are absent for now.
 
 ## After a change

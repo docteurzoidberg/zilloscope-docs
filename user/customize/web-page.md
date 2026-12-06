@@ -51,9 +51,9 @@ hold about 120 drawings of the Zillominee, 4 MB about a hundred of Megazillo's.
 A display with the `sd` [capability](settings#capabilities) also keeps images on its **memory card**, a second
 volume. The drawer then lists the images of both, those of the card marked **SD**, with the room of each; **Save**
 goes to the card while it is in, to the partition otherwise. Taken out, the card's images leave the list until it is
-put back; nothing is copied from one volume to the other. The card's binding on the device comes with the `sd`
-capability's component; the simulator has its card already (its page's **Capabilities** card puts it in or takes it
-out).
+put back; nothing is copied from one volume to the other. On the device, the card is bound by `zilloscope_sd`
+([settings](settings#capabilities)), its images in a `zilloscope` folder of the card; the simulator has its own card
+(its page's **Capabilities** card puts it in or takes it out).
 
 ## Who can connect
 
