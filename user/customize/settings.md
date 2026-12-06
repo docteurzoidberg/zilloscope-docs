@@ -106,16 +106,49 @@ zilloscope_light:
     name: Light sensor present
 ```
 
-The clock capability is present once its time source has given a valid time: not with a halted oscillator (no
-battery, or a dead one), which ESPHome refuses to read. The display then starts at the right time without the Wi-Fi or
-Home Assistant; when Home Assistant's time comes, the scenes go on where they were. The time source is read at start
-(`esphome: on_boot:` with its `read_time` action), and Home Assistant's time written into it at each sync
-(`on_time_sync:` with its `write_time` action), as Megazillo's hardware YAML does. The light capability is present
-while its sensor has a value; a sensor that stops sending can be made absent after a
-while with its own `timeout:` filter. The sd capability is present while a card is in: the display looks for it every
-2 s, and never formats it (a card formatted on a computer in FAT32; exFAT, common on cards of 64 GB and more, is not read). ESPHome has no component for memory cards:
-`zilloscope_sd` drives the card itself, in a task of its own, so that writing an image never slows the display down. The other bindings come with their capabilities. In the simulator, the
-capabilities are absent for now.
+### clock
+
+Present once its time source has given a valid time: not with a halted oscillator (no battery, or a dead one), which
+ESPHome refuses to read. The display then starts at the right time without the Wi-Fi or Home Assistant; when Home
+Assistant's time comes, the scenes go on where they were. The time source is read at start (`esphome: on_boot:` with
+its `read_time` action), and Home Assistant's time is written into it at each sync (`on_time_sync:` with its
+`write_time` action), as Megazillo's hardware YAML does.
+
+### light
+
+Present while its sensor has a value; a sensor that stops sending can be made absent after a while with its own
+`timeout:` filter. With a **curve**, the illuminance sets the brightness, and Home Assistant's Brightness number
+becomes its ceiling: the display takes the lower of the two. Without its sensor, the number alone again.
+
+```yaml
+zilloscope:
+  capabilities:
+    light:
+      curve:                 # by increasing lux, up to 8 points
+        - { lux: 0, brightness: 10% }
+        - { lux: 50, brightness: 40% }
+        - { lux: 500, brightness: 100% }
+      smoothing: 10s         # the illuminance averaged over that time (default 10s)
+      hysteresis: 5%         # the brightness moves only for that much (default 5%)
+      floor: 5%              # never lower, unless the number is (default 0%)
+```
+
+Between two points, and in the smoothing, the illuminance goes by a logarithmic scale, as the eye sees it. The
+hysteresis keeps a noisy sensor from making the display waver; place the sensor where the display does not light it,
+or its light would dim the display, then let it brighten again. A HUB75 panel loses its shades at low brightness: a
+floor keeps them.
+
+### sd
+
+Present while a card is in: the display looks for it every 2 s, and never formats it (a card formatted on a computer
+in FAT32; exFAT, common on cards of 64 GB and more, is not read). ESPHome has no component for memory cards:
+`zilloscope_sd` drives the card itself, in a task of its own, so that writing an image never slows the display down.
+Its images are those of the [web page](web-page#images-kept-on-the-display), next to the flash's.
+
+### In the simulator
+
+The **Capabilities** card of its page has a box for each capability the YAML enables (present or not), and a lux
+slider for the light capability. They start absent.
 
 ## After a change
 

@@ -107,17 +107,51 @@ zilloscope_light:
     name: Light sensor present
 ```
 
-La capability clock est présente une fois que sa source d’heure a donné une heure valide : pas avec un oscillateur
-arrêté (pas de pile, ou une pile morte), qu’ESPHome refuse de lire. L’afficheur démarre alors à l’heure sans le Wi-Fi
-ni Home Assistant ; quand l’heure de Home Assistant arrive, les scènes continuent où elles en étaient. La source
-d’heure est lue au démarrage (`esphome: on_boot:` avec son action `read_time`), et l’heure de Home Assistant y est
-écrite à chaque synchronisation (`on_time_sync:` avec son action `write_time`), comme le fait le YAML du matériel de
-Megazillo. La capability light est présente tant que son capteur a une valeur ; un capteur qui cesse d’envoyer peut être rendu
-absent au bout d’un temps par son propre filtre `timeout:`. La capability sd est présente tant qu’une carte est
-insérée : l’afficheur la cherche toutes les 2 s, et ne la formate jamais (une carte formatée sur un ordinateur en FAT32 ;
-l’exFAT, courant sur les cartes de 64 Go et plus, n’est pas lu). ESPHome n’a pas de composant pour les cartes mémoire : `zilloscope_sd` pilote la carte lui-même, dans une tâche
-à part, pour que l’enregistrement d’une image ne ralentisse jamais l’afficheur. Les autres liaisons viendront avec leurs capabilities.
-Dans le simulateur, les capabilities sont absentes pour l’instant.
+### clock
+
+Présente une fois que sa source d’heure a donné une heure valide : pas avec un oscillateur arrêté (pas de pile, ou une
+pile morte), qu’ESPHome refuse de lire. L’afficheur démarre alors à l’heure sans le Wi-Fi ni Home Assistant ; quand
+l’heure de Home Assistant arrive, les scènes continuent où elles en étaient. La source d’heure est lue au démarrage
+(`esphome: on_boot:` avec son action `read_time`), et l’heure de Home Assistant y est écrite à chaque synchronisation
+(`on_time_sync:` avec son action `write_time`), comme le fait le YAML du matériel de Megazillo.
+
+### light
+
+Présente tant que son capteur a une valeur ; un capteur qui cesse d’envoyer peut être rendu absent au bout d’un temps
+par son propre filtre `timeout:`. Avec une **courbe** (`curve`), l’éclairement règle la luminosité, et le nombre
+Brightness de Home Assistant en devient le plafond : l’afficheur prend la plus basse des deux. Sans son capteur, le
+nombre seul de nouveau.
+
+```yaml
+zilloscope:
+  capabilities:
+    light:
+      curve:                 # par lux croissants, 8 points au plus
+        - { lux: 0, brightness: 10% }
+        - { lux: 50, brightness: 40% }
+        - { lux: 500, brightness: 100% }
+      smoothing: 10s         # l’éclairement moyenné sur ce temps (10s par défaut)
+      hysteresis: 5%         # la luminosité ne bouge que pour autant (5% par défaut)
+      floor: 5%              # jamais plus bas, sauf si le nombre l’est (0% par défaut)
+```
+
+Entre deux points, et dans le lissage, l’éclairement suit une échelle logarithmique, comme l’œil le voit.
+L’hystérésis empêche un capteur bruité de faire vaciller l’afficheur ; placez le capteur là où l’afficheur ne
+l’éclaire pas, sinon sa lumière le ferait baisser, puis remonter. Une dalle HUB75 perd ses nuances à faible
+luminosité : un plancher (`floor`) les garde.
+
+### sd
+
+Présente tant qu’une carte est insérée : l’afficheur la cherche toutes les 2 s, et ne la formate jamais (une carte
+formatée sur un ordinateur en FAT32 ; l’exFAT, courant sur les cartes de 64 Go et plus, n’est pas lu). ESPHome n’a pas
+de composant pour les cartes mémoire : `zilloscope_sd` pilote la carte lui-même, dans une tâche à part, pour que
+l’enregistrement d’une image ne ralentisse jamais l’afficheur. Ses images sont celles de la
+[page web](web-page#les-images-gardees-sur-l-afficheur), à côté de celles de la flash.
+
+### Dans le simulateur
+
+La carte **Capabilities** de sa page a une case par capability que le YAML active (présente ou non), et un curseur de
+lux pour la capability light. Elles partent absentes.
 
 ## Après un changement
 
