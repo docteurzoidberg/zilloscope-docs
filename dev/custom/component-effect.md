@@ -166,6 +166,12 @@ Le socle garde ces effets déterministes :
   ce pas, avec la présence que lui donne l’état de l’afficheur ;
 - un effet `live` dessine des valeurs que les miroirs ne reçoivent pas : tant que ses capabilities sont là, la carte
   et la page montrent un remplaçant, comme pour le mode `paint`. Son écran d’indisponibilité, lui, est reflété.
+  It may therefore keep state from step to step (a small simulation: the marbles of `marbles`, in
+  `megazillo_effects/marbles.cpp`);
+- `ctx.sensed.acceleration` follows a phone's axes (x right, y up, z towards the viewer; the accelerometer's reading,
+  `(0, 1, 0)` upright): the gravity on the canvas, whose y axis goes down, is `(-x, y)`;
+- an effect that uses motion gets the taps (`ctx.sensed.taps` changes): the YAML's `on_tap` does not play while it
+  runs.
 
 Un nom de méthode à part (`draw_step`, pas `draw`) : une fonction `draw()` de l’effet la masquerait.
 

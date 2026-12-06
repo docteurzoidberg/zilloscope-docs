@@ -154,6 +154,13 @@ zilloscope:
       on_tap: next_effect   # in the effects mode (optional: without it, a tap does nothing)
 ```
 
+An effect that uses the motion capability (Megazillo's `marbles`) takes the taps itself: while it runs, `on_tap`
+waits for another effect.
+
+The display's axes are a phone's: x to the right of the picture, y up it, z out of it towards the viewer; the reading
+is the accelerometer's, (0, 1, 0) for a display standing upright, (0, 0, 1) for one lying face up. Bring the IMU's
+axes to these with the motion component's `axis_map`, from where the board sits behind the panels.
+
 The motion component's `update_interval` sets how often the IMU is read; a tap is seen when a reading falls in it,
 so keep it at a display step (33 ms) or close. The jolt that makes a tap depends on the frame: raise `tap_threshold` if
 the display changes effect on its own (a door closing, steps), lower it if a knock is not seen.
@@ -255,8 +262,9 @@ sample rate and sample size.
 ### In the simulator
 
 The **Capabilities** card of its page has a box for each capability the YAML enables (present or not), a lux
-slider for the light capability and a "someone there" box for the presence capability, and tilt
-sliders and a **tap** button for the motion capability, and a sound level slider (dBFS) for the sound_level
+slider for the light capability and a "someone there" box for the presence capability, and two angles
+(**roll**, the display turned clockwise; **lean**, leaning back from upright) and a **tap** button for the motion
+capability, and a sound level slider (dBFS) for the sound_level
 capability. With the sound capability
 present, a notification that sounds plays a short tone in the page (once the page has been clicked: the browser's
 rule) and writes `sound:` in the simulator's log. They start absent.

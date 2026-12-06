@@ -162,6 +162,12 @@ Le socle garde ces effets déterministes :
   ce pas, avec la présence que lui donne l’état de l’afficheur ;
 - un effet `live` dessine des valeurs que les miroirs ne reçoivent pas : tant que ses capabilities sont là, la carte
   et la page montrent un remplaçant, comme pour le mode `paint`. Son écran d’indisponibilité, lui, est reflété.
+  Il peut donc garder un état d’un pas à l’autre (une petite simulation : les billes de `marbles`, dans
+  `megazillo_effects/marbles.cpp`) ;
+- `ctx.sensed.acceleration` suit les axes d’un téléphone (x à droite, y en haut, z vers celui qui regarde ; la mesure
+  de l’accéléromètre, `(0, 1, 0)` debout) : la gravité sur la toile, dont l’axe y descend, est `(-x, y)` ;
+- un effet qui se sert de motion reçoit les tapes (`ctx.sensed.taps` change) : l’`on_tap` du YAML ne joue pas tant
+  qu’il tourne.
 
 Un nom de méthode à part (`draw_step`, pas `draw`) : une fonction `draw()` de l’effet la masquerait.
 

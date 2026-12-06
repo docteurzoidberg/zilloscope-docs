@@ -12,7 +12,7 @@ It fits in one sections view:
 | at the top, full width | the display's card, centered |
 | Megazillo | the display switch, the brightness; the type and the text of a notification, the send button |
 | Modes | the current mode, the previous and the next one, one button per mode; the E1.31 stream: keep it or leave it |
-| Effects | the current effect, the previous and the next one, one button for each of the 12 effects |
+| Effects | the current effect, the previous and the next one, one button for each of the 26 effects |
 
 ![Megazillo's dashboard in Home Assistant](/media/home-assistant/dashboard-en.webp)
 
@@ -22,7 +22,7 @@ To install it:
 2. Open it, then **⋮ → Edit dashboard → ⋮ → Raw configuration editor**.
 3. Replace all the content with this YAML, then save.
 
-::: details The dashboard's YAML (566 lines)
+::: details The dashboard's YAML (580 lines)
 
 ```yaml
 title: Megazillo
@@ -591,6 +591,20 @@ views:
               columns: 3
               rows: 2
             name: fire_coarse
+          - type: button
+            icon: mdi:billiards
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: esphome.megazillo_start_effect
+              data:
+                name: marbles
+            hold_action:
+              action: none
+            grid_options:
+              columns: 3
+              rows: 2
+            name: marbles
 ```
 
 :::

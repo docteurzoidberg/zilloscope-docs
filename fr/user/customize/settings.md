@@ -157,6 +157,14 @@ zilloscope:
       on_tap: next_effect   # dans le mode effects (facultatif : sans lui, une tape ne fait rien)
 ```
 
+Un effet qui se sert de la capability motion (`marbles` de Megazillo) prend les tapes pour lui : tant qu’il tourne,
+`on_tap` attend un autre effet.
+
+Les axes de l’afficheur sont ceux d’un téléphone : x vers la droite de l’image, y vers son haut, z hors de l’image vers
+celui qui la regarde ; la mesure est celle de l’accéléromètre, (0, 1, 0) pour un afficheur debout, (0, 0, 1) pour un
+afficheur posé à plat, face en haut. L’`axis_map` du composant motion ramène les axes de l’IMU à ceux-ci, d’après la
+place de la carte derrière les dalles.
+
 L’`update_interval` du composant motion règle la fréquence de lecture de l’IMU ; une tape n’est vue que si une mesure
 tombe dedans : le garder à un pas d’affichage (33 ms) ou presque. La secousse qui fait une tape dépend du cadre : monter
 `tap_threshold` si l’afficheur change d’effet tout seul (une porte qui claque, des pas), le baisser si un coup n’est
@@ -262,7 +270,8 @@ haut-parleur joue ; tous deux prennent alors la même fréquence et la même tai
 
 La carte **Capabilities** de sa page a une case par capability que le YAML active (présente ou non), un curseur de
 lux pour la capability light et une case « someone there » pour la capability presence, ainsi
-que des curseurs d’inclinaison et un bouton **tap** pour la capability motion, et un curseur de niveau sonore (dBFS)
+que deux angles (**roll**, l’afficheur tourné dans le sens des aiguilles d’une montre ; **lean**, penché en arrière)
+et un bouton **tap** pour la capability motion, et un curseur de niveau sonore (dBFS)
 pour la capability sound_level. Avec la capability sound
 présente, une notification qui sonne joue un bref son dans la page (une fois la page cliquée : règle du navigateur) et
 écrit `sound:` dans le journal du simulateur. Elles partent absentes.

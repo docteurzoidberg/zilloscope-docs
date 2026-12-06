@@ -13,7 +13,7 @@ Il tient en une vue à sections :
 | en haut, sur toute la largeur | la carte de l’afficheur, centrée |
 | Megazillo | l’interrupteur de l’afficheur, la luminosité ; le type et le texte d’une notification, le bouton d’envoi |
 | Modes | le mode courant, le précédent et le suivant, un bouton par mode ; le flux E1.31 : le garder ou le quitter |
-| Effets | l’effet courant, le précédent et le suivant, un bouton pour chacun des 12 effets |
+| Effets | l’effet courant, le précédent et le suivant, un bouton pour chacun des 26 effets |
 
 ![Le tableau de bord de Megazillo dans Home Assistant](/media/home-assistant/dashboard-fr.webp)
 
@@ -23,7 +23,7 @@ Pour l’installer :
 2. Ouvrez-le, puis **⋮ → Modifier le tableau de bord → ⋮ → Éditeur de configuration**.
 3. Remplacez tout le contenu par ce YAML, puis enregistrez.
 
-::: details Le YAML du tableau (566 lignes)
+::: details Le YAML du tableau (580 lignes)
 
 ```yaml
 title: Megazillo
@@ -592,6 +592,20 @@ views:
               columns: 3
               rows: 2
             name: fire_coarse
+          - type: button
+            icon: mdi:billiards
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: esphome.megazillo_start_effect
+              data:
+                name: marbles
+            hold_action:
+              action: none
+            grid_options:
+              columns: 3
+              rows: 2
+            name: marbles
 ```
 
 :::
