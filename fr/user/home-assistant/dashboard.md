@@ -23,7 +23,7 @@ Pour l’installer :
 2. Ouvrez-le, puis **⋮ → Modifier le tableau de bord → ⋮ → Éditeur de configuration**.
 3. Remplacez tout le contenu par ce YAML, puis enregistrez.
 
-::: details Le YAML du tableau (454 lignes)
+::: details Le YAML du tableau (510 lignes)
 
 ```yaml
 title: Megazillo
@@ -410,6 +410,62 @@ views:
               columns: 3
               rows: 2
             name: sunset
+          - type: button
+            icon: mdi:weather-sunset-down
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: esphome.megazillo_start_effect
+              data:
+                name: sunset_cycle
+            hold_action:
+              action: none
+            grid_options:
+              columns: 3
+              rows: 2
+            name: sunset_cycle
+          - type: button
+            icon: mdi:city
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: esphome.megazillo_start_effect
+              data:
+                name: sunset_city
+            hold_action:
+              action: none
+            grid_options:
+              columns: 3
+              rows: 2
+            name: sunset_city
+          - type: button
+            icon: mdi:waves
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: esphome.megazillo_start_effect
+              data:
+                name: sunset_sea
+            hold_action:
+              action: none
+            grid_options:
+              columns: 3
+              rows: 2
+            name: sunset_sea
+          - type: button
+            icon: mdi:weather-night
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: esphome.megazillo_start_effect
+              data:
+                name: sunset_all
+            hold_action:
+              action: none
+            grid_options:
+              columns: 3
+              rows: 2
+            name: sunset_all
           - type: button
             icon: mdi:blur
             show_state: false

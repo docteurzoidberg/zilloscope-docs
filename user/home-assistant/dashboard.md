@@ -22,7 +22,7 @@ To install it:
 2. Open it, then **⋮ → Edit dashboard → ⋮ → Raw configuration editor**.
 3. Replace all the content with this YAML, then save.
 
-::: details The dashboard's YAML (454 lines)
+::: details The dashboard's YAML (510 lines)
 
 ```yaml
 title: Megazillo
@@ -409,6 +409,62 @@ views:
               columns: 3
               rows: 2
             name: sunset
+          - type: button
+            icon: mdi:weather-sunset-down
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: esphome.megazillo_start_effect
+              data:
+                name: sunset_cycle
+            hold_action:
+              action: none
+            grid_options:
+              columns: 3
+              rows: 2
+            name: sunset_cycle
+          - type: button
+            icon: mdi:city
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: esphome.megazillo_start_effect
+              data:
+                name: sunset_city
+            hold_action:
+              action: none
+            grid_options:
+              columns: 3
+              rows: 2
+            name: sunset_city
+          - type: button
+            icon: mdi:waves
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: esphome.megazillo_start_effect
+              data:
+                name: sunset_sea
+            hold_action:
+              action: none
+            grid_options:
+              columns: 3
+              rows: 2
+            name: sunset_sea
+          - type: button
+            icon: mdi:weather-night
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: esphome.megazillo_start_effect
+              data:
+                name: sunset_all
+            hold_action:
+              action: none
+            grid_options:
+              columns: 3
+              rows: 2
+            name: sunset_all
           - type: button
             icon: mdi:blur
             show_state: false
