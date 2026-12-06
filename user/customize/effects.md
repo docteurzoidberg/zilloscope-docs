@@ -26,14 +26,14 @@ display only compiles the effects of its list: a removed effect frees room in me
 
 | Type | Options |
 |---|---|
-| `fire` | `block`: the size of the fire's cells, `1`, `2` (default) or `4` pixels |
+| `fire` | `block`: the size of the fire's cells, `1`, `2` (default) or `4` pixels; `speed`: `0.25` to `2` (`1` by default; a faster fire computes more steps per frame) |
 | `plasma` | `style`: `megazillo` (Megazillo's own plasma, the default), `lava` (a lava lamp in a wide tank) or `neon` (the contour lines of a plasma, in neon); `speed`: the pace of the animation, `0.25` to `4` (`1` by default) |
 | `warp` | `hud`: Megazillo's HUD, `true` by default; `tunnel`: rings rushing past during the jump; `colors`: rainbow streaks during the jump (they combine freely); `speed`: `0.25` to `4` (`1` by default) |
 | `sunset` | `cycle`: the sun sets and rises again over 90 s, `false` by default; `background`: `mountains` (default) or `city`; `foreground`: `grid` (default) or `sea` (they combine freely); `speed`: `0.25` to `4` (`1` by default) |
 | `matrix` | `style`: `megazillo` (Megazillo's glyph rain, the default) or `origin` (the Zillominee's original effect, lines falling over a dark green background); `speed`: `0.25` to `4` (`1` by default) |
 | `snow`, `crystals` | `speed`: `0.25` to `4` (`1` by default) |
 | `aquarium` | `depth`: a near plane passing in front, soft light shafts, the fish beating their tails; `inhabitants`: a wreck, an anglerfish, garden eels, sponges and urchins; `life`: a second clownfish, a silver shoal, a sea turtle (all `false` by default, they combine freely); `speed`: `0.25` to `4` (`1` by default) |
-| `bubbles`, `trees`, `aliens`, `aurora` | none |
+| `bubbles`, `trees`, `aliens`, `aurora` | `speed`: `0.25` to `4` (`1` by default) |
 
 The pictures of each effect are in [Everyday use](../start/everyday-use#effects).
 
