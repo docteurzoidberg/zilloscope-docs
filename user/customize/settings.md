@@ -99,6 +99,7 @@ refused by `esphome config`.
 | `light` | `zilloscope_light` | `sensor_id`: an ESPHome sensor in lux (BH1750, VEML7700, a sensor of another device…) |
 | `presence` | `zilloscope_presence` | `binary_sensor_id`: an ESPHome binary sensor, on while someone is there (a radar's presence: LD2410, LD2450…; a PIR; a sensor of another device) |
 | `sd` | `zilloscope_sd` | the pins of a microSD slot in SDMMC mode, 1 line: `clk_pin`, `cmd_pin`, `d0_pin`, `d3_pin` (held high); needs `zilloscope_web` |
+| `sound` | `zilloscope_sound` | `media_player_id`: an ESPHome speaker media player (`media_player: platform: speaker`); `sounds`: for each notification type, a `file` (an id of the player's `files:`) or a `url` |
 
 ```yaml
 zilloscope_light:
@@ -165,10 +166,42 @@ in FAT32; exFAT, common on cards of 64 GB and more, is not read). ESPHome has no
 `zilloscope_sd` drives the card itself, in a task of its own, so that writing an image never slows the display down.
 Its images are those of the [web page](web-page#images-kept-on-the-display), next to the flash's.
 
+### sound
+
+Present once its media player is in the firmware. That player is also Home Assistant's: music, announcements and
+text-to-speech, through ESPHome alone. With the capability, a notification plays its sound as it shows, as an
+announcement (music playing ducks under it):
+
+```yaml
+zilloscope:
+  capabilities:
+    sound:
+      notifications: [warning, alert]               # the types that sound (default: all four)
+      quiet_hours: { from: "22:00", to: "08:00" }  # none then (optional; may cross midnight)
+```
+
+What each type plays is the device's own, in its hardware YAML: a file built into the firmware, or a URL the player
+downloads (Home Assistant's `/local/` folder, say). A type without a sound stays silent. The volume is the media
+player's, from Home Assistant.
+
+```yaml
+zilloscope_sound:
+  media_player_id: speaker_player
+  sounds:
+    alert: { file: sound_alert }   # an id of the media player's files:
+    info: { url: http://homeassistant.local:8123/local/zilloscope/info.flac }
+```
+
+Megazillo's hardware YAML has the whole chain (codec, speaker, media player, three short chimes, the amplifier off
+while nothing plays). A sound on the memory card cannot be played yet: ESPHome's player reads only built-in files
+and URLs.
+
 ### In the simulator
 
 The **Capabilities** card of its page has a box for each capability the YAML enables (present or not), a lux
-slider for the light capability and a "someone there" box for the presence capability. They start absent.
+slider for the light capability and a "someone there" box for the presence capability. With the sound capability
+present, a notification that sounds plays a short tone in the page (once the page has been clicked: the browser's
+rule) and writes `sound:` in the simulator's log. They start absent.
 
 ## After a change
 

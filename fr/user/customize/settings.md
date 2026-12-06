@@ -100,6 +100,7 @@ sans sa capability activée est refusée par `esphome config`.
 | `light` | `zilloscope_light` | `sensor_id` : un capteur ESPHome en lux (BH1750, VEML7700, un capteur d’un autre appareil…) |
 | `presence` | `zilloscope_presence` | `binary_sensor_id` : un capteur binaire ESPHome, allumé tant que quelqu’un est là (la présence d’un radar : LD2410, LD2450… ; un PIR ; un capteur d’un autre appareil) |
 | `sd` | `zilloscope_sd` | les broches d’un lecteur microSD en mode SDMMC, 1 ligne : `clk_pin`, `cmd_pin`, `d0_pin`, `d3_pin` (tenue haute) ; demande `zilloscope_web` |
+| `sound` | `zilloscope_sound` | `media_player_id` : un lecteur multimédia ESPHome à haut-parleur (`media_player: platform: speaker`) ; `sounds` : pour chaque type de notification, un `file` (un id des `files:` du lecteur) ou une `url` |
 
 ```yaml
 zilloscope_light:
@@ -168,10 +169,42 @@ de composant pour les cartes mémoire : `zilloscope_sd` pilote la carte lui-mêm
 l’enregistrement d’une image ne ralentisse jamais l’afficheur. Ses images sont celles de la
 [page web](web-page#les-images-gardees-sur-l-afficheur), à côté de celles de la flash.
 
+### sound
+
+Présente une fois son lecteur multimédia dans le firmware. Ce lecteur est aussi celui de Home Assistant : musique,
+annonces et synthèse vocale, par ESPHome seul. Avec la capability, une notification joue son son en s’affichant, comme
+une annonce (la musique en cours baisse pendant ce temps) :
+
+```yaml
+zilloscope:
+  capabilities:
+    sound:
+      notifications: [warning, alert]               # les types qui sonnent (par défaut : les quatre)
+      quiet_hours: { from: "22:00", to: "08:00" }  # aucun son alors (facultatif ; peut passer minuit)
+```
+
+Ce que joue chaque type est propre à l’appareil, dans son YAML du matériel : un fichier intégré au firmware, ou une URL
+que le lecteur télécharge (le dossier `/local/` de Home Assistant, par exemple). Un type sans son reste muet. Le volume
+est celui du lecteur, réglé depuis Home Assistant.
+
+```yaml
+zilloscope_sound:
+  media_player_id: speaker_player
+  sounds:
+    alert: { file: sound_alert }   # un id des files: du lecteur
+    info: { url: http://homeassistant.local:8123/local/zilloscope/info.flac }
+```
+
+Le YAML du matériel de Megazillo a toute la chaîne (codec, haut-parleur, lecteur, trois carillons courts, l’ampli coupé
+quand rien ne joue). Un son sur la carte mémoire ne se joue pas encore : le lecteur d’ESPHome ne lit que les fichiers
+intégrés et les URL.
+
 ### Dans le simulateur
 
 La carte **Capabilities** de sa page a une case par capability que le YAML active (présente ou non), un curseur de
-lux pour la capability light et une case « someone there » pour la capability presence. Elles partent absentes.
+lux pour la capability light et une case « someone there » pour la capability presence. Avec la capability sound
+présente, une notification qui sonne joue un bref son dans la page (une fois la page cliquée : règle du navigateur) et
+écrit `sound:` dans le journal du simulateur. Elles partent absentes.
 
 ## Après un changement
 
