@@ -97,6 +97,7 @@ refused by `esphome config`.
 |---|---|---|
 | `clock` | `zilloscope_clock` | `time_id`: an ESPHome time source of a chip (PCF85063, PCF8563, DS1307…), which keeps the time without the network |
 | `light` | `zilloscope_light` | `sensor_id`: an ESPHome sensor in lux (BH1750, VEML7700, a sensor of another device…) |
+| `presence` | `zilloscope_presence` | `binary_sensor_id`: an ESPHome binary sensor, on while someone is there (a radar's presence: LD2410, LD2450…; a PIR; a sensor of another device) |
 | `sd` | `zilloscope_sd` | the pins of a microSD slot in SDMMC mode, 1 line: `clk_pin`, `cmd_pin`, `d0_pin`, `d3_pin` (held high); needs `zilloscope_web` |
 
 ```yaml
@@ -138,6 +139,25 @@ hysteresis keeps a noisy sensor from making the display waver; place the sensor 
 or its light would dim the display, then let it brighten again. A HUB75 panel loses its shades at low brightness: a
 floor keeps them.
 
+### presence
+
+Present once its binary sensor has a state. With a **rule**, the display goes dark after a while without anyone, and
+lights up again as soon as someone comes back:
+
+```yaml
+zilloscope:
+  capabilities:
+    presence:
+      when_absent:
+        after: 10min         # without anyone that long (1 s at least)
+        action: screen_off   # the only action yet
+```
+
+This darkness is the rule's, apart from the **Display** switch of Home Assistant, which stays on: someone coming back
+never switches on a display switched off by hand, and switching it on during the darkness lights it, the absence then
+counted from there. Without its sensor, no rule: the display lit. The cards and the simulator's page show it dark, as
+the display.
+
 ### sd
 
 Present while a card is in: the display looks for it every 2 s, and never formats it (a card formatted on a computer
@@ -147,8 +167,8 @@ Its images are those of the [web page](web-page#images-kept-on-the-display), nex
 
 ### In the simulator
 
-The **Capabilities** card of its page has a box for each capability the YAML enables (present or not), and a lux
-slider for the light capability. They start absent.
+The **Capabilities** card of its page has a box for each capability the YAML enables (present or not), a lux
+slider for the light capability and a "someone there" box for the presence capability. They start absent.
 
 ## After a change
 

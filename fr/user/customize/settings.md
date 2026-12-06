@@ -98,6 +98,7 @@ sans sa capability activée est refusée par `esphome config`.
 |---|---|---|
 | `clock` | `zilloscope_clock` | `time_id` : une source d’heure ESPHome d’une puce (PCF85063, PCF8563, DS1307…), qui garde l’heure sans le réseau |
 | `light` | `zilloscope_light` | `sensor_id` : un capteur ESPHome en lux (BH1750, VEML7700, un capteur d’un autre appareil…) |
+| `presence` | `zilloscope_presence` | `binary_sensor_id` : un capteur binaire ESPHome, allumé tant que quelqu’un est là (la présence d’un radar : LD2410, LD2450… ; un PIR ; un capteur d’un autre appareil) |
 | `sd` | `zilloscope_sd` | les broches d’un lecteur microSD en mode SDMMC, 1 ligne : `clk_pin`, `cmd_pin`, `d0_pin`, `d3_pin` (tenue haute) ; demande `zilloscope_web` |
 
 ```yaml
@@ -140,6 +141,25 @@ L’hystérésis empêche un capteur bruité de faire vaciller l’afficheur ; p
 l’éclaire pas, sinon sa lumière le ferait baisser, puis remonter. Une dalle HUB75 perd ses nuances à faible
 luminosité : un plancher (`floor`) les garde.
 
+### presence
+
+Présente une fois que son capteur binaire a un état. Avec une **règle**, l’afficheur s’éteint au bout d’un temps sans
+personne, et se rallume dès que quelqu’un revient :
+
+```yaml
+zilloscope:
+  capabilities:
+    presence:
+      when_absent:
+        after: 10min         # sans personne aussi longtemps (1 s au moins)
+        action: screen_off   # la seule action pour l’instant
+```
+
+Cette extinction est celle de la règle, à part de l’interrupteur **Display** de Home Assistant, qui reste allumé :
+quelqu’un qui revient ne rallume jamais un afficheur éteint à la main, et l’allumer pendant l’extinction le rallume,
+l’absence comptée de nouveau à partir de là. Sans son capteur, pas de règle : l’afficheur allumé. Les cartes et la page
+du simulateur le montrent éteint, comme l’afficheur.
+
 ### sd
 
 Présente tant qu’une carte est insérée : l’afficheur la cherche toutes les 2 s, et ne la formate jamais (une carte
@@ -150,8 +170,8 @@ l’enregistrement d’une image ne ralentisse jamais l’afficheur. Ses images 
 
 ### Dans le simulateur
 
-La carte **Capabilities** de sa page a une case par capability que le YAML active (présente ou non), et un curseur de
-lux pour la capability light. Elles partent absentes.
+La carte **Capabilities** de sa page a une case par capability que le YAML active (présente ou non), un curseur de
+lux pour la capability light et une case « someone there » pour la capability presence. Elles partent absentes.
 
 ## Après un changement
 
