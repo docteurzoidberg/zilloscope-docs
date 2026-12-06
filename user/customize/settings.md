@@ -97,6 +97,7 @@ refused by `esphome config`.
 |---|---|---|
 | `clock` | `zilloscope_clock` | `time_id`: an ESPHome time source of a chip (PCF85063, PCF8563, DS1307…), which keeps the time without the network |
 | `light` | `zilloscope_light` | `sensor_id`: an ESPHome sensor in lux (BH1750, VEML7700, a sensor of another device…) |
+| `motion` | `zilloscope_motion` | `motion_id`: ESPHome's motion component (QMI8658, BMI270, LSM6DS…, its axes mapped to the display's by its own `axis_map`); `tap_threshold`: the jolt that makes a tap (default 0.5 g) |
 | `presence` | `zilloscope_presence` | `binary_sensor_id`: an ESPHome binary sensor, on while someone is there (a radar's presence: LD2410, LD2450…; a PIR; a sensor of another device) |
 | `sd` | `zilloscope_sd` | the pins of a microSD slot in SDMMC mode, 1 line: `clk_pin`, `cmd_pin`, `d0_pin`, `d3_pin` (held high); needs `zilloscope_web` |
 | `sound` | `zilloscope_sound` | `media_player_id`: an ESPHome speaker media player (`media_player: platform: speaker`); `sounds`: for each notification type, a `file` (an id of the player's `files:`) or a `url` |
@@ -139,6 +140,22 @@ Between two points, and in the smoothing, the illuminance goes by a logarithmic 
 hysteresis keeps a noisy sensor from making the display waver; place the sensor where the display does not light it,
 or its light would dim the display, then let it brighten again. A HUB75 panel loses its shades at low brightness: a
 floor keeps them.
+
+### motion
+
+Present while its IMU gives readings. The effects that tilt take its acceleration; a knock on the frame is a **tap**,
+seen by the device as a jolt off the mean gravity, above `tap_threshold`. What a tap does is shared:
+
+```yaml
+zilloscope:
+  capabilities:
+    motion:
+      on_tap: next_effect   # in the effects mode (optional: without it, a tap does nothing)
+```
+
+The motion component's `update_interval` sets how often the IMU is read; a tap is seen when a reading falls in it,
+so keep it at a display step (33 ms) or close. The jolt that makes a tap depends on the frame: raise `tap_threshold` if
+the display changes effect on its own (a door closing, steps), lower it if a knock is not seen.
 
 ### presence
 
@@ -204,7 +221,8 @@ and URLs.
 ### In the simulator
 
 The **Capabilities** card of its page has a box for each capability the YAML enables (present or not), a lux
-slider for the light capability and a "someone there" box for the presence capability. With the sound capability
+slider for the light capability and a "someone there" box for the presence capability, and tilt
+sliders and a **tap** button for the motion capability. With the sound capability
 present, a notification that sounds plays a short tone in the page (once the page has been clicked: the browser's
 rule) and writes `sound:` in the simulator's log. They start absent.
 

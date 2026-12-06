@@ -98,6 +98,7 @@ sans sa capability activée est refusée par `esphome config`.
 |---|---|---|
 | `clock` | `zilloscope_clock` | `time_id` : une source d’heure ESPHome d’une puce (PCF85063, PCF8563, DS1307…), qui garde l’heure sans le réseau |
 | `light` | `zilloscope_light` | `sensor_id` : un capteur ESPHome en lux (BH1750, VEML7700, un capteur d’un autre appareil…) |
+| `motion` | `zilloscope_motion` | `motion_id` : le composant motion d’ESPHome (QMI8658, BMI270, LSM6DS…, ses axes ramenés à ceux de l’afficheur par son propre `axis_map`) ; `tap_threshold` : la secousse qui fait une tape (0,5 g par défaut) |
 | `presence` | `zilloscope_presence` | `binary_sensor_id` : un capteur binaire ESPHome, allumé tant que quelqu’un est là (la présence d’un radar : LD2410, LD2450… ; un PIR ; un capteur d’un autre appareil) |
 | `sd` | `zilloscope_sd` | les broches d’un lecteur microSD en mode SDMMC, 1 ligne : `clk_pin`, `cmd_pin`, `d0_pin`, `d3_pin` (tenue haute) ; demande `zilloscope_web` |
 | `sound` | `zilloscope_sound` | `media_player_id` : un lecteur multimédia ESPHome à haut-parleur (`media_player: platform: speaker`) ; `sounds` : pour chaque type de notification, un `file` (un id des `files:` du lecteur) ou une `url` |
@@ -141,6 +142,24 @@ Entre deux points, et dans le lissage, l’éclairement suit une échelle logari
 L’hystérésis empêche un capteur bruité de faire vaciller l’afficheur ; placez le capteur là où l’afficheur ne
 l’éclaire pas, sinon sa lumière le ferait baisser, puis remonter. Une dalle HUB75 perd ses nuances à faible
 luminosité : un plancher (`floor`) les garde.
+
+### motion
+
+Présente tant que son IMU donne des mesures. Les effets qui s’inclinent prennent son accélération ; un coup sur le cadre
+est une **tape**, que l’appareil voit comme une secousse qui s’écarte de la gravité moyenne de plus de `tap_threshold`.
+Ce que fait une tape est partagé :
+
+```yaml
+zilloscope:
+  capabilities:
+    motion:
+      on_tap: next_effect   # dans le mode effects (facultatif : sans lui, une tape ne fait rien)
+```
+
+L’`update_interval` du composant motion règle la fréquence de lecture de l’IMU ; une tape n’est vue que si une mesure
+tombe dedans : le garder à un pas d’affichage (33 ms) ou presque. La secousse qui fait une tape dépend du cadre : monter
+`tap_threshold` si l’afficheur change d’effet tout seul (une porte qui claque, des pas), le baisser si un coup n’est
+pas vu.
 
 ### presence
 
@@ -207,7 +226,8 @@ intégrés et les URL.
 ### Dans le simulateur
 
 La carte **Capabilities** de sa page a une case par capability que le YAML active (présente ou non), un curseur de
-lux pour la capability light et une case « someone there » pour la capability presence. Avec la capability sound
+lux pour la capability light et une case « someone there » pour la capability presence, ainsi
+que des curseurs d’inclinaison et un bouton **tap** pour la capability motion. Avec la capability sound
 présente, une notification qui sonne joue un bref son dans la page (une fois la page cliquée : règle du navigateur) et
 écrit `sound:` dans le journal du simulateur. Elles partent absentes.
 
