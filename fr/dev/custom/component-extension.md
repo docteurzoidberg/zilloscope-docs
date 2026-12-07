@@ -227,6 +227,7 @@ void presence_extension_register(Registry &registry) {
 | `on_step(contexte, demandes)` | au début de chaque pas | ses règles |
 | `on_display_power(allumé, contexte)` | l’interrupteur de Home Assistant | recompter après un allumage à la main |
 | `sounds(type, contexte)` | une notification s’affiche | `true` : elle sonne (événement `SOUND`) |
+| `correct(valeurs)` | chaque fois que la plateforme donne ses mesures | les corriger avant les effets (la rotation de `motion`) |
 | `publish(clé, valeur)` | quand elle veut | l’état d’une de ses entités, en texte |
 
 `publish` prend des valeurs en texte : `"true"`/`"false"` pour un `binary_sensor` ou un `switch`, un nombre décimal
@@ -297,8 +298,11 @@ l’étape en donne une), puis « Cancel » et « Next », « Apply » à la der
 condition de l’étape remplie. Hors session, une carte par assistant dit d’où vient le résultat, et donne la ligne
 `calibration:` à recopier dans la liaison pour le garder après un effacement de la flash.
 
-Un résultat agit dans l’extension, avant les valeurs que reçoivent les effets, ou par ce que le contrôleur publie
-déjà (la luminosité) : les miroirs n’ont jamais à le recalculer. L’extension d’essai en a un de deux étapes
+Un résultat agit dans l’extension, avant les valeurs que reçoivent les effets (`correct`), ou par ce que le
+contrôleur publie déjà (la luminosité) : les miroirs n’ont jamais à le recalculer. L’assistant, lui, mesure les valeurs
+d’avant la correction (`contexte.raw`) et les crêtes que la plateforme mesure plus vite que les pas
+(`contexte.peaks`, comme `motion.jolt`, la plus forte secousse de la liaison ; `Controller::raw_peak`). L’assistant
+de `motion` (`components/zilloscope_motion/motion_setup.h`) en est l’exemple complet. L’extension d’essai en a un de deux étapes
 (`TestProcedure`).
 
 ## 3. La liaison d’une capability

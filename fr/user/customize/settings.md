@@ -170,6 +170,25 @@ tombe dedans : le garder à un pas d’affichage (33 ms) ou presque. La secousse
 `tap_threshold` si l’afficheur change d’effet tout seul (une porte qui claque, des pas), le baisser si un coup n’est
 pas vu.
 
+Plus simple : l’**assistant de mise en place**, dans l’onglet **Setup** de la page de l’afficheur. Il règle les deux
+d’un coup, en trois étapes que l’afficheur montre aussi :
+
+1. l’afficheur droit et immobile pendant 2 s : la petite pente du meuble devient le zéro ;
+2. l’afficheur penché un peu vers la droite, immobile : le sens de son axe x (une pente de moins de 5° ne compte pas) ;
+3. trois tapes sur le cadre : le seuil, à mi-chemin entre le bruit au repos et la plus faible des tapes.
+
+Il en tire une rotation, qui corrige une carte montée de travers ou à l’envers, par-dessus l’`axis_map`, et le seuil
+des tapes, qui remplace `tap_threshold`. L’afficheur les garde (sa NVS) ; pour les garder aussi après un effacement de
+la flash, recopier la ligne que donne la page dans la liaison :
+
+```yaml
+zilloscope_motion:
+  motion_id: imu
+  calibration: { rotation: "0.99985,-0.01745,0.00000,0.01745,0.99985,0.00000,0.00000,0.00000,1.00000", tap_threshold: 0.31 }
+  setup_state:  # facultatif : d’où vient le réglage (set 2026-12-07, from YAML, not set)
+    name: Motion setup
+```
+
 ### presence
 
 Présente une fois que son capteur binaire a un état. Avec une **règle**, l’afficheur s’éteint au bout d’un temps sans

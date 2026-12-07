@@ -227,6 +227,7 @@ void presence_extension_register(Registry &registry) {
 | `on_step(context, requests)` | at the start of each step | its rules |
 | `on_display_power(on, context)` | Home Assistant’s switch | counting again after a switch on by hand |
 | `sounds(type, context)` | a notification shows | `true`: it sounds (a `SOUND` event) |
+| `correct(values)` | each time the platform gives its measures | correcting them before the effects (`motion`’s rotation) |
 | `publish(key, value)` | whenever it wants | the state of one of its entities, as text |
 
 `publish` takes values as text: `"true"`/`"false"` for a `binary_sensor` or a `switch`, a decimal number for a
@@ -296,8 +297,11 @@ one), then “Cancel” and “Next”, “Apply” at the last step, available 
 session, a card per assistant tells where the result comes from, and gives the `calibration:` line to copy into the
 binding to keep it after an erase of the flash.
 
-A result acts in the extension, before the values the effects get, or through what the controller already publishes
-(the brightness): the mirrors never have to recompute it. The test extension has one of two steps (`TestProcedure`).
+A result acts in the extension, before the values the effects get (`correct`), or through what the controller
+already publishes (the brightness): the mirrors never have to recompute it. The assistant itself measures the values
+from before the correction (`context.raw`) and the peaks the platform measures faster than the steps (`context.peaks`,
+such as `motion.jolt`, the binding’s strongest jolt; `Controller::raw_peak`). `motion`’s assistant
+(`components/zilloscope_motion/motion_setup.h`) is the complete example. The test extension has one of two steps (`TestProcedure`).
 
 ## 3. A capability’s binding
 

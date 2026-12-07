@@ -165,6 +165,25 @@ The motion component's `update_interval` sets how often the IMU is read; a tap i
 so keep it at a display step (33 ms) or close. The jolt that makes a tap depends on the frame: raise `tap_threshold` if
 the display changes effect on its own (a door closing, steps), lower it if a knock is not seen.
 
+Simpler: the **setup assistant**, in the **Setup** tab of the display’s page. It sets both at once, in three steps the
+display shows too:
+
+1. the display upright and still for 2 s: the furniture’s small slope becomes the zero;
+2. the display tilted a little to the right, still: the direction of its x axis (a tilt under 5° does not count);
+3. three taps on the frame: the threshold, halfway between the noise at rest and the weakest of the taps.
+
+It draws from them a rotation, which corrects a board mounted askew or upside down, on top of the `axis_map`, and the
+tap threshold, which takes the place of `tap_threshold`. The display keeps them (its NVS); to keep them after an erase
+of the flash as well, copy the line the page gives into the binding:
+
+```yaml
+zilloscope_motion:
+  motion_id: imu
+  calibration: { rotation: "0.99985,-0.01745,0.00000,0.01745,0.99985,0.00000,0.00000,0.00000,1.00000", tap_threshold: 0.31 }
+  setup_state:  # optional: where the setting comes from (set 2026-12-07, from YAML, not set)
+    name: Motion setup
+```
+
 ### presence
 
 Present once its binary sensor has a state. With a **rule**, the display goes dark after a while without anyone, and
