@@ -3,10 +3,13 @@
 An **extension** is what a component brings to the core besides types (effects, modes, views, screens): entities and
 services for Home Assistant, settings, rules applied at each step, a tab of the display’s page. The **capabilities**
 (`clock`, `light`, `mic`, `motion`, `presence`, `sd`, `speaker`) are extensions bound to hardware. This page follows
-the writing of an extension with two real examples:
+the writing of an extension with real examples:
 
 - `presence`, a capability: `components/zilloscope_presence/`;
-- `test`, an extension without hardware, the tests’ own: `tests/esphome/components/zilloscope_test_extension/`.
+- `test`, an extension without hardware, the tests’ own: `tests/esphome/components/zilloscope_test_extension/`;
+- `paint`, a complete extension without hardware (a mode, a feature of the web channel, entities, services, a tab):
+  `components/zilloscope_paint/`, and the core itself, the extension `core` ([Two extensions of the
+  core](#two-extensions-of-the-core)).
 
 | Step | Where | What you get |
 |---|---|---|
@@ -168,8 +171,8 @@ same way, `CORE_SERVICES`, and the controller runs them). Home Assistant calls i
 
 `registry.Tab(label, description, name=…)` gives the extension a tab of the display’s page, named by the extension
 unless `name` says otherwise (the page’s address opens it: `#<name>`). `/zilloscope/info` lists the page’s tabs in
-`tabs`, in their order, and the page shows those and no other: the core’s **Home** (`name="home"`), the
-`zilloscope_web` features’ (Paint), **Setup** when an extension has an assistant, then the other extensions’. If the
+`tabs`, in their order, and the page shows those and no other: the core’s **Home** (`name="home"`), the other
+extensions’ by name (paint’s **Paint**), then **Setup** when an extension has an assistant. If the
 page has a view for a tab (`VIEWS` in `web/embed/src/views.ts`), it shows that view; otherwise a generic one with its
 description.
 
@@ -420,3 +423,58 @@ python3 tools/run_tests.py
 python3 tools/simulator.py testbed build
 python3 tools/simulator.py testbed test config
 ```
+
+## Two extensions of the core
+
+### The core, an extension
+
+The core declares itself as an extension, `core` (`registry.CORE_EXTENSION`, `components/zilloscope/__init__.py`):
+
+| It declares | Where | Implemented by |
+|---|---|---|
+| its entities, `CORE_ENTITIES` | the options of the `zilloscope:` block (`mode_sensor`, `brightness_number`…) | `CoreEntities` (`core_entities.h`), shared by the device and the simulator |
+| its services, `CORE_SERVICES` | `mode`, `notify`, `start_stream`… | the controller (`Controller::call`) |
+| its tab | `registry.Tab("Home", …, name="home")`, always first | the page’s home view |
+
+It is not added as the other extensions: the controller is its implementation, and
+`Controller::extension_service("core", …)` calls `call()`. A `<service>_button` of the core calls the service of that
+name.
+
+### paint, a complete extension without hardware
+
+`components/zilloscope_paint/` brings everything an extension can: a mode type, a feature of the web channel, a tab,
+entities and services, and the display’s images. Its declaration:
+
+```python
+EXTENSION = registry.register_extension(
+    "paint",
+    register="zilloscope::paint_extension_register",
+    entities=(
+        registry.Entity("clear_button", "button", icon="mdi:eraser"),
+        registry.Entity("image_count_sensor", "sensor", icon="mdi:image-multiple"),
+    ),
+    services=(registry.Service("paint_clear", ()), registry.Service("paint_show", (("name", "string"),))),
+    tab=registry.Tab("Paint", "Draw on the display, keep and show images"),
+    component=__name__,
+)
+```
+
+- **Its block and its mode.** The block `zilloscope_paint:` compiles it; its mode stays in `zilloscope_mode:` (its
+  place among the modes), through a platform of its own, `zilloscope_mode_paint`, declared with
+  `extensions={"paint": registry.REQUIRED}`: the mode without the block is refused. The block without the mode is
+  refused by the component’s final validation. The mode platform does not load `zilloscope_paint` (no `AUTO_LOAD`):
+  loading it would compile the extension without its block.
+- **What the platform has.** The component needs the web channel (`DEPENDENCIES = ["zilloscope_web"]`). Its
+  extension, created by the controller, does not reach the channel nor the stores of images: it only **takes the
+  requests** (`on_control`, `on_service`: `take_clear`, `take_show`) and publishes the count it is given. The paint
+  feature of the channel (`PaintFeature`, `paint_feature.h`), attached by the platform with the controller and the
+  storage feature, **carries them out** in the platform’s loop (`update()`): it finds the extension
+  (`controller->extension("paint")`) and the mode (`find_mode_of_type`), reads the image (`StorageFeature::read_named`,
+  later from a memory card), replaces the drawing, switches to the mode, sends the new drawing to every page.
+- **Its binding.** On the device, `ZilloscopePaintComponent` (`paint_esphome.h`) attaches the feature at setup and
+  calls `update()` in ESPHome’s loop; in the simulator, `sim/port/sim.cpp` does the same after each tick.
+- **Its tests.** `tests/paint_mode_test.cpp` (`test_extension`: an image shown by its name, the drawing cleared by the
+  service and the button, the count that follows the images), `tests/paint/vectors.txt` for the drawing operations.
+
+An extension that needs what only the platform has (a channel, a store, a socket) follows the same split: the
+extension takes the requests, the platform’s object carries them out.

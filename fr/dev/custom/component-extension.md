@@ -3,10 +3,13 @@
 Une **extension** est ce qu’un composant apporte au socle en plus des types (effets, modes, vues, écrans) : des
 entités et des services pour Home Assistant, des réglages, des règles appliquées à chaque pas, un onglet de la page
 de l’afficheur. Les **capabilities** (`clock`, `light`, `mic`, `motion`, `presence`, `sd`, `speaker`) sont des
-extensions liées à un matériel. Cette page suit l’écriture d’une extension avec deux exemples réels :
+extensions liées à un matériel. Cette page suit l’écriture d’une extension avec des exemples réels :
 
 - `presence`, une capability : `components/zilloscope_presence/` ;
-- `test`, une extension sans matériel, celle des essais : `tests/esphome/components/zilloscope_test_extension/`.
+- `test`, une extension sans matériel, celle des essais : `tests/esphome/components/zilloscope_test_extension/` ;
+- `paint`, une extension sans matériel complète (un mode, une fonction du canal web, des entités, des services, un
+  onglet) : `components/zilloscope_paint/`, et le socle lui-même, l’extension `core` ([Deux extensions du
+  socle](#deux-extensions-du-socle)).
 
 | Étape | Où | Ce qu’on obtient |
 |---|---|---|
@@ -169,8 +172,8 @@ la même façon, `CORE_SERVICES`, et le contrôleur les exécute). Home Assistan
 `registry.Tab(libellé, description, name=…)` donne à l’extension un onglet de la page de l’afficheur, au nom de
 l’extension sauf si `name` en donne un autre (l’adresse de la page l’ouvre : `#<nom>`). `/zilloscope/info` liste les
 onglets de la page dans `tabs`, dans leur ordre, et la page montre ceux-là et aucun autre : **Home** du socle
-(`name="home"`), ceux des fonctions de `zilloscope_web` (Paint), **Setup** quand une extension a un assistant, puis ceux
-des autres extensions. Si la page a une vue pour un onglet (`VIEWS` dans `web/embed/src/views.ts`), elle la montre ;
+(`name="home"`), ceux des autres extensions par leur nom (**Paint** de paint), puis **Setup** quand une extension a
+un assistant. Si la page a une vue pour un onglet (`VIEWS` dans `web/embed/src/views.ts`), elle la montre ;
 sinon, elle montre une vue générique avec sa description.
 
 ### Les dépendances
@@ -423,3 +426,58 @@ python3 tools/run_tests.py
 python3 tools/simulator.py testbed build
 python3 tools/simulator.py testbed test config
 ```
+
+## Deux extensions du socle
+
+### Le socle, une extension
+
+Le socle se déclare comme une extension, `core` (`registry.CORE_EXTENSION`, `components/zilloscope/__init__.py`) :
+
+| Il déclare | Où | Mis en œuvre par |
+|---|---|---|
+| ses entités, `CORE_ENTITIES` | les options du bloc `zilloscope:` (`mode_sensor`, `brightness_number`…) | `CoreEntities` (`core_entities.h`), partagé par l’appareil et le simulateur |
+| ses services, `CORE_SERVICES` | `mode`, `notify`, `start_stream`… | le contrôleur (`Controller::call`) |
+| son onglet | `registry.Tab("Home", …, name="home")`, toujours le premier | la vue d’accueil de la page |
+
+Il n’est pas ajouté comme les autres extensions : le contrôleur est sa mise en œuvre, et
+`Controller::extension_service("core", …)` appelle `call()`. Un `<service>_button` du socle appelle le service de ce
+nom.
+
+### paint, une extension sans matériel complète
+
+`components/zilloscope_paint/` apporte tout ce qu’une extension peut apporter : un type de mode, une fonction du canal
+web, un onglet, des entités et des services, et les images de l’afficheur. Sa déclaration :
+
+```python
+EXTENSION = registry.register_extension(
+    "paint",
+    register="zilloscope::paint_extension_register",
+    entities=(
+        registry.Entity("clear_button", "button", icon="mdi:eraser"),
+        registry.Entity("image_count_sensor", "sensor", icon="mdi:image-multiple"),
+    ),
+    services=(registry.Service("paint_clear", ()), registry.Service("paint_show", (("name", "string"),))),
+    tab=registry.Tab("Paint", "Draw on the display, keep and show images"),
+    component=__name__,
+)
+```
+
+- **Son bloc et son mode.** Le bloc `zilloscope_paint:` la compile ; son mode reste dans `zilloscope_mode:` (sa place
+  parmi les modes), par une plateforme à lui, `zilloscope_mode_paint`, déclarée avec
+  `extensions={"paint": registry.REQUIRED}` : le mode sans le bloc est refusé. Le bloc sans le mode est refusé par la
+  validation finale du composant. La plateforme du mode ne charge pas `zilloscope_paint` (pas d’`AUTO_LOAD`) : le
+  charger compilerait l’extension sans son bloc.
+- **Ce qu’a la plateforme.** Le composant exige le canal web (`DEPENDENCIES = ["zilloscope_web"]`). Son extension,
+  créée par le contrôleur, n’atteint ni le canal ni les magasins d’images : elle **reçoit seulement les demandes**
+  (`on_control`, `on_service` : `take_clear`, `take_show`) et publie le nombre qu’on lui donne. La fonction paint du
+  canal (`PaintFeature`, `paint_feature.h`), attachée par la plateforme avec le contrôleur et la fonction de stockage,
+  **les exécute** dans la boucle de la plateforme (`update()`) : elle trouve l’extension
+  (`controller->extension("paint")`) et le mode (`find_mode_of_type`), lit l’image (`StorageFeature::read_named`, plus
+  tard depuis une carte mémoire), remplace le dessin, passe dans le mode, envoie le nouveau dessin à toutes les pages.
+- **Sa liaison.** Sur l’appareil, `ZilloscopePaintComponent` (`paint_esphome.h`) attache la fonction au démarrage et
+  appelle `update()` dans la boucle d’ESPHome ; dans le simulateur, `sim/port/sim.cpp` fait de même après chaque pas.
+- **Ses essais.** `tests/paint_mode_test.cpp` (`test_extension` : une image montrée par son nom, le dessin effacé par
+  le service et le bouton, le nombre qui suit les images), `tests/paint/vectors.txt` pour les opérations de dessin.
+
+Une extension qui a besoin de ce que seule la plateforme a (un canal, un magasin, une socket) suit le même partage :
+l’extension reçoit les demandes, l’objet de la plateforme les exécute.
