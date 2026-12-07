@@ -278,6 +278,24 @@ On a board with a speaker too (Megazillo's: an ES7210 for the microphones, an ES
 `full_duplex: true` on the `i2s_audio` bus lets the microphone listen while the speaker plays; both then use the same
 sample rate and sample size.
 
+The effects also get the level **brought between 0 and 1**, between the room’s quiet (0) and a loud noise (1):
+-60 and -20 dBFS by default. The **setup assistant**, in the **Setup** tab of the display’s page, measures the real
+ones, in two steps the display shows too:
+
+1. quiet for 5 s: the floor, the level’s mean;
+2. a loud noise (clapping, speaking loud): the ceiling, the loudest level, at least 10 dB above the floor.
+
+The display keeps them (its NVS); to keep them after an erase of the flash as well, copy the line the page gives into
+the binding:
+
+```yaml
+zilloscope_mic:
+  sensor_id: room_sound
+  calibration: { floor: -58.5, ceiling: -18.0 }
+  setup_state:  # optional: where the setting comes from (set 2026-12-07, from YAML, not set)
+    name: Mic setup
+```
+
 ### In the simulator
 
 The **Capabilities** card of its page has a box for each capability the YAML enables (present or not), a lux

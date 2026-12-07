@@ -285,6 +285,25 @@ Sur une carte qui a aussi un haut-parleur (celle de Megazillo : un ES7210 pour l
 haut-parleur, sur un même bus I2S), `full_duplex: true` sur le bus `i2s_audio` laisse le micro écouter pendant que le
 haut-parleur joue ; tous deux prennent alors la même fréquence et la même taille d’échantillon.
 
+Les effets reçoivent aussi le niveau **ramené entre 0 et 1**, entre le calme de la pièce (0) et un bruit fort (1) :
+-60 et -20 dBFS par défaut. L’**assistant de mise en place**, dans l’onglet **Setup** de la page de l’afficheur, mesure
+les vrais, en deux étapes que l’afficheur montre aussi :
+
+1. le silence pendant 5 s : le plancher, la moyenne du niveau ;
+2. un bruit fort (frapper dans les mains, parler fort) : le plafond, le niveau le plus fort, au moins 10 dB au-dessus
+   du plancher.
+
+L’afficheur les garde (sa NVS) ; pour les garder aussi après un effacement de la flash, recopier la ligne que donne la
+page dans la liaison :
+
+```yaml
+zilloscope_mic:
+  sensor_id: room_sound
+  calibration: { floor: -58.5, ceiling: -18.0 }
+  setup_state:  # facultatif : d’où vient le réglage (set 2026-12-07, from YAML, not set)
+    name: Mic setup
+```
+
 ### Dans le simulateur
 
 La carte **Capabilities** de sa page a une case par capability que le YAML active (présente ou non), un curseur de
