@@ -262,7 +262,7 @@ exiger toute extension de la même façon), et une option qui en a besoin passe 
 
 ```python
 registry.register_effect("sand", "megazillo::register_sand", sizes=_SIZE,
-                         extensions={"motion": registry.REQUIRED, "sound_level": registry.OPTIONAL},
+                         extensions={"motion": registry.REQUIRED, "mic": registry.OPTIONAL},
                          schema=cv.Schema({cv.Optional("tilt"): registry.needs("motion", cv.boolean)}))
 ```
 

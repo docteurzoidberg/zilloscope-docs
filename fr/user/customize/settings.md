@@ -83,8 +83,8 @@ zilloscope:
 | `motion` | un capteur de mouvement (accéléromètre, gyroscope) |
 | `presence` | un capteur de présence |
 | `sd` | une carte microSD |
-| `sound` | un haut-parleur |
-| `sound_level` | le niveau sonore d’un micro |
+| `speaker` | un haut-parleur |
+| `mic` | le niveau sonore d’un micro |
 
 Un effet qui exige une capability, ou une de ses options qui en a besoin, est refusé par `esphome config` sur un
 afficheur qui ne l’a pas.
@@ -101,8 +101,8 @@ sans sa capability activée est refusée par `esphome config`.
 | `motion` | `zilloscope_motion` | `motion_id` : le composant motion d’ESPHome (QMI8658, BMI270, LSM6DS…, ses axes ramenés à ceux de l’afficheur par son propre `axis_map`) ; `tap_threshold` : la secousse qui fait une tape (0,5 g par défaut) |
 | `presence` | `zilloscope_presence` | `binary_sensor_id` : un capteur binaire ESPHome, allumé tant que quelqu’un est là (la présence d’un radar : LD2410, LD2450… ; un PIR ; un capteur d’un autre appareil) |
 | `sd` | `zilloscope_sd` | les broches d’un lecteur microSD en mode SDMMC, 1 ligne : `clk_pin`, `cmd_pin`, `d0_pin`, `d3_pin` (tenue haute) ; demande `zilloscope_web` |
-| `sound` | `zilloscope_sound` | `media_player_id` : un lecteur multimédia ESPHome à haut-parleur (`media_player: platform: speaker`) ; `sounds` : pour chaque type de notification, un `file` (un id des `files:` du lecteur) ou une `url` |
-| `sound_level` | `zilloscope_sound_level` | `sensor_id` : un capteur ESPHome en dBFS, d’ordinaire le `rms` d’un capteur `sound_level` sur un micro |
+| `speaker` | `zilloscope_speaker` | `media_player_id` : un lecteur multimédia ESPHome à haut-parleur (`media_player: platform: speaker`) ; `sounds` : pour chaque type de notification, un `file` (un id des `files:` du lecteur) ou une `url` |
+| `mic` | `zilloscope_mic` | `sensor_id` : un capteur ESPHome en dBFS, d’ordinaire le `rms` d’un capteur `sound_level` sur un micro |
 
 ```yaml
 zilloscope_light:
@@ -197,7 +197,7 @@ de composant pour les cartes mémoire : `zilloscope_sd` pilote la carte lui-mêm
 l’enregistrement d’une image ne ralentisse jamais l’afficheur. Ses images sont celles de la
 [page web](web-page#les-images-gardees-sur-l-afficheur), à côté de celles de la flash.
 
-### sound
+### speaker
 
 Présente une fois son lecteur multimédia dans le firmware. Ce lecteur est aussi celui de Home Assistant : musique,
 annonces et synthèse vocale, par ESPHome seul. Avec la capability, une notification joue son son en s’affichant, comme
@@ -206,7 +206,7 @@ une annonce (la musique en cours baisse pendant ce temps) :
 ```yaml
 zilloscope:
   capabilities:
-    sound:
+    speaker:
       notifications: [warning, alert]               # les types qui sonnent (par défaut : les quatre)
       quiet_hours: { from: "22:00", to: "08:00" }  # aucun son alors (facultatif ; peut passer minuit)
 ```
@@ -216,7 +216,7 @@ que le lecteur télécharge (le dossier `/local/` de Home Assistant, par exemple
 est celui du lecteur, réglé depuis Home Assistant.
 
 ```yaml
-zilloscope_sound:
+zilloscope_speaker:
   media_player_id: speaker_player
   sounds:
     alert: { file: sound_alert }   # un id des files: du lecteur
@@ -232,7 +232,7 @@ quand rien ne joue). Deux leçons tirées de la carte, à garder pour une autre 
   qui écrête : `volume_min: 0.55` et `volume_max: 0.75` gardent le 0-100 % de Home Assistant entre -26 et 0 dB. Un son sur la carte mémoire ne se joue pas encore : le lecteur d’ESPHome ne lit que les fichiers
 intégrés et les URL.
 
-### sound_level
+### mic
 
 Présente tant que son capteur a une valeur : le niveau sonore de la pièce, en dBFS (0 est le plus fort que le micro
 accepte, plus bas est négatif : vers -70 dans une pièce calme). Il sert aux effets qui réagissent au son : aucune règle
@@ -258,7 +258,7 @@ sensor:
     filters:
       - throttle_average: 5s
 
-zilloscope_sound_level:
+zilloscope_mic:
   sensor_id: room_sound
 ```
 
@@ -272,7 +272,7 @@ La carte **Capabilities** de sa page a une case par capability que le YAML activ
 lux pour la capability light et une case « someone there » pour la capability presence, ainsi
 que deux angles (**roll**, l’afficheur tourné dans le sens des aiguilles d’une montre ; **lean**, penché en arrière)
 et un bouton **tap** pour la capability motion, et un curseur de niveau sonore (dBFS)
-pour la capability sound_level. Avec la capability sound
+pour la capability mic. Avec la capability speaker
 présente, une notification qui sonne joue un bref son dans la page (une fois la page cliquée : règle du navigateur) et
 écrit `sound:` dans le journal du simulateur. Elles partent absentes.
 

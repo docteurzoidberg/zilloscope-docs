@@ -82,8 +82,8 @@ zilloscope:
 | `motion` | a motion sensor (accelerometer, gyroscope) |
 | `presence` | a presence sensor |
 | `sd` | a microSD card |
-| `sound` | a speaker |
-| `sound_level` | a microphone's sound level |
+| `speaker` | a speaker |
+| `mic` | a microphone's sound level |
 
 An effect that needs a capability, or one of its options that needs one, is refused by `esphome config` on a display
 without it.
@@ -100,8 +100,8 @@ refused by `esphome config`.
 | `motion` | `zilloscope_motion` | `motion_id`: ESPHome's motion component (QMI8658, BMI270, LSM6DS…, its axes mapped to the display's by its own `axis_map`); `tap_threshold`: the jolt that makes a tap (default 0.5 g) |
 | `presence` | `zilloscope_presence` | `binary_sensor_id`: an ESPHome binary sensor, on while someone is there (a radar's presence: LD2410, LD2450…; a PIR; a sensor of another device) |
 | `sd` | `zilloscope_sd` | the pins of a microSD slot in SDMMC mode, 1 line: `clk_pin`, `cmd_pin`, `d0_pin`, `d3_pin` (held high); needs `zilloscope_web` |
-| `sound` | `zilloscope_sound` | `media_player_id`: an ESPHome speaker media player (`media_player: platform: speaker`); `sounds`: for each notification type, a `file` (an id of the player's `files:`) or a `url` |
-| `sound_level` | `zilloscope_sound_level` | `sensor_id`: an ESPHome sensor in dBFS, usually the `rms` of a `sound_level` sensor over a microphone |
+| `speaker` | `zilloscope_speaker` | `media_player_id`: an ESPHome speaker media player (`media_player: platform: speaker`); `sounds`: for each notification type, a `file` (an id of the player's `files:`) or a `url` |
+| `mic` | `zilloscope_mic` | `sensor_id`: an ESPHome sensor in dBFS, usually the `rms` of a `sound_level` sensor over a microphone |
 
 ```yaml
 zilloscope_light:
@@ -191,7 +191,7 @@ in FAT32; exFAT, common on cards of 64 GB and more, is not read). ESPHome has no
 `zilloscope_sd` drives the card itself, in a task of its own, so that writing an image never slows the display down.
 Its images are those of the [web page](web-page#images-kept-on-the-display), next to the flash's.
 
-### sound
+### speaker
 
 Present once its media player is in the firmware. That player is also Home Assistant's: music, announcements and
 text-to-speech, through ESPHome alone. With the capability, a notification plays its sound as it shows, as an
@@ -200,7 +200,7 @@ announcement (music playing ducks under it):
 ```yaml
 zilloscope:
   capabilities:
-    sound:
+    speaker:
       notifications: [warning, alert]               # the types that sound (default: all four)
       quiet_hours: { from: "22:00", to: "08:00" }  # none then (optional; may cross midnight)
 ```
@@ -210,7 +210,7 @@ downloads (Home Assistant's `/local/` folder, say). A type without a sound stays
 player's, from Home Assistant.
 
 ```yaml
-zilloscope_sound:
+zilloscope_speaker:
   media_player_id: speaker_player
   sounds:
     alert: { file: sound_alert }   # an id of the media player's files:
@@ -226,7 +226,7 @@ while nothing plays). Two things it learned on the board, worth keeping with ano
   that clips: `volume_min: 0.55` and `volume_max: 0.75` keep Home Assistant's 0-100 % between -26 and 0 dB. A sound on the memory card cannot be played yet: ESPHome's player reads only built-in files
 and URLs.
 
-### sound_level
+### mic
 
 Present while its sensor has a value: the room's sound level, in dBFS (0 is the loudest the microphone takes, quieter
 is negative: about -70 in a quiet room). It is for the effects that react to sound: no rule of the shared YAML uses
@@ -251,7 +251,7 @@ sensor:
     filters:
       - throttle_average: 5s
 
-zilloscope_sound_level:
+zilloscope_mic:
   sensor_id: room_sound
 ```
 
@@ -264,8 +264,8 @@ sample rate and sample size.
 The **Capabilities** card of its page has a box for each capability the YAML enables (present or not), a lux
 slider for the light capability and a "someone there" box for the presence capability, and two angles
 (**roll**, the display turned clockwise; **lean**, leaning back from upright) and a **tap** button for the motion
-capability, and a sound level slider (dBFS) for the sound_level
-capability. With the sound capability
+capability, and a sound level slider (dBFS) for the mic
+capability. With the speaker capability
 present, a notification that sounds plays a short tone in the page (once the page has been clicked: the browser's
 rule) and writes `sound:` in the simulator's log. They start absent.
 
