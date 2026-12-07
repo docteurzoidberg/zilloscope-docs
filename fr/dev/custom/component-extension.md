@@ -293,7 +293,8 @@ Pendant la session, l’afficheur montre l’écran de consigne du socle (le tit
 étapes) à la place du mode, et les miroirs le dessinent d’après l’état d’affichage.
 
 L’onglet Setup dessine chaque assistant d’après sa description, sans code propre à l’extension : la consigne, les
-valeurs en direct, les boutons et les curseurs de l’étape (un curseur part de la valeur en direct de même clé, quand
+valeurs en direct (environ quatre fois par seconde : un changement d’étape ou de condition arrive aussitôt), les
+boutons et les curseurs de l’étape (un curseur part de la valeur en direct de même clé, quand
 l’étape en donne une), puis « Cancel » et « Next », « Apply » à la dernière étape, accessible seulement une fois la
 condition de l’étape remplie. Hors session, une carte par assistant dit d’où vient le résultat, et donne la ligne
 `calibration:` à recopier dans la liaison pour le garder après un effacement de la flash. Un assistant sans clé de

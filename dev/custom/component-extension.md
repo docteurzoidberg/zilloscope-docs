@@ -292,8 +292,8 @@ the core’s setup screen (the title, the step, the instruction, a bar of the st
 mirrors draw it from the display state.
 
 The Setup tab draws each assistant from its description, with no code of the extension’s own: the instruction, the
-live values, the step’s buttons and sliders (a slider starts at the live value of the same key, when the step gives
-one), then “Cancel” and “Next”, “Apply” at the last step, available only once the step’s condition is met. Outside a
+live values (about four times a second: a change of step or of the step’s condition comes at once), the step’s
+buttons and sliders (a slider starts at the live value of the same key, when the step gives one), then “Cancel” and “Next”, “Apply” at the last step, available only once the step’s condition is met. Outside a
 session, a card per assistant tells where the result comes from, and gives the `calibration:` line to copy into the
 binding to keep it after an erase of the flash. An assistant without result keys is a **check**: nothing is kept,
 its card says so (“a check, nothing kept”, no “Reset”) and its last button is “Done”; `clock`’s
