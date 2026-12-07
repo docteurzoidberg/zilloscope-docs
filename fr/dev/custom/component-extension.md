@@ -166,9 +166,12 @@ la même façon, `CORE_SERVICES`, et le contrôleur les exécute). Home Assistan
 
 ### L’onglet
 
-`registry.Tab(libellé, description)` donne à l’extension un onglet de la page de l’afficheur, à son nom.
-`/zilloscope/info` l’annonce dans `tabs`. Si la page a une vue pour lui (`EXTENSION_TABS` dans
-`web/embed/src/features.ts`), elle la montre ; sinon, elle montre une vue générique avec sa description.
+`registry.Tab(libellé, description, name=…)` donne à l’extension un onglet de la page de l’afficheur, au nom de
+l’extension sauf si `name` en donne un autre (l’adresse de la page l’ouvre : `#<nom>`). `/zilloscope/info` liste les
+onglets de la page dans `tabs`, dans leur ordre, et la page montre ceux-là et aucun autre : **Home** du socle
+(`name="home"`), ceux des fonctions de `zilloscope_web` (Paint), **Setup** quand une extension a un assistant, puis ceux
+des autres extensions. Si la page a une vue pour un onglet (`VIEWS` dans `web/embed/src/views.ts`), elle la montre ;
+sinon, elle montre une vue générique avec sa description.
 
 ### Les dépendances
 

@@ -166,9 +166,12 @@ same way, `CORE_SERVICES`, and the controller runs them). Home Assistant calls i
 
 ### The tab
 
-`registry.Tab(label, description)` gives the extension a tab of the display’s page, by its name. `/zilloscope/info`
-announces it in `tabs`. If the page has a view for it (`EXTENSION_TABS` in `web/embed/src/features.ts`), it shows that
-view; otherwise a generic one with its description.
+`registry.Tab(label, description, name=…)` gives the extension a tab of the display’s page, named by the extension
+unless `name` says otherwise (the page’s address opens it: `#<name>`). `/zilloscope/info` lists the page’s tabs in
+`tabs`, in their order, and the page shows those and no other: the core’s **Home** (`name="home"`), the
+`zilloscope_web` features’ (Paint), **Setup** when an extension has an assistant, then the other extensions’. If the
+page has a view for a tab (`VIEWS` in `web/embed/src/views.ts`), it shows that view; otherwise a generic one with its
+description.
 
 ### The dependencies
 
