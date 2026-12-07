@@ -142,6 +142,26 @@ hysteresis keeps a noisy sensor from making the display waver; place the sensor 
 or its light would dim the display, then let it brighten again. A HUB75 panel loses its shades at low brightness: a
 floor keeps them.
 
+Rather than writing the curve, you can **learn** it with the setup assistant, in the **Setup** tab of the display’s
+page. At the light of the moment, set the brightness that suits you with the slider: the display takes it at once.
+Then **Keep this point**: the point is added to the curve, or takes the place of the one at a close light (less than
+twice or half of it). The last choice wins: a point that contradicts it (darker but brighter, lighter but dimmer)
+goes. Two points at least (a dark room, a light one), then **Apply**; another time, at another hour, the assistant
+starts again from the curve in use to add more. Set Home Assistant’s “Brightness” number to 100 % during the session:
+it stays the ceiling.
+
+The learned points take the place of the YAML’s; the smoothing, the hysteresis and the floor stay the YAML’s (10 s,
+5 % and 0 % without a curve). The display keeps them (its NVS); to keep them after an erase of the flash as well, copy
+the line the page gives into the binding:
+
+```yaml
+zilloscope_light:
+  sensor_id: room_lux
+  calibration: { points: "3:8,120:35,800:80" }
+  setup_state:  # optional: where the setting comes from (set 2026-12-07, from YAML, not set)
+    name: Light setup
+```
+
 ### motion
 
 Present while its IMU gives readings. The effects that tilt take its acceleration; a knock on the frame is a **tap**,

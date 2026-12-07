@@ -144,6 +144,26 @@ L’hystérésis empêche un capteur bruité de faire vaciller l’afficheur ; p
 l’éclaire pas, sinon sa lumière le ferait baisser, puis remonter. Une dalle HUB75 perd ses nuances à faible
 luminosité : un plancher (`floor`) les garde.
 
+Plutôt que d’écrire la courbe, on peut l’**apprendre** avec l’assistant de mise en place, dans l’onglet **Setup** de
+la page de l’afficheur. À la lumière du moment, régler au curseur la luminosité qui convient : l’afficheur la prend
+aussitôt. Puis **Keep this point** : le point s’ajoute à la courbe, ou remplace celui d’une lumière proche (moins du
+double ou de la moitié). Le dernier choix l’emporte : un point qui le contredit (plus sombre mais plus lumineux, plus
+clair mais moins lumineux) s’en va. Deux points au moins (une pièce sombre, une pièce claire), puis **Apply** ; une
+autre fois, à une autre heure, l’assistant repart de la courbe en service pour en ajouter. Mettre le nombre
+« Brightness » de Home Assistant à 100 % pendant la séance : il reste le plafond.
+
+Les points appris remplacent ceux du YAML ; le lissage, l’hystérésis et le plancher restent ceux du YAML (10 s, 5 % et
+0 % sans courbe). L’afficheur les garde (sa NVS) ; pour les garder aussi après un effacement de la flash, recopier la
+ligne que donne la page dans la liaison :
+
+```yaml
+zilloscope_light:
+  sensor_id: room_lux
+  calibration: { points: "3:8,120:35,800:80" }
+  setup_state:  # facultatif : d’où vient le réglage (set 2026-12-07, from YAML, not set)
+    name: Light setup
+```
+
 ### motion
 
 Présente tant que son IMU donne des mesures. Les effets qui s’inclinent prennent son accélération ; un coup sur le cadre
