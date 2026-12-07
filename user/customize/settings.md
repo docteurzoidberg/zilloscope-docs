@@ -231,6 +231,20 @@ never switches on a display switched off by hand, and switching it on during the
 counted from there. Without its sensor, no rule: the display lit. The cards and the simulator's page show it dark, as
 the display.
 
+The **setup assistant**, in the **Setup** tab of the display’s page, shows the sensor’s state live, to check it: walk
+out of the room, then come back, and it says when it saw both. Nothing goes dark during the session. Its slider sets
+the delay before the display goes dark, in minutes (0: never); this delay takes the place of the YAML’s
+`when_absent: after`, which stays the default. The display keeps it (its NVS); to keep it after an erase of the flash
+as well, copy the line the page gives into the binding (in seconds, or a time such as `5min`):
+
+```yaml
+zilloscope_presence:
+  binary_sensor_id: room_presence
+  calibration: { after: 300 }
+  setup_state:  # optional: where the setting comes from (set 2026-12-07, from YAML, not set)
+    name: Presence setup
+```
+
 ### sd
 
 Present while a card is in: the display looks for it every 2 s, and never formats it (a card formatted on a computer

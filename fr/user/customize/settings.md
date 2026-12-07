@@ -237,6 +237,20 @@ quelqu’un qui revient ne rallume jamais un afficheur éteint à la main, et l�
 l’absence comptée de nouveau à partir de là. Sans son capteur, pas de règle : l’afficheur allumé. Les cartes et la page
 du simulateur le montrent éteint, comme l’afficheur.
 
+L’**assistant de mise en place**, dans l’onglet **Setup** de la page de l’afficheur, montre l’état du capteur en
+direct, pour le vérifier : sortir de la pièce, puis revenir, et il dit quand il a vu les deux. Rien ne s’éteint pendant
+la séance. Son curseur règle le délai d’extinction, en minutes (0 : jamais) ; ce délai remplace le `when_absent: after`
+du YAML, qui reste la valeur par défaut. L’afficheur le garde (sa NVS) ; pour le garder aussi après un effacement de
+la flash, recopier la ligne que donne la page dans la liaison (en secondes, ou une durée comme `5min`) :
+
+```yaml
+zilloscope_presence:
+  binary_sensor_id: room_presence
+  calibration: { after: 300 }
+  setup_state:  # facultatif : d’où vient le réglage (set 2026-12-07, from YAML, not set)
+    name: Presence setup
+```
+
 ### sd
 
 Présente tant qu’une carte est insérée : l’afficheur la cherche toutes les 2 s, et ne la formate jamais (une carte
