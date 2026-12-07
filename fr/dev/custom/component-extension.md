@@ -267,6 +267,32 @@ l’état que l’appareil publie (luminosité, capabilities présentes). La lum
 arrivent donc aux miroirs sans rien de plus.
 :::
 
+### L’assistant de mise en place
+
+Une extension peut proposer un assistant de quelques étapes, mené depuis la page de l’afficheur : mesurer, laisser
+l’utilisateur agir, puis garder un résultat (une calibration, par exemple). Elle le rend par `setup()`, une
+`SetupProcedure` (`components/zilloscope/setup.h`) :
+
+| Méthode | Pour |
+|---|---|
+| `info()` | la description, en données : titre, étapes (consigne, valeurs en direct, boutons et curseurs), clés du résultat, version |
+| `begin(contexte)` | une session commence |
+| `on_step(étape, contexte, valeurs)` | à chaque pas : mesurer, donner les valeurs en direct |
+| `on_command(étape, clé, valeur)` | un bouton (`"press"`) ou un curseur de l’étape |
+| `ready(étape)` | la condition de l’étape : la session ne va plus loin qu’une fois remplie |
+| `result()` | après la dernière étape : le résultat, en texte par clé |
+| `use(valeurs)` | le résultat en service : celui qui est gardé, sinon la `calibration:` du YAML, sinon rien |
+
+Le contrôleur mène un assistant à la fois : commencer, commande, suivant, annuler (le résultat d’avant revient),
+appliquer après la dernière étape, remettre à zéro (les valeurs du YAML reviennent). Il garde le résultat avec les
+réglages déclarés, sous la **version** de la procédure : un résultat gardé sous une autre version n’est pas relu.
+Pendant la session, l’afficheur montre l’écran de consigne du socle (le titre, l’étape, la consigne, une barre des
+étapes) à la place du mode, et les miroirs le dessinent d’après l’état d’affichage.
+
+Un résultat agit dans l’extension, avant les valeurs que reçoivent les effets, ou par ce que le contrôleur publie
+déjà (la luminosité) : les miroirs n’ont jamais à le recalculer. L’extension d’essai en a un de deux étapes
+(`TestProcedure`).
+
 ## 3. La liaison d’une capability
 
 Sur l’appareil, une capability se lie à un composant générique d’ESPHome dans le **YAML du matériel** : un capteur,
@@ -291,6 +317,15 @@ async def to_code(config):
 - `final_validate` refuse une liaison dont la capability n’est pas activée dans le YAML partagé.
 - `register_binding` fait le composant, enregistre l’extension (c’est la liaison qui l’apporte : une capability activée
   mais sans liaison n’en a pas) et fait l’entité `present`.
+
+Une capability dont l’extension a un assistant donne une calibration à sa liaison :
+`capability.binding_schema(…, calibration={"offset": cv.float_})`, une clé du résultat et son validateur. La liaison
+prend alors deux options :
+
+- `calibration:` : les valeurs dont l’extension se sert tant qu’aucun résultat n’est gardé. Dans le YAML du matériel,
+  elles survivent à un effacement de la flash ;
+- `setup_state:` : un capteur texte de diagnostic, qui dit d’où vient le résultat : `set 2026-12-07`, `from YAML` ou
+  `not set`.
 
 Le C++ de la liaison (`<nom>_esphome.h`, hors du WebAssembly) dit si la capability est là et ce qu’elle mesure :
 
@@ -346,7 +381,8 @@ zilloscope_presence:
 ## 5. Les essais
 
 - **Test natif** : l’extension se crée dans un `Registry` de test, comme dans `tests/controller_test.cpp`
-  (`test_extensions`, les règles des capabilities) et `tests/settings_store_test.cpp` (les réglages déclarés).
+  (`test_extensions`, les règles des capabilities ; `test_setup`, l’assistant) et `tests/settings_store_test.cpp` (les
+  réglages déclarés, le résultat d’un assistant gardé dans le fichier du simulateur).
   `python3 tools/run_tests.py` les lance avec le reste.
 - **Fonctions de réglage** : `tests/registry/test_extension_settings.py` appelle la fonction `settings` de chaque
   capability.

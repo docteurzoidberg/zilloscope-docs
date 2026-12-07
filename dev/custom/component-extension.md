@@ -266,6 +266,31 @@ device publishes (brightness, capabilities present). The brightness, the darknes
 reach the mirrors with nothing more.
 :::
 
+### The setup assistant
+
+An extension may offer an assistant of a few steps, led from the display’s page: measure, let the user act, then keep
+a result (a calibration, for instance). It returns it from `setup()`, a `SetupProcedure`
+(`components/zilloscope/setup.h`):
+
+| Method | For |
+|---|---|
+| `info()` | the description, as data: title, steps (instruction, live values, buttons and sliders), the result’s keys, version |
+| `begin(context)` | a session starts |
+| `on_step(step, context, values)` | at each step: measuring, giving the live values |
+| `on_command(step, key, value)` | a button (`"press"`) or a slider of the step |
+| `ready(step)` | the step’s condition: the session goes no further until it is met |
+| `result()` | after the last step: the result, as text by key |
+| `use(values)` | the result in use: the one kept, else the YAML’s `calibration:`, else none |
+
+The controller leads one assistant at a time: begin, command, next, cancel (the result before comes back), apply
+after the last step, reset (the YAML’s values come back). It keeps the result with the declared settings, under the
+procedure’s **version**: a result kept under another version is not read back. During the session, the display shows
+the core’s setup screen (the title, the step, the instruction, a bar of the steps) instead of the mode, and the
+mirrors draw it from the display state.
+
+A result acts in the extension, before the values the effects get, or through what the controller already publishes
+(the brightness): the mirrors never have to recompute it. The test extension has one of two steps (`TestProcedure`).
+
 ## 3. A capability’s binding
 
 On the device, a capability binds to a generic ESPHome component in the **hardware YAML**: a sensor, a
@@ -290,6 +315,15 @@ async def to_code(config):
 - `final_validate` refuses a binding whose capability is not enabled in the shared YAML.
 - `register_binding` makes the component, registers the extension (the binding brings it: a capability enabled but
   not bound has none) and makes the `present` entity.
+
+A capability whose extension has an assistant gives its binding a calibration:
+`capability.binding_schema(…, calibration={"offset": cv.float_})`, a key of the result and its validator. The binding
+then takes two options:
+
+- `calibration:`: the values the extension uses while no result is kept. In the hardware YAML, they survive an erase of
+  the flash;
+- `setup_state:`: a diagnostic text sensor, which tells where the result comes from: `set 2026-12-07`, `from YAML` or
+  `not set`.
 
 The binding’s C++ (`<name>_esphome.h`, left out of the WebAssembly) tells whether the capability is there and what it
 senses:
@@ -346,7 +380,8 @@ zilloscope_presence:
 ## 5. The tests
 
 - **Native test**: the extension is created in a test `Registry`, as in `tests/controller_test.cpp`
-  (`test_extensions`, the capabilities’ rules) and `tests/settings_store_test.cpp` (the declared settings).
+  (`test_extensions`, the capabilities’ rules; `test_setup`, the assistant) and `tests/settings_store_test.cpp` (the
+  declared settings, an assistant’s result kept in the simulator’s file).
   `python3 tools/run_tests.py` runs them with the rest.
 - **Setting functions**: `tests/registry/test_extension_settings.py` calls each capability’s `settings` function.
 - **Simulator**: `python3 tools/simulator.py <project> build`, then the **Extensions** card of its page shows the
