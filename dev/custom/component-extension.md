@@ -160,8 +160,8 @@ value and gives it back to the extension at each start.
 ### The services
 
 `registry.Service(name, ((argument, type), …))`, a type among `bool`, `int`, `float` and `string`. The name is unique
-among all the display’s services, and does not take a core service’s (`mode`, `notify`…). Home Assistant calls it
-`esphome.<device>_<name>`.
+among all the display’s services, the core’s included (`mode`, `notify`…: the extension `core` declares them the
+same way, `CORE_SERVICES`, and the controller runs them). Home Assistant calls it `esphome.<device>_<name>`.
 
 ### The tab
 

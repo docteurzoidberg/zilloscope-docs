@@ -160,8 +160,8 @@ valeur et la rend à l’extension à chaque démarrage.
 ### Les services
 
 `registry.Service(nom, ((argument, type), …))`, un type parmi `bool`, `int`, `float` et `string`. Le nom est unique
-parmi tous les services de l’afficheur, et ne prend pas celui d’un service du socle (`mode`, `notify`…). Home Assistant
-l’appelle `esphome.<appareil>_<nom>`.
+parmi tous les services de l’afficheur, ceux du socle compris (`mode`, `notify`… : l’extension `core` les déclare de
+la même façon, `CORE_SERVICES`, et le contrôleur les exécute). Home Assistant l’appelle `esphome.<appareil>_<nom>`.
 
 ### L’onglet
 
