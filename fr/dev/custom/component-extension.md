@@ -130,8 +130,13 @@ CONFIG_SCHEMA = registry.extension_schema(EXTENSION)
 | `button` | Home Assistant appuie | `"press"` |
 
 Les valeurs par défaut de la déclaration (`icon`, `entity_category`, `device_class`, `unit`, `accuracy_decimals`,
-`min`, `max`, `step`, `options`, `max_length`) se changent dans le YAML comme pour n’importe quelle entité d’ESPHome.
-Une entité que le YAML ne nomme pas n’existe pas.
+`min`, `max`, `step`, `options`, `max_length`, le `restore_mode` d’un interrupteur) se changent dans le YAML comme pour
+n’importe quelle entité d’ESPHome. Une entité que le YAML ne nomme pas n’existe pas.
+
+Le socle déclare ses propres entités de la même façon : l’extension `core` (`CORE_ENTITIES` dans
+`components/zilloscope/__init__.py`), dont les entités sont les options du bloc `zilloscope:` (`mode_sensor`,
+`brightness_number`, `display_switch`…). L’appareil les crée avec les mêmes classes génériques ; sa liaison les met en
+œuvre.
 
 ### Les réglages déclarés
 

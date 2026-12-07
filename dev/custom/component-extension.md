@@ -130,8 +130,13 @@ CONFIG_SCHEMA = registry.extension_schema(EXTENSION)
 | `button` | Home Assistant presses | `"press"` |
 
 The declaration’s defaults (`icon`, `entity_category`, `device_class`, `unit`, `accuracy_decimals`, `min`, `max`,
-`step`, `options`, `max_length`) change in the YAML as for any ESPHome entity. An entity the YAML does not name does
-not exist.
+`step`, `options`, `max_length`, a switch’s `restore_mode`) change in the YAML as for any ESPHome entity. An entity the
+YAML does not name does not exist.
+
+The core declares its own entities the same way: the extension `core` (`CORE_ENTITIES` in
+`components/zilloscope/__init__.py`), whose entities are the options of the `zilloscope:` block (`mode_sensor`,
+`brightness_number`, `display_switch`…). The device makes them with the same generic classes; its binding implements
+them.
 
 ### The declared settings
 
