@@ -135,8 +135,9 @@ n’importe quelle entité d’ESPHome. Une entité que le YAML ne nomme pas n�
 
 Le socle déclare ses propres entités de la même façon : l’extension `core` (`CORE_ENTITIES` dans
 `components/zilloscope/__init__.py`), dont les entités sont les options du bloc `zilloscope:` (`mode_sensor`,
-`brightness_number`, `display_switch`…). L’appareil les crée avec les mêmes classes génériques ; sa liaison les met en
-œuvre.
+`brightness_number`, `display_switch`…). L’appareil les crée avec les mêmes classes génériques, le simulateur les
+annonce avec celles des extensions, et tous deux passent les commandes de Home Assistant au même code sans plateforme
+(`components/zilloscope/core_entities.h`).
 
 ### Les réglages déclarés
 

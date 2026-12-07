@@ -135,8 +135,9 @@ YAML does not name does not exist.
 
 The core declares its own entities the same way: the extension `core` (`CORE_ENTITIES` in
 `components/zilloscope/__init__.py`), whose entities are the options of the `zilloscope:` block (`mode_sensor`,
-`brightness_number`, `display_switch`…). The device makes them with the same generic classes; its binding implements
-them.
+`brightness_number`, `display_switch`…). The device makes them with the same generic classes, the simulator announces
+them with the extensions’, and both hand Home Assistant’s commands to the same platform-free code
+(`components/zilloscope/core_entities.h`).
 
 ### The declared settings
 
