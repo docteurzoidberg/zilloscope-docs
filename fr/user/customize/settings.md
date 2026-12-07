@@ -280,6 +280,22 @@ quand rien ne joue). Deux leçons tirées de la carte, à garder pour une autre 
   qui écrête : `volume_min: 0.55` et `volume_max: 0.75` gardent le 0-100 % de Home Assistant entre -26 et 0 dB. Un son sur la carte mémoire ne se joue pas encore : le lecteur d’ESPHome ne lit que les fichiers
 intégrés et les URL.
 
+L’**assistant de mise en place**, dans l’onglet **Setup** de la page de l’afficheur, fait essayer le son de chaque type
+de notification qui sonne (un bouton chacun, même pendant les heures calmes), et règle au curseur le **volume des
+carillons**, les essais suivant le curseur. Ce volume ne vaut que pour eux : le volume du lecteur reste celui de Home
+Assistant. Le lecteur prend ce volume d’annonce quand rien d’autre ne joue ; par-dessus une musique, un carillon garde
+le volume de la musique, qu’il baisse le temps de sonner. Sans réglage, les carillons sonnent au volume d’annonce du
+lecteur (son `announcement_volume`, sinon son volume). L’afficheur garde le volume (sa NVS) ; pour le garder aussi après
+un effacement de la flash, recopier la ligne que donne la page dans la liaison :
+
+```yaml
+zilloscope_speaker:
+  media_player_id: speaker_player
+  calibration: { volume: 40 }
+  setup_state:  # facultatif : d’où vient le réglage (set 2026-12-07, from YAML, not set)
+    name: Speaker setup
+```
+
 ### mic
 
 Présente tant que son capteur a une valeur : le niveau sonore de la pièce, en dBFS (0 est le plus fort que le micro

@@ -273,6 +273,22 @@ while nothing plays). Two things it learned on the board, worth keeping with ano
   that clips: `volume_min: 0.55` and `volume_max: 0.75` keep Home Assistant's 0-100 % between -26 and 0 dB. A sound on the memory card cannot be played yet: ESPHome's player reads only built-in files
 and URLs.
 
+The **setup assistant**, in the **Setup** tab of the display’s page, tries the sound of each notification type that
+sounds (a button each, even in the quiet hours), and sets the **chimes’ volume** with a slider, the trials following
+it. This volume is theirs only: the player’s volume stays Home Assistant’s. The player takes this announcement volume
+when nothing else plays; over music, a chime keeps the music’s volume, which it lowers while it sounds. Without a
+setting, the chimes sound at the player’s announcement volume (its `announcement_volume`, else its volume). The display
+keeps the volume (its NVS); to keep it after an erase of the flash as well, copy the line the page gives into the
+binding:
+
+```yaml
+zilloscope_speaker:
+  media_player_id: speaker_player
+  calibration: { volume: 40 }
+  setup_state:  # optional: where the setting comes from (set 2026-12-07, from YAML, not set)
+    name: Speaker setup
+```
+
 ### mic
 
 Present while its sensor has a value: the room's sound level, in dBFS (0 is the loudest the microphone takes, quieter
