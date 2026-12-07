@@ -62,3 +62,10 @@ of the icons (`speed`) and the colour of the temperature by steps (`temp_colors`
 ## Effects
 
 The `zilloscope_mode_effects` mode shows the list of effects: see [Effects](./effects).
+
+## Paint
+
+The `zilloscope_mode_paint` mode shows a drawing the display keeps until it restarts, drawn from its
+[web page](./web-page#the-paint-tab), or an image it keeps, shown by the `paint_show` service. It comes with the paint
+extension: the `zilloscope_paint:` block is needed, else the mode is refused. Drawing from the page, or `paint_show`,
+switches the display to it.

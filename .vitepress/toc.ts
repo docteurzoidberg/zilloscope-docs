@@ -133,11 +133,11 @@ export const TOC: TocSection[] = [
         'The dashboard each project provides, and how to adapt it.',
         'Le tableau de bord fourni par chaque projet, et comment l’adapter.'),
       page('user/home-assistant/entities', 'Entities', 'Les entités',
-        'Published sensors, switch, brightness, notification fields.',
-        'Capteurs publiés, interrupteur, luminosité, champs de notification.'),
+        'Published sensors, switch, brightness, notification fields; the paint extension’s button and image count.',
+        'Capteurs publiés, interrupteur, luminosité, champs de notification ; le bouton et le nombre d’images de l’extension paint.'),
       page('user/home-assistant/services', 'Services', 'Les services',
-        'The 11 services: mode, mode_next, mode_prev, start_effect, stop_effect, next_effect, previous_effect, notify, notify_timed, start_stream, stop_stream.',
-        'Les 11 services : mode, mode_next, mode_prev, start_effect, stop_effect, next_effect, previous_effect, notify, notify_timed, start_stream, stop_stream.'),
+        'The 11 services: mode, mode_next, mode_prev, start_effect, stop_effect, next_effect, previous_effect, notify, notify_timed, start_stream, stop_stream; with the paint extension, paint_show and paint_clear.',
+        'Les 11 services : mode, mode_next, mode_prev, start_effect, stop_effect, next_effect, previous_effect, notify, notify_timed, start_stream, stop_stream ; avec l’extension paint, paint_show et paint_clear.'),
       page('user/home-assistant/notifications', 'Notifications', 'Les notifications',
         'Types, scrolling, duration, queue.',
         'Types, défilement, durée, file d’attente.'),
@@ -156,8 +156,8 @@ export const TOC: TocSection[] = [
     pages: [
       {
         ...page('user/customize/modes', 'Modes', 'Les modes',
-          'Choosing the modes, their order, the default mode; the clock’s and the weather’s options.',
-          'Choisir les modes, leur ordre, le mode par défaut ; les options de l’horloge et de la météo.'),
+          'Choosing the modes, their order, the default mode; the clock’s and the weather’s options; the paint mode and its extension.',
+          'Choisir les modes, leur ordre, le mode par défaut ; les options de l’horloge et de la météo ; le mode paint et son extension.'),
         planned: {
           en: [
             'Choosing the modes, their order and the default mode, in the project’s YAML.',
@@ -204,8 +204,8 @@ export const TOC: TocSection[] = [
         },
       },
       page('user/customize/web-page', 'The display’s web page', 'La page de l’afficheur',
-        'The page each display serves: its tabs (home, paint, setup when an extension has a setup assistant, those its extensions bring, logs, ESPHome; #setup in the address opens that tab), the zilloscope_web options, the images kept on the display, who can connect.',
-        'La page que sert chaque afficheur : ses onglets (accueil, dessin, mise en place quand une extension a un assistant, ceux qu’apportent ses extensions, journaux, ESPHome ; #setup dans l’adresse ouvre cet onglet), les options de zilloscope_web, les images gardées sur l’afficheur, qui peut s’y connecter.'),
+        'The page each display serves: its tabs (home, paint with the paint extension’s block zilloscope_paint:, setup when an extension has a setup assistant, those its extensions bring, logs, ESPHome; #setup in the address opens that tab), the zilloscope_web options, the images kept on the display, who can connect.',
+        'La page que sert chaque afficheur : ses onglets (accueil, dessin avec le bloc zilloscope_paint: de l’extension paint, mise en place quand une extension a un assistant, ceux qu’apportent ses extensions, journaux, ESPHome ; #setup dans l’adresse ouvre cet onglet), les options de zilloscope_web, les images gardées sur l’afficheur, qui peut s’y connecter.'),
     ],
   },
   {

@@ -10,7 +10,7 @@ journaux d’ESPHome.
 | Onglet | Ce qu’il fait |
 |---|---|
 | **Home** | l’afficheur en direct, quatre boutons rapides (allumage, luminosité, mode, effet), puis des sections qui se replient : les modes, les effets, la luminosité et l’allumage, une notification à envoyer, l’appareil |
-| **Paint** | avec la fonction `paint` : dessiner sur l’afficheur depuis le navigateur (crayon, gomme, remplissage, pipette, ligne, rectangle, ellipse, annulation) ; les images gardées dans le navigateur, sur l’afficheur (`storage`) ou dans la galerie de l’add-on Cast (`gallery`), dans un tiroir |
+| **Paint** | avec l’[extension paint](#l-onglet-paint) : dessiner sur l’afficheur depuis le navigateur (crayon, gomme, remplissage, pipette, ligne, rectangle, ellipse, annulation) ; les images gardées dans le navigateur, sur l’afficheur (`storage`) ou dans la galerie de l’add-on Cast (`gallery`), dans un tiroir |
 | **Logs** | les journaux d’ESPHome, filtrés par niveau, mis en pause, téléchargés |
 | **ESPHome** | l’interface d’ESPHome elle-même : les entités et leurs états, pour un afficheur utilisé sans Home Assistant |
 
@@ -24,7 +24,6 @@ Dans le bloc `zilloscope_web:` du YAML de l’afficheur :
 
 ```yaml
 zilloscope_web:
-  features: [paint]       # the tabs besides Home: paint (with its mode)
   esphome_ui: true        # the Logs and ESPHome tabs
   ws_port: 81             # the page's WebSocket
   brightness_light: matrix_leds  # the light whose brightness is the display's (else the brightness number)
@@ -35,13 +34,33 @@ zilloscope_web:
 
 | Option | Par défaut | Sens |
 |---|---|---|
-| `features` | aucune | les onglets en plus de **Home** : `paint` (dessiner sur l’afficheur, avec le mode paint) |
 | `esphome_ui` | `true` | les onglets **Logs** et **ESPHome** |
 | `ws_port` | `81` | le port de la WebSocket de la page |
 | `brightness_light` | — | une lumière dont la luminosité est celle de l’afficheur (le ruban de LED de la Zillominee) ; sinon le nombre de luminosité de l’afficheur |
 | `mirror` | `false` | l’afficheur en direct dans l’onglet **Home** : le firmware embarque le module miroir du projet (Emscripten nécessaire à la compilation) |
 | `gallery` | — | l’adresse de la galerie de l’afficheur dans l’[add-on Cast](../home-assistant/cast-addon), partagée par tous les navigateurs |
 | `storage` | — | des images gardées sur l’afficheur : une partition de cette taille (`512KB`, `4MB`), prise sur les deux partitions du firmware |
+
+## L’onglet Paint
+
+Il vient avec l’**extension paint**, déclarée dans le YAML partagé de l’afficheur par son bloc et son mode (la place
+du mode dans la liste est l’ordre de `mode_next`) :
+
+```yaml
+zilloscope_mode:
+  - platform: zilloscope_mode_paint
+    name: paint
+zilloscope_paint:
+  clear_button:
+    name: Clear drawing   # a button that clears the drawing
+  image_count_sensor:
+    name: Paint images    # the number of images kept on the display
+```
+
+Les deux entités sont facultatives. L’extension apporte aussi deux [services](../home-assistant/services#le-dessin) :
+`paint_show` montre une image gardée sur l’afficheur, par son nom ; `paint_clear` efface le dessin. Le mode sans le
+bloc, ou le bloc sans le mode, est refusé à la compilation. Les firmwares d’avant cette version avaient `features:
+[paint]` dans `zilloscope_web:` à la place : cette option est désormais refusée, avec un message qui nomme le bloc.
 
 ## Les images gardées sur l’afficheur
 

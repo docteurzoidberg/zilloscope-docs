@@ -16,6 +16,9 @@ par `esphome.` et par le nom ESPHome de l’afficheur : sur Megazillo, `esphome.
 | `start_stream` | — | garde le mode `stream` |
 | `stop_stream` | — | quitte le mode `stream` |
 
+Un afficheur qui a l’[extension paint](../customize/web-page#l-onglet-paint) en a deux de plus, `paint_show` et
+`paint_clear` ([plus bas](#le-dessin)).
+
 Pour en essayer un, ouvrez **Paramètres → Outils → Actions** et cherchez `esphome.megazillo_`.
 
 ## Les modes
@@ -80,6 +83,25 @@ services changent ce comportement :
 
 Choisir un autre mode pendant un flux fait comme `stop_stream`. Voir
 [Envoyer des pixels](/fr/user/streaming/e131).
+
+## Le dessin
+
+Avec l’extension paint :
+
+```yaml
+action: esphome.megazillo_paint_show
+data:
+  name: sunset
+```
+
+| Service | Arguments | Ce qu’il fait |
+|---|---|---|
+| `paint_show` | `name` | dessine l’image de ce nom gardée sur l’afficheur (la plus récente si plusieurs l’ont), et passe dans le mode `paint` |
+| `paint_clear` | — | efface le dessin, et passe dans le mode `paint` |
+
+Les pages ouvertes sur l’afficheur montrent tout de suite le nouveau dessin. Une image enregistrée pour une autre
+taille de l’afficheur, ou un nom que l’afficheur ne garde pas, ne change rien. Les images sont celles du tiroir
+**Images** de la page, sur l’afficheur ([stockage](../customize/web-page#les-images-gardees-sur-l-afficheur)).
 
 ## Un service refusé
 

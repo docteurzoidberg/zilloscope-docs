@@ -14,6 +14,8 @@ lesquelles il garde et leur donne un nom. Les noms de cette page sont ceux de Me
 | `button.megazillo_send_notification` | bouton | envoie cette notification |
 | `sensor.megazillo_display_state` | capteur texte, diagnostic | l’état complet de l’affichage, pour la carte |
 | `sensor.megazillo_display_notification` | capteur texte, diagnostic | le texte de la notification, pour la carte |
+| `button.megazillo_clear_drawing` | bouton | efface le dessin du mode paint (extension paint) |
+| `sensor.megazillo_paint_images` | capteur | le nombre d’images gardées sur l’afficheur (extension paint) |
 
 ## Le mode et l’effet
 

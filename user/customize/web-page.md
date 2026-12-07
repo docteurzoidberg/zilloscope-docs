@@ -9,7 +9,7 @@ Assistant, and it holds what the card does not do: drawing on the display, the i
 | Tab | What it does |
 |---|---|
 | **Home** | the display live, four quick buttons (power, brightness, mode, effect), then sections that fold: the modes, the effects, brightness and power, a notification to send, the device |
-| **Paint** | with the `paint` feature: draw on the display from the browser (pencil, eraser, fill, colour picker, line, rectangle, ellipse, undo); the images kept in the browser, on the display (`storage`) or in the Cast add-on's gallery (`gallery`), in a drawer |
+| **Paint** | with the [paint extension](#the-paint-tab): draw on the display from the browser (pencil, eraser, fill, colour picker, line, rectangle, ellipse, undo); the images kept in the browser, on the display (`storage`) or in the Cast add-on's gallery (`gallery`), in a drawer |
 | **Logs** | ESPHome's logs, filtered by level, paused, downloaded |
 | **ESPHome** | ESPHome's own interface: the entities and their states, for a display used without Home Assistant |
 
@@ -22,7 +22,6 @@ In the `zilloscope_web:` block of the display's YAML:
 
 ```yaml
 zilloscope_web:
-  features: [paint]       # the tabs besides Home: paint (with its mode)
   esphome_ui: true        # the Logs and ESPHome tabs
   ws_port: 81             # the page's WebSocket
   brightness_light: matrix_leds  # the light whose brightness is the display's (else the brightness number)
@@ -33,13 +32,33 @@ zilloscope_web:
 
 | Option | Default | Meaning |
 |---|---|---|
-| `features` | none | the tabs besides **Home**: `paint` (draw on the display, with the paint mode) |
 | `esphome_ui` | `true` | the **Logs** and **ESPHome** tabs |
 | `ws_port` | `81` | the port of the page's WebSocket |
 | `brightness_light` | — | a light whose brightness is the display's (the Zillominee's LED strip); else the display's brightness number |
 | `mirror` | `false` | the display live in the **Home** tab: the firmware embeds the project's mirror module (Emscripten needed at compile time) |
 | `gallery` | — | the address of the display's gallery in the [Cast add-on](../home-assistant/cast-addon), shared by every browser |
 | `storage` | — | images kept on the display: a partition of that size (`512KB`, `4MB`), taken from the two firmware partitions |
+
+## The Paint tab
+
+It comes with the **paint extension**, declared in the display's shared YAML by its block and its mode (the mode's
+place in the list is the order of `mode_next`):
+
+```yaml
+zilloscope_mode:
+  - platform: zilloscope_mode_paint
+    name: paint
+zilloscope_paint:
+  clear_button:
+    name: Clear drawing   # a button that clears the drawing
+  image_count_sensor:
+    name: Paint images    # the number of images kept on the display
+```
+
+Both entities are optional. The extension also brings two [services](../home-assistant/services#the-drawing):
+`paint_show` shows an image kept on the display by its name, `paint_clear` clears the drawing. The mode without the
+block, or the block without the mode, is refused at compile time. Firmwares before this version had `features:
+[paint]` in `zilloscope_web:` instead: that option is now refused, with the message that names the block.
 
 ## Images kept on the display
 

@@ -14,6 +14,8 @@ and gives them a name. The names on this page are Megazillo's.
 | `button.megazillo_send_notification` | button | sends this notification |
 | `sensor.megazillo_display_state` | text sensor, diagnostic | the full display state, for the card |
 | `sensor.megazillo_display_notification` | text sensor, diagnostic | the notification's text, for the card |
+| `button.megazillo_clear_drawing` | button | clears the paint mode's drawing (paint extension) |
+| `sensor.megazillo_paint_images` | sensor | the number of images kept on the display (paint extension) |
 
 ## The mode and the effect
 

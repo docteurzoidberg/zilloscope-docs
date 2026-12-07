@@ -15,6 +15,9 @@ A display offers 11 services to Home Assistant, the same on every Zilloscope dis
 | `start_stream` | — | holds the `stream` mode |
 | `stop_stream` | — | leaves the `stream` mode |
 
+A display with the [paint extension](../customize/web-page#the-paint-tab) has two more, `paint_show` and
+`paint_clear` ([below](#the-drawing)).
+
 To try one, open **Settings → Tools → Actions** and look for `esphome.megazillo_`.
 
 ## Modes
@@ -79,6 +82,25 @@ The two services change this behavior:
 
 Choosing another mode during a stream does the same as `stop_stream`. See
 [Sending pixels](/user/streaming/e131).
+
+## The drawing
+
+With the paint extension:
+
+```yaml
+action: esphome.megazillo_paint_show
+data:
+  name: sunset
+```
+
+| Service | Arguments | What it does |
+|---|---|---|
+| `paint_show` | `name` | draws the image of that name kept on the display (the newest one if several have it), and switches to the `paint` mode |
+| `paint_clear` | — | clears the drawing, and switches to the `paint` mode |
+
+The pages open on the display show the new drawing at once. An image saved for another size of the display, or a
+name the display does not keep, changes nothing. The images are those of the page's **Images** drawer, on the
+display ([storage](../customize/web-page#images-kept-on-the-display)).
 
 ## A refused service
 
