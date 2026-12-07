@@ -119,6 +119,15 @@ l’heure de Home Assistant arrive, les scènes continuent où elles en étaient
 (`esphome: on_boot:` avec son action `read_time`), et l’heure de Home Assistant y est écrite à chaque synchronisation
 (`on_time_sync:` avec son action `write_time`), comme le fait le YAML du matériel de Megazillo.
 
+L’**assistant de mise en place**, dans l’onglet **Setup** de la page de l’afficheur, vérifie la puce, sans rien
+garder : en marche, ou arrêtée (sa pile ?), son heure, son écart avec l’heure du système à la dernière lecture (à la
+seconde près : la puce compte en secondes entières), et l’heure du système, avec sa provenance (le réseau, ou la
+puce). **Read it again** relit la puce ; si son écart dépasse une seconde, l’heure du système devient la sienne, puis
+l’afficheur redemande celle de Home Assistant. **Write the time now** écrit l’heure du réseau dans la puce, ce qui
+relance aussi un oscillateur arrêté ; refusé tant que l’heure du système n’est pas celle du réseau (jamais l’heure de
+la puce réécrite en elle-même). L’écriture existe pour les puces `pcf85063`, `pcf8563`, `ds1307`, `bm8563` et
+`rx8130`.
+
 ### light
 
 Présente tant que son capteur a une valeur ; un capteur qui cesse d’envoyer peut être rendu absent au bout d’un temps

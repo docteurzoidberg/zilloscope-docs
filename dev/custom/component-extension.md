@@ -295,7 +295,10 @@ The Setup tab draws each assistant from its description, with no code of the ext
 live values, the step’s buttons and sliders (a slider starts at the live value of the same key, when the step gives
 one), then “Cancel” and “Next”, “Apply” at the last step, available only once the step’s condition is met. Outside a
 session, a card per assistant tells where the result comes from, and gives the `calibration:` line to copy into the
-binding to keep it after an erase of the flash.
+binding to keep it after an erase of the flash. An assistant without result keys is a **check**: nothing is kept,
+its card says so (“a check, nothing kept”, no “Reset”) and its last button is “Done”; `clock`’s
+(`components/zilloscope_clock/clock_setup.h`) is the example, which has the binding read and write the chip, in its
+loop.
 
 A result acts in the extension, before the values the effects get (`correct`), or through what the controller
 already publishes (the brightness): the mirrors never have to recompute it. The assistant itself measures the values

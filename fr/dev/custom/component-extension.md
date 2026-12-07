@@ -296,7 +296,10 @@ L’onglet Setup dessine chaque assistant d’après sa description, sans code p
 valeurs en direct, les boutons et les curseurs de l’étape (un curseur part de la valeur en direct de même clé, quand
 l’étape en donne une), puis « Cancel » et « Next », « Apply » à la dernière étape, accessible seulement une fois la
 condition de l’étape remplie. Hors session, une carte par assistant dit d’où vient le résultat, et donne la ligne
-`calibration:` à recopier dans la liaison pour le garder après un effacement de la flash.
+`calibration:` à recopier dans la liaison pour le garder après un effacement de la flash. Un assistant sans clé de
+résultat est une **vérification** : rien n’est gardé, sa carte le dit (« a check, nothing kept », sans « Reset ») et
+son dernier bouton est « Done » ; celui de `clock` (`components/zilloscope_clock/clock_setup.h`) en est l’exemple, qui
+fait lire et écrire la puce par la liaison, dans sa boucle.
 
 Un résultat agit dans l’extension, avant les valeurs que reçoivent les effets (`correct`), ou par ce que le
 contrôleur publie déjà (la luminosité) : les miroirs n’ont jamais à le recalculer. L’assistant, lui, mesure les valeurs

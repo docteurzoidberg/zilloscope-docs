@@ -118,6 +118,14 @@ Assistant's time comes, the scenes go on where they were. The time source is rea
 its `read_time` action), and Home Assistant's time is written into it at each sync (`on_time_sync:` with its
 `write_time` action), as Megazillo's hardware YAML does.
 
+The **setup assistant**, in the **Setup** tab of the display’s page, checks the chip, keeping nothing: running, or
+stopped (its battery?), its time, its offset from the system’s time at the last reading (to the second: the chip counts
+whole seconds), and the system’s time, with where it comes from (the network, or the chip). **Read it again** reads the
+chip again; if its offset is over a second, the system’s time becomes the chip’s, then the display asks Home Assistant
+for its own again. **Write the time now** writes the network’s time into the chip, which also starts a halted
+oscillator again; refused while the system’s time is not the network’s (the chip’s own time is never written back into
+it). Writing is there for the `pcf85063`, `pcf8563`, `ds1307`, `bm8563` and `rx8130` chips.
+
 ### light
 
 Present while its sensor has a value; a sensor that stops sending can be made absent after a while with its own
