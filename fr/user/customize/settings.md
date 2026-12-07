@@ -245,6 +245,12 @@ de composant pour les cartes mémoire : `zilloscope_sd` pilote la carte lui-mêm
 l’enregistrement d’une image ne ralentisse jamais l’afficheur. Ses images sont celles de la
 [page web](web-page#les-images-gardees-sur-l-afficheur), à côté de celles de la flash.
 
+L’**assistant de mise en place**, dans l’onglet **Setup** de la page de l’afficheur, vérifie la carte, sans rien
+garder : absente, montée, ou présente mais illisible (pas en FAT32), son système de fichiers, sa taille et sa place
+libre. **Write and read a witness file** écrit un fichier témoin de 256 ko, le relit, le compare et le supprime, et
+donne les débits. **Eject** démonte la carte proprement, avant de la retirer : elle sort de la liste des volumes, et
+l’afficheur ne la remonte pas tant qu’elle n’a pas été retirée puis remise. Il ne la formate jamais.
+
 ### speaker
 
 Présente une fois son lecteur multimédia dans le firmware. Ce lecteur est aussi celui de Home Assistant : musique,

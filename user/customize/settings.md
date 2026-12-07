@@ -238,6 +238,12 @@ in FAT32; exFAT, common on cards of 64 GB and more, is not read). ESPHome has no
 `zilloscope_sd` drives the card itself, in a task of its own, so that writing an image never slows the display down.
 Its images are those of the [web page](web-page#images-kept-on-the-display), next to the flash's.
 
+The **setup assistant**, in the **Setup** tab of the display’s page, checks the card, keeping nothing: none, mounted,
+or in but unreadable (not FAT32), its file system, its size and free room. **Write and read a witness file** writes a
+witness file of 256 kB, reads it back, compares it and removes it, and gives the speeds. **Eject** unmounts the card
+cleanly, before taking it out: it leaves the list of volumes, and the display does not mount it again until it has
+been taken out and put back. It never formats it.
+
 ### speaker
 
 Present once its media player is in the firmware. That player is also Home Assistant's: music, announcements and
