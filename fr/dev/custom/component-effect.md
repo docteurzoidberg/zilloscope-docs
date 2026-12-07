@@ -257,15 +257,16 @@ l’effet sur un afficheur d’une autre taille) et les fichiers `sweep.cpp` et 
 YAML et donne ses champs au banc du simulateur (voir [Les options](/fr/dev/custom/component-options)).
 Un effet qui se sert d’une **capability** (une fonction matérielle optionnelle de l’afficheur : carte SD, capteur
 de mouvement, de présence, de luminosité, son…, voir [Noms et réglages](/fr/user/customize/settings)) la déclare,
-obligatoire ou optionnelle, et une option qui en a besoin passe par `registry.needs` :
+obligatoire ou optionnelle, dans `extensions=` (une capability est une **extension** du socle, et un effet peut
+exiger toute extension de la même façon), et une option qui en a besoin passe par `registry.needs` :
 
 ```python
 registry.register_effect("sand", "megazillo::register_sand", sizes=_SIZE,
-                         capabilities={"motion": registry.REQUIRED, "sound_level": registry.OPTIONAL},
+                         extensions={"motion": registry.REQUIRED, "sound_level": registry.OPTIONAL},
                          schema=cv.Schema({cv.Optional("tilt"): registry.needs("motion", cv.boolean)}))
 ```
 
-| Déclaration | Sur un afficheur qui n’a pas la capability |
+| Déclaration | Sur un afficheur qui n’a pas l’extension |
 |---|---|
 | `REQUIRED` | `esphome config` refuse l’effet |
 | `OPTIONAL` | l’effet est accepté, et tourne sans ce qui en dépend |
