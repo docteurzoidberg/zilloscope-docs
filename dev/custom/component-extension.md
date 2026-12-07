@@ -268,9 +268,11 @@ reach the mirrors with nothing more.
 
 ### The setup assistant
 
-An extension may offer an assistant of a few steps, led from the display’s page: measure, let the user act, then keep
-a result (a calibration, for instance). It returns it from `setup()`, a `SetupProcedure`
-(`components/zilloscope/setup.h`):
+An extension may offer an assistant of a few steps, led from the **Setup** tab of the display’s page: measure, let the
+user act, then keep a result (a calibration, for instance). It declares it in Python
+(`register_extension(…, setup=True)`, or `capability.declare(…, setup=True)`): the display’s page then has the Setup
+tab, the `setup` feature of its web channel (`components/zilloscope_web/setup_feature.h`). Its C++ returns it from
+`setup()`, a `SetupProcedure` (`components/zilloscope/setup.h`):
 
 | Method | For |
 |---|---|
@@ -287,6 +289,12 @@ after the last step, reset (the YAML’s values come back). It keeps the result 
 procedure’s **version**: a result kept under another version is not read back. During the session, the display shows
 the core’s setup screen (the title, the step, the instruction, a bar of the steps) instead of the mode, and the
 mirrors draw it from the display state.
+
+The Setup tab draws each assistant from its description, with no code of the extension’s own: the instruction, the
+live values, the step’s buttons and sliders (a slider starts at the live value of the same key, when the step gives
+one), then “Cancel” and “Next”, “Apply” at the last step, available only once the step’s condition is met. Outside a
+session, a card per assistant tells where the result comes from, and gives the `calibration:` line to copy into the
+binding to keep it after an erase of the flash.
 
 A result acts in the extension, before the values the effects get, or through what the controller already publishes
 (the brightness): the mirrors never have to recompute it. The test extension has one of two steps (`TestProcedure`).

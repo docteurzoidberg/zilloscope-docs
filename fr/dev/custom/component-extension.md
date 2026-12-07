@@ -269,9 +269,11 @@ arrivent donc aux miroirs sans rien de plus.
 
 ### L’assistant de mise en place
 
-Une extension peut proposer un assistant de quelques étapes, mené depuis la page de l’afficheur : mesurer, laisser
-l’utilisateur agir, puis garder un résultat (une calibration, par exemple). Elle le rend par `setup()`, une
-`SetupProcedure` (`components/zilloscope/setup.h`) :
+Une extension peut proposer un assistant de quelques étapes, mené depuis l’onglet **Setup** de la page de
+l’afficheur : mesurer, laisser l’utilisateur agir, puis garder un résultat (une calibration, par exemple). Elle le
+déclare en Python (`register_extension(…, setup=True)`, ou `capability.declare(…, setup=True)`) : la page de
+l’afficheur a alors l’onglet Setup, la fonction `setup` de son canal web (`components/zilloscope_web/setup_feature.h`).
+Son C++ le rend par `setup()`, une `SetupProcedure` (`components/zilloscope/setup.h`) :
 
 | Méthode | Pour |
 |---|---|
@@ -288,6 +290,12 @@ appliquer après la dernière étape, remettre à zéro (les valeurs du YAML rev
 réglages déclarés, sous la **version** de la procédure : un résultat gardé sous une autre version n’est pas relu.
 Pendant la session, l’afficheur montre l’écran de consigne du socle (le titre, l’étape, la consigne, une barre des
 étapes) à la place du mode, et les miroirs le dessinent d’après l’état d’affichage.
+
+L’onglet Setup dessine chaque assistant d’après sa description, sans code propre à l’extension : la consigne, les
+valeurs en direct, les boutons et les curseurs de l’étape (un curseur part de la valeur en direct de même clé, quand
+l’étape en donne une), puis « Cancel » et « Next », « Apply » à la dernière étape, accessible seulement une fois la
+condition de l’étape remplie. Hors session, une carte par assistant dit d’où vient le résultat, et donne la ligne
+`calibration:` à recopier dans la liaison pour le garder après un effacement de la flash.
 
 Un résultat agit dans l’extension, avant les valeurs que reçoivent les effets, ou par ce que le contrôleur publie
 déjà (la luminosité) : les miroirs n’ont jamais à le recalculer. L’extension d’essai en a un de deux étapes
