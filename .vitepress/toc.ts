@@ -282,7 +282,7 @@ export const TOC: TocSection[] = [
             'The planned enclosure: 3D printed, retro military style, khaki frame, smoked acrylic front with a grid (one square per pixel).',
             'Its YAML on the Zilloscope base; the reference display of this site, shown by its simulator.',
             'Its screens and its 12 effects, as animated images.',
-            'Links to its repositories: its firmware in zilloscope-sdk, and its design (enclosure, hardware) once that repository is public.',
+            'Links to its repositories: its firmware in zilloscope-sdk, and its hardware in github.com/docteurzoidberg/megazillo (studies, datasheets, the enclosure designed in Fusion, printing); and to the 3D mockup of the enclosure, assembled or exploded (docteurzoidberg.github.io/megazillo/?lang=en).',
           ],
           fr: [
             'Un projet en cours : l’étude de faisabilité est faite, la construction n’a pas encore commencé.',
@@ -292,7 +292,7 @@ export const TOC: TocSection[] = [
             'Le boîtier prévu : imprimé en 3D, style rétro militaire, cadre kaki, façade en acrylique fumé avec une grille (un carré par pixel).',
             'Son YAML sur le socle Zilloscope ; l’afficheur de référence de ce site, montré par son simulateur.',
             'Ses écrans et ses 12 effets, en images animées.',
-            'Les liens vers ses dépôts : son firmware dans zilloscope-sdk, et son design (boîtier, matériel) quand ce dépôt sera public.',
+            'Les liens vers ses dépôts : son firmware dans zilloscope-sdk, et son matériel dans github.com/docteurzoidberg/megazillo (études, fiches, boîtier conçu dans Fusion, impression) ; et vers la maquette 3D du boîtier, assemblé ou éclaté (docteurzoidberg.github.io/megazillo/?lang=fr).',
           ],
         },
       },
