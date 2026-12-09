@@ -92,7 +92,7 @@ LED look (`web/common/display.ts`, `devices/megazillo.simulator.json`) and the r
 
 | Image | Shows | Used in | Depends on |
 |---|---|---|---|
-| `zillominee/cover` | the Zillominee's time view, 35 × 25 | `index`, `user/projects/index` | `projects/zillominee/esphome/`, `illustrations/zillominee.yaml` |
+| `zillominee/cover` | the Zillominee's time view, 35 × 25 | `index`, `user/projects/index`, `user/projects/zillominee` | `projects/zillominee/esphome/`, `illustrations/zillominee.yaml` |
 
 ## Home Assistant screenshots
 
