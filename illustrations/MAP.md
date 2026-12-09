@@ -56,18 +56,18 @@ LED look (`web/common/display.ts`, `devices/megazillo.simulator.json`) and the r
 
 | Image | Shows | Used in | Depends on |
 |---|---|---|---|
-| `megazillo/effects/fire` | the fire effect | — | `E/fire.cpp` |
+| `megazillo/effects/fire` | the fire effect | `user/projects/megazillo` | `E/fire.cpp` |
 | `megazillo/effects/fire-fine` | fire, 1 × 1 cells (`fire_fine`) | — | `E/fire.cpp` |
 | `megazillo/effects/fire-coarse` | fire, 4 × 4 cells (`fire_coarse`) | — | `E/fire.cpp` |
 | `megazillo/effects/bubbles` | the bubbles effect | — | `E/bubbles.cpp` |
-| `megazillo/effects/snow` | the snow effect | — | `E/snow.cpp` |
-| `megazillo/effects/matrix` | the matrix effect | — | `E/matrix.cpp` |
+| `megazillo/effects/snow` | the snow effect | `user/projects/megazillo` | `E/snow.cpp` |
+| `megazillo/effects/matrix` | the matrix effect | `user/projects/megazillo` | `E/matrix.cpp` |
 | `megazillo/effects/trees` | the trees effect | — | `E/trees.cpp` |
 | `megazillo/effects/aliens` | the aliens effect | `user/start/everyday-use`, `index` | `E/aliens.cpp` |
-| `megazillo/effects/aurora` | the aurora effect | `index` | `E/aurora.cpp` |
-| `megazillo/effects/warp` | the warp effect | — | `E/warp.cpp` |
-| `megazillo/effects/sunset` | the sunset effect | `user/home-assistant/automations` | `E/sunset.cpp` |
-| `megazillo/effects/plasma` | the plasma effect | `index` | `E/plasma.cpp` |
+| `megazillo/effects/aurora` | the aurora effect | `index`, `user/projects/megazillo` | `E/aurora.cpp` |
+| `megazillo/effects/warp` | the warp effect | `user/projects/megazillo` | `E/warp.cpp` |
+| `megazillo/effects/sunset` | the sunset effect | `user/home-assistant/automations`, `user/projects/megazillo` | `E/sunset.cpp` |
+| `megazillo/effects/plasma` | the plasma effect | `index`, `user/projects/megazillo` | `E/plasma.cpp` |
 | `megazillo/home/aurora` | aurora, a 12 s seamless loop: background of the home page | `index` | `E/aurora.cpp` |
 | `megazillo/home/matrix` | matrix, a 12 s seamless loop: background of the home page | `index` | `E/matrix.cpp` |
 | `megazillo/home/sunset` | sunset, a 12 s seamless loop: background of the home page; its still is the social cards' picture | `index` | `E/sunset.cpp` |
@@ -76,11 +76,11 @@ LED look (`web/common/display.ts`, `devices/megazillo.simulator.json`) and the r
 | `megazillo/notifications/alert` | an alert notification, "INTRUSION" | `user/home-assistant/notifications` | `S/notification.cpp` |
 | `megazillo/notifications/doorbell-en` | the clock, the doorbell notification scrolling through in English, the clock | `user/start/everyday-use`, `user/home-assistant/notifications`, `user/home-assistant/automations`, `index` | `S/notification.cpp`, `S/clock_view.cpp` |
 | `megazillo/notifications/doorbell-fr` | the same in French | `user/start/everyday-use`, `user/home-assistant/notifications`, `user/home-assistant/automations`, `index` | `S/notification.cpp`, `S/clock_view.cpp` |
-| `megazillo/views/clock` | the clock mode's view | `user/start/what-is-zilloscope`, `index` | `S/clock_view.cpp` |
-| `megazillo/views/weather` | the weather mode's view | `user/start/everyday-use`, `user/home-assistant/automations`, `index` | `S/weather_view.cpp`, `S/weather_icons.cpp` |
-| `megazillo/screens/splash` | the start screen | `index` | `S/splash.cpp` |
+| `megazillo/views/clock` | the clock mode's view | `index`, `user/projects/megazillo`, `user/start/what-is-zilloscope` | `S/clock_view.cpp` |
+| `megazillo/views/weather` | the weather mode's view | `index`, `user/home-assistant/automations`, `user/projects/megazillo`, `user/start/everyday-use` | `S/weather_view.cpp`, `S/weather_icons.cpp` |
+| `megazillo/screens/splash` | the start screen | `index`, `user/projects/megazillo` | `S/splash.cpp` |
 | `megazillo/screens/waiting` | the waiting screen: Wi-Fi, Home Assistant, time | `user/home-assistant/device`, `user/appendix/troubleshooting`, `user/firmware/flash`, `index` | `S/waiting.cpp` |
-| `megazillo/screens/ota` | an update's progress | `user/start/everyday-use`, `user/appendix/troubleshooting`, `user/firmware/update`, `index`, `_stubs` | `S/ota_stream.cpp` |
+| `megazillo/screens/ota` | an update's progress | `_stubs`, `index`, `user/appendix/troubleshooting`, `user/firmware/update`, `user/projects/megazillo`, `user/start/everyday-use` | `S/ota_stream.cpp` |
 | `megazillo/screens/stream-waiting` | the stream mode, no stream yet | `user/streaming/e131` | `S/ota_stream.cpp` |
 | `megazillo/screens/stream-remote` | the card during a stream, without relay | `user/home-assistant/card` | `S/ota_stream.cpp` |
 | `megazillo/screens/offline` | the card when the device is offline | `user/home-assistant/card`, `user/appendix/troubleshooting`, `index` | `S/offline.cpp` |
