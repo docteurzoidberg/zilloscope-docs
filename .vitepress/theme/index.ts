@@ -7,6 +7,7 @@ import Layout from './Layout.vue';
 import ZsConstruction from './ZsConstruction.vue';
 import ZsGuides from './ZsGuides.vue';
 import ZsHome from './ZsHome.vue';
+import ZsProjects from './ZsProjects.vue';
 import './style.css';
 
 /* A click on a link to the other language (the language menu) is the visitor's choice: kept for the next visits,
@@ -35,6 +36,7 @@ export default {
     app.component('ZsHome', ZsHome);
     app.component('ZsConstruction', ZsConstruction);
     app.component('ZsGuides', ZsGuides);
+    app.component('ZsProjects', ZsProjects);
     if (typeof window !== 'undefined') keepLanguageChoice(siteData.value.base);
   },
 } satisfies Theme;

@@ -76,7 +76,7 @@ LED look (`web/common/display.ts`, `devices/megazillo.simulator.json`) and the r
 | `megazillo/notifications/alert` | an alert notification, "INTRUSION" | `user/home-assistant/notifications` | `S/notification.cpp` |
 | `megazillo/notifications/doorbell-en` | the clock, the doorbell notification scrolling through in English, the clock | `user/start/everyday-use`, `user/home-assistant/notifications`, `user/home-assistant/automations`, `index` | `S/notification.cpp`, `S/clock_view.cpp` |
 | `megazillo/notifications/doorbell-fr` | the same in French | `user/start/everyday-use`, `user/home-assistant/notifications`, `user/home-assistant/automations`, `index` | `S/notification.cpp`, `S/clock_view.cpp` |
-| `megazillo/views/clock` | the clock mode's view | `index`, `user/projects/megazillo`, `user/start/what-is-zilloscope` | `S/clock_view.cpp` |
+| `megazillo/views/clock` | the clock mode's view | `index`, `user/projects/index`, `user/projects/megazillo`, `user/start/what-is-zilloscope` | `S/clock_view.cpp` |
 | `megazillo/views/weather` | the weather mode's view | `index`, `user/home-assistant/automations`, `user/projects/megazillo`, `user/start/everyday-use` | `S/weather_view.cpp`, `S/weather_icons.cpp` |
 | `megazillo/screens/splash` | the start screen | `index`, `user/projects/megazillo` | `S/splash.cpp` |
 | `megazillo/screens/waiting` | the waiting screen: Wi-Fi, Home Assistant, time | `user/home-assistant/device`, `user/appendix/troubleshooting`, `user/firmware/flash`, `index` | `S/waiting.cpp` |
@@ -92,7 +92,7 @@ LED look (`web/common/display.ts`, `devices/megazillo.simulator.json`) and the r
 
 | Image | Shows | Used in | Depends on |
 |---|---|---|---|
-| `zillominee/cover` | the Zillominee's time view, 35 × 25 | `index` | `projects/zillominee/esphome/`, `illustrations/zillominee.yaml` |
+| `zillominee/cover` | the Zillominee's time view, 35 × 25 | `index`, `user/projects/index` | `projects/zillominee/esphome/`, `illustrations/zillominee.yaml` |
 
 ## Home Assistant screenshots
 
