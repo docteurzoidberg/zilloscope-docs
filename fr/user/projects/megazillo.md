@@ -84,6 +84,72 @@ chaque paire de fils, puis deux borniers WAGO répartissent le courant en étoil
 deux dalles par câble, et un vers la carte. Il consomme environ 40 W au pire. Son YAML plafonne la luminosité à
 60 % (`max_brightness`), et le pourcentage réglé dans Home Assistant s’applique à ce plafond.
 
+## Sa configuration ESPHome
+
+Megazillo est décrit par deux fichiers YAML, dans le dépôt zilloscope-sdk :
+
+| Fichier | Ce qu’il contient |
+|---|---|
+| [`megazillo.yaml`](https://github.com/docteurzoidberg/zilloscope-sdk/blob/main/projects/megazillo/esphome/devices/megazillo.yaml) | ce que l’appareil et son simulateur partagent : les écrans, les modes, les 26 effets, les fonctions de la carte utilisées, les noms vus par Home Assistant |
+| [`megazillo-waveshare.yaml`](https://github.com/docteurzoidberg/zilloscope-sdk/blob/main/projects/megazillo/esphome/devices/megazillo-waveshare.yaml) | le matériel : l’ESP32-S3 et sa PSRAM, les dalles HUB75, le Wi-Fi, l’API, la mise à jour par le réseau, les puces de la carte ; il inclut le premier fichier |
+
+On compile et on flashe le second : voir [Flasher l’afficheur](/fr/user/firmware/flash).
+
+Les dalles, dans `megazillo-waveshare.yaml` :
+
+```yaml
+display:
+  - platform: hub75
+    id: matrix
+    panel_width: 64
+    panel_height: 32
+    layout_cols: 3
+    layout_rows: 2
+    layout: TOP_RIGHT_DOWN   # serpentin, rangée du bas à l’envers
+    double_buffer: true
+    bit_depth: 8
+    clock_speed: 16MHZ       # pas 20 : les effets lourds éteignaient les dalles
+    r1_pin: 4
+    g1_pin: 6                # vert et bleu échangés (dalles RBG)
+    b1_pin: 5
+    r2_pin: 7
+    g2_pin: 16
+    b2_pin: 15
+    a_pin: 18
+    b_pin: 8
+    c_pin: 3
+    d_pin: 42
+    e_pin: 9
+    lat_pin: 40
+    oe_pin: 2
+    clk_pin: 41
+    # …
+```
+
+Le cœur de `megazillo.yaml`, l’afficheur et ses fonctions :
+
+```yaml
+zilloscope:
+  project: megazillo
+  display_id: matrix
+  width: 192
+  height: 64
+  default_mode: clock
+  max_brightness: 60%
+  capabilities:
+    clock: {}                     # l’horloge sauvegardée
+    motion:
+      on_tap: next_effect         # une tape : l’effet suivant
+    sd: {}                        # la carte microSD
+    speaker:
+      notifications: [warning, alert]
+      quiet_hours: { from: "22:00", to: "08:00" }
+    mic: {}                       # les microphones
+  # … les écrans, les noms des entités
+```
+
+Les fichiers complets sont commentés : la plupart des réglages y disent pourquoi ils sont là.
+
 ## Ses écrans
 
 | L’horloge | La météo |

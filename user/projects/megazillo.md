@@ -83,6 +83,72 @@ pair of wires, then two WAGO terminal blocks share the current out in a star: th
 panels per cable, and one to the board. It draws about 40 W at worst. Its YAML caps the brightness at 60 %
 (`max_brightness`), and the percentage set in Home Assistant applies to that cap.
 
+## Its ESPHome configuration
+
+Megazillo is described by two YAML files, in the zilloscope-sdk repository:
+
+| File | What it holds |
+|---|---|
+| [`megazillo.yaml`](https://github.com/docteurzoidberg/zilloscope-sdk/blob/main/projects/megazillo/esphome/devices/megazillo.yaml) | what the device and its simulator share: the screens, the modes, the 26 effects, the board features used, the names seen by Home Assistant |
+| [`megazillo-waveshare.yaml`](https://github.com/docteurzoidberg/zilloscope-sdk/blob/main/projects/megazillo/esphome/devices/megazillo-waveshare.yaml) | the hardware: the ESP32-S3 and its PSRAM, the HUB75 panels, Wi-Fi, the API, updates over the network, the board’s chips; it includes the first file |
+
+The second one is the file you compile and flash: see [Flashing the display](/user/firmware/flash).
+
+The panels, in `megazillo-waveshare.yaml`:
+
+```yaml
+display:
+  - platform: hub75
+    id: matrix
+    panel_width: 64
+    panel_height: 32
+    layout_cols: 3
+    layout_rows: 2
+    layout: TOP_RIGHT_DOWN   # serpentine, bottom row upside down
+    double_buffer: true
+    bit_depth: 8
+    clock_speed: 16MHZ       # not 20: heavy effects turned the panels off
+    r1_pin: 4
+    g1_pin: 6                # green and blue swapped (RBG panels)
+    b1_pin: 5
+    r2_pin: 7
+    g2_pin: 16
+    b2_pin: 15
+    a_pin: 18
+    b_pin: 8
+    c_pin: 3
+    d_pin: 42
+    e_pin: 9
+    lat_pin: 40
+    oe_pin: 2
+    clk_pin: 41
+    # …
+```
+
+The heart of `megazillo.yaml`, the display and its features:
+
+```yaml
+zilloscope:
+  project: megazillo
+  display_id: matrix
+  width: 192
+  height: 64
+  default_mode: clock
+  max_brightness: 60%
+  capabilities:
+    clock: {}                     # the backed-up clock
+    motion:
+      on_tap: next_effect         # a tap: the next effect
+    sd: {}                        # the microSD card
+    speaker:
+      notifications: [warning, alert]
+      quiet_hours: { from: "22:00", to: "08:00" }
+    mic: {}                       # the microphones
+  # … the screens, the entities’ names
+```
+
+The full files are commented: most settings say there why they are there.
+
 ## Its screens
 
 | The clock | The weather |
