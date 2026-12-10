@@ -55,7 +55,7 @@ current frame when the screen comes back on.
 ## Can I try without a display?
 
 Yes, with the simulator: the display reproduced on a PC, which Home Assistant sees as a real device. See
-[Adding the simulator](/dev/simulator-ha/simulator) in the developer guide.
+[The simulator in Home Assistant](/dev/start/simulator-in-ha) in the developer guide.
 
 ## Can I build my own display?
 

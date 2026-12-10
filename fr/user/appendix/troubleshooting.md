@@ -217,4 +217,4 @@ Voir [La carte mémoire](../capabilities/sd).
 ## Le simulateur
 
 Le simulateur est un outil de développement : pour l’ajouter à Home Assistant et le dépanner, voir
-[Ajouter le simulateur](/fr/dev/simulator-ha/simulator) dans le guide développeur.
+[Le simulateur dans Home Assistant](/fr/dev/start/simulator-in-ha) dans le guide développeur.

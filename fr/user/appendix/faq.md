@@ -57,7 +57,7 @@ quand l’écran se rallume.
 ## Puis-je essayer sans afficheur ?
 
 Oui, avec le simulateur : l’afficheur reproduit sur un PC, que Home Assistant voit comme un vrai appareil. Voir
-[Ajouter le simulateur](/fr/dev/simulator-ha/simulator) dans le guide développeur.
+[Le simulateur dans Home Assistant](/fr/dev/start/simulator-in-ha) dans le guide développeur.
 
 ## Puis-je construire mon propre afficheur ?
 
