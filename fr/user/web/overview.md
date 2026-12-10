@@ -70,11 +70,17 @@ Puis des **sections qui se replient** ; la page se souvient de celles qui sont o
 
 ## L’onglet Logs
 
+![L’onglet Logs de la page de la Zillominee : des lignes de journal, colorées par niveau](/media/web/logs-dark.webp){.zs-dark}
+![L’onglet Logs de la page de la Zillominee : des lignes de journal, colorées par niveau](/media/web/logs-light.webp){.zs-light}
+
 Les journaux d’ESPHome, ligne par ligne, en couleur selon leur niveau. On peut masquer un niveau (erreur,
 avertissement, info, config, debug…), filtrer par un texte, mettre en pause et télécharger les lignes dans un
 fichier. Les journaux ne sont lus que tant que l’onglet est ouvert.
 
 ## L’onglet ESPHome
+
+![L’onglet ESPHome de la page de la Zillominee : ses entités, et son état](/media/web/esphome-dark.webp){.zs-dark}
+![L’onglet ESPHome de la page de la Zillominee : ses entités, et son état](/media/web/esphome-light.webp){.zs-light}
 
 Les entités de l’afficheur, telles qu’ESPHome les publie, avec leur état et de quoi les changer. Celles que l’onglet
 **Home** pilote déjà sont cachées, sauf si on choisit de tout montrer. L’interface d’ESPHome elle-même s’ouvre aussi

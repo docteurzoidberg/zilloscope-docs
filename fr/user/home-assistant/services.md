@@ -16,7 +16,7 @@ par `esphome.` et par le nom ESPHome de l’afficheur : sur Megazillo, `esphome.
 | `start_stream` | — | garde le mode `stream` |
 | `stop_stream` | — | quitte le mode `stream` |
 
-Un afficheur qui a l’[extension paint](../customize/web-page#l-onglet-paint) en a deux de plus, `paint_show` et
+Un afficheur qui a l’[extension paint](../web/paint) en a deux de plus, `paint_show` et
 `paint_clear` ([plus bas](#le-dessin)).
 
 Pour en essayer un, ouvrez **Paramètres → Outils → Actions** et cherchez `esphome.megazillo_`.

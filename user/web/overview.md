@@ -70,10 +70,16 @@ Then **sections that fold**; the page remembers which ones are open:
 
 ## The Logs tab
 
+![The Logs tab of the Zillominee's page: log lines, coloured by level](/media/web/logs-dark.webp){.zs-dark}
+![The Logs tab of the Zillominee's page: log lines, coloured by level](/media/web/logs-light.webp){.zs-light}
+
 ESPHome's logs, line by line, coloured by their level. A level can be hidden (error, warning, info, config, debug…),
 the lines filtered by a text, paused, and downloaded into a file. The logs are read only while the tab is open.
 
 ## The ESPHome tab
+
+![The ESPHome tab of the Zillominee's page: its entities, and its state](/media/web/esphome-dark.webp){.zs-dark}
+![The ESPHome tab of the Zillominee's page: its entities, and its state](/media/web/esphome-light.webp){.zs-light}
 
 The display's entities, as ESPHome publishes them, with their state and the means to change them. Those the **Home**
 tab already drives are hidden, unless you choose to show everything. ESPHome's own interface also opens from this

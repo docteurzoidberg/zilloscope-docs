@@ -15,7 +15,7 @@ A display offers 11 services to Home Assistant, the same on every Zilloscope dis
 | `start_stream` | — | holds the `stream` mode |
 | `stop_stream` | — | leaves the `stream` mode |
 
-A display with the [paint extension](../customize/web-page#the-paint-tab) has two more, `paint_show` and
+A display with the [paint extension](../web/paint) has two more, `paint_show` and
 `paint_clear` ([below](#the-drawing)).
 
 To try one, open **Settings → Tools → Actions** and look for `esphome.megazillo_`.

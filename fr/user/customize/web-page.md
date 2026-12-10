@@ -27,9 +27,9 @@ zilloscope_web:
 | `gallery` | — | l’adresse de la galerie de l’afficheur dans l’[add-on Cast](../home-assistant/cast-addon), partagée par tous les navigateurs |
 | `storage` | — | des images gardées sur l’afficheur : une partition de cette taille (`512KB`, `4MB`), prise sur les deux partitions du firmware |
 
-## L’onglet Paint
+## L’extension paint
 
-Il vient avec l’**extension paint**, déclarée dans le YAML partagé de l’afficheur par son bloc et son mode (la place
+L’onglet [Paint](../web/paint) de la page et le mode `paint` viennent avec l’**extension paint**, déclarée dans le YAML partagé de l’afficheur par son bloc et son mode (la place
 du mode dans la liste est l’ordre de `mode_next`) :
 
 ```yaml

@@ -66,6 +66,6 @@ Le mode `zilloscope_mode_effects` montre la liste des effets : voir [Les effets]
 ## Le dessin
 
 Le mode `zilloscope_mode_paint` montre un dessin que l’afficheur garde jusqu’à son redémarrage, dessiné depuis sa
-[page web](./web-page#l-onglet-paint), ou une image qu’il garde, montrée par le service `paint_show`. Il vient avec
+[page web](../web/paint), ou une image qu’il garde, montrée par le service `paint_show`. Il vient avec
 l’extension paint : le bloc `zilloscope_paint:` est nécessaire, sinon le mode est refusé. Dessiner depuis la page, ou
 `paint_show`, fait passer l’afficheur dans ce mode.

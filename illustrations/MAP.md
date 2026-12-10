@@ -119,14 +119,18 @@ languages.
 |---|---|---|---|
 | `web/home-dark` | the Home tab, 760 px wide: the display live (the clock), the quick buttons, the Modes section open | `user/web/overview` | `web/embed/src/elements/home/`, `web/embed/src/elements/app.ts` |
 | `web/home-light` | the same, light theme | `user/web/overview` | the same |
-| `web/paint-dark` | the Paint tab, 1280 px wide: a drawing (a house, HELLO, the moon), the tools, the colours | — | `web/embed/src/elements/paint/` |
-| `web/paint-light` | the same, light theme | — | the same |
-| `web/paint-images-dark` | the same, with the images drawer open on the display's images, the drawing saved | — | `web/embed/src/elements/paint/paint-files.ts` |
-| `web/paint-images-light` | the same, light theme | — | the same |
+| `web/paint-dark` | the Paint tab, 1280 px wide: a drawing (a house, HELLO, the moon), the tools, the colours | `user/web/paint` | `web/embed/src/elements/paint/` |
+| `web/paint-light` | the same, light theme | `user/web/paint` | the same |
+| `web/paint-images-dark` | the same, with the images drawer open on the display's images, the drawing saved | `user/web/paint` | `web/embed/src/elements/paint/paint-files.ts` |
+| `web/paint-images-light` | the same, light theme | `user/web/paint` | the same |
 | `web/setup-dark` | the Setup tab, 760 px wide: Megazillo's five assistants, none set | — | `web/embed/src/elements/setup/`, the capabilities of `megazillo.yaml` |
 | `web/setup-light` | the same, light theme | — | the same |
 | `web/setup-run-dark` | the motion assistant at its first step, with its live values (cropped) | — | `components/zilloscope_motion/motion_setup.cpp`, `web/embed/src/elements/setup/` |
 | `web/setup-run-light` | the same, light theme | — | the same |
+| `web/logs-dark` | the Logs tab of the Zillominee's page, 760 px wide, with typical log lines (invented: ESPHome's state lines and the core's messages, at their real tags and lines) | `user/web/overview` | `web/embed/src/elements/logs-view.ts`, `web/embed/src/logs.ts` |
+| `web/logs-light` | the same, light theme | `user/web/overview` | the same |
+| `web/esphome-dark` | the ESPHome tab of the Zillominee's page, 760 px wide: its entities left by the Home tab, its diagnostics | `user/web/overview` | `web/embed/src/elements/esphome-tab.ts` |
+| `web/esphome-light` | the same, light theme | `user/web/overview` | the same |
 
 ## Diagrams and mock-ups in pages
 
@@ -199,6 +203,11 @@ Taken on the page that Megazillo's simulator serves (`http://localhost:8783/`, i
    the simulator's page (`http://localhost:8773/`), Start on the motion assistant, window 760 × 1500 (no scrollbar),
    cropped to its top 1180 pixels.
 6. Afterwards: Cancel the assistant, the motion capability absent again, the clock mode back; delete the saved drawing.
+1. `logs`, `esphome`: on the Zillominee's page (`http://zillominee.local/`, the real display), window 760 × 880.
+   `esphome` as it is. `logs`: the display writes almost nothing at the INFO level while left alone, so the lines are
+   invented and given to the tab (`zs-logs`: `lines = []`, then `add([{when, level, tag, text}, …])`): ESPHome's
+   state lines (`'Mode' >> 'effects'`, level verbose) and the core's messages, at their real tags and line numbers.
+   A reload of the page clears them.
 
 ## Regenerating Home Assistant screenshots
 

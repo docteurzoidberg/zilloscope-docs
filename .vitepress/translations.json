@@ -32,16 +32,16 @@
     "fr": "ab6891b077590934"
   },
   "user/customize/modes.md": {
-    "en": "6431c9259fb87d28",
-    "fr": "90c536cf638029f4"
+    "en": "5f667489af925d1d",
+    "fr": "191a248dc27163d4"
   },
   "user/customize/settings.md": {
     "en": "5afbf9e60fd93e3b",
     "fr": "48f4d85699f8ed1f"
   },
   "user/customize/web-page.md": {
-    "en": "5374c79add3505f3",
-    "fr": "2ec4b72495190580"
+    "en": "65041ad1d78f89d6",
+    "fr": "b891245b276f3982"
   },
   "user/firmware/flash.md": {
     "en": "d599ac153e335c8f",
@@ -84,8 +84,8 @@
     "fr": "97de8c1902965d89"
   },
   "user/home-assistant/services.md": {
-    "en": "e0dfec2767049a6e",
-    "fr": "4009e4b1775037ef"
+    "en": "317b4a4af143ff61",
+    "fr": "9bad6d09d6aa4f51"
   },
   "user/projects/index.md": {
     "en": "7330affd45bbf538",
@@ -124,7 +124,11 @@
     "fr": "b2dbca6e614548c4"
   },
   "user/web/overview.md": {
-    "en": "e44edaaf5e1b704f",
-    "fr": "ea884c79c64236c4"
+    "en": "af37034ec37e90c4",
+    "fr": "a3a15f953dcce76f"
+  },
+  "user/web/paint.md": {
+    "en": "a31fe5e40fb002c2",
+    "fr": "8ebb651823aa4f7e"
   }
 }

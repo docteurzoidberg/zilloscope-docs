@@ -27,9 +27,9 @@ zilloscope_web:
 | `gallery` | — | the address of the display's gallery in the [Cast add-on](../home-assistant/cast-addon), shared by every browser |
 | `storage` | — | images kept on the display: a partition of that size (`512KB`, `4MB`), taken from the two firmware partitions |
 
-## The Paint tab
+## The paint extension
 
-It comes with the **paint extension**, declared in the display's shared YAML by its block and its mode (the mode's
+The page's [Paint](../web/paint) tab and the `paint` mode come with the **paint extension**, declared in the display's shared YAML by its block and its mode (the mode's
 place in the list is the order of `mode_next`):
 
 ```yaml
