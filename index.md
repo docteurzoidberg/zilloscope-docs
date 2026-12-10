@@ -58,7 +58,7 @@ home:
       - { title: Your display, text: "WS2812 or HUB75 panels, any size: a new project takes a few commands.", visual: terminal }
       - { title: Your effects and screens, text: "In C++ as a component, drawn the same on the device, the simulator and the card.", visual: editor }
       - { title: Your Home Assistant, text: "Entities, services, a card and an add-on for E1.31 and DLNA.", visual: card }
-      - { title: Use your favorite LLM, text: "One command, /setup, writes skills fitted to your machine for your coding agent: a new display, the simulator, the card, the add-on. Coming soon: drive the display itself over MCP.", visual: agent }
+      - { title: Use your favorite LLM, link: /dev/agent/working, text: "One command, /setup, writes skills fitted to your machine for your coding agent: a new display, the simulator, the card, the add-on. Coming soon: drive the display itself over MCP.", visual: agent }
     action: { text: Read the docs, link: /guides }
 ---
 

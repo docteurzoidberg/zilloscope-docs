@@ -10,7 +10,7 @@ import { useData, withBase } from 'vitepress';
 import ZsVisual from './ZsVisual.vue';
 
 interface Action { text: string; link: string; kind?: 'primary' | 'secondary' }
-interface Step { title: string; text: string; visual?: string }
+interface Step { title: string; text: string; visual?: string; link?: string }
 interface Feature { name: string; text: string; visual: string; soon?: string }
 interface Home {
   hero: { badges: { label: string; name: string; link: string }[]; title: string; text: string; actions: Action[];
@@ -213,7 +213,7 @@ onBeforeUnmount(() => {
               <ZsVisual :kind="point.visual ?? ''" />
               <div v-if="point.visual === 'editor'" class="zs-build-output"><ZsVisual kind="output" /></div>
             </div>
-            <strong>{{ point.title }}</strong>
+            <strong><a v-if="point.link" class="zs-build-link" :href="withBase(point.link)">{{ point.title }} →</a><template v-else>{{ point.title }}</template></strong>
             <span>{{ point.text }}</span>
           </li>
         </ol>
@@ -752,6 +752,9 @@ onBeforeUnmount(() => {
 }
 
 .zs-build-card strong { padding: 0 4px; font-size: 18px; color: #f4f2ec; }
+/* A card that leads to its page: the title is the link */
+.zs-build-link { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; }
+.zs-build-link:hover { color: var(--zs-yellow); }
 .zs-build-card > span { padding: 0 4px; font-size: 15px; line-height: 23px; color: #b7bac1; }
 
 .zs-button-big {
