@@ -78,4 +78,4 @@ une page par capability.
    configuration ».
 
 Les nouveaux écrans, les nouveaux effets et les nouvelles vues relèvent du guide développeur : voir
-[Modes, effets et écrans personnalisés](/fr/dev/custom/choose).
+[Le code des composants](/fr/dev/custom/component-effect).

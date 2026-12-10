@@ -117,4 +117,4 @@ entité **Brightness**.
 
 Le firmware peut aussi ajouter quatre boutons, qui appellent `mode_next`, `mode_prev`, `next_effect` et
 `previous_effect`. Megazillo n’en a pas. Les options de ces entités sont décrites dans le guide développeur :
-[le composant `zilloscope`](/fr/dev/architecture/components/zilloscope).
+[les options YAML](/fr/dev/reference/yaml).

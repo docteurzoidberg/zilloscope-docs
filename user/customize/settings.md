@@ -77,4 +77,4 @@ capability.
    changes the configuration's fingerprint, and the card would otherwise say "built from another configuration".
 
 New screens, new effects and new views belong to the developer guide: see
-[Custom modes, effects and screens](/dev/custom/choose).
+[The components’ code](/dev/custom/component-effect).

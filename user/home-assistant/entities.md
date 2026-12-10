@@ -115,4 +115,4 @@ Each entity is optional in the firmware, and its name is chosen there. The Zillo
 
 The firmware can also add four buttons, which call `mode_next`, `mode_prev`, `next_effect` and `previous_effect`.
 Megazillo has none. The options of these entities are described in the developer guide:
-[the `zilloscope` component](/dev/architecture/components/zilloscope).
+[the YAML options](/dev/reference/yaml).
