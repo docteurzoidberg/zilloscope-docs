@@ -1,0 +1,80 @@
+# Screens, modes and views
+
+What the display shows falls into three kinds: the **screens**, shown outside the modes; the **modes**, what it shows
+most of the time; and the **views**, which draw a mode for a project.
+
+## The screens
+
+One screen per **slot**, and each project brings all of them, drawn for its size: without one of them, the
+configuration is refused.
+
+| Slot | Shown |
+|---|---|
+| `splash` | at start, played whole; its length comes from the screen (`duration_ms()`) |
+| `waiting` | as long as the time is not known; `status`: `STARTING` or `SYNCING TIME` |
+| `notification` | a notification (a `NotificationScreen`) |
+| `ota` | during an update; `progress` from 0 to 1, `status`: empty, `DONE` or `ERROR` |
+| `stream_waiting` | in stream mode, as long as no source sends |
+| `stream_remote` | in a mirror, in stream mode, when the stream’s frames do not reach it |
+| `offline` | in a mirror, when the device publishes nothing any more; `status`: `SINCE 14:32` |
+
+```cpp
+class Screen {
+ public:
+  virtual void start(Canvas &canvas, Rng &rng) {}
+  virtual void render(Canvas &canvas, const ScreenContext &ctx) = 0;
+  virtual uint32_t duration_ms() const { return 0; }  // splash
+};
+```
+
+`ScreenContext` gives the time elapsed, the time of day (`WallClock`), the generator, the status text and the
+progress. The start and waiting screens may keep a state: they are created again at their start step, and a mirror
+replays them. The others keep nothing from one step to the next.
+
+A **notification screen** receives the notification (its type, its text, its duration) and returns `false` once it is
+over. The four types are `info`, `warning`, `alert` and `text`.
+
+## The modes
+
+A mode holds **data and behaviour**: the time, values from Home Assistant. It does not draw for a size itself: its
+view does.
+
+```cpp
+class Mode {
+ public:
+  virtual const char *type() const = 0;
+  virtual void render(Canvas &canvas, const ModeContext &ctx) = 0;
+  virtual std::vector<InputSpec> inputs() const { return {}; }
+  virtual bool mirrored() const { return true; }
+};
+```
+
+| Mode | Component | What it holds |
+|---|---|---|
+| `clock` | `zilloscope_mode_clock` | the time |
+| `weather` | `zilloscope_mode_weather` | Home Assistant’s weather |
+| `effects` | `zilloscope_mode_effects` | nothing: the controller shows the current effect |
+| `paint` | `zilloscope_mode_paint` | a drawing sent by the page; not followed by the mirrors (`mirrored()` false) |
+| `stream` | the controller | the E1.31 stream’s pseudo-mode |
+
+A mode draws at each step on a cleared canvas, from the `ModeContext` alone: the step’s time, the time of day, the
+inputs, a generator seeded by (seed, mode name, step). It keeps no state of its own (but `paint`).
+
+**Home Assistant inputs.** A mode declares the values it reads (`InputSpec`: a key `<mode>.<field>`, an entity, an
+attribute). The ESPHome binding subscribes to them; the simulator offers them on its page. The mode reads them in
+`Inputs`, which leaves out the `unavailable` and `unknown` values.
+
+## The views
+
+Each mode type has **a view interface** (`ClockView`, `WeatherView`…), and each project brings one, for its size,
+registered by `register_view(mode_type, name, …)`. A view keeps nothing from one step to the next: it draws the mode’s
+data from the step’s time (`ViewContext`).
+
+```text
+weather mode (core)  ──data──►  megazillo_weather view (project)  ──►  192 × 64 canvas
+```
+
+A new mode type is therefore a mode platform in the core (`register_mode_platform`) and a view in each project that
+uses it.
+
+Writing them: [A mode and its view](/dev/custom/component-mode), [A screen](/dev/custom/component-screen).

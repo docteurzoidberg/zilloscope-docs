@@ -1,0 +1,80 @@
+# Écrans, modes et vues
+
+Ce que montre l’afficheur se range en trois sortes : les **écrans**, montrés hors des modes ; les **modes**, ce qu’il
+montre la plupart du temps ; et les **vues**, qui dessinent un mode pour un projet.
+
+## Les écrans
+
+Un écran par **emplacement**, et chaque projet les apporte tous, dessinés pour sa taille : sans l’un d’eux, la
+configuration est refusée.
+
+| Emplacement | Montré |
+|---|---|
+| `splash` | au démarrage, joué en entier ; sa durée vient de l’écran (`duration_ms()`) |
+| `waiting` | tant que l’heure n’est pas connue ; `status` : `STARTING` ou `SYNCING TIME` |
+| `notification` | une notification (un `NotificationScreen`) |
+| `ota` | pendant une mise à jour ; `progress` de 0 à 1, `status` : vide, `DONE` ou `ERROR` |
+| `stream_waiting` | en mode stream, tant qu’aucune source n’envoie |
+| `stream_remote` | dans un miroir, en mode stream, quand les images du flux ne lui arrivent pas |
+| `offline` | dans un miroir, quand l’appareil ne publie plus ; `status` : `SINCE 14:32` |
+
+```cpp
+class Screen {
+ public:
+  virtual void start(Canvas &canvas, Rng &rng) {}
+  virtual void render(Canvas &canvas, const ScreenContext &ctx) = 0;
+  virtual uint32_t duration_ms() const { return 0; }  // splash
+};
+```
+
+`ScreenContext` donne le temps écoulé, l’heure (`WallClock`), le générateur, le texte d’état et la progression. Les
+écrans de démarrage et d’attente peuvent garder un état : ils sont recréés à leur pas de départ, et un miroir les
+rejoue. Les autres ne gardent rien d’un pas à l’autre.
+
+Un **écran de notification** reçoit la notification (son type, son texte, sa durée) et rend `false` quand elle est
+finie. Les quatre types sont `info`, `warning`, `alert` et `text`.
+
+## Les modes
+
+Un mode tient des **données et un comportement** : l’heure, des valeurs de Home Assistant. Il ne dessine pas lui-même
+pour une taille : sa vue s’en charge.
+
+```cpp
+class Mode {
+ public:
+  virtual const char *type() const = 0;
+  virtual void render(Canvas &canvas, const ModeContext &ctx) = 0;
+  virtual std::vector<InputSpec> inputs() const { return {}; }
+  virtual bool mirrored() const { return true; }
+};
+```
+
+| Mode | Composant | Ce qu’il tient |
+|---|---|---|
+| `clock` | `zilloscope_mode_clock` | l’heure |
+| `weather` | `zilloscope_mode_weather` | la météo de Home Assistant |
+| `effects` | `zilloscope_mode_effects` | rien : le contrôleur montre l’effet courant |
+| `paint` | `zilloscope_mode_paint` | un dessin envoyé par la page ; pas suivi par les miroirs (`mirrored()` faux) |
+| `stream` | le contrôleur | le pseudo-mode du flux E1.31 |
+
+Un mode dessine à chaque pas sur un canevas effacé, depuis le seul `ModeContext` : le temps du pas, l’heure, les
+entrées, un générateur amorcé par (graine, nom du mode, pas). Il ne garde pas d’état à lui (sauf `paint`).
+
+**Les entrées Home Assistant.** Un mode déclare les valeurs qu’il lit (`InputSpec` : une clé `<mode>.<champ>`, une
+entité, un attribut). La liaison ESPHome s’y abonne ; le simulateur les propose sur sa page. Le mode les lit dans
+`Inputs`, qui écarte les valeurs `unavailable` et `unknown`.
+
+## Les vues
+
+Chaque type de mode a **une interface de vue** (`ClockView`, `WeatherView`…), et chaque projet en apporte une, pour sa
+taille, enregistrée par `register_view(mode_type, name, …)`. Une vue ne garde rien d’un pas à l’autre : elle dessine
+les données du mode à partir du temps du pas (`ViewContext`).
+
+```text
+mode weather (socle)  ──données──►  vue megazillo_weather (projet)  ──►  canevas 192 × 64
+```
+
+Un nouveau type de mode est donc une plateforme de mode dans le socle (`register_mode_platform`) et une vue dans
+chaque projet qui l’utilise.
+
+Les écrire : [Un mode et sa vue](/fr/dev/custom/component-mode), [Un écran](/fr/dev/custom/component-screen).

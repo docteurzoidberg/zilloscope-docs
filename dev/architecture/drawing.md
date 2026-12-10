@@ -1,0 +1,64 @@
+# Drawing
+
+Everything the display shows is drawn into an RGB888 **canvas** owned by the shared logic. The ESPHome binding copies
+it to the LEDs, the simulator sends it to its page, the mirrors paint it: the same pixels everywhere. Three components
+of the core serve to draw.
+
+| Component | Content |
+|---|---|
+| `zilloscope_gfx` | the canvas, the colours, the fonts, the random generator |
+| `zilloscope_fx` | the effects’ kit: integer sines, sprites, paths, gradients, and the sheet on fast effects |
+| `zilloscope_fonts` | the bitmap fonts |
+
+## The canvas
+
+`zilloscope_gfx/canvas.h`:
+
+| Method | Draws |
+|---|---|
+| `clear(color)` | the whole canvas |
+| `set(x, y, color)`, `get(x, y)` | a pixel; outside the canvas, nothing |
+| `fill_rect`, `rect`, `hline`, `vline` | rectangles and straight lines |
+| `line`, `circle`, `fill_circle` | lines and circles |
+| `text(x, y, font, text, color, scale, align)` | a text, in UTF-8, aligned left, centre or right |
+| `data()` | the raw bytes (3 per pixel), to write without a call per pixel |
+
+`text_width(font, text, scale)` gives a text’s width as `text` draws it.
+
+## The colours
+
+`zilloscope_gfx/color.h`: `Rgb` (three bytes, `Rgb::hex(0xff8800)`), `hsv(hue, saturation, value)` on 0 to 255,
+`scale(colour, factor)` and `mix(a, b, amount)`.
+
+## Randomness
+
+`Rng` (`zilloscope_gfx/rng.h`): an xorshift32, small, fast, and the same on the ESP32 and in WebAssembly. `next()`,
+`below(n)` (0 to n excluded), `range(low, high)` (bounds included). Each scene gets its own
+([Steps and determinism](/dev/architecture/steps-and-determinism)).
+
+## The `fx` kit
+
+`zilloscope_fx/fx.h`, taken from Megazillo’s animation lab so that its animations port line by line:
+
+| Tool | Role |
+|---|---|
+| `fx::floor` | `std::floor`, exact, without a library call |
+| `fx::isin`, `fx::icos`, `fx::isin8` | the sine table, 256 steps per turn |
+| `fx::wave(a)` | the table read between its steps |
+| `fx::sin_phase(phase, period)`, `cos_phase` | the sine of a fraction of a turn, exact however long the time elapsed |
+| `fx::tmul`, `fx::round_js`, `fx::below`, `fx::rangef` | the lab’s computations, identical |
+| `fx::gradient` | a colour table from stops |
+| `fx::make_sprite`, `make_palette` | sprites written as lines of text, and their colour variants |
+| `fx::Fb` | the canvas with the lab’s helpers: `set`, `add` (saturated), `max`, lines, circles, sprites, 5 × 7 text |
+
+`zilloscope_fx/hot.h`, included at the top of an effect file, compiles it with `-O2` in an ESPHome firmware compiled
+with `-Os`, without changing its pixels. `zilloscope_fx/PERFORMANCE.md` says what costs on the ESP32 and how to avoid
+it.
+
+Each project also has its kit, which stays in the project: the Zillominee’s `kit.h`, Megazillo’s `cycles.h` and
+`palette.h`. A helper wanted by two projects goes into `zilloscope_fx`.
+
+## The fonts
+
+`zilloscope_fonts`: three bitmap fonts, `hud_5`, `pixelmix_8` and `press_start_8`, to pass to `Canvas::text`. Another
+font is converted from a TTF file by `tools/make_font.py` ([Fonts](/dev/tools/fonts)).

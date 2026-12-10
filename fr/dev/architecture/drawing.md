@@ -1,0 +1,63 @@
+# Le dessin
+
+Tout ce que montre l’afficheur est dessiné dans un **canevas** RGB888 que possède la logique partagée. La liaison
+ESPHome le copie sur les LED, le simulateur l’envoie à sa page, les miroirs le peignent : partout les mêmes pixels.
+Trois composants du socle servent à dessiner.
+
+| Composant | Contenu |
+|---|---|
+| `zilloscope_gfx` | le canevas, les couleurs, les polices, le générateur de hasard |
+| `zilloscope_fx` | le kit des effets : sinus entiers, sprites, tracés, dégradés, et la fiche des effets rapides |
+| `zilloscope_fonts` | les polices bitmap |
+
+## Le canevas
+
+`zilloscope_gfx/canvas.h` :
+
+| Méthode | Dessine |
+|---|---|
+| `clear(color)` | tout le canevas |
+| `set(x, y, color)`, `get(x, y)` | un pixel ; hors du canevas, rien |
+| `fill_rect`, `rect`, `hline`, `vline` | des rectangles et des lignes droites |
+| `line`, `circle`, `fill_circle` | des lignes et des cercles |
+| `text(x, y, font, text, color, scale, align)` | un texte, en UTF-8, aligné à gauche, au centre ou à droite |
+| `data()` | les octets bruts (3 par pixel), pour écrire sans appel par pixel |
+
+`text_width(font, text, scale)` donne la largeur d’un texte telle que `text` le dessine.
+
+## Les couleurs
+
+`zilloscope_gfx/color.h` : `Rgb` (trois octets, `Rgb::hex(0xff8800)`), `hsv(teinte, saturation, valeur)` sur 0 à 255,
+`scale(couleur, facteur)` et `mix(a, b, part)`.
+
+## Le hasard
+
+`Rng` (`zilloscope_gfx/rng.h`) : un xorshift32, petit, rapide, et le même sur l’ESP32 et en WebAssembly. `next()`,
+`below(n)` (de 0 à n exclu), `range(bas, haut)` (bornes comprises). Chaque scène reçoit le sien
+([Pas et déterminisme](/fr/dev/architecture/steps-and-determinism)).
+
+## Le kit `fx`
+
+`zilloscope_fx/fx.h`, repris du laboratoire d’animations de Megazillo pour que ses animations se portent ligne à ligne :
+
+| Outil | Rôle |
+|---|---|
+| `fx::floor` | `std::floor` exact, sans appel de bibliothèque |
+| `fx::isin`, `fx::icos`, `fx::isin8` | la table de sinus, 256 pas par tour |
+| `fx::wave(a)` | la table lue entre ses pas |
+| `fx::sin_phase(phase, période)`, `cos_phase` | le sinus d’une fraction de tour, exact quelle que soit la durée écoulée |
+| `fx::tmul`, `fx::round_js`, `fx::below`, `fx::rangef` | les calculs du laboratoire, à l’identique |
+| `fx::gradient` | une table de couleurs depuis des arrêts |
+| `fx::make_sprite`, `make_palette` | des sprites écrits en lignes de texte, et leurs variantes de couleurs |
+| `fx::Fb` | le canevas avec les aides du laboratoire : `set`, `add` (saturé), `max`, lignes, cercles, sprites, texte 5 × 7 |
+
+`zilloscope_fx/hot.h`, inclus en tête d’un fichier d’effet, le fait compiler en `-O2` dans un firmware ESPHome compilé
+en `-Os`, sans changer ses pixels. `zilloscope_fx/PERFORMANCE.md` dit ce qui coûte sur l’ESP32 et comment l’éviter.
+
+Chaque projet a aussi son kit, qui reste dans le projet : `kit.h` de la Zillominee, `cycles.h` et `palette.h` de
+Megazillo. Une aide voulue par deux projets va dans `zilloscope_fx`.
+
+## Les polices
+
+`zilloscope_fonts` : trois polices bitmap, `hud_5`, `pixelmix_8` et `press_start_8`, à passer à `Canvas::text`. Une
+autre police se convertit d’un fichier TTF par `tools/make_font.py` ([Les polices](/fr/dev/tools/fonts)).

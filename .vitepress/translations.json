@@ -35,6 +35,46 @@
     "en": "7c7439db70c7ff60",
     "fr": "bb5c3dd1c32e7596"
   },
+  "dev/architecture/controller.md": {
+    "en": "99547ae07b0813d3",
+    "fr": "c3785c5bd2b9f5c3"
+  },
+  "dev/architecture/drawing.md": {
+    "en": "177a0df41a246a5e",
+    "fr": "f574f53f7fa750c6"
+  },
+  "dev/architecture/effects.md": {
+    "en": "b58ba83b3191b601",
+    "fr": "04b01f2f90b2c483"
+  },
+  "dev/architecture/esphome-binding.md": {
+    "en": "9412f419258ef984",
+    "fr": "37a962d43964380c"
+  },
+  "dev/architecture/extensions.md": {
+    "en": "26ea3b7ba79e6ca0",
+    "fr": "d914972566eeb9e7"
+  },
+  "dev/architecture/overview.md": {
+    "en": "562661a1b895ffc8",
+    "fr": "abbf8d3abe4678f5"
+  },
+  "dev/architecture/registry.md": {
+    "en": "d081953befe4248c",
+    "fr": "db63a61afe0dc69e"
+  },
+  "dev/architecture/screens-modes-views.md": {
+    "en": "b3c01e4d72b6484e",
+    "fr": "8b04a50148d9d47d"
+  },
+  "dev/architecture/setup-assistants.md": {
+    "en": "746beea5892db2e3",
+    "fr": "e9894b41ec72a94c"
+  },
+  "dev/architecture/steps-and-determinism.md": {
+    "en": "d2a25727cd7ee91d",
+    "fr": "7bcc74bc84cfa366"
+  },
   "dev/custom/component-effect.md": {
     "en": "c5cd88b361441564",
     "fr": "444d8407cf7918ad"
