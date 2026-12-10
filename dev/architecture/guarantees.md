@@ -1,0 +1,66 @@
+# Guarantees
+
+The repository keeps a list of what must **stay true** between the device, the simulator, the mirrors, the page, the
+card and the add-on, and of the **check** of each guarantee: `SPECS.md`, at the root. A change that breaks a guarantee
+is refused by its check; a **deliberate** change of a contract updates its check **in the same commit** (a witness
+recorded again, a reference list rewritten, a version raised).
+
+## The pixels
+
+| Guarantee | Check |
+|---|---|
+| 33 ms steps from the epoch, randomness through the `Rng` alone, no floating point that depends on the platform | the pixel witnesses (`tests/witness_test.cpp`); `run_tests.py --record-witness` after a deliberate change |
+| the device, the simulator and the mirrors draw the same pixels at the same step | `simulator.py <project> test mirror` (0 steps differ), the late mirror of `tests/join_test.cpp` |
+| a live effect is followed from a snapshot and the step-by-step values | `tests/live_effects_test.cpp`, `tests/join_test.cpp` |
+| the simulator is configured like the device | `tools/gen_config.py --check` (in `simulator.py build` and `test config`): the `main.cpp` ESPHome generates against the simulator’s calls |
+
+## The fingerprint
+
+| Guarantee | Check |
+|---|---|
+| the display publishes a fingerprint of its configuration and of its pixels’ code | `registry.py`; field 5 of the display state |
+| a mirror module is built for one fingerprint; the card says so when the display publishes another | the card; `tools/deploy_card.py` shows each module’s fingerprint |
+| a firmware is built from committed code | by hand: build from a clean tree, then compare the device’s fingerprint with the module’s |
+
+## The contracts between the parts
+
+| Contract | Its source | Check |
+|---|---|---|
+| the display state | `display_state.cpp` | `test_core_tables.py`: `web/common/display-state.ts` has the same fields |
+| the mirror module’s calls, versioned | `sim/mirror/mirror.cpp`, `web/common/mirror.ts` | `mirror.test.ts`; the card refuses a module of another version |
+| the web channel | `protocol.json` | `gen_protocol.py --check`, `test_protocol.py`, the vectors of `tests/web-channel/` |
+| paint’s drawing operations | `paint.h`, `web/common/paint.ts` | `tests/paint/vectors.txt` |
+| E1.31 packets and arbitration | `e131*` | `tests/e131-packets/`, `tests/e131-arbitration/`, shared with the Rust |
+| the relay and the cards | `addon/relay/` | `tests/relay-card/vectors.txt` |
+
+**Shared vectors** are the key: one file of messages is read by the C++, TypeScript and Rust tests. A side that
+changes alone makes the other’s tests fail.
+
+## The extensions
+
+| Guarantee | Check |
+|---|---|
+| everything a component brings besides types is declared by an extension | review; `tests/registry/` |
+| each declared extension has its implementation | `test_core_tables.py` |
+| the core’s entities and services are those of the `core` extension, each with its handler | `test_core_tables.py`, `tests/controller_test.cpp` |
+| a type that requires a missing extension is refused at build time | `tests/registry/`, `esphome config` |
+| a capability is present only if its binding says so | `tests/controller_test.cpp` |
+| a declared setting is kept under a version of its possible values | `tests/settings_store_test.cpp` |
+
+## What Home Assistant sees
+
+| Guarantee | Check |
+|---|---|
+| a display’s entities and services only change through deliberate changes | `api_check.py --reference tests/api-reference/<project>.json` against a running simulator, `<project>-device.json` against the device; `--write-reference` in the same commit |
+| a refused service changes nothing, and the log says so | `tests/controller_test.cpp` |
+
+## Running the checks
+
+```sh
+python3 tools/run_tests.py --strict
+python3 tools/simulator.py <project> build
+python3 tools/simulator.py <project> test mirror
+```
+
+The reference lists need a running simulator or the device: they are not in `run_tests.py`. The tests in detail:
+[Tests](/dev/tools/tests).

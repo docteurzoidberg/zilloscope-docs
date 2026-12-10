@@ -35,6 +35,10 @@
     "en": "7c7439db70c7ff60",
     "fr": "bb5c3dd1c32e7596"
   },
+  "dev/architecture/addon.md": {
+    "en": "e65083613d6c675f",
+    "fr": "25ab307fc1ea6182"
+  },
   "dev/architecture/controller.md": {
     "en": "99547ae07b0813d3",
     "fr": "c3785c5bd2b9f5c3"
@@ -42,6 +46,10 @@
   "dev/architecture/drawing.md": {
     "en": "177a0df41a246a5e",
     "fr": "f574f53f7fa750c6"
+  },
+  "dev/architecture/e131.md": {
+    "en": "d221a8160fd45e48",
+    "fr": "b1499a827fdc606f"
   },
   "dev/architecture/effects.md": {
     "en": "b58ba83b3191b601",
@@ -54,6 +62,18 @@
   "dev/architecture/extensions.md": {
     "en": "26ea3b7ba79e6ca0",
     "fr": "d914972566eeb9e7"
+  },
+  "dev/architecture/guarantees.md": {
+    "en": "4af436c9e9ef0e9a",
+    "fr": "93b6973afb7e860e"
+  },
+  "dev/architecture/image-storage.md": {
+    "en": "6803456c1b448a80",
+    "fr": "a1a49da661ba3129"
+  },
+  "dev/architecture/live-effects.md": {
+    "en": "8940e1612739969a",
+    "fr": "e442179d04e9f365"
   },
   "dev/architecture/overview.md": {
     "en": "562661a1b895ffc8",
@@ -71,9 +91,17 @@
     "en": "746beea5892db2e3",
     "fr": "e9894b41ec72a94c"
   },
+  "dev/architecture/simulator-and-mirror.md": {
+    "en": "7c0d47a53f9bfbfc",
+    "fr": "8e59b732bc2f731b"
+  },
   "dev/architecture/steps-and-determinism.md": {
     "en": "d2a25727cd7ee91d",
     "fr": "7bcc74bc84cfa366"
+  },
+  "dev/architecture/web-channel.md": {
+    "en": "e2e283529e4bfb52",
+    "fr": "8ad1f847dff71250"
   },
   "dev/custom/component-effect.md": {
     "en": "c5cd88b361441564",
