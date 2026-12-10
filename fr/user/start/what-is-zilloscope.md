@@ -33,12 +33,14 @@ section [Projets avec Zilloscope](/fr/user/projects/) présente chaque afficheur
 
 | Fonction | En bref |
 |---|---|
-| **Modes** | l’afficheur montre un mode à la fois : l’horloge, la météo ou les effets |
-| **Effets** | une dizaine d’animations : feu, neige, plasma, aurore boréale… |
+| **Modes** | l’afficheur montre un mode à la fois : l’horloge, la météo, les effets ou le dessin |
+| **Effets** | des animations propres à chaque afficheur, 26 sur Megazillo et 21 sur la Zillominee : feu, neige, plasma, aurore boréale… |
+| **Dessin** | dessiner sur l’afficheur depuis sa page web, garder ses dessins et les remontrer |
 | **Notifications** | un texte qui interrompt le mode, puis le mode revient ; elles attendent leur tour |
 | **Luminosité** | réglable de 0 à 100 %, et un interrupteur pour éteindre l’écran |
 | **Flux de pixels** | un programme qui envoie des images en E1.31 (sACN) prend l’écran, puis le rend |
 | **Écrans système** | le démarrage, l’attente du réseau, la progression d’une mise à jour |
+| **Matériel en option** | selon sa carte : une horloge sur pile, des capteurs de luminosité, de mouvement ou de présence, une carte microSD, un haut-parleur, des micros |
 
 La page [Au quotidien](./everyday-use) montre chacune de ces fonctions.
 
@@ -53,6 +55,12 @@ Un afficheur est un appareil ESPHome. Home Assistant le découvre sur le réseau
 
 Un add-on, Zilloscope Cast, ajoute la diffusion depuis un téléphone (DLNA) et un relais pour le flux de pixels. La
 section [Intégration à Home Assistant](/fr/user/home-assistant/overview) décrit tout cela.
+
+## Sa page web
+
+Chaque afficheur sert aussi sa propre page, à ouvrir dans un navigateur du réseau : l’afficheur en direct, ses
+modes, ses effets et sa luminosité, le dessin, la mise en place de son matériel en option, ses journaux. Elle marche
+sans Home Assistant. La section [La page web](/fr/user/web/overview) la décrit.
 
 ## Les deux guides
 

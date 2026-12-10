@@ -1,7 +1,7 @@
 # Everyday use
 
-What a display does once plugged in and added to Home Assistant: its start, its modes and effects, the brightness,
-the notifications and the pixel stream. The entity names on this page are Megazillo's; each display chooses its own.
+What a display does once plugged in and added to Home Assistant: its start, its modes and effects, drawing, the
+brightness, the notifications, the pixel stream, its web page and its optional hardware. The entity names on this page are Megazillo's; each display chooses its own.
 
 ## At power-on
 
@@ -23,6 +23,7 @@ The display shows one mode at a time.
 | `clock` | the time and the date, given by Home Assistant |
 | `weather` | the weather of a Home Assistant entity (`weather.home` on Megazillo) |
 | `effects` | an animated effect, chosen among the display's |
+| `paint` | a drawing made from the display's web page, or an image it keeps |
 
 The current mode is in the **Current Display Mode** entity. To change it, Home Assistant calls a service of the
 display: `mode` with the mode's name, or `mode_next` and `mode_prev` to go to the next or the previous one.
@@ -35,7 +36,7 @@ The `effects` mode plays one effect at a time. Megazillo has twenty-six: `fire`,
 `aliens`, `aurora`, `warp`, `sunset`, `plasma`, two variants of the fire, `fire_fine` and `fire_coarse`, three of the
 warp, `hyperspace`, `warp_tunnel` and `warp_rainbow`, four of the sunset, `sunset_cycle`, `sunset_city`, `sunset_sea`
 and `sunset_all`, two styles of the plasma, `plasma_lava` and `plasma_neon`, and `marbles`, glass marbles that roll
-with the display's tilt and jump when the frame is knocked (it needs the board's IMU, the motion capability).
+with the display's tilt and jump when the frame is knocked (it needs the board's motion sensor, the motion capability).
 
 ![The aliens effect on Megazillo](/media/megazillo/effects/aliens.webp)
 
@@ -48,6 +49,16 @@ with the display's tilt and jump when the frame is knocked (it needs the board's
 The current effect is in the **Current Display Effect** entity. An effect starts over when it is started again, or
 when the display comes back to the `effects` mode: it always shows the same animation from its start.
 
+## Drawing
+
+From the display's web page, the **Paint** tab draws right on the screen: the display switches to the `paint` mode
+and shows the drawing as it is traced, in every browser open on the page and, with the Cast add-on, in the Home
+Assistant card. The drawing stays until the display restarts.
+
+A drawing can be kept as an image: in the browser, on the display itself, on its microSD card or in the Cast add-on's
+gallery. A kept image is shown again from the page, or from an automation with the `paint_show` service and its name.
+See [Drawing](/user/web/paint).
+
 ## Brightness and screen
 
 | Entity | Role |
@@ -58,6 +69,10 @@ when the display comes back to the `effects` mode: it always shows the same anim
 100 % is the maximum brightness set for the display, not necessarily the LEDs' full power: Megazillo stops at 60 %
 of its panels to limit its power draw. With the screen off, the display keeps running; turned back on, it shows the
 current time, and the effect where it is.
+
+With a light sensor, the brightness follows the room's, and **Brightness** becomes its ceiling. With a presence
+sensor, the screen goes off when nobody is there and back on when someone returns, without touching the **Display**
+switch. See [Optional hardware](#optional-hardware).
 
 ## Notifications
 
@@ -82,6 +97,8 @@ Two ways to send one:
 
 Under a notification, an effect keeps running: at the end of the text, it goes on where it is.
 
+A display with a speaker also plays a sound: on Megazillo, warnings and alerts sound, except between 10 pm and 8 am.
+
 ## The pixel stream
 
 A program can send images to the display over E1.31 (sACN), a lighting protocol: LED animation software, a video
@@ -98,6 +115,38 @@ mode and shows these images. When the stream stops, the mode before it comes bac
 Choosing another mode during a stream does the same as `stop_stream`. The
 [Streaming images](/user/streaming/e131) section says more.
 
+## The display's page
+
+Each display serves its own page: `http://megazillo.local/` for Megazillo, from any browser of the network, without
+going through Home Assistant.
+
+| Tab | What it does |
+|---|---|
+| **Home** | the display live; turning it on, setting the brightness, changing the mode or the effect, sending a notification |
+| **Paint** | drawing on the display, keeping images and showing them again |
+| **Setup** | setting up the optional hardware, with an assistant |
+| **Logs**, **ESPHome** | the display's logs and its entities |
+
+The [web page](/user/web/overview) section describes it in detail.
+
+## Optional hardware
+
+Depending on its board, a display has extra hardware functions, the **capabilities**. Each one is set up once, from
+the **Setup** tab of its page; then it works on its own.
+
+| Capability | What it does | On Megazillo |
+|---|---|---|
+| `clock` | a battery-backed clock: the right time from start-up, before the network | yes, when its battery is in |
+| `light` | the brightness follows the room's light | no |
+| `motion` | effects that follow the tilt; a tap on the frame changes the effect | yes: `marbles`, and a tap moves to the next effect |
+| `presence` | the screen goes off when nobody is there | no |
+| `sd` | a microSD card for the drawing's images | yes |
+| `speaker` | a sound for the notifications | yes: warnings and alerts, except between 10 pm and 8 am |
+| `mic` | the room's sound level | yes: the **Sound Level** entity |
+
+An effect that needs an absent capability shows a "NO …" screen instead. The
+[optional hardware](/user/capabilities/overview) section describes each one.
+
 ## Updates
 
 During a firmware update over the network (OTA), the display shows its progress, then restarts. If the update
@@ -111,4 +160,5 @@ fails, it goes back to the mode it was showing.
   in detail;
 - [Notifications](/user/home-assistant/notifications) and
   [examples of automations](/user/home-assistant/automations);
-- [The card](/user/home-assistant/card), to see the display in a dashboard.
+- [The card](/user/home-assistant/card), to see the display in a dashboard;
+- the display's [web page](/user/web/overview) and its [optional hardware](/user/capabilities/overview).

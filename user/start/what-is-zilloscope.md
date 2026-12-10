@@ -32,12 +32,14 @@ The pictures in this guide come from Megazillo. The Zillominee does the same thi
 
 | Feature | In short |
 |---|---|
-| **Modes** | the display shows one mode at a time: the clock, the weather or the effects |
-| **Effects** | about ten animations: fire, snow, plasma, northern lights… |
+| **Modes** | the display shows one mode at a time: the clock, the weather, the effects or the drawing |
+| **Effects** | animations of each display’s own, 26 on Megazillo and 21 on the Zillominee: fire, snow, plasma, northern lights… |
+| **Drawing** | drawing on the display from its web page, keeping the drawings and showing them again |
 | **Notifications** | a text that interrupts the mode, then the mode comes back; they wait their turn |
 | **Brightness** | from 0 to 100 %, and a switch to turn the screen off |
 | **Pixel stream** | a program sending images over E1.31 (sACN) takes the screen, then gives it back |
 | **System screens** | the start, the wait for the network, the progress of an update |
+| **Optional hardware** | depending on its board: a battery-backed clock, light, motion or presence sensors, a microSD card, a speaker, microphones |
 
 The [Everyday use](./everyday-use) page shows each of these features.
 
@@ -51,6 +53,12 @@ A display is an ESPHome device. Home Assistant discovers it on the network, then
 
 An add-on, Zilloscope Cast, adds casting from a phone (DLNA) and a relay for the pixel stream. The
 [Home Assistant integration](/user/home-assistant/overview) section describes all of this.
+
+## Its web page
+
+Each display also serves its own page, to open in a browser of the network: the display live, its modes, effects and
+brightness, drawing, the setting up of its optional hardware, its logs. It works without Home Assistant. The
+[web page](/user/web/overview) section describes it.
 
 ## The two guides
 

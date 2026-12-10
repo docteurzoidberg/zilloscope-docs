@@ -1,7 +1,7 @@
 # Au quotidien
 
-Ce que fait un afficheur une fois branché et ajouté à Home Assistant : son démarrage, ses modes et ses effets, la
-luminosité, les notifications et le flux de pixels. Les noms d’entités de cette page sont ceux de Megazillo ; chaque
+Ce que fait un afficheur une fois branché et ajouté à Home Assistant : son démarrage, ses modes et ses effets, le
+dessin, la luminosité, les notifications, le flux de pixels, sa page web et son matériel en option. Les noms d’entités de cette page sont ceux de Megazillo ; chaque
 afficheur choisit les siens.
 
 ## Au démarrage
@@ -24,6 +24,7 @@ L’afficheur montre un mode à la fois.
 | `clock` | l’heure et la date, données par Home Assistant |
 | `weather` | la météo d’une entité de Home Assistant (`weather.home` sur Megazillo) |
 | `effects` | un effet animé, choisi parmi ceux de l’afficheur |
+| `paint` | un dessin fait depuis la page web de l’afficheur, ou une image qu’il garde |
 
 Le mode courant se lit dans l’entité **Current Display Mode**. Pour en changer, Home Assistant appelle un service
 de l’afficheur : `mode` avec le nom du mode, ou `mode_next` et `mode_prev` pour passer au suivant ou au précédent.
@@ -36,8 +37,8 @@ Le mode `effects` joue un effet à la fois. Megazillo en a vingt-six : `fire`, `
 `aliens`, `aurora`, `warp`, `sunset`, `plasma`, deux variantes du feu, `fire_fine` et `fire_coarse`, trois du warp,
 `hyperspace`, `warp_tunnel` et `warp_rainbow`, quatre du coucher de soleil, `sunset_cycle`, `sunset_city`,
 `sunset_sea` et `sunset_all`, deux styles du plasma, `plasma_lava` et `plasma_neon`, et `marbles`, des billes de verre
-qui roulent quand on incline l’afficheur et sautent quand on tape sur le cadre (il lui faut l’IMU de la carte, la
-capability motion).
+qui roulent quand on incline l’afficheur et sautent quand on tape sur le cadre (il lui faut le capteur de mouvement
+de la carte, la capability motion).
 
 ![L’effet aliens sur Megazillo](/media/megazillo/effects/aliens.webp)
 
@@ -50,6 +51,16 @@ capability motion).
 L’effet courant se lit dans l’entité **Current Display Effect**. Un effet repart du début quand on le relance, ou
 quand on revient au mode `effects` : il montre toujours la même animation depuis son départ.
 
+## Le dessin
+
+Depuis la page web de l’afficheur, l’onglet **Paint** dessine directement sur l’écran : l’afficheur passe au mode
+`paint` et montre le dessin pendant qu’il se trace, dans tous les navigateurs ouverts sur la page et, avec l’add-on
+Cast, dans la carte de Home Assistant. Le dessin reste jusqu’au redémarrage de l’afficheur.
+
+Un dessin se garde comme image : dans le navigateur, sur l’afficheur lui-même, sur sa carte microSD ou dans la
+galerie de l’add-on Cast. Une image gardée se remontre depuis la page, ou depuis une automatisation avec le service
+`paint_show` et son nom. Voir [Le dessin](/fr/user/web/paint).
+
 ## Luminosité et écran
 
 | Entité | Rôle |
@@ -60,6 +71,10 @@ quand on revient au mode `effects` : il montre toujours la même animation depui
 100 % correspond à la luminosité maximale réglée pour l’afficheur, pas forcément à la pleine puissance des LED :
 Megazillo s’arrête à 60 % de ses dalles pour limiter sa consommation. Écran éteint, l’afficheur continue de
 tourner ; rallumé, il montre l’heure du moment et l’effet là où il en est.
+
+Avec un capteur de luminosité, la luminosité suit celle de la pièce, et **Brightness** en devient le plafond. Avec un
+capteur de présence, l’écran s’éteint quand personne n’est là et se rallume au retour, sans toucher à l’interrupteur
+**Display**. Voir [Le matériel en option](#le-materiel-en-option).
 
 ## Les notifications
 
@@ -85,6 +100,9 @@ Deux façons d’en envoyer une :
 
 Sous une notification, un effet continue de tourner : à la fin du texte, il reprend là où il en est.
 
+Un afficheur qui a un haut-parleur joue aussi un son : sur Megazillo, les avertissements et les alertes sonnent, sauf
+entre 22 h et 8 h.
+
 ## Le flux de pixels
 
 Un programme peut envoyer des images à l’afficheur en E1.31 (sACN), un protocole d’éclairage : un logiciel
@@ -101,6 +119,38 @@ au mode `stream` et montre ces images. Quand le flux s’arrête, le mode d’av
 Choisir un autre mode pendant un flux fait comme `stop_stream`. La section
 [Diffuser des images](/fr/user/streaming/e131) en dit plus.
 
+## La page de l’afficheur
+
+Chaque afficheur sert sa propre page : `http://megazillo.local/` pour Megazillo, depuis n’importe quel navigateur du
+réseau, sans passer par Home Assistant.
+
+| Onglet | Ce qu’il fait |
+|---|---|
+| **Home** | l’afficheur en direct ; allumer, régler la luminosité, changer de mode ou d’effet, envoyer une notification |
+| **Paint** | dessiner sur l’afficheur, garder et remontrer des images |
+| **Setup** | mettre en place le matériel en option, avec un assistant |
+| **Logs**, **ESPHome** | les journaux de l’afficheur et ses entités |
+
+La section [La page web](/fr/user/web/overview) la décrit en détail.
+
+## Le matériel en option
+
+Selon sa carte, un afficheur a des fonctions matérielles en plus, les **capabilities**. Chacune se met en place une
+fois, depuis l’onglet **Setup** de sa page ; ensuite, elle travaille seule.
+
+| Capability | Ce qu’elle fait | Sur Megazillo |
+|---|---|---|
+| `clock` | une horloge sur pile : l’heure juste dès le démarrage, avant le réseau | oui, quand sa pile est en place |
+| `light` | la luminosité suit la lumière de la pièce | non |
+| `motion` | des effets qui suivent l’inclinaison ; une tape sur le cadre change d’effet | oui : `marbles`, et la tape passe à l’effet suivant |
+| `presence` | l’écran s’éteint quand personne n’est là | non |
+| `sd` | une carte microSD pour les images du dessin | oui |
+| `speaker` | un son pour les notifications | oui : avertissements et alertes, sauf entre 22 h et 8 h |
+| `mic` | le niveau sonore de la pièce | oui : l’entité **Sound Level** |
+
+Un effet qui a besoin d’une capability absente montre un écran « NO … » à la place. La section
+[Matériel en option](/fr/user/capabilities/overview) décrit chacune.
+
 ## Les mises à jour
 
 Pendant une mise à jour du firmware par le réseau (OTA), l’afficheur montre sa progression, puis redémarre. Si la
@@ -114,4 +164,5 @@ mise à jour échoue, il revient au mode qu’il montrait.
   l’afficheur, en détail ;
 - [Les notifications](/fr/user/home-assistant/notifications) et
   [des exemples d’automatisations](/fr/user/home-assistant/automations) ;
-- [La carte](/fr/user/home-assistant/card), pour voir l’afficheur dans un tableau de bord.
+- [La carte](/fr/user/home-assistant/card), pour voir l’afficheur dans un tableau de bord ;
+- [La page web](/fr/user/web/overview) de l’afficheur et [son matériel en option](/fr/user/capabilities/overview).

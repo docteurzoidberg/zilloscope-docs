@@ -9,6 +9,8 @@ Avant de commencer, de quoi monter un afficheur, l’installer et s’en servir.
 | le firmware | un PC avec ESPHome et le [dépôt Zilloscope](https://github.com/docteurzoidberg/zilloscope-sdk), ou plus tard l’application ESPHome Device Builder de Home Assistant | [Flasher l’afficheur](../firmware/flash) |
 | le premier flash | un câble USB de données (pas seulement de charge) ; pour flasher depuis une page web, Chrome ou Edge | [Flasher l’afficheur](../firmware/flash#le-premier-flash) |
 | le réseau | l’afficheur et Home Assistant sur le même réseau local, en Wi-Fi 2,4 GHz pour l’afficheur | [Dépannage](../appendix/troubleshooting#l-afficheur) |
+| la page de l’afficheur | un navigateur sur le même réseau ; rien à installer | [La page web](../web/overview) |
+| en option, le matériel en plus | selon le projet : une carte microSD en FAT32, un haut-parleur, des capteurs, une pile pour l’horloge | [Matériel en option](../capabilities/overview) |
 | en option, la diffusion | l’add-on Zilloscope Cast : Home Assistant OS ou Supervised, sur un processeur amd64 | [L’add-on Cast](../home-assistant/cast-addon) |
 | en option, les flux de pixels | un émetteur E1.31 : xLights, pixel-cast… | [Envoyer des pixels](../streaming/e131) |
 
