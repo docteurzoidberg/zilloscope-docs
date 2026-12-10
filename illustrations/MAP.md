@@ -123,10 +123,10 @@ languages.
 | `web/paint-light` | the same, light theme | `user/web/paint` | the same |
 | `web/paint-images-dark` | the same, with the images drawer open on the display's images, the drawing saved | `user/web/paint` | `web/embed/src/elements/paint/paint-files.ts` |
 | `web/paint-images-light` | the same, light theme | `user/web/paint` | the same |
-| `web/setup-dark` | the Setup tab, 760 px wide: Megazillo's five assistants, none set | — | `web/embed/src/elements/setup/`, the capabilities of `megazillo.yaml` |
-| `web/setup-light` | the same, light theme | — | the same |
-| `web/setup-run-dark` | the motion assistant at its first step, with its live values (cropped) | — | `components/zilloscope_motion/motion_setup.cpp`, `web/embed/src/elements/setup/` |
-| `web/setup-run-light` | the same, light theme | — | the same |
+| `web/setup-dark` | the Setup tab, 760 px wide: Megazillo's five assistants, none set | `user/web/setup` | `web/embed/src/elements/setup/`, the capabilities of `megazillo.yaml` |
+| `web/setup-light` | the same, light theme | `user/web/setup` | the same |
+| `web/setup-run-dark` | the motion assistant at its first step, with its live values (cropped) | `user/web/setup` | `components/zilloscope_motion/motion_setup.cpp`, `web/embed/src/elements/setup/` |
+| `web/setup-run-light` | the same, light theme | `user/web/setup` | the same |
 | `web/logs-dark` | the Logs tab of the Zillominee's page, 760 px wide, with typical log lines (invented: ESPHome's state lines and the core's messages, at their real tags and lines) | `user/web/overview` | `web/embed/src/elements/logs-view.ts`, `web/embed/src/logs.ts` |
 | `web/logs-light` | the same, light theme | `user/web/overview` | the same |
 | `web/esphome-dark` | the ESPHome tab of the Zillominee's page, 760 px wide: its entities left by the Home tab, its diagnostics | `user/web/overview` | `web/embed/src/elements/esphome-tab.ts` |
