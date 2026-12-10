@@ -89,6 +89,11 @@ Pendant une notification, le mode n’est que masqué :
 rallume. Pour qu’elle soit vue, allumez l’écran avant de l’envoyer (voir
 [les automatisations](./automations#la-sonnette)).
 
+## Le son
+
+Un afficheur qui a un haut-parleur (la capability `speaker`, comme Megazillo) joue un son en montrant une
+notification, selon son type, sauf pendant ses heures calmes : voir [Les sons](../capabilities/speaker).
+
 ## Selon l’afficheur
 
 Chaque afficheur dessine ses notifications à sa façon : les types, la durée et la file d’attente restent les mêmes,

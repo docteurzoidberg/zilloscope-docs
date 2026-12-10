@@ -66,6 +66,7 @@ displays:
 | `cast` | yes | a DLNA player for this display |
 | `priority`, `fps`, `fit` | those of the common options | the casting settings of this display |
 | `web` | `target`'s host, port 80 | the display's web page (`host[:port]`, not a URL: no `http://`; `zilloscope_web`): the relay takes from it the paint mode's drawing, and what the card replays of a live effect (see [The card](./card#live-effects)), while a card shows them |
+| `gallery` | no | an image gallery for the display's web page: the **Images** drawer of its [Paint](../web/paint#keeping-images) tab saves images to it and shows them, from any browser; the display gets it through `zilloscope_web: gallery:` (`http://<ha>:8771/gallery/<name>`); kept in the add-on's data, so in Home Assistant's backups |
 
 A display takes one universe per 170 pixels: Megazillo, 192 × 64 pixels, takes 73 universes, from 1 to 73; the
 Zillominee, 35 × 25, takes 6. Each display has its own range, without overlap: this is why the Zillominee starts at

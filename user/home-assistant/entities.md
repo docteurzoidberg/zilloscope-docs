@@ -83,6 +83,30 @@ them to draw the display:
   version to the next: automations should read the mode and the effect above instead.
 - **Display Notification** is the text of the last notification shown. It keeps it after the notification ends.
 
+## Optional hardware
+
+Each [capability](../capabilities/overview) bound in the hardware YAML can publish two diagnostic entities, both
+optional, named in its binding:
+
+| Binding key | Type | Role |
+|---|---|---|
+| `present` | binary sensor | on while the capability is present: its hardware answers |
+| `setup_state` | text sensor | where the setting of its [assistant](../web/setup) comes from: `set 2026-12-07`, `from YAML` or `not set` |
+
+Megazillo publishes the `present` of its five capabilities, but no `setup_state`:
+
+| Entity | Capability |
+|---|---|
+| `binary_sensor.megazillo_rtc` | `clock` |
+| `binary_sensor.megazillo_imu` | `motion` |
+| `binary_sensor.megazillo_sd_card` | `sd` |
+| `binary_sensor.megazillo_sound` | `speaker` |
+| `binary_sensor.megazillo_microphone` | `mic` |
+
+Its hardware YAML also adds two ordinary ESPHome entities: `media_player.megazillo_speaker`, the player of its
+speaker (music, announcements, text-to-speech: see [Sounds](../capabilities/speaker)), and
+`sensor.megazillo_sound_level`, the room's sound level, averaged over 5 s (see [Sound level](../capabilities/mic)).
+
 ## Depending on the display
 
 Each entity is optional in the firmware, and its name is chosen there. The Zillominee, for instance, names its own

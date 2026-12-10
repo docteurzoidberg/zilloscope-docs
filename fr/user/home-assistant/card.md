@@ -112,7 +112,7 @@ ligne, et le capteur de notification par son icône (`mdi:message-text`, sauf si
 | `delay` | `500` | le retard minimal de l’affichage sur l’afficheur, en millisecondes ; la carte l’augmente toute seule si l’afficheur est en retard, ou si les valeurs d’un effet live arrivent plus tard |
 | `controls` | `false` | des boutons pour les services de l’afficheur, pour faire des essais |
 | `services` | — | le nom ESPHome de l’afficheur pour ces boutons, si la carte ne le trouve pas seule |
-| `relay` | — | l’adresse du relais de l’add-on, pour voir aussi les flux de pixels (voir plus bas) |
+| `relay` | — | l’adresse du relais de l’add-on, pour voir aussi les flux de pixels, le dessin du mode `paint` et les effets live (voir plus bas) |
 | `simulator` | — | pour les développeurs : la page d’un simulateur, dont le banc de test s’ouvre dans la carte |
 
 Plusieurs cartes du même afficheur avec le même `delay`, sur un tableau de bord ou plusieurs, partagent un même
@@ -165,6 +165,16 @@ montre un écran qui annonce le flux. Voir [L’add-on Cast](./cast-addon).
 Une page de Home Assistant servie en HTTPS refuse une adresse `ws://` : ouvrez alors le tableau de bord par
 l’adresse HTTP locale de Home Assistant.
 
+## Le dessin
+
+En mode `paint`, l’afficheur montre un dessin fait depuis sa [page web](../web/paint) : la carte ne peut pas le
+deviner. Avec l’option `relay`, elle le montre quand même : tant qu’elle montre le mode `paint` à l’écran, le relais
+de l’add-on Zilloscope Cast prend le dessin sur la page web de l’afficheur et le lui fait passer. Il faut pour cela un
+afficheur avec sa page web, et l’option `web` de l’afficheur dans l’add-on si sa page n’est pas à l’adresse par défaut
+(voir [L’add-on Cast](./cast-addon)).
+
+Sans `relay`, la carte montre à la place un remplaçant, « paint », sur un écran sombre.
+
 ## Les effets live
 
 Un effet **live** dessine ce que l’afficheur capte : `marbles` de Megazillo fait rouler ses billes selon l’IMU de la
@@ -186,6 +196,13 @@ Il faut pour cela :
 Sans `relay`, ou en attendant le premier instantané, la carte montre un remplaçant, « LIVE », sur un écran sombre.
 Une carte reliée à un simulateur (option `simulator`) suit l’effet par la page du simulateur, sans relais.
 
+## Ce que la carte dessine comme l’afficheur
+
+La carte dessine aussi, comme l’afficheur, deux écrans qui ne viennent pas d’un mode :
+
+- l’écran **NO** d’un effet qui a besoin d’une [capability](../capabilities/overview) absente (`NO MOTION`…) ;
+- l’écran d’un [assistant de mise en place](../web/setup) en cours : son nom, l’étape, l’instruction.
+
 ## Ce que la carte peut afficher
 
 | Ce qu’on voit | Pourquoi |
@@ -195,6 +212,9 @@ Une carte reliée à un simulateur (option `simulator`) suit l’effet par la pa
 | `… was built from another configuration or code than the device` | le module `<projet>.js` copié dans Home Assistant ne correspond pas au firmware de l’afficheur : copiez le module construit avec le même code (la carte le relit seule : après une minute, puis de moins en moins souvent tant que le fichier ne change pas, jusqu’à une heure) |
 | `this browser's clock is … s ahead of the display's` | l’horloge de la tablette ou de l’ordinateur avance : la carte montre l’afficheur avec ce retard (jusqu’à 10 s) ; réglez les horloges par NTP |
 | `LIVE` sur un écran sombre | l’afficheur fait tourner un effet live et la carte n’a pas d’option `relay`, ou n’a pas encore reçu l’état de l’effet (quelques secondes au plus) ; s’il reste, voir [Les effets live](#les-effets-live) |
+| `paint` sur un écran sombre | l’afficheur est en mode `paint` et la carte n’a pas d’option `relay` : voir [Le dessin](#le-dessin) |
+| `paint mode: the relay cannot show the drawing: …` | le relais ne joint pas la page web de l’afficheur, ou l’afficheur n’a pas de mode `paint` ; la fin du message dit pourquoi |
+| `update` sur un écran sombre | l’afficheur installe un nouveau firmware : il ne publie plus rien jusqu’à son redémarrage |
 | `relay: …` | l’adresse `relay` ne répond pas, ou sert un autre afficheur (voir [Dépannage](../appendix/troubleshooting)) |
 | `… not found` | l’appareil ou l’entité de l’option `device` ou `entity` n’existe pas |
 

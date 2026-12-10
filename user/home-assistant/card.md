@@ -109,7 +109,7 @@ still found by what it holds while the display is online, and the notification s
 | `delay` | `500` | the minimum delay of the picture behind the display, in milliseconds; the card raises it by itself if the display lags behind, or if a live effect's values arrive later |
 | `controls` | `false` | buttons for the display's services, to try things out |
 | `services` | — | the display's ESPHome name for these buttons, if the card does not find it by itself |
-| `relay` | — | the address of the add-on's relay, to also see the pixel streams (see below) |
+| `relay` | — | the address of the add-on's relay, to also see the pixel streams, the `paint` mode's drawing and the live effects (see below) |
 | `simulator` | — | for developers: the page of a simulator, whose test bench opens in the card |
 
 Several cards of the same display with the same `delay`, on one dashboard or several, share one mirror: the browser
@@ -161,6 +161,16 @@ announces the stream. See [The Cast add-on](./cast-addon).
 A Home Assistant page served over HTTPS refuses a `ws://` address: open the dashboard through Home Assistant's local
 HTTP address instead.
 
+## The drawing
+
+In the `paint` mode, the display shows a drawing made from its [web page](../web/paint): the card cannot guess it.
+With the `relay` option, it shows it all the same: while it shows the `paint` mode on screen, the relay of the
+Zilloscope Cast add-on takes the drawing from the display's web page and passes it on. This needs a display with its
+web page, and the display's `web` option in the add-on if its page is not at the default address (see
+[The Cast add-on](./cast-addon)).
+
+Without `relay`, the card shows a placeholder instead, "paint", on a dark screen.
+
 ## Live effects
 
 A **live** effect draws what the display senses: Megazillo's `marbles` rolls its marbles with the board's IMU. The
@@ -181,6 +191,13 @@ This needs:
 Without `relay`, or while waiting for the first snapshot, the card shows a placeholder, "LIVE", on a dark screen. A
 card linked to a simulator (`simulator` option) follows the effect through the simulator's page, without a relay.
 
+## What the card draws as the display does
+
+The card also draws, as the display does, two screens that do not come from a mode:
+
+- the **NO** screen of an effect that needs an absent [capability](../capabilities/overview) (`NO MOTION`…);
+- the screen of a running [setup assistant](../web/setup): its name, the step, the instruction.
+
 ## What the card can show
 
 | What you see | Why |
@@ -190,6 +207,9 @@ card linked to a simulator (`simulator` option) follows the effect through the s
 | `… was built from another configuration or code than the device` | the `<project>.js` module copied into Home Assistant does not match the display's firmware: copy the module built from the same code (the card reads it again by itself: after a minute, then less and less often while the file stays the same, up to an hour) |
 | `this browser's clock is … s ahead of the display's` | the clock of the tablet or computer is ahead: the card shows the display that late (up to 10 s); set the clocks by NTP |
 | `LIVE` on a dark screen | the display runs a live effect and the card has no `relay` option, or has not received the effect's state yet (a few seconds at most); if it stays, see [Live effects](#live-effects) |
+| `paint` on a dark screen | the display is in the `paint` mode and the card has no `relay` option: see [The drawing](#the-drawing) |
+| `paint mode: the relay cannot show the drawing: …` | the relay cannot reach the display's web page, or the display has no `paint` mode; the end of the message says why |
+| `update` on a dark screen | the display is installing a new firmware: it publishes nothing until it restarts |
 | `relay: …` | the `relay` address does not answer, or serves another display (see [Troubleshooting](../appendix/troubleshooting)) |
 | `… not found` | the device or the entity of the `device` or `entity` option does not exist |
 

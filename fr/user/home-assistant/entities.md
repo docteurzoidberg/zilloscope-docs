@@ -84,6 +84,31 @@ Depuis une automatisation, le service `notify` fait la même chose en un seul ap
 - **Display Notification** est le texte de la dernière notification affichée. Il le garde après la fin de la
   notification.
 
+## Le matériel en option
+
+Chaque [capability](../capabilities/overview) liée dans le YAML du matériel peut publier deux entités de diagnostic,
+facultatives, nommées dans sa liaison :
+
+| Clé de la liaison | Type | Rôle |
+|---|---|---|
+| `present` | capteur binaire | allumé tant que la capability est présente : son matériel répond |
+| `setup_state` | capteur texte | d’où vient le réglage de son [assistant](../web/setup) : `set 2026-12-07`, `from YAML` ou `not set` |
+
+Megazillo publie les `present` de ses cinq capabilities, mais aucun `setup_state` :
+
+| Entité | Capability |
+|---|---|
+| `binary_sensor.megazillo_rtc` | `clock` |
+| `binary_sensor.megazillo_imu` | `motion` |
+| `binary_sensor.megazillo_sd_card` | `sd` |
+| `binary_sensor.megazillo_sound` | `speaker` |
+| `binary_sensor.megazillo_microphone` | `mic` |
+
+Le YAML de son matériel ajoute aussi deux entités ESPHome ordinaires : `media_player.megazillo_speaker`, le lecteur
+de son haut-parleur (musique, annonces, synthèse vocale : voir [Les sons](../capabilities/speaker)), et
+`sensor.megazillo_sound_level`, le niveau sonore de la pièce, moyenné sur 5 s (voir
+[Le niveau sonore](../capabilities/mic)).
+
 ## Selon l’afficheur
 
 Chaque entité est facultative dans le firmware, et son nom y est choisi. La Zillominee, par exemple, nomme les

@@ -87,6 +87,11 @@ With the screen off, or the brightness at 0 %, a notification goes by unseen: it
 come back on. For it to be seen, turn the screen on before sending it (see
 [the automations](./automations#the-doorbell)).
 
+## The sound
+
+A display with a speaker (the `speaker` capability, as Megazillo has) plays a sound as it shows a notification,
+depending on its type, except during its quiet hours: see [Sounds](../capabilities/speaker).
+
 ## Depending on the display
 
 Each display draws its notifications its own way: the types, the duration and the queue stay the same, but not the
