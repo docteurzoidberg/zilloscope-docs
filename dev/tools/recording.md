@@ -1,0 +1,65 @@
+# Recordings
+
+The display’s animated images (those of this site, those you share) are recorded from the simulator, in the project’s
+LED look, without hardware. Three tools, in `web/simulator/tools/`:
+
+```text
+record.ts ──► raw RGB frames (.bin) ──► make_gif.py ──► GIF, animated WebP, still PNG
+     ▲
+illustrate.ts: the site's list of illustrations, only what changed
+```
+
+## `record.ts`
+
+```sh
+cd web && npx tsx simulator/tools/record.ts WHAT OUTPUT.bin [fps]
+```
+
+It records the display (the same WebAssembly as the simulator) **in virtual time, at a fixed date**: exact,
+repeatable, faster than real time.
+
+| `WHAT` | What is recorded |
+|---|---|
+| `boot` | the start and the wait, then the default mode |
+| `tour` | the start, then every mode and an alert |
+| `ota`, `stream`, `alert` | an update, a stream, an alert |
+| `mode:<name>`, `effect:<name>` | a mode, an effect of the YAML |
+| a JSON | a type with its options, for example `'{"effect_type":"matrix","options":{"style":"glyphs"}}'` |
+
+`OUTPUT.bin` holds the size and the frame rate, then the frames; `OUTPUT.bin.json`, the project’s LED look.
+`ZS_PROJECT=<project>` picks the display when several are built.
+
+## `make_gif.py`
+
+```sh
+python3 web/simulator/tools/make_gif.py FRAMES.bin OUTPUT.webp [--cell 12] [--still SECONDS OUTPUT.png]
+```
+
+It renders the recorded frames **in the display’s LED look**, the same as the simulator’s page and the card: each
+LED’s window in its grid, the colour of an unlit cell, the glow, the smoked acrylic.
+
+| Output | For |
+|---|---|
+| `.gif` | chat apps (255 colours per frame); `--max-mb 8` shrinks the LEDs until it fits |
+| `.webp` | this site: full colour, several times smaller |
+| `--still S OUTPUT.png` | the frame at S seconds, as PNG |
+
+`--look` gives another rendering, `--loop-blend` blends the end into the start, `--frame` adds the frame.
+
+## `illustrate.ts`
+
+```sh
+cd web && npm run illustrate -- megazillo [name…] [--force]
+```
+
+It draws the documentation site’s illustrations for one display: the list `illustrations/<project>.yaml` of the
+`zilloscope-docs` repository (found through `ZS_DOCS`), recorded by `record.ts` and rendered by `make_gif.py`, into
+`public/media/<project>/<name>.webp` and `<name>.png`.
+
+**Only what changed is drawn again.** The manifest (`illustrations/<project>.manifest.json`) keeps, for each image,
+the digest of what drew it: the display’s fingerprint, the list’s entry, the tools, the rendering. When one of them
+changes, the illustration is recorded again; if its frames are the same as before, the files do not move. Images
+taken out of the list are removed.
+
+Run it on the PC after `build_wasm.py`. The images are committed in `zilloscope-docs`: building the site needs neither
+ESPHome nor Emscripten ([The documentation’s tools](/dev/tools/docs-tools)).

@@ -1,0 +1,68 @@
+# Tests
+
+Every test of the repository, what each one guarantees, and how to read a failure. The guarantees themselves:
+[Guarantees](/dev/architecture/guarantees); testing a component step by step: [Testing](/dev/custom/component-testing).
+
+## `run_tests.py`
+
+```sh
+python3 tools/run_tests.py [--strict] [--record-witness] [--sanitize]
+```
+
+It runs, in order:
+
+| Suite | What it checks |
+|---|---|
+| the tools’ tests (`tests/tools/`) | the Python scripts: the add-on’s options, dashboards, tables copied from the core, `/setup`… |
+| the registry (`tests/registry/`), with ESPHome’s Python | the declarations of the types and the extensions, the expected refusals |
+| the native tests (`tests/*.cpp`), built in `build/native/` | the controller, the stream mode, E1.31, the web channel and its features, paint, the drawing kit, the assistants, the pixel witnesses, the late mirror |
+| the add-on’s Rust tests (`cargo test` in `addon/`), then `clippy` and `cargo fmt --check` | the relay, its web channel client, its messages to the cards, its gallery, the arbitration; the cast |
+| the web tests (`npm test` in `web/`) and the type check (`npm run check`) | the page, the card, the simulator |
+
+A suite that cannot run (no `cargo`, no `web/node_modules`) is **skipped** and listed at the end. `--strict`, or the
+`CI` variable, makes that a failure: it is what continuous integration runs. `--sanitize` builds the native tests
+with AddressSanitizer and UndefinedBehaviorSanitizer, in `build/native-sanitize/`.
+
+## The pixels
+
+| Test | Guarantees | After a deliberate change |
+|---|---|---|
+| **the pixel witnesses** (`witness_test.cpp`) | a scenario of each project (`projects/<project>/tests/witness/`) draws the same frames as recorded | `run_tests.py --record-witness`, said in the commit |
+| **the late mirror** (`join_test.cpp`) | each effect, joined after 4,000 steps by a fresh mirror, draws the same frame | nothing: it must always pass |
+| **live effects** (`live_effects_test.cpp`) | an effect followed from a snapshot draws the device’s frames | nothing |
+| **the mirror** (`npm run test:mirror`, `simulator.py <project> test mirror`) | the WebAssembly mirror against the simulated device, step by step: `0 / N steps differ` | nothing |
+
+A witness that fails without a deliberate change means a pixel moved: a computation, an order of terms, a random
+draw. `tools/bench_effects.py` tells which effect changed.
+
+## The shared contracts
+
+The same file of messages is read by the tests of several languages; a side that changes alone makes the other fail.
+
+| Vectors | Read by |
+|---|---|
+| `tests/web-channel/vectors.txt`, `payloads.txt` | the C++ (the device), the TypeScript (the page), the Rust (the relay) |
+| `tests/relay-card/vectors.txt` | the relay and the card |
+| `tests/paint/vectors.txt` | the C++ and the page |
+| `tests/e131-packets/packets.txt` | the device, the simulator, the relay and the cast |
+| `tests/e131-arbitration/` | the C++ and the relay |
+
+**The tables copied from the core** (`tests/tools/test_core_tables.py`): what the Python, the TypeScript or the
+simulator copy from the C++ (the notification types, the display state’s fields, the core’s entities and services,
+the extensions and their implementations) is compared with its source.
+
+**The web channel’s numbers**: `tests/tools/test_protocol.py` runs `gen_protocol.py --check`.
+
+## Outside `run_tests.py`
+
+| Test | Why apart |
+|---|---|
+| `simulator.py <project> test mirror` | it needs the built WebAssembly |
+| `api_check.py --reference` | it needs a running simulator, or the device ([Test stream and API](/dev/tools/stream-and-api)) |
+| `esphome config` | it validates a hardware YAML, without compiling |
+
+## Reading a failure
+
+`run_tests.py` shows the useful lines of the failing suite, and keeps the full log in the tools’ cache. A native test
+gives the file and the line of the assertion; a witness, each part of the scenario that differs (`DIFF <part>: <n>
+step(s)`) and the first gap; `test mirror`, the first differing steps and the box of the pixels that differ.

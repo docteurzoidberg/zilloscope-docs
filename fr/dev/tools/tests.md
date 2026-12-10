@@ -1,0 +1,68 @@
+# Les tests
+
+Tous les tests du dépôt, ce que chacun garantit, et comment lire un échec. Les garanties elles-mêmes :
+[Les garanties](/fr/dev/architecture/guarantees) ; tester un composant pas à pas : [Tester](/fr/dev/custom/component-testing).
+
+## `run_tests.py`
+
+```sh
+python3 tools/run_tests.py [--strict] [--record-witness] [--sanitize]
+```
+
+Il lance, dans l’ordre :
+
+| Suite | Ce qu’elle vérifie |
+|---|---|
+| les tests des outils (`tests/tools/`) | les scripts Python : options de l’add-on, tableaux de bord, tables recopiées du socle, `/setup`… |
+| le registre (`tests/registry/`), avec le Python d’ESPHome | les déclarations des types et des extensions, les refus attendus |
+| les tests natifs (`tests/*.cpp`), construits dans `build/native/` | le contrôleur, le mode stream, l’E1.31, le canal web et ses fonctions, paint, le kit de dessin, les assistants, les témoins de pixels, le miroir arrivé en route |
+| les tests Rust de l’add-on (`cargo test` dans `addon/`), puis `clippy` et `cargo fmt --check` | le relais, son client du canal web, ses messages aux cartes, sa galerie, l’arbitrage ; le cast |
+| les tests web (`npm test` dans `web/`) et la vérification des types (`npm run check`) | la page, la carte, le simulateur |
+
+Une suite qui ne peut pas tourner (pas de `cargo`, pas de `web/node_modules`) est **sautée** et listée à la fin.
+`--strict`, ou la variable `CI`, en fait un échec : c’est ce que lance l’intégration continue. `--sanitize` construit
+les tests natifs avec AddressSanitizer et UndefinedBehaviorSanitizer, dans `build/native-sanitize/`.
+
+## Les pixels
+
+| Test | Garantit | Après un changement voulu |
+|---|---|---|
+| **les témoins de pixels** (`witness_test.cpp`) | un scénario de chaque projet (`projects/<projet>/tests/witness/`) dessine les mêmes images qu’enregistrées | `run_tests.py --record-witness`, dit dans le commit |
+| **le miroir arrivé en route** (`join_test.cpp`) | chaque effet, rejoint après 4 000 pas par un miroir neuf, dessine la même image | rien : il doit toujours passer |
+| **les effets live** (`live_effects_test.cpp`) | un effet suivi depuis un instantané dessine les images de l’appareil | rien |
+| **le miroir** (`npm run test:mirror`, `simulator.py <projet> test mirror`) | le miroir WebAssembly face à l’appareil simulé, pas à pas : `0 / N steps differ` | rien |
+
+Un témoin qui échoue sans changement voulu veut dire qu’un pixel a bougé : un calcul, un ordre de termes, un tirage du
+hasard. `tools/bench_effects.py` dit quel effet a changé.
+
+## Les contrats partagés
+
+Un même fichier de messages est lu par les tests de plusieurs langages ; un côté qui change seul fait échouer l’autre.
+
+| Vecteurs | Lus par |
+|---|---|
+| `tests/web-channel/vectors.txt`, `payloads.txt` | le C++ (l’appareil), le TypeScript (la page), le Rust (le relais) |
+| `tests/relay-card/vectors.txt` | le relais et la carte |
+| `tests/paint/vectors.txt` | le C++ et la page |
+| `tests/e131-packets/packets.txt` | l’appareil, le simulateur, le relais et le cast |
+| `tests/e131-arbitration/` | le C++ et le relais |
+
+**Les tables recopiées du socle** (`tests/tools/test_core_tables.py`) : ce que le Python, le TypeScript ou le
+simulateur recopient du C++ (les types de notification, les champs de l’état d’affichage, les entités et services du
+socle, les extensions et leurs implémentations) est comparé à sa source.
+
+**Les numéros du canal web** : `tests/tools/test_protocol.py` lance `gen_protocol.py --check`.
+
+## Hors de `run_tests.py`
+
+| Test | Pourquoi à part |
+|---|---|
+| `simulator.py <projet> test mirror` | il demande le WebAssembly construit |
+| `api_check.py --reference` | il demande un simulateur en marche, ou l’appareil ([Flux de test et API](/fr/dev/tools/stream-and-api)) |
+| `esphome config` | il valide un YAML de matériel, sans compiler |
+
+## Lire un échec
+
+`run_tests.py` montre les lignes utiles de la suite qui échoue, et garde le journal complet dans le cache des outils.
+Un test natif dit le fichier et la ligne de l’assertion ; un témoin, chaque partie du scénario qui diffère (`DIFF <partie>: <n> step(s)`) et le premier écart ;
+`test mirror`, les premiers pas différents et la boîte des pixels qui diffèrent.

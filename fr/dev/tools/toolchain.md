@@ -1,0 +1,63 @@
+# Les outils de construction
+
+Construire demande ESPHome (et son Python), Emscripten, Node, Rust et CMake. Ils tournent **sur le poste** ou dans
+**l’image Docker du dépôt**, au choix : `ZS_TOOLCHAIN`, que `/setup` écrit dans `.env`.
+
+| `ZS_TOOLCHAIN` | Où | Par défaut sur |
+|---|---|---|
+| `local` | sur le poste, le venv des outils en tête du `PATH` | Linux, WSL |
+| `docker` | dans l’image `docker/toolchain/Dockerfile` | Windows, macOS (seule l’image y est prise en charge) |
+
+## Deux sortes de scripts
+
+| Sorte | Scripts | En mode `docker` |
+|---|---|---|
+| les outils | `build_wasm.py`, `run_tests.py`, `build_card.py`, `build_addon.py`, `gen_config.py` | le script entier se relance dans l’image, et rend son code de sortie |
+| ceux du poste | `doctor.py`, `deploy_card.py`, `deploy_addon.py`, `ha_api.py`, `simulator.py`, `new_display.py`, `toolchain.py` | ils restent sur le poste (ils copient vers Home Assistant, gardent des instances, lisent le poste) et lancent un outil dans l’image quand il le faut |
+
+Le lanceur n’utilise que la bibliothèque standard de Python : il démarre sur un poste qui n’a que Python, Git et
+Docker.
+
+## `toolchain.py`
+
+```sh
+python3 tools/toolchain.py build-image          # construit l’image du tag attendu (long la première fois)
+python3 tools/toolchain.py run <commande>       # lance une commande avec les outils de construction
+python3 tools/toolchain.py shell                # un shell dans l’image
+python3 tools/toolchain.py version              # les outils de l’image et leurs versions
+python3 tools/toolchain.py prune [--volumes]    # retire les anciens tags ; --volumes, aussi les caches
+```
+
+`run` marche dans les deux modes : dans l’image en mode `docker`, sur le poste en mode `local`. ESPHome y construit
+dans `build/esphome/` :
+
+```sh
+python3 tools/toolchain.py run esphome config projects/megazillo/esphome/devices/megazillo-waveshare.yaml
+python3 tools/toolchain.py run esphome compile projects/megazillo/esphome/devices/megazillo-waveshare.yaml
+```
+
+**Le tag de l’image** est un condensé des fichiers dont elle est faite : `docker/toolchain/Dockerfile`,
+`tools/toolchain.versions`, `tools/requirements.lock` et `addon/rust-toolchain.toml`. Quand l’un d’eux change, les
+outils demandent la nouvelle image (`build-image`) au lieu de construire avec une ancienne.
+
+## Les versions
+
+| Outil | Sa version est dans |
+|---|---|
+| ESPHome et les paquets Python | `tools/requirements.txt`, figés dans `tools/requirements.lock` |
+| Rust | `addon/rust-toolchain.toml` |
+| Emscripten, Node, Debian, rustup | `tools/toolchain.versions` |
+
+Les mêmes versions valent pour le poste et pour l’image : `doctor.py` compare celles du poste.
+
+## `doctor.py`
+
+```sh
+python3 tools/doctor.py
+```
+
+Ce que le poste a pour les outils du dépôt, ce qui manque, et la commande à lancer pour l’avoir. Il ne change rien.
+`--json` donne la forme que lit `/setup`, `--offline` ne cherche pas à joindre Home Assistant. En mode `docker`, il
+tourne dans l’image.
+
+L’installation pas à pas : [Installer les outils](/fr/dev/start/install), [Le skill /setup](/fr/dev/start/setup).

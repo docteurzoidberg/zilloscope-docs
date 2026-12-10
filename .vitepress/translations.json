@@ -159,6 +159,62 @@
     "en": "87daefa9237be485",
     "fr": "ad3cf67779cd2e4d"
   },
+  "dev/tools/card.md": {
+    "en": "f980d2a3fca48a4e",
+    "fr": "e14850ba80affffb"
+  },
+  "dev/tools/cast-addon.md": {
+    "en": "9102adb698e4234c",
+    "fr": "97727165aebbfb57"
+  },
+  "dev/tools/config-and-wasm.md": {
+    "en": "41c26f524b212c33",
+    "fr": "01acd3025f5acf94"
+  },
+  "dev/tools/docs-tools.md": {
+    "en": "c1a0edeecba39f96",
+    "fr": "a0b1d8d3c7ddb216"
+  },
+  "dev/tools/fonts.md": {
+    "en": "e648de9d324fd2d5",
+    "fr": "5fcefd0a8ecbf119"
+  },
+  "dev/tools/new-display.md": {
+    "en": "0e6c9b1a0378aee9",
+    "fr": "1dec864aceced319"
+  },
+  "dev/tools/overview.md": {
+    "en": "f3e26e5db9c462ee",
+    "fr": "fa17643bd4830a09"
+  },
+  "dev/tools/recording.md": {
+    "en": "f76a603ac4a525e1",
+    "fr": "5a531133871de4f6"
+  },
+  "dev/tools/simulator-page.md": {
+    "en": "c76823cc126b7bb0",
+    "fr": "a8bb27b879e87379"
+  },
+  "dev/tools/simulator.md": {
+    "en": "0c8544867eddb550",
+    "fr": "b00f4b82f62cbc11"
+  },
+  "dev/tools/stream-and-api.md": {
+    "en": "975e6cb4b8f04ebb",
+    "fr": "6b4a4eb3efd3fafd"
+  },
+  "dev/tools/tests.md": {
+    "en": "7dda2e411dc5ce7a",
+    "fr": "e16e71636c146e56"
+  },
+  "dev/tools/toolchain.md": {
+    "en": "2f1f3d6fd8b9ff88",
+    "fr": "f500caafb8e5d487"
+  },
+  "dev/tools/web-page.md": {
+    "en": "0a4145517b0c1ac7",
+    "fr": "acbb893aa612b281"
+  },
   "guides.md": {
     "en": "115577347fa4be4a",
     "fr": "0ac5a03112ea0379"

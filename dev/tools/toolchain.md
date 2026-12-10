@@ -1,0 +1,62 @@
+# The build tools
+
+Building needs ESPHome (and its Python), Emscripten, Node, Rust and CMake. They run **on the machine** or in **the
+repository’s Docker image**, as you choose: `ZS_TOOLCHAIN`, which `/setup` writes into `.env`.
+
+| `ZS_TOOLCHAIN` | Where | Default on |
+|---|---|---|
+| `local` | on the machine, the tools’ venv first on the `PATH` | Linux, WSL |
+| `docker` | in the image `docker/toolchain/Dockerfile` | Windows, macOS (only the image is supported there) |
+
+## Two kinds of scripts
+
+| Kind | Scripts | In `docker` mode |
+|---|---|---|
+| the tools | `build_wasm.py`, `run_tests.py`, `build_card.py`, `build_addon.py`, `gen_config.py` | the whole script runs again in the image, and returns its exit code |
+| the machine’s | `doctor.py`, `deploy_card.py`, `deploy_addon.py`, `ha_api.py`, `simulator.py`, `new_display.py`, `toolchain.py` | they stay on the machine (they copy to Home Assistant, keep instances, read the machine) and run a tool in the image when needed |
+
+The launcher only uses Python’s standard library: it starts on a machine that has only Python, Git and Docker.
+
+## `toolchain.py`
+
+```sh
+python3 tools/toolchain.py build-image          # builds the image of the expected tag (long the first time)
+python3 tools/toolchain.py run <command>        # runs a command with the build tools
+python3 tools/toolchain.py shell                # a shell in the image
+python3 tools/toolchain.py version              # the image's tools and their versions
+python3 tools/toolchain.py prune [--volumes]    # removes the older tags; --volumes, the caches too
+```
+
+`run` works in both modes: in the image in `docker` mode, on the machine in `local` mode. ESPHome builds there in
+`build/esphome/`:
+
+```sh
+python3 tools/toolchain.py run esphome config projects/megazillo/esphome/devices/megazillo-waveshare.yaml
+python3 tools/toolchain.py run esphome compile projects/megazillo/esphome/devices/megazillo-waveshare.yaml
+```
+
+**The image’s tag** is a digest of the files it is made from: `docker/toolchain/Dockerfile`,
+`tools/toolchain.versions`, `tools/requirements.lock` and `addon/rust-toolchain.toml`. When one of them changes, the
+tools ask for the new image (`build-image`) instead of building with an old one.
+
+## The versions
+
+| Tool | Its version is in |
+|---|---|
+| ESPHome and the Python packages | `tools/requirements.txt`, pinned in `tools/requirements.lock` |
+| Rust | `addon/rust-toolchain.toml` |
+| Emscripten, Node, Debian, rustup | `tools/toolchain.versions` |
+
+The same versions hold for the machine and the image: `doctor.py` compares the machine’s.
+
+## `doctor.py`
+
+```sh
+python3 tools/doctor.py
+```
+
+What the machine has for the repository’s tools, what is missing, and the command to run to get it. It changes
+nothing. `--json` gives the form `/setup` reads, `--offline` does not try to reach Home Assistant. In `docker` mode,
+it runs in the image.
+
+The installation step by step: [Installing the tools](/dev/start/install), [The /setup skill](/dev/start/setup).
