@@ -150,6 +150,245 @@ export const TOC: TocSection[] = [
     ],
   },
   {
+    key: 'web',
+    guide: 'user',
+    title: { en: 'The web page', fr: 'La page web' },
+    pages: [
+      {
+        ...page('user/web/overview', 'Overview', 'Vue d’ensemble',
+          'The page each display serves, without Home Assistant: opening it, its tabs, the Home tab, the Logs and ESPHome tabs, several browsers, who can connect.',
+          'La page que sert chaque afficheur, sans Home Assistant : l’ouvrir, ses onglets, l’onglet Home, les onglets Logs et ESPHome, plusieurs navigateurs, qui peut s’y connecter.'),
+        planned: {
+          en: [
+            'Opening the page: http://megazillo.local/, or the display’s address, from any browser of the network; no Home Assistant needed.',
+            'Its tabs, as the display declares them: Home; Paint, with the paint extension; Setup, when a capability has a setup assistant; Logs and ESPHome (esphome_ui). #setup in the address opens the Setup tab.',
+            'The Home tab: the display live (mirror), the four quick buttons (on and off, brightness, mode, effect), then the sections that fold: the modes, the effects, brightness and power, a notification to send, the device.',
+            'The Logs tab (filtered by level, paused, downloaded) and the ESPHome tab (the entities and their states).',
+            'Several browsers at once: the same display for all; the WebSocket, and the slower HTTP fallback.',
+            'Who can connect: the auth: of ESPHome’s web_server, the WebSocket from the display’s own page only, a trusted network.',
+            'Screenshots of the page, in dark and light mode.',
+          ],
+          fr: [
+            'Ouvrir la page : http://megazillo.local/, ou l’adresse de l’afficheur, depuis n’importe quel navigateur du réseau ; sans Home Assistant.',
+            'Ses onglets, tels que l’afficheur les déclare : Home ; Paint, avec l’extension paint ; Setup, quand une capability a un assistant de mise en place ; Logs et ESPHome (esphome_ui). #setup dans l’adresse ouvre l’onglet Setup.',
+            'L’onglet Home : l’afficheur en direct (miroir), les quatre boutons rapides (allumage, luminosité, mode, effet), puis les sections qui se replient : les modes, les effets, la luminosité et l’allumage, une notification à envoyer, l’appareil.',
+            'L’onglet Logs (filtré par niveau, mis en pause, téléchargé) et l’onglet ESPHome (les entités et leurs états).',
+            'Plusieurs navigateurs à la fois : le même afficheur pour tous ; la WebSocket, et le repli en HTTP, plus lent.',
+            'Qui peut s’y connecter : l’auth: du web_server d’ESPHome, la WebSocket depuis la page de l’afficheur seulement, un réseau de confiance.',
+            'Des captures de la page, en mode sombre et clair.',
+          ],
+        },
+      },
+      {
+        ...page('user/web/paint', 'Drawing', 'Le dessin',
+          'Drawing on the display from the Paint tab, keeping images and showing them again, from the page or from Home Assistant.',
+          'Dessiner sur l’afficheur depuis l’onglet Paint, garder des images et les remontrer, depuis la page ou depuis Home Assistant.'),
+        planned: {
+          en: [
+            'The paint mode: drawing from the page switches the display to it; the drawing stays until the display restarts.',
+            'The tools: pencil, eraser, fill, picker, line, rectangle, ellipse, undo; the colours.',
+            'Several browsers drawing at once: the same drawing for all.',
+            'Keeping images, in the drawer: in the browser, on the display itself (storage), on its memory card (the sd capability, marked SD), in the Cast add-on’s gallery (shared by every browser); Save, opening an image.',
+            'From Home Assistant: showing a kept image by its name (paint_show), clearing the drawing (paint_clear, the Clear drawing button), the number of images kept (Paint images).',
+            'The drawing in the Home Assistant card, through the add-on’s relay.',
+            'Screenshots of the Paint tab and its drawer.',
+          ],
+          fr: [
+            'Le mode paint : dessiner depuis la page fait passer l’afficheur dans ce mode ; le dessin reste jusqu’au redémarrage de l’afficheur.',
+            'Les outils : crayon, gomme, remplissage, pipette, ligne, rectangle, ellipse, annulation ; les couleurs.',
+            'Plusieurs navigateurs qui dessinent à la fois : le même dessin pour tous.',
+            'Garder des images, dans le tiroir : dans le navigateur, sur l’afficheur lui-même (storage), sur sa carte mémoire (la capability sd, marquées SD), dans la galerie de l’add-on Cast (partagée par tous les navigateurs) ; Save, rouvrir une image.',
+            'Depuis Home Assistant : montrer une image gardée par son nom (paint_show), effacer le dessin (paint_clear, le bouton Clear drawing), le nombre d’images gardées (Paint images).',
+            'Le dessin dans la carte de Home Assistant, par le relais de l’add-on.',
+            'Des captures de l’onglet Paint et de son tiroir.',
+          ],
+        },
+      },
+      {
+        ...page('user/web/setup', 'The Setup tab', 'L’onglet Setup',
+          'The capabilities’ setup assistants: running one, what it keeps, the state of each, keeping it after a flash erase.',
+          'Les assistants de mise en place des capabilities : en dérouler un, ce qu’il garde, l’état de chacun, le garder après un effacement de la flash.'),
+        planned: {
+          en: [
+            'What a setup assistant is: a capability set up from the page, step by step; the display shows some steps too.',
+            'The seven assistants in a few words, each detailed on its capability’s page: clock (check the chip), light (learn the brightness curve), motion (rotation and tap threshold), presence (check the sensor, the delay), sd (check the card, eject it), speaker (try the sounds, the chimes’ volume), mic (the room’s quiet and a loud noise).',
+            'Running one: the steps, the live values, Next and Cancel; the result kept by the display (its NVS).',
+            'The state of each capability: set on a date, from YAML or not set; the setup_state entity in Home Assistant; starting again, resetting.',
+            'Keeping a result after an erase of the flash: the calibration line the page gives, to copy into the binding.',
+            'Screenshots of the tab, an assistant under way.',
+          ],
+          fr: [
+            'Ce qu’est un assistant de mise en place : une capability réglée depuis la page, étape par étape ; l’afficheur montre aussi certaines étapes.',
+            'Les sept assistants en quelques mots, chacun détaillé dans la page de sa capability : clock (vérifier la puce), light (apprendre la courbe de luminosité), motion (rotation et seuil des tapes), presence (vérifier le capteur, le délai), sd (vérifier la carte, l’éjecter), speaker (essayer les sons, le volume des carillons), mic (le calme de la pièce et un bruit fort).',
+            'En dérouler un : les étapes, les valeurs en direct, Next et Cancel ; le résultat gardé par l’afficheur (sa NVS).',
+            'L’état de chaque capability : réglée à une date, venue du YAML ou pas réglée ; l’entité setup_state dans Home Assistant ; recommencer, effacer.',
+            'Garder un résultat après un effacement de la flash : la ligne de calibration que donne la page, à recopier dans la liaison.',
+            'Des captures de l’onglet, un assistant en cours.',
+          ],
+        },
+      },
+    ],
+  },
+  {
+    key: 'capabilities',
+    guide: 'user',
+    title: { en: 'Optional hardware', fr: 'Matériel en option' },
+    pages: [
+      {
+        ...page('user/capabilities/overview', 'Capabilities', 'Les capabilities',
+          'What a capability is, enabled in the shared YAML and bound in the hardware YAML; present or absent; which display has which.',
+          'Ce qu’est une capability, activée dans le YAML partagé et liée dans le YAML du matériel ; présente ou absente ; quel afficheur a laquelle.'),
+        planned: {
+          en: [
+            'What a capability is: an optional hardware function, enabled in the shared YAML (zilloscope: capabilities:), bound in the hardware YAML by any matching ESPHome component.',
+            'The seven: clock, light, motion, presence, sd, speaker, mic, with what each one does in everyday use.',
+            'Present or absent while the display runs; the present entity; an effect that needs an absent capability shows its "NO …" screen; a binding without its capability refused.',
+            'Their setup assistants, in the Setup tab, and their setup_state entity.',
+            'Which display has which: Megazillo’s board (clock, motion, sd, speaker, mic); the Zillominee, none.',
+            'In the simulator: the Capabilities card of its page.',
+          ],
+          fr: [
+            'Ce qu’est une capability : une fonction matérielle facultative, activée dans le YAML partagé (zilloscope: capabilities:), liée dans le YAML du matériel par n’importe quel composant ESPHome qui convient.',
+            'Les sept : clock, light, motion, presence, sd, speaker, mic, avec ce que chacune fait au quotidien.',
+            'Présente ou absente pendant que l’afficheur tourne ; l’entité present ; un effet qui exige une capability absente montre son écran « NO … » ; une liaison sans sa capability refusée.',
+            'Leurs assistants de mise en place, dans l’onglet Setup, et leur entité setup_state.',
+            'Quel afficheur a laquelle : la carte de Megazillo (clock, motion, sd, speaker, mic) ; la Zillominee, aucune.',
+            'Dans le simulateur : la carte Capabilities de sa page.',
+          ],
+        },
+      },
+      {
+        ...page('user/capabilities/clock', 'Backed-up clock', 'L’horloge sauvegardée',
+          'clock: the right time at start-up from a battery-backed clock chip, before the network.',
+          'clock : l’heure juste dès le démarrage, par une puce d’horloge sur pile, avant le réseau.'),
+        planned: {
+          en: [
+            'In everyday use: the display starts on time without Wi-Fi or Home Assistant; when Home Assistant’s time comes, the scenes carry on where they were.',
+            'Present once the chip gives a valid time: not with a stopped oscillator (no battery, or a dead one).',
+            'The binding, zilloscope_clock: time_id, an ESPHome time source of a chip (PCF85063, PCF8563, DS1307…); read at boot (read_time), written at each sync (write_time).',
+            'The setup assistant: the chip running or stopped, its time and drift; Read it again, Write the time now; the chips it can write.',
+          ],
+          fr: [
+            'Au quotidien : l’afficheur démarre à l’heure sans le Wi-Fi ni Home Assistant ; quand l’heure de Home Assistant arrive, les scènes continuent où elles en étaient.',
+            'Présente une fois que la puce donne une heure valide : pas avec un oscillateur arrêté (pas de pile, ou une pile morte).',
+            'La liaison, zilloscope_clock : time_id, une source d’heure ESPHome d’une puce (PCF85063, PCF8563, DS1307…) ; lue au démarrage (read_time), écrite à chaque synchronisation (write_time).',
+            'L’assistant de mise en place : la puce en marche ou arrêtée, son heure et son écart ; Read it again, Write the time now ; les puces qu’il sait écrire.',
+          ],
+        },
+      },
+      {
+        ...page('user/capabilities/light', 'Automatic brightness', 'La luminosité automatique',
+          'light: the brightness follows the room’s light, by a curve written or learned.',
+          'light : la luminosité suit la lumière de la pièce, par une courbe écrite ou apprise.'),
+        planned: {
+          en: [
+            'In everyday use: the display dims in the dark and brightens in daylight; Home Assistant’s Brightness becomes the ceiling.',
+            'The curve (lux to brightness, 8 points at most), smoothing, hysteresis and floor; where to place the sensor.',
+            'The binding, zilloscope_light: sensor_id, any ESPHome sensor in lux (BH1750, VEML7700, a sensor of another device…).',
+            'Learning the curve with the setup assistant: a brightness chosen with the slider, Keep this point, Apply; the calibration line.',
+          ],
+          fr: [
+            'Au quotidien : l’afficheur baisse dans le noir et monte en plein jour ; le Brightness de Home Assistant en devient le plafond.',
+            'La courbe (des lux vers la luminosité, 8 points au plus), le lissage, l’hystérésis et le plancher ; où placer le capteur.',
+            'La liaison, zilloscope_light : sensor_id, n’importe quel capteur ESPHome en lux (BH1750, VEML7700, un capteur d’un autre appareil…).',
+            'Apprendre la courbe avec l’assistant de mise en place : une luminosité choisie au curseur, Keep this point, Apply ; la ligne de calibration.',
+          ],
+        },
+      },
+      {
+        ...page('user/capabilities/motion', 'Tilt and taps', 'Inclinaison et tapes',
+          'motion: effects that follow the display’s tilt, a tap on the frame to change effect.',
+          'motion : des effets qui suivent l’inclinaison de l’afficheur, une tape sur le cadre pour changer d’effet.'),
+        planned: {
+          en: [
+            'In everyday use: Megazillo’s marbles roll as the display is tilted; a tap on the frame moves to the next effect (on_tap), unless the effect takes the taps itself.',
+            'The display’s axes, those of a phone; the binding, zilloscope_motion: motion_id (QMI8658, BMI270, LSM6DS…), axis_map, update_interval, tap_threshold.',
+            'The setup assistant in three steps the display shows too: upright and still, leaning right, three taps; the rotation and the tap threshold it keeps; the calibration line.',
+          ],
+          fr: [
+            'Au quotidien : les billes de Megazillo roulent quand on penche l’afficheur ; une tape sur le cadre passe à l’effet suivant (on_tap), sauf si l’effet prend les tapes pour lui.',
+            'Les axes de l’afficheur, ceux d’un téléphone ; la liaison, zilloscope_motion : motion_id (QMI8658, BMI270, LSM6DS…), axis_map, update_interval, tap_threshold.',
+            'L’assistant de mise en place en trois étapes que l’afficheur montre aussi : droit et immobile, penché à droite, trois tapes ; la rotation et le seuil des tapes qu’il garde ; la ligne de calibration.',
+          ],
+        },
+      },
+      {
+        ...page('user/capabilities/presence', 'Presence', 'La présence',
+          'presence: the screen goes off when nobody is there, and back on when someone comes back.',
+          'presence : l’écran s’éteint quand personne n’est là, et se rallume quand quelqu’un revient.'),
+        planned: {
+          en: [
+            'In everyday use: the screen off after a while without anyone (when_absent), back on as soon as someone comes back; the Display switch of Home Assistant stays apart.',
+            'The binding, zilloscope_presence: binary_sensor_id, any ESPHome binary sensor (a radar such as LD2410, a PIR, a sensor of another device).',
+            'The setup assistant: the sensor’s state live, to check it; the delay with its slider; the calibration line.',
+          ],
+          fr: [
+            'Au quotidien : l’écran éteint au bout d’un temps sans personne (when_absent), rallumé dès que quelqu’un revient ; l’interrupteur Display de Home Assistant reste à part.',
+            'La liaison, zilloscope_presence : binary_sensor_id, n’importe quel capteur binaire ESPHome (un radar comme le LD2410, un PIR, un capteur d’un autre appareil).',
+            'L’assistant de mise en place : l’état du capteur en direct, pour le vérifier ; le délai au curseur ; la ligne de calibration.',
+          ],
+        },
+      },
+      {
+        ...page('user/capabilities/sd', 'Memory card', 'La carte mémoire',
+          'sd: a microSD card for the images of the web page, next to those of the flash.',
+          'sd : une carte microSD pour les images de la page web, à côté de celles de la flash.'),
+        planned: {
+          en: [
+            'In everyday use: the Paint tab’s drawer lists the card’s images, marked SD; Save goes to the card while it is in.',
+            'The card: FAT32 (not exFAT), looked for every 2 s, never formatted.',
+            'The binding, zilloscope_sd: the pins of an SDMMC reader, 1 line; it needs zilloscope_web.',
+            'The setup assistant: the card checked, a witness file written and read again with the speeds, Eject before taking it out.',
+          ],
+          fr: [
+            'Au quotidien : le tiroir de l’onglet Paint liste les images de la carte, marquées SD ; Save va sur la carte tant qu’elle est là.',
+            'La carte : en FAT32 (pas en exFAT), cherchée toutes les 2 s, jamais formatée.',
+            'La liaison, zilloscope_sd : les broches d’un lecteur SDMMC, 1 ligne ; elle demande zilloscope_web.',
+            'L’assistant de mise en place : la carte vérifiée, un fichier témoin écrit et relu avec les débits, Eject avant de la retirer.',
+          ],
+        },
+      },
+      {
+        ...page('user/capabilities/speaker', 'Sounds', 'Les sons',
+          'speaker: a sound for the notifications, quiet hours, the chimes’ volume.',
+          'speaker : un son pour les notifications, des heures calmes, le volume des carillons.'),
+        planned: {
+          en: [
+            'In everyday use: a notification plays its sound as it shows, the music lowered meanwhile; the types that sound; quiet hours.',
+            'The sounds of each type: a file built into the firmware or a URL; the volume from Home Assistant; the media player is also Home Assistant’s (music, announcements, text to speech).',
+            'The binding, zilloscope_speaker: media_player_id, sounds; Megazillo’s chain, and two lessons from its board.',
+            'The setup assistant: each sound tried, the chimes’ volume with its slider; the calibration line.',
+          ],
+          fr: [
+            'Au quotidien : une notification joue son son en s’affichant, la musique baissée pendant ce temps ; les types qui sonnent ; les heures calmes.',
+            'Le son de chaque type : un fichier intégré au firmware ou une URL ; le volume depuis Home Assistant ; le lecteur est aussi celui de Home Assistant (musique, annonces, synthèse vocale).',
+            'La liaison, zilloscope_speaker : media_player_id, sounds ; la chaîne de Megazillo, et deux leçons tirées de sa carte.',
+            'L’assistant de mise en place : chaque son essayé, le volume des carillons au curseur ; la ligne de calibration.',
+          ],
+        },
+      },
+      {
+        ...page('user/capabilities/mic', 'Sound level', 'Le niveau sonore',
+          'mic: the room’s sound level, for the effects that react to sound.',
+          'mic : le niveau sonore de la pièce, pour les effets qui réagissent au son.'),
+        planned: {
+          en: [
+            'In everyday use: effects that react to the room’s sound; a mirror (the card, the simulator’s page) does not receive it.',
+            'The level in dBFS, and brought between 0 and 1 for the effects (quiet room, loud noise).',
+            'The binding, zilloscope_mic: sensor_id, a sensor in dBFS (ESPHome’s sound_level, 100 ms, internal, with a slower copy for Home Assistant); full_duplex with a speaker on the same bus.',
+            'The setup assistant in two steps the display shows too: the quiet, then a loud noise; the calibration line.',
+          ],
+          fr: [
+            'Au quotidien : des effets qui réagissent au son de la pièce ; un miroir (la carte, la page du simulateur) ne le reçoit pas.',
+            'Le niveau en dBFS, et ramené entre 0 et 1 pour les effets (pièce calme, bruit fort).',
+            'La liaison, zilloscope_mic : sensor_id, un capteur en dBFS (le sound_level d’ESPHome, 100 ms, interne, avec une copie plus lente pour Home Assistant) ; full_duplex avec un haut-parleur sur le même bus.',
+            'L’assistant de mise en place en deux étapes que l’afficheur montre aussi : le calme, puis un bruit fort ; la ligne de calibration.',
+          ],
+        },
+      },
+    ],
+  },
+  {
     key: 'customize',
     guide: 'user',
     title: { en: 'Customizing your display', fr: 'Personnaliser votre afficheur' },
