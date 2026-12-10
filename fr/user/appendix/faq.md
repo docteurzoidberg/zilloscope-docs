@@ -2,14 +2,17 @@
 
 ## Faut-il Home Assistant ?
 
-Oui. L’afficheur prend son heure dans Home Assistant : sans elle, il reste sur son écran d’attente. Home Assistant
-apporte aussi la météo, les notifications, les automatisations et la carte. Voir
+Presque toujours. L’afficheur prend son heure dans Home Assistant : sans elle, il reste sur son écran d’attente.
+Home Assistant apporte aussi la météo, les notifications des automatisations et la carte. Seul un afficheur qui a une
+[horloge sauvegardée](../capabilities/clock) démarre à l’heure sans lui ; sa [page web](../web/overview) le pilote
+alors : modes, effets, luminosité, dessin, notification envoyée à la main. Voir
 [Ajouter l’appareil](../home-assistant/device).
 
 ## L’add-on Zilloscope Cast est-il obligatoire ?
 
-Non. Il sert seulement à diffuser des vidéos et des images par DLNA, et à montrer les flux de pixels dans la carte.
-Un afficheur marche sans lui. Voir [L’add-on Cast](../home-assistant/cast-addon).
+Non. Il sert à diffuser des vidéos et des images par DLNA, à montrer dans la carte les flux de pixels, le dessin du
+mode `paint` et les effets live, et à garder une galerie d’images pour la page de l’afficheur. Un afficheur marche sans
+lui. Voir [L’add-on Cast](../home-assistant/cast-addon).
 
 ## L’add-on marche-t-il sur un Raspberry Pi ?
 
@@ -19,8 +22,8 @@ les automatisations marchent avec n’importe quel Home Assistant.
 ## Les images passent-elles par le réseau pour la carte ?
 
 Non. La carte recalcule elle-même les images de l’afficheur, à partir de son état publié dans Home Assistant : elle
-montre exactement les mêmes pixels, sans les transporter. Seuls les flux de pixels, qui viennent de l’extérieur,
-passent par le relais. Voir [La carte](../home-assistant/card).
+montre exactement les mêmes pixels, sans les transporter. Seul ce qu’elle ne peut pas calculer passe par le relais :
+les flux de pixels, qui viennent de l’extérieur, le dessin du mode `paint`, et les valeurs captées d’un effet live. Voir [La carte](../home-assistant/card).
 
 ## Pourquoi mes accents disparaissent-ils dans une notification ?
 
@@ -34,7 +37,17 @@ Seize. Elles passent une à une ; au-delà, la plus ancienne en attente est oubl
 
 ## L’afficheur fait-il du son ?
 
-Non. Une vidéo ou un morceau diffusés par DLNA ne montrent que leurs images, ou la pochette du morceau.
+Avec un haut-parleur, oui : la capability `speaker` (Megazillo en a un) joue un son pour les notifications, et son
+lecteur multimédia sert aussi à Home Assistant (musique, annonces, synthèse vocale). Voir
+[Les sons](../capabilities/speaker). Une vidéo ou un morceau diffusés par DLNA par l’add-on ne montrent toujours que
+leurs images, ou la pochette du morceau.
+
+## Où sont gardés mes dessins ?
+
+Là où vous les enregistrez, depuis le tiroir **Images** de l’onglet Paint : dans votre navigateur, sur l’afficheur
+(sa flash, ou sa carte microSD) ou dans la galerie de l’add-on. Les deux derniers se voient depuis tous les
+navigateurs. Le dessin en cours, lui, est perdu au redémarrage de l’afficheur. Voir
+[Le dessin](../web/paint#garder-des-images).
 
 ## L’écran éteint, l’afficheur continue-t-il ?
 

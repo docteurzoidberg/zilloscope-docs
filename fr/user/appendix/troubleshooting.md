@@ -4,8 +4,8 @@ Les problèmes courants, rangés par ce que l’on voit. Les noms sont ceux de M
 
 Deux journaux aident presque toujours :
 
-- **celui de l’afficheur**, dans l’application **ESPHome Device Builder** (bouton **LOGS** de l’appareil) : un
-  service refusé y apparaît comme `Service start_effect refused` ;
+- **celui de l’afficheur**, dans l’onglet **Logs** de sa [page](../web/overview), ou dans l’application **ESPHome
+  Device Builder** (bouton **LOGS** de l’appareil) : un service refusé y apparaît comme `Service start_effect refused` ;
 - **celui de l’add-on**, dans **Paramètres → Applications → Zilloscope Cast → Journal**.
 
 ## L’afficheur
@@ -174,6 +174,45 @@ Le journal de l’add-on dit pourquoi :
 - Un morceau de musique sans pochette ne montre rien : le lecteur répond « nothing to show ».
 
 Voir [L’add-on Cast](../home-assistant/cast-addon).
+
+## La page web et le matériel en option
+
+### La page de l’afficheur ne s’ouvre pas
+
+- Essayez son adresse IP à la place de `megazillo.local` : certains appareils (Android, par exemple) ne trouvent pas
+  les noms en `.local`.
+- La page est dans le firmware : un afficheur dont le YAML n’a pas `zilloscope_web` n’en a pas.
+- Avec un mot de passe sur `web_server`, le navigateur le demande d’abord.
+
+### L’onglet Paint n’a pas d’onglet Display
+
+L’afficheur n’a pas de place pour des images : son YAML n’a pas l’option `storage`, ou son firmware avec `storage` a
+été envoyé par le réseau, sans la nouvelle table des partitions. Son journal dit alors
+`No image storage: partition …`. Flashez-le une fois **par USB** : voir
+[Les images gardées sur l’afficheur](../customize/web-page#les-images-gardees-sur-l-afficheur).
+
+### Un effet montre « NO … »
+
+L’effet a besoin d’une [capability](../capabilities/overview) absente : `NO MOTION` pour l’IMU, `NO SD CARD` pour la
+carte mémoire… L’entité `present` de la capability le confirme dans Home Assistant. Vérifiez sa liaison dans le YAML
+du matériel, et le matériel lui-même ; l’effet reprend dès que la capability revient.
+
+### La carte microSD n’est pas lue
+
+- Elle doit être en **FAT32** : l’exFAT, courant sur les cartes de 64 Go et plus, n’est pas lu, et l’afficheur ne
+  formate jamais une carte. Le journal dit `A card that cannot be mounted (…): FAT32 only, never formatted here`, et
+  l’assistant **SD** de l’onglet Setup, « illisible ».
+- Après un **Eject**, l’afficheur ne la remonte qu’une fois retirée puis remise.
+
+Voir [La carte mémoire](../capabilities/sd).
+
+### Un assistant ne démarre pas, ou Next reste grisé
+
+- **Start** est grisé pendant qu’un autre assistant tourne, peut-être depuis un autre navigateur : il se voit en haut
+  de l’onglet **Setup**, où **Cancel** l’arrête. Un assistant ne démarre pas non plus pendant une notification ou une
+  mise à jour.
+- **Next** reste grisé tant que la condition de l’étape n’est pas remplie (`waiting for the step's condition`) :
+  rester immobile assez longtemps, taper plus fort… Voir [L’onglet Setup](../web/setup).
 
 ## Le simulateur
 

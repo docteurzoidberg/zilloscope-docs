@@ -4,8 +4,8 @@ Common problems, sorted by what you see. The names are Megazillo's.
 
 Two logs help almost every time:
 
-- **the display's**, in the **ESPHome Device Builder** app (the device's **LOGS** button): a refused service shows
-  there as `Service start_effect refused`;
+- **the display's**, in the **Logs** tab of its [page](../web/overview), or in the **ESPHome Device Builder** app
+  (the device's **LOGS** button): a refused service shows there as `Service start_effect refused`;
 - **the add-on's**, in **Settings → Apps → Zilloscope Cast → Log**.
 
 ## The display
@@ -171,6 +171,42 @@ The add-on's log tells why:
 - A song without a cover shows nothing: the player answers "nothing to show".
 
 See [The Cast add-on](../home-assistant/cast-addon).
+
+## The web page and the optional hardware
+
+### The display's page does not open
+
+- Try its IP address instead of `megazillo.local`: some devices (Android, for one) do not find `.local` names.
+- The page is in the firmware: a display whose YAML has no `zilloscope_web` has none.
+- With a password on `web_server`, the browser asks for it first.
+
+### The Paint tab has no Display tab
+
+The display has no room for images: its YAML has no `storage` option, or its firmware with `storage` was sent over
+the network, without the new partition table. Its log then says `No image storage: partition …`. Flash it once
+**over USB**: see [Images kept on the display](../customize/web-page#images-kept-on-the-display).
+
+### An effect shows "NO …"
+
+The effect needs an absent [capability](../capabilities/overview): `NO MOTION` for the IMU, `NO SD CARD` for the
+memory card… The capability's `present` entity confirms it in Home Assistant. Check its binding in the hardware YAML,
+and the hardware itself; the effect comes back as soon as the capability does.
+
+### The microSD card is not read
+
+- It must be **FAT32**: exFAT, common on cards of 64 GB and more, is not read, and the display never formats a card.
+  The log says `A card that cannot be mounted (…): FAT32 only, never formatted here`, and the **SD** assistant of the
+  Setup tab, unreadable.
+- After an **Eject**, the display mounts it again only once it has been taken out and put back.
+
+See [Memory card](../capabilities/sd).
+
+### An assistant does not start, or Next stays greyed out
+
+- **Start** is greyed out while another assistant runs, perhaps from another browser: it shows at the top of the
+  **Setup** tab, where **Cancel** stops it. An assistant does not start during a notification or an update either.
+- **Next** stays greyed out until the step's condition is met (`waiting for the step's condition`): staying still
+  long enough, tapping harder… See [The Setup tab](../web/setup).
 
 ## The simulator
 

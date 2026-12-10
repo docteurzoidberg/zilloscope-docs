@@ -2,13 +2,16 @@
 
 ## Is Home Assistant needed?
 
-Yes. The display takes its time from Home Assistant: without it, it stays on its waiting screen. Home Assistant also
-brings the weather, the notifications, the automations and the card. See [Adding the device](../home-assistant/device).
+Almost always. The display takes its time from Home Assistant: without it, it stays on its waiting screen. Home
+Assistant also brings the weather, the automations' notifications and the card. Only a display with a
+[backed-up clock](../capabilities/clock) starts at the right time without it; its [web page](../web/overview) then
+drives it: modes, effects, brightness, drawing, a notification sent by hand. See
+[Adding the device](../home-assistant/device).
 
 ## Is the Zilloscope Cast add-on required?
 
-No. It is only used to cast videos and pictures by DLNA, and to show pixel streams in the card. A display works
-without it. See [The Cast add-on](../home-assistant/cast-addon).
+No. It casts videos and pictures by DLNA, shows in the card the pixel streams, the `paint` mode's drawing and the
+live effects, and keeps an image gallery for the display's page. A display works without it. See [The Cast add-on](../home-assistant/cast-addon).
 
 ## Does the add-on run on a Raspberry Pi?
 
@@ -18,7 +21,8 @@ work with any Home Assistant.
 ## Do the frames go over the network for the card?
 
 No. The card computes the display's frames by itself, from its state published in Home Assistant: it shows exactly
-the same pixels, without carrying them. Only pixel streams, which come from outside, go through the relay. See
+the same pixels, without carrying them. Only what it cannot compute goes through the relay: the pixel streams, which
+come from outside, the `paint` mode's drawing, and the values a live effect senses. See
 [The card](../home-assistant/card).
 
 ## Why do my accents disappear in a notification?
@@ -33,7 +37,15 @@ Sixteen. They go one by one; beyond that, the oldest waiting is dropped.
 
 ## Does the display make sound?
 
-No. A video or a song cast by DLNA only shows its frames, or the song's cover.
+With a speaker, yes: the `speaker` capability (Megazillo has one) plays a sound for the notifications, and its media
+player also serves Home Assistant (music, announcements, text-to-speech). See [Sounds](../capabilities/speaker). A
+video or a song cast by DLNA through the add-on still only shows its frames, or the song's cover.
+
+## Where are my drawings kept?
+
+Where you save them, from the **Images** drawer of the Paint tab: in your browser, on the display (its flash, or its
+microSD card) or in the add-on's gallery. The last two are seen from every browser. The drawing in progress is lost
+when the display restarts. See [Drawing](../web/paint#keeping-images).
 
 ## With the screen off, does the display keep running?
 
