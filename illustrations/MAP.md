@@ -25,6 +25,7 @@ How to read the tables:
 | Diagram or mock-up in a page | inline SVG in the page and its French twin, `zs-diagram-*` classes (`.vitepress/theme/style.css`) | edit both pages, check in light and dark mode |
 | Mock-up of the home page | Vue in `.vitepress/theme/ZsVisual.vue` and `ZsHome.vue` | edit the component; data and code excerpts are copied from `zilloscope-sdk` |
 | Screenshot of Home Assistant | the Megazillo simulator in a real Home Assistant, `scripts/ha-dashboard.py` | [Home Assistant screenshots](#regenerating-home-assistant-screenshots) |
+| Screenshot of the display's web page | the page Megazillo's simulator serves, in a driven Chrome, dark and light | [Web page screenshots](#regenerating-web-page-screenshots) |
 | Social card | `scripts/social-card.py` | the command in `README.md` |
 
 Every recording of Megazillo also depends on what draws them all: `projects/megazillo/esphome/devices/megazillo.yaml`
@@ -50,6 +51,7 @@ LED look (`web/common/display.ts`, `devices/megazillo.simulator.json`) and the r
 | `E/plasma.cpp` | `ZsVisual:code`, `ZsVisual:editor` (code excerpts) | — |
 | `tools/new_display.py` | `ZsVisual:terminal` (its output) | — |
 | the add-on's options, name, description or version (`addon/zilloscope_cast/config.yaml`, `translations/`) | the add-on screenshots (`home-assistant/cast-…`) | the option tables of `user/home-assistant/cast-addon` (text) |
+| the display's web page (`web/embed/`), its tabs or the setup assistants (`components/*/…_setup.cpp`) | the web page screenshots (`web/…`) | the tab tables of `user/web/overview` (text) |
 | Home Assistant's interface (labels, layout) | the mock-ups of `user/home-assistant/device` and `card`, the dashboard and add-on screenshots | — |
 
 ## Recordings of Megazillo
@@ -107,6 +109,25 @@ LED look (`web/common/display.ts`, `devices/megazillo.simulator.json`) and the r
 | `home-assistant/cast-info-fr` | the add-on's Info tab, running: version, description, controls, in French | `user/home-assistant/cast-addon` | `addon/zilloscope_cast/config.yaml` (version, description), Home Assistant's interface |
 | `home-assistant/cast-info-en` | the same in English | `user/home-assistant/cast-addon` | the same |
 
+## Web page screenshots
+
+Each one in two files, `-dark` and `-light`, shown in the site's theme of the same name (`{.zs-dark}`,
+`{.zs-light}`, `.vitepress/theme/style.css`). The interface of the page is in English: the same images for both
+languages.
+
+| Image | Shows | Used in | Depends on |
+|---|---|---|---|
+| `web/home-dark` | the Home tab, 760 px wide: the display live (the clock), the quick buttons, the Modes section open | `user/web/overview` | `web/embed/src/elements/home/`, `web/embed/src/elements/app.ts` |
+| `web/home-light` | the same, light theme | `user/web/overview` | the same |
+| `web/paint-dark` | the Paint tab, 1280 px wide: a drawing (a house, HELLO, the moon), the tools, the colours | — | `web/embed/src/elements/paint/` |
+| `web/paint-light` | the same, light theme | — | the same |
+| `web/paint-images-dark` | the same, with the images drawer open on the display's images, the drawing saved | — | `web/embed/src/elements/paint/paint-files.ts` |
+| `web/paint-images-light` | the same, light theme | — | the same |
+| `web/setup-dark` | the Setup tab, 760 px wide: Megazillo's five assistants, none set | — | `web/embed/src/elements/setup/`, the capabilities of `megazillo.yaml` |
+| `web/setup-light` | the same, light theme | — | the same |
+| `web/setup-run-dark` | the motion assistant at its first step, with its live values (cropped) | — | `components/zilloscope_motion/motion_setup.cpp`, `web/embed/src/elements/setup/` |
+| `web/setup-run-light` | the same, light theme | — | the same |
+
 ## Diagrams and mock-ups in pages
 
 | Page | Diagrams | Shows | Depends on |
@@ -160,6 +181,24 @@ cd web && npm run illustrate -- megazillo    # only what changed (manifest); "zi
 Then look at the changed images in the pages that use them (the tables above), in light and dark mode. If the
 doorbell recordings change length, update `DOORBELL` in `ZsHome.vue`: the frame where the notification starts
 (`from`), where it ends (`to`), and the frame count (`total`), at 15 frames per second (67 ms a frame).
+
+## Regenerating web page screenshots
+
+Taken on the page that Megazillo's simulator serves (`http://localhost:8783/`, its `web_port`), in a driven Chrome
+(the user's global skill `navigateurs-windows`), at a device scale factor of 2, then turned into WebP (quality 88) in
+`public/media/web/`.
+
+1. Megazillo's simulator running (skill `simulator` of `zilloscope-sdk`), in the clock mode.
+2. The page's theme is its own, kept in the browser: `localStorage['zilloscope-theme']` set to `dark` or `light`,
+   then a reload (or the theme button of the header).
+3. `home`: window 760 × 880, `#home`, the Modes section open, the others folded.
+4. `paint`, `paint-images`: window 1280 × 760, `#paint`; the drawing is made through the page's own cell events
+   (`cell-down`, `cell-move`, `cell-up` on `zs-paint-screen`, the tool and colour set on `zs-paint`: synthetic
+   pointer events cannot capture the pointer), then saved on the Display store of the drawer.
+5. `setup`: window 760 × 880, `#setup`. `setup-run`: the motion capability made present from the Capabilities card of
+   the simulator's page (`http://localhost:8773/`), Start on the motion assistant, window 760 × 1500 (no scrollbar),
+   cropped to its top 1180 pixels.
+6. Afterwards: Cancel the assistant, the motion capability absent again, the clock mode back; delete the saved drawing.
 
 ## Regenerating Home Assistant screenshots
 

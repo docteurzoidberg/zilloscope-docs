@@ -117,7 +117,8 @@ Choosing another mode during a stream does the same as `stop_stream`. The
 
 ## The display's page
 
-Each display serves its own page: `http://megazillo.local/` for Megazillo, from any browser of the network, without
+Each display serves its own page, built into its firmware and served by ESPHome's built-in web server:
+`http://megazillo.local/` for Megazillo, from any browser of the network, without
 going through Home Assistant.
 
 | Tab | What it does |

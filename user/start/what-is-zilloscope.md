@@ -56,7 +56,7 @@ An add-on, Zilloscope Cast, adds casting from a phone (DLNA) and a relay for the
 
 ## Its web page
 
-Each display also serves its own page, to open in a browser of the network: the display live, its modes, effects and
+Each display also serves its own page, built into its firmware and served by ESPHome’s built-in web server, to open in a browser of the network: the display live, its modes, effects and
 brightness, drawing, the setting up of its optional hardware, its logs. It works without Home Assistant. The
 [web page](/user/web/overview) section describes it.
 

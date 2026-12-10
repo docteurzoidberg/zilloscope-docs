@@ -121,7 +121,8 @@ Choisir un autre mode pendant un flux fait comme `stop_stream`. La section
 
 ## La page de l’afficheur
 
-Chaque afficheur sert sa propre page : `http://megazillo.local/` pour Megazillo, depuis n’importe quel navigateur du
+Chaque afficheur sert sa propre page, embarquée dans son firmware et servie par le serveur web intégré d’ESPHome :
+`http://megazillo.local/` pour Megazillo, depuis n’importe quel navigateur du
 réseau, sans passer par Home Assistant.
 
 | Onglet | Ce qu’il fait |

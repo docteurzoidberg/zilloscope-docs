@@ -1,20 +1,8 @@
-# The display's web page
+# The web page's options
 
-Each display serves a page of its own: open `http://<display>/` (`http://megazillo.local/`,
-`http://zillominee.local/`, or its address) in a browser of your network. It drives the display without Home
-Assistant, and it holds what the card does not do: drawing on the display, the images kept on it, ESPHome's logs.
-
-## The tabs
-
-| Tab | What it does |
-|---|---|
-| **Home** | the display live, four quick buttons (power, brightness, mode, effect), then sections that fold: the modes, the effects, brightness and power, a notification to send, the device |
-| **Paint** | with the [paint extension](#the-paint-tab): draw on the display from the browser (pencil, eraser, fill, colour picker, line, rectangle, ellipse, undo); the images kept in the browser, on the display (`storage`) or in the Cast add-on's gallery (`gallery`), in a drawer |
-| **Logs** | ESPHome's logs, filtered by level, paused, downloaded |
-| **ESPHome** | ESPHome's own interface: the entities and their states, for a display used without Home Assistant |
-
-Every browser open on the page shows the same display, and the same drawing in the paint mode. The page talks to the
-display over a WebSocket (port 81); when it cannot open one, it goes on over HTTP, a little slower.
+Each display serves its own web page, built into its firmware and served by ESPHome's built-in web server: see
+[The web page](../web/overview). This page says how to set it in the display's YAML: its options, the paint
+extension, the images kept on the display.
 
 ## The options
 
@@ -74,11 +62,4 @@ put back; nothing is copied from one volume to the other. On the device, the car
 ([settings](settings#capabilities)), its images in a `zilloscope` folder of the card; the simulator has its own card
 (its page's **Capabilities** card puts it in or takes it out).
 
-## Who can connect
-
-The page and its HTTP requests are those of ESPHome's `web_server`: its `auth:` (a password) and its rule on other
-sites apply. The WebSocket of port 81 follows the same rule: a browser may open it only from the display's own page
-(a page of another site is refused); a program that is not a browser, such as the Cast add-on, may. With a password
-on `web_server`, the page gets a token from the display, behind that password, and the WebSocket asks for it.
-
-Anyone on your network can still reach the display: keep it on a network you trust.
+Who can connect to the page: see [The web page](../web/overview#who-can-connect).

@@ -1,22 +1,8 @@
-# La page de l’afficheur
+# Les options de la page
 
-Chaque afficheur sert sa propre page : ouvrez `http://<afficheur>/` (`http://megazillo.local/`,
-`http://zillominee.local/`, ou son adresse) dans un navigateur de votre réseau. Elle pilote l’afficheur sans Home
-Assistant, et elle porte ce que la carte ne fait pas : dessiner sur l’afficheur, les images gardées dessus, les
-journaux d’ESPHome.
-
-## Les onglets
-
-| Onglet | Ce qu’il fait |
-|---|---|
-| **Home** | l’afficheur en direct, quatre boutons rapides (allumage, luminosité, mode, effet), puis des sections qui se replient : les modes, les effets, la luminosité et l’allumage, une notification à envoyer, l’appareil |
-| **Paint** | avec l’[extension paint](#l-onglet-paint) : dessiner sur l’afficheur depuis le navigateur (crayon, gomme, remplissage, pipette, ligne, rectangle, ellipse, annulation) ; les images gardées dans le navigateur, sur l’afficheur (`storage`) ou dans la galerie de l’add-on Cast (`gallery`), dans un tiroir |
-| **Logs** | les journaux d’ESPHome, filtrés par niveau, mis en pause, téléchargés |
-| **ESPHome** | l’interface d’ESPHome elle-même : les entités et leurs états, pour un afficheur utilisé sans Home Assistant |
-
-Tous les navigateurs ouverts sur la page montrent le même afficheur, et le même dessin en mode paint. La page parle à
-l’afficheur par une WebSocket (port 81) ; quand elle ne peut pas en ouvrir, elle continue en HTTP, un peu plus
-lentement.
+Chaque afficheur sert sa propre page web, embarquée dans son firmware et servie par le serveur web intégré
+d’ESPHome : voir [La page web](../web/overview). Cette page-ci dit comment la régler dans le YAML de l’afficheur : ses
+options, l’extension paint, les images gardées sur l’afficheur.
 
 ## Les options
 
@@ -76,12 +62,4 @@ liste jusqu’à ce qu’elle revienne ; rien n’est copié d’un volume à l�
 `zilloscope_sd` ([réglages](settings#les-capabilities)), ses images dans un dossier `zilloscope` de la carte ; le
 simulateur a la sienne (la carte **Capabilities** de sa page l’insère ou la retire).
 
-## Qui peut s’y connecter
-
-La page et ses requêtes HTTP sont celles du `web_server` d’ESPHome : son `auth:` (un mot de passe) et sa règle sur
-les autres sites s’appliquent. La WebSocket du port 81 suit la même règle : un navigateur ne peut l’ouvrir que depuis
-la page de l’afficheur elle-même (une page d’un autre site est refusée) ; un programme qui n’est pas un navigateur,
-comme l’add-on Cast, le peut. Avec un mot de passe sur `web_server`, la page reçoit de l’afficheur un jeton, derrière
-ce mot de passe, et la WebSocket le demande.
-
-N’importe qui sur votre réseau peut toutefois joindre l’afficheur : gardez-le sur un réseau de confiance.
+Qui peut se connecter à la page : voir [La page web](../web/overview#qui-peut-s-y-connecter).

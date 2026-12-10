@@ -442,9 +442,9 @@ export const TOC: TocSection[] = [
           ],
         },
       },
-      page('user/customize/web-page', 'The display’s web page', 'La page de l’afficheur',
-        'The page each display serves: its tabs (home, paint with the paint extension’s block zilloscope_paint:, setup when an extension has a setup assistant, those its extensions bring, logs, ESPHome; #setup in the address opens that tab), the zilloscope_web options, the images kept on the display, who can connect.',
-        'La page que sert chaque afficheur : ses onglets (accueil, dessin avec le bloc zilloscope_paint: de l’extension paint, mise en place quand une extension a un assistant, ceux qu’apportent ses extensions, journaux, ESPHome ; #setup dans l’adresse ouvre cet onglet), les options de zilloscope_web, les images gardées sur l’afficheur, qui peut s’y connecter.'),
+      page('user/customize/web-page', 'The web page’s options', 'Les options de la page',
+        'The zilloscope_web options (esphome_ui, ws_port, brightness_light, mirror, gallery, storage), the paint extension’s block zilloscope_paint:, the images kept on the display and the first flash over USB that storage needs.',
+        'Les options de zilloscope_web (esphome_ui, ws_port, brightness_light, mirror, gallery, storage), le bloc zilloscope_paint: de l’extension paint, les images gardées sur l’afficheur et le premier flash par USB que demande storage.'),
     ],
   },
   {

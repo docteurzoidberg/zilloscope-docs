@@ -40,8 +40,8 @@
     "fr": "48f4d85699f8ed1f"
   },
   "user/customize/web-page.md": {
-    "en": "6cdfba6def2c91b3",
-    "fr": "957fb327381dca98"
+    "en": "5374c79add3505f3",
+    "fr": "2ec4b72495190580"
   },
   "user/firmware/flash.md": {
     "en": "d599ac153e335c8f",
@@ -100,16 +100,16 @@
     "fr": "06127015c2248423"
   },
   "user/start/everyday-use.md": {
-    "en": "1ce23ef5bf5cf609",
-    "fr": "3adceb513ddd4866"
+    "en": "cd8f701622b286df",
+    "fr": "a72bc1448c4ea2f1"
   },
   "user/start/requirements.md": {
     "en": "7ca5348f6048f487",
     "fr": "bd86a077c520f970"
   },
   "user/start/what-is-zilloscope.md": {
-    "en": "f3406621492b388a",
-    "fr": "8fe0b8b977bf01b6"
+    "en": "d48f8ee5956a5fd2",
+    "fr": "259895cf12543c3f"
   },
   "user/streaming/e131.md": {
     "en": "2ea726a3e5d91ba6",
@@ -122,5 +122,9 @@
   "user/streaming/relay-and-dlna.md": {
     "en": "bfdd635a84abad25",
     "fr": "b2dbca6e614548c4"
+  },
+  "user/web/overview.md": {
+    "en": "e44edaaf5e1b704f",
+    "fr": "ea884c79c64236c4"
   }
 }

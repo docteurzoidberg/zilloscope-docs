@@ -254,6 +254,11 @@ html.zs-home-snap {
   white-space: nowrap;
 }
 
+/* A screenshot taken in both themes (the display's web page): each one shown in its own, `{.zs-dark}` and
+   `{.zs-light}` after the image in the Markdown */
+html:not(.dark) .vp-doc img.zs-dark,
+html.dark .vp-doc img.zs-light { display: none; }
+
 /* Diagrams drawn in the pages (inline SVG): boxes on the page's surface, lines lit in the guide's colour */
 .vp-doc .zs-diagram { display: block; width: 100%; height: auto; margin: 24px 0; }
 .zs-diagram-box { fill: var(--vp-c-bg-soft); stroke: var(--vp-c-divider); stroke-width: 1; }

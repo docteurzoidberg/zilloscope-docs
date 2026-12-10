@@ -58,7 +58,8 @@ section [Intégration à Home Assistant](/fr/user/home-assistant/overview) décr
 
 ## Sa page web
 
-Chaque afficheur sert aussi sa propre page, à ouvrir dans un navigateur du réseau : l’afficheur en direct, ses
+Chaque afficheur sert aussi sa propre page, embarquée dans son firmware et servie par le serveur web intégré
+d’ESPHome, à ouvrir dans un navigateur du réseau : l’afficheur en direct, ses
 modes, ses effets et sa luminosité, le dessin, la mise en place de son matériel en option, ses journaux. Elle marche
 sans Home Assistant. La section [La page web](/fr/user/web/overview) la décrit.
 
