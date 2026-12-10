@@ -1,4 +1,20 @@
 {
+  "dev/agent/docs.md": {
+    "en": "f95b6a59273b5451",
+    "fr": "032f484cfcb123ec"
+  },
+  "dev/agent/skills.md": {
+    "en": "8c6c414e6050e1be",
+    "fr": "b37b664c05e7df99"
+  },
+  "dev/agent/try-and-ship.md": {
+    "en": "fc510937f12cd02f",
+    "fr": "f2dcccf595555932"
+  },
+  "dev/agent/working.md": {
+    "en": "7c7439db70c7ff60",
+    "fr": "bb5c3dd1c32e7596"
+  },
   "dev/custom/component-effect.md": {
     "en": "c5cd88b361441564",
     "fr": "444d8407cf7918ad"
