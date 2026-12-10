@@ -1,0 +1,89 @@
+# La sortie HUB75
+
+Megazillo pilote six dalles HUB75 de 64 × 32 (192 × 64 en tout) à **30 images par seconde** depuis un ESP32-S3. Cette
+page dit comment, et ce qu’il en reste pour les effets.
+
+## Le pilote
+
+Le composant `hub75` d’ESPHome s’appuie sur la bibliothèque **esp-hub75**. ESPHome 2026.11.1 fournit la version 0.3.5,
+dont les images ne peuvent vivre qu’en mémoire interne. La 0.4.0 peut les mettre en **PSRAM** (deux images de 96 Ko en
+8 bits, double tampon), à condition d’une PSRAM octale à 80 MHz.
+
+Megazillo prend la 0.4.0 de **son fork** (tag `v0.4.0-fastdraw.1`), qui ajoute un dessin rapide des images entières :
+une image passe aux dalles en **13,7 ms** au lieu de 29 à l’horloge de 16 MHz.
+
+```yaml
+esp32:
+  variant: esp32s3
+  flash_mode: opi
+  framework:
+    type: esp-idf
+    components:
+      - name: esphome/esp-hub75
+        source: https://github.com/docteurzoidberg/esp-hub75.git
+        path: components/hub75
+        ref: v0.4.0-fastdraw.1
+    sdkconfig_options:
+      CONFIG_HUB75_EXTERNAL_FRAMEBUFFERS: y
+
+psram:
+  mode: octal
+  speed: 80MHz
+```
+
+ESPHome signale un conflit de version : il est attendu.
+
+## L’affichage
+
+```yaml
+display:
+  - platform: hub75
+    id: matrix
+    panel_width: 64
+    panel_height: 32
+    layout_cols: 3
+    layout_rows: 2
+    layout: TOP_RIGHT_DOWN
+    double_buffer: true
+    bit_depth: 8
+    clock_speed: 16MHZ
+    auto_clear_enabled: false      # the core writes whole frames
+    update_interval: never         # the core pushes a frame at each step
+```
+
+| Réglage | Pourquoi |
+|---|---|
+| `update_interval: never`, `auto_clear_enabled: false` | le socle pousse une image entière à chaque pas |
+| pas de `brightness:` | le socle règle la luminosité (`max_brightness` × le pourcentage de Home Assistant, 0 éteint) |
+| `double_buffer: true`, `bit_depth: 8` | pas de déchirure ; 8 bits par couleur |
+
+## L’horloge et ses limites
+
+L’horloge HUB75 règle la vitesse de rafraîchissement des dalles, et ce que le DMA lit en PSRAM :
+
+| Horloge | Rafraîchissements par seconde | Image vers les dalles | Résultat |
+|---|---|---|---|
+| 20 MHz | 96 | 11,6 ms | un effet qui travaille beaucoup la PSRAM (plasmas, bulles) affamait le DMA : la sortie s’arrêtait, les dalles restaient noires jusqu’au redémarrage |
+| **16 MHz** | 77 | 13,7 ms | les 26 effets tiennent |
+
+Megazillo tourne à 16 MHz. Un effet qui déplace beaucoup de mémoire se regarde sur les dalles, pas seulement au
+chronomètre : la boucle ne voit rien quand la sortie s’arrête.
+
+## La chaîne des dalles
+
+La chaîne, vue de face, part de la dalle en haut à droite, passe en haut au milieu, en haut à gauche, puis en bas à
+gauche, en bas au milieu, en bas à droite ; la rangée du bas est montée **à l’envers** (des nappes courtes). C’est
+`layout: TOP_RIGHT_DOWN`. Si la rangée du bas était droite, alimentée de haut à gauche vers bas à droite :
+`TOP_LEFT_DOWN_ZIGZAG`.
+
+**Les couleurs.** Les dalles de Megazillo prennent le vert et le bleu inversés (ordre RBG : l’ambre `#ffb000`
+s’affichait rose) : les broches G de la carte vont au bleu, les B au vert, dans le YAML.
+
+## Le budget qui reste
+
+Dans la boucle de l’appareil, par image : la sortie HUB75 13,7 ms (15,4 au pire), le tick du socle environ 3 ms, les
+autres composants environ 1,5 ms (dont la lecture de la centrale inertielle, 0,64 ms). Il reste environ 14 ms pour un
+effet : visez **moins de 12 ms** ([Rapide sur l’ESP32](/fr/dev/custom/component-performance)). La boucle tourne en
+continu, sans la pause d’ESPHome ([Pas et déterminisme](/fr/dev/architecture/steps-and-determinism)).
+
+Le fork et la demande de fusion vers esp-hub75 : [Ce qui vient d’ailleurs](/fr/dev/appendix/upstream).

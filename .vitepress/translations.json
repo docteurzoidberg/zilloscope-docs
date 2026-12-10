@@ -35,6 +35,14 @@
     "en": "7c7439db70c7ff60",
     "fr": "bb5c3dd1c32e7596"
   },
+  "dev/appendix/upstream.md": {
+    "en": "9db57519a40a8bbb",
+    "fr": "aff8a0cfc9140550"
+  },
+  "dev/appendix/versions.md": {
+    "en": "246328016f933d5c",
+    "fr": "ac1d3583585e767a"
+  },
   "dev/architecture/addon.md": {
     "en": "e65083613d6c675f",
     "fr": "25ab307fc1ea6182"
@@ -103,6 +111,22 @@
     "en": "e2e283529e4bfb52",
     "fr": "8ad1f847dff71250"
   },
+  "dev/build/compile-and-flash.md": {
+    "en": "360fdd932f4a0900",
+    "fr": "db70df7ad074dcd6"
+  },
+  "dev/build/hardware.md": {
+    "en": "b0b170cb272491ac",
+    "fr": "ff864455e783a239"
+  },
+  "dev/build/hub75.md": {
+    "en": "ea100df2eb92348d",
+    "fr": "a9bb886996ba44fd"
+  },
+  "dev/build/yaml-layout.md": {
+    "en": "2b88302dfd05a402",
+    "fr": "4ce910dd41005b6e"
+  },
   "dev/custom/component-effect.md": {
     "en": "88a14828f5d44b44",
     "fr": "444d8407cf7918ad"
@@ -134,6 +158,26 @@
   "dev/custom/component-testing.md": {
     "en": "b16a6f4849c5b8e5",
     "fr": "0e7a2e3573eb72c1"
+  },
+  "dev/reference/display-state.md": {
+    "en": "f54f35fb3a88b4d0",
+    "fr": "3a19e4ee20e4373a"
+  },
+  "dev/reference/generated-files.md": {
+    "en": "7c8b10b25bade76a",
+    "fr": "5504fdcfa3346400"
+  },
+  "dev/reference/simulator-api.md": {
+    "en": "17c661c538d4e951",
+    "fr": "dd9bce2bf46a5753"
+  },
+  "dev/reference/types.md": {
+    "en": "791ad9d95b9754e6",
+    "fr": "cc0cd25703894fed"
+  },
+  "dev/reference/yaml.md": {
+    "en": "b0308ee139d99e22",
+    "fr": "8a39ee515359dc9f"
   },
   "dev/start/first-simulator.md": {
     "en": "359cb5b2b1475ed0",

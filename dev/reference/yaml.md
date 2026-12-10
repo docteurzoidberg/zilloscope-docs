@@ -1,0 +1,146 @@
+# YAML options
+
+Every YAML option of the core’s components, by block. This page is written by hand from the components’ schemas
+(`components/*/__init__.py`); when in doubt, the schema is authoritative. The options of the types (effects, screens,
+views): [Types](/dev/reference/types). Where each block goes: [The YAML files](/dev/build/yaml-layout).
+
+The blocks of the shared YAML are read by the device, the simulator and the mirrors; those of the hardware YAML, by the
+device alone.
+
+## `zilloscope:`
+
+The core’s block, in the shared YAML.
+
+| Option | Default | Role |
+|---|---|---|
+| `project` | required | the display’s name: lowercase letters, digits and `_`, 24 at most; the mirror module’s |
+| `display_id` | required | the ESPHome display the frame goes to |
+| `width`, `height` | required | the size (1 to 1,024), checked against the types’ |
+| `time_id` | | the time source |
+| `screens` | required | a type per slot: `splash`, `waiting`, `notification`, `ota`, `stream_waiting`, `stream_remote`, `offline`, **all of them** |
+| `capabilities` | none | the enabled capabilities and their options (below) |
+| `default_mode` | the first | the mode at start |
+| `splash` | `true` | `false`: no start screen (it stays declared) |
+| `waiting_min_ms` | 3000 | without a start screen, the waiting screen’s shortest time |
+| `seed` | `0x4D5A4C4F` | the seed of all randomness, shared with the mirrors |
+| `e131_universe` | 1 | the stream mode’s first E1.31 universe (1 to 63,999) |
+| `max_brightness` | `100%` | the panels’ brightness at 100 % in Home Assistant |
+| `full_white_watts` | 0 | the estimated power of a white frame at full brightness; 0: no estimate |
+| `power_gamma` | 1.0 | the LED driver’s gamma, for the estimate (0.1 to 5) |
+| `max_watts` | 0 | the driver’s power limit, in watts; 0: none |
+| `ota_light_id` | | the display’s addressable light (ESP32): the OTA screen is pushed to it from a task |
+| `effect_timing` | `false` | a measurement build: the render time in the log, every 10 s; the device only, outside the fingerprint |
+
+**The core’s entities**, each by its option (an ESPHome entity block: `name`, `icon`…):
+
+| Option | Platform | Role |
+|---|---|---|
+| `mode_sensor` | `text_sensor` | the current mode |
+| `effect_sensor` | `text_sensor` | the current effect |
+| `display_state_sensor` | `text_sensor` | the display state, for the mirrors ([Display state](/dev/reference/display-state)) |
+| `display_notification_sensor` | `text_sensor` | the text of the notification shown |
+| `brightness_number` | `number` | the brightness, 0 to 100 % of `max_brightness`, kept across restarts |
+| `display_switch` | `switch` | on, off |
+| `notification_text`, `notification_type`, `notification_button` | `text`, `select`, `button` | a notification sent from Home Assistant; all three, or none |
+| `mode_next_button`, `mode_prev_button` | `button` | the next, previous mode |
+| `next_effect_button`, `previous_effect_button` | `button` | the next, previous effect |
+
+The core’s services (`mode`, `start_effect`, `notify`…): [Services](/user/home-assistant/services).
+
+## The capabilities
+
+In `zilloscope: capabilities:`, each enabled capability, with its options:
+
+```yaml
+zilloscope:
+  capabilities:
+    clock: {}
+    motion:
+      on_tap: next_effect
+    speaker:
+      notifications: [warning, alert]
+      quiet_hours: { from: "22:00", to: "08:00" }
+```
+
+| Capability | Option | Default | Role |
+|---|---|---|---|
+| `clock`, `mic`, `sd` | | | no option |
+| `light` | `curve` | | the automatic brightness curve: 1 to 8 points `{lux, brightness}`, by increasing lux; Home Assistant’s brightness number becomes its ceiling |
+| | `smoothing` | `10s` | the measurement’s smoothing |
+| | `hysteresis` | `5%` | the gap before changing |
+| | `floor` | `0%` | the lowest brightness |
+| `motion` | `on_tap` | | `next_effect`: a tap on the frame goes to the next effect, in the effects mode |
+| `presence` | `when_absent: after` | required in `when_absent` | the time without anyone before acting (1 s at least) |
+| | `when_absent: action` | `screen_off` | the action: darken, the switch staying on |
+| `speaker` | `notifications` | every type | the notification types that sound |
+| | `quiet_hours` | | `{from, to}`: the hours without sound |
+
+## Capability bindings
+
+In the hardware YAML, a `zilloscope_<capability>:` block binds each enabled capability to an ESPHome component. All
+of them have:
+
+| Option | Role |
+|---|---|
+| `present` | a `binary_sensor` (diagnostic): is the capability present |
+| `calibration` | the values to use while the assistant has kept nothing (those it would keep) |
+| `setup_state` | a `text_sensor` (diagnostic): where the setting comes from (`set YYYY-MM-DD`, `from YAML`, `not set`); for a capability that has a calibration |
+
+| Block | Options | `calibration` |
+|---|---|---|
+| `zilloscope_clock` | `time_id` (required): an ESPHome clock; an RTC that can `write_time` lets the assistant set it | |
+| `zilloscope_light` | `sensor_id` (required): a lux sensor | `points`: `"lux:percent,…"`, 2 to 8 points |
+| `zilloscope_mic` | `sensor_id` (required): a sound level in dBFS (`sound_level`) | `floor`, `ceiling`: in dBFS |
+| `zilloscope_motion` | `motion_id` (required): an inertial unit; `tap_threshold` (`0.5g`, 0.05 to 8 g) | `rotation` (nine numbers), `tap_threshold` |
+| `zilloscope_presence` | `binary_sensor_id` (required): a presence sensor | `after`: in seconds or a duration; 0: never |
+| `zilloscope_sd` | `clk_pin`, `cmd_pin`, `d0_pin` (required), `d3_pin` (optional): the card in one-line SDMMC | |
+| `zilloscope_speaker` | `media_player_id` (required): a `speaker` media player; `sounds`: per notification type (`info`, `warning`, `alert`, `text`), `file` (an ESPHome audio file) or `url` | `volume`: in percent |
+
+## `zilloscope_mode:`
+
+A list of modes, one platform each. All have `name` (required, seen by Home Assistant: lowercase letters, digits and
+`_`, 24 at most; neither `stream` nor `none`).
+
+| Platform | Options |
+|---|---|
+| `zilloscope_mode_clock` | `view` (required): a `clock` view |
+| `zilloscope_mode_weather` | `view` (required): a `weather` view; `entity_id` (required): a `weather.*` entity; `low_entity_id`, `high_entity_id`: the sensors of the day’s low and high |
+| `zilloscope_mode_effects` | none |
+| `zilloscope_mode_paint` | none; needs `zilloscope_paint:` |
+
+A view with options is written `view: { type: zillominee_clock, style: analog }`.
+
+## `zilloscope_effects:`
+
+A list of effects, in the order they play. Each entry is **a type** with its `name` (required, like a mode) and its
+options:
+
+```yaml
+zilloscope_effects:
+  - fire: { name: fire }
+  - fire: { name: fire_coarse, block: 4 }
+```
+
+**The name seeds** the effect’s randomness: changing it changes its pictures.
+
+## `zilloscope_paint:`
+
+The drawing mode, the page’s drawing tab, and its entities and services (`paint_clear`, `paint_show`).
+
+| Option | Platform | Role |
+|---|---|---|
+| `clear_button` | `button` | clears the drawing |
+| `image_count_sensor` | `sensor` | the number of kept images |
+
+## `zilloscope_web:`
+
+The display’s page ([The web channel](/dev/architecture/web-channel)).
+
+| Option | Default | Role |
+|---|---|---|
+| `esphome_ui` | `true` | ESPHome’s interface in a tab of the page |
+| `ws_port` | 81 | the web channel’s WebSocket port |
+| `brightness_light` | | the light whose brightness is the display’s (otherwise the core’s number) |
+| `mirror` | `false` | the display live in the Home tab: the mirror module embedded; hardware YAML only |
+| `gallery` | | the address of the add-on’s gallery for this display |
+| `storage` | | images kept on the display: the size of a LittleFS partition (`512KB`, `4MB`); a new partition table, flashed over USB once |
