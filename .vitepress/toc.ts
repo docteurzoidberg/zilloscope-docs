@@ -425,8 +425,8 @@ export const TOC: TocSection[] = [
       },
       {
         ...page('user/customize/settings', 'Names and settings', 'Noms et réglages',
-          'The names seen by Home Assistant, the maximum brightness, the first E1.31 universe, the capabilities (optional hardware functions).',
-          'Les noms vus par Home Assistant, la luminosité maximale, le premier univers E1.31, les capabilities (fonctions matérielles optionnelles).'),
+          'The names seen by Home Assistant, the maximum brightness, the start, the first E1.31 universe; the capabilities have their own section.',
+          'Les noms vus par Home Assistant, la luminosité maximale, le démarrage, le premier univers E1.31 ; les capabilities ont leur section.'),
         planned: {
           en: [
             'The names seen by Home Assistant (entities).',

@@ -1,7 +1,7 @@
 {
   "dev/custom/component-effect.md": {
-    "en": "831356256c443446",
-    "fr": "2e9f10aa74820a47"
+    "en": "c5cd88b361441564",
+    "fr": "444d8407cf7918ad"
   },
   "dev/custom/component-extension.md": {
     "en": "36136873bea1c792",
@@ -27,6 +27,38 @@
     "en": "955ff2546386c4cd",
     "fr": "3879408676b0ffba"
   },
+  "user/capabilities/clock.md": {
+    "en": "c989ca0ebae0e2aa",
+    "fr": "236d8997ab567ce9"
+  },
+  "user/capabilities/light.md": {
+    "en": "95b21078edbf948f",
+    "fr": "aa2d0988a8bfb730"
+  },
+  "user/capabilities/mic.md": {
+    "en": "459bd2a1a2d62b5a",
+    "fr": "0d7649874aebbd68"
+  },
+  "user/capabilities/motion.md": {
+    "en": "b295b5bdb3d1863e",
+    "fr": "90159f2d464f8fa2"
+  },
+  "user/capabilities/overview.md": {
+    "en": "58ee29a84276f67d",
+    "fr": "bc9e6449a85ffb7f"
+  },
+  "user/capabilities/presence.md": {
+    "en": "0f3c26be56cb2d58",
+    "fr": "1246ade85aa28954"
+  },
+  "user/capabilities/sd.md": {
+    "en": "07151db075cf2085",
+    "fr": "9b92c2d275c7dff4"
+  },
+  "user/capabilities/speaker.md": {
+    "en": "38cd541d2aca3ebd",
+    "fr": "72f23cac271019fe"
+  },
   "user/customize/effects.md": {
     "en": "01bf9816226ed82f",
     "fr": "ab6891b077590934"
@@ -36,12 +68,12 @@
     "fr": "191a248dc27163d4"
   },
   "user/customize/settings.md": {
-    "en": "5afbf9e60fd93e3b",
-    "fr": "48f4d85699f8ed1f"
+    "en": "0fe60fe3f7929442",
+    "fr": "f631e6450ab57747"
   },
   "user/customize/web-page.md": {
-    "en": "65041ad1d78f89d6",
-    "fr": "b891245b276f3982"
+    "en": "28b8284c77a5ffe2",
+    "fr": "276c9c3904026d59"
   },
   "user/firmware/flash.md": {
     "en": "d599ac153e335c8f",

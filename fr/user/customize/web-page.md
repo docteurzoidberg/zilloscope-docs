@@ -55,11 +55,11 @@ l’image d’usine, comme le [premier flash](../firmware/flash). Les mises à j
 la partition (un firmware avec `storage` envoyé par le réseau), la page n’a simplement pas d’images sur l’afficheur.
 512 Ko tiennent environ 120 dessins de la Zillominee, 4 Mo une centaine de Megazillo.
 
-Un afficheur qui a la [capability](settings#les-capabilities) `sd` garde aussi des images sur sa **carte mémoire**, un
+Un afficheur qui a la [capability](../capabilities/sd) `sd` garde aussi des images sur sa **carte mémoire**, un
 second volume. Le tiroir liste alors les images des deux, celles de la carte marquées **SD**, avec la place de
 chacun ; **Save** va sur la carte tant qu’elle est là, sur la partition sinon. Carte retirée, ses images sortent de la
 liste jusqu’à ce qu’elle revienne ; rien n’est copié d’un volume à l’autre. Sur l’appareil, la carte est liée par
-`zilloscope_sd` ([réglages](settings#les-capabilities)), ses images dans un dossier `zilloscope` de la carte ; le
+`zilloscope_sd` ([la carte mémoire](../capabilities/sd)), ses images dans un dossier `zilloscope` de la carte ; le
 simulateur a la sienne (la carte **Capabilities** de sa page l’insère ou la retire).
 
 Qui peut se connecter à la page : voir [La page web](../web/overview#qui-peut-s-y-connecter).

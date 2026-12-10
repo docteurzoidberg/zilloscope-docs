@@ -130,7 +130,7 @@ Les kits de dessin évitent de tout réécrire : `zilloscope_gfx` (le canevas, s
 
 ### Un effet qui se sert de capabilities
 
-Un effet qui se sert d’une capability (voir [Noms et réglages](/user/customize/settings)) la déclare en C++ comme
+Un effet qui se sert d’une capability (voir [Capabilities](/user/capabilities/overview)) la déclare en C++ comme
 dans son enregistrement Python, et dessine dans `draw_step` au lieu de `render` :
 
 ```cpp
@@ -260,7 +260,7 @@ _effect("sweep", cv.Schema({cv.Optional("speed"): cv.float_range(0.25, 4)}))
 l’effet sur un afficheur d’une autre taille) et les fichiers `sweep.cpp` et `sweep.h`. Le schéma valide les options du
 YAML et donne ses champs au banc du simulateur (voir [Les options](/dev/custom/component-options)).
 Un effet qui se sert d’une **capability** (une fonction matérielle optionnelle de l’afficheur : carte SD, capteur
-de mouvement, de présence, de luminosité, son…, voir [Noms et réglages](/user/customize/settings)) la déclare,
+de mouvement, de présence, de luminosité, son…, voir [Capabilities](/user/capabilities/overview)) la déclare,
 obligatoire ou optionnelle, dans `extensions=` (une capability est une **extension** du socle, et un effet peut
 exiger toute extension de la même façon), et une option qui en a besoin passe par `registry.needs` :
 
