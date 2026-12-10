@@ -104,12 +104,36 @@
     "fr": "8ad1f847dff71250"
   },
   "dev/custom/component-effect.md": {
-    "en": "c5cd88b361441564",
+    "en": "88a14828f5d44b44",
     "fr": "444d8407cf7918ad"
   },
   "dev/custom/component-extension.md": {
     "en": "36136873bea1c792",
     "fr": "bfe5d8724e6c8bc0"
+  },
+  "dev/custom/component-mode.md": {
+    "en": "2f1ea2ecec35737b",
+    "fr": "6804ee6b9d3b93cb"
+  },
+  "dev/custom/component-options.md": {
+    "en": "da90f6d8250fd4d1",
+    "fr": "a8118b6cda8cd2c7"
+  },
+  "dev/custom/component-performance.md": {
+    "en": "25a87e701cdd3eb2",
+    "fr": "43548bf532f2a06a"
+  },
+  "dev/custom/component-rules.md": {
+    "en": "b8133e0fa07755af",
+    "fr": "c5c63746e66b6410"
+  },
+  "dev/custom/component-screen.md": {
+    "en": "19bae5f4940f27ce",
+    "fr": "bdd9546171ace01c"
+  },
+  "dev/custom/component-testing.md": {
+    "en": "b16a6f4849c5b8e5",
+    "fr": "0e7a2e3573eb72c1"
   },
   "dev/start/first-simulator.md": {
     "en": "359cb5b2b1475ed0",

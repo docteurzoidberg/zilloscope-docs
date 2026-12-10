@@ -1,39 +1,35 @@
----
-untranslated: true
----
+# An effect, step by step
 
-# Un effet, pas à pas
-
-Un effet est un **type** du mode `effects`, dessiné par un projet d’afficheur pour sa taille. Il tourne à trois
-endroits : sur l’appareil, dans le simulateur et dans le miroir WebAssembly de la carte. Les trois doivent dessiner
-**les mêmes pixels au même pas**. Cette page suit la création d’un effet, de la première ligne de C++ jusqu’à sa
-mesure sur la puce de l’afficheur, avec un exemple réel : `sweep`, une barre de lumière qui balaie Megazillo
+An effect is a **type** of the `effects` mode, drawn by a display project for its size. It runs in three places: on
+the device, in the simulator and in the card’s WebAssembly mirror. All three must draw **the same pixels at the same
+step**. This page follows the making of an effect, from the first line of C++ to its measurement on the display’s
+chip, with a real example: `sweep`, a bar of light sweeping across Megazillo
 (`projects/megazillo/esphome/components/megazillo_effects/sweep.cpp`).
 
-| Étape | Où | Ce qu’on obtient |
+| Step | Where | What you get |
 |---|---|---|
-| 1. La classe et son dessin | `<type>.h`, `<type>.cpp` | l’effet en C++, sans aucune plateforme |
-| 2. L’enregistrement | `register_<type>`, `__init__.py` | le type connu d’ESPHome et du simulateur, avec ses options |
-| 3. L’essai | banc du simulateur | l’effet à l’écran, avant de toucher au YAML |
-| 4. La mesure | `bench_effects.py`, sur le PC puis sur la puce | ses images identiques partout, son temps de dessin |
-| 5. La configuration | YAML du projet, tableau de bord, tests | l’effet sur l’afficheur et dans Home Assistant |
+| 1. The class and its drawing | `<type>.h`, `<type>.cpp` | the effect in C++, without any platform |
+| 2. The registration | `register_<type>`, `__init__.py` | the type known to ESPHome and the simulator, with its options |
+| 3. Trying it | the simulator’s test bench | the effect on screen, before touching the YAML |
+| 4. Measuring it | `bench_effects.py`, on the PC then on the chip | its frames identical everywhere, its render time |
+| 5. The configuration | the project’s YAML, dashboard, tests | the effect on the display and in Home Assistant |
 
-Les commandes de cette page se lancent à la racine du dépôt `zilloscope-sdk`.
+The commands of this page run at the root of the `zilloscope-sdk` repository.
 
-::: tip Avant de concevoir un effet
-Lisez la fiche du socle sur les effets rapides, [`components/zilloscope_fx/PERFORMANCE.md`](https://github.com/docteurzoidberg/zilloscope-sdk/blob/main/components/zilloscope_fx/PERFORMANCE.md) : ce qui coûte sur
-l’ESP32 (flottants, divisions, racines, appels de bibliothèque), les façons de réduire ce coût (tables par ligne et par
-colonne, tables construites une fois dans `start()`, entiers dans la boucle des pixels, objets dessinés seulement à
-leur portée, écriture directe du canevas), la table de sinus, et le budget de chaque afficheur. Sur Megazillo, 1 µs
-par pixel fait déjà 12 ms par image.
+::: tip Before designing an effect
+Read the core’s sheet on fast effects, [`components/zilloscope_fx/PERFORMANCE.md`](https://github.com/docteurzoidberg/zilloscope-sdk/blob/main/components/zilloscope_fx/PERFORMANCE.md): what costs on
+the ESP32 (floats, divisions, square roots, library calls), the ways to reduce that cost (tables per row and per
+column, tables built once in `start()`, integers in the pixel loop, objects drawn only within their reach, direct
+writes to the canvas), the sine table, and each display’s budget. On Megazillo, 1 µs per pixel already makes 12 ms
+per frame.
 :::
 
-## 1. La classe et son dessin
+## 1. The class and its drawing
 
-Les effets d’un projet sont dans son composant `projects/<projet>/esphome/components/<projet>_effects/` : une paire
-`<type>.h` et `<type>.cpp` par effet, **à la racine du composant** (ESPHome ne compile que ces fichiers-là).
+A project’s effects are in its component `projects/<project>/esphome/components/<project>_effects/`: a pair
+`<type>.h` and `<type>.cpp` per effect, **at the root of the component** (ESPHome only compiles those files).
 
-La classe dérive de `zilloscope::Effect` (`components/zilloscope/effect.h`) :
+The class derives from `zilloscope::Effect` (`components/zilloscope/effect.h`):
 
 ```cpp
 #pragma once
@@ -62,17 +58,17 @@ void register_sweep(zilloscope::Registry &registry);
 }  // namespace megazillo
 ```
 
-| Méthode | Appelée | Rôle |
+| Method | Called | Role |
 |---|---|---|
-| le constructeur | à la création de l’effet | lit les options (`param_float`, `param_int`, `param_bool`, `param_text`, `param_color` de `params.h`) |
-| `type()` | | le nom du type, celui du YAML |
-| `start(canvas, rng)` | une fois, au démarrage de l’effet | tire la graine, prépare les tables et les tampons |
-| `render(canvas, now_ms, dt_ms, rng)` | à chaque pas de 33 ms | dessine **tout** le canevas |
+| the constructor | when the effect is created | reads the options (`param_float`, `param_int`, `param_bool`, `param_text`, `param_color` of `params.h`) |
+| `type()` | | the type’s name, the YAML’s |
+| `start(canvas, rng)` | once, when the effect starts | draws the seed, prepares the tables and the buffers |
+| `render(canvas, now_ms, dt_ms, rng)` | at each 33 ms step | draws **the whole** canvas |
 
-`now_ms` est le temps depuis le démarrage de l’effet, un multiple de 33 ms, sur 64 bits : il le reste dans chaque
-produit (`fx::tmul` et `fx::sin_phase` le prennent tel quel).
+`now_ms` is the time since the effect started, a multiple of 33 ms, on 64 bits: it stays so in every product
+(`fx::tmul` and `fx::sin_phase` take it as it is).
 
-Le dessin :
+The drawing:
 
 ```cpp
 #include "../zilloscope_fx/hot.h"  // first: -O2 in a -Os firmware
@@ -110,28 +106,27 @@ void SweepEffect::render(Canvas &canvas, uint64_t now_ms, uint32_t dt_ms, Rng &r
 }  // namespace megazillo
 ```
 
-Ce que cet exemple respecte, et que tout effet doit respecter (le détail est dans [Les règles](/dev/custom/component-rules)) :
+What this example respects, and every effect must respect (in detail in [The rules](/dev/custom/component-rules)):
 
-- **`hot.h` en première ligne** : le fichier est compilé en `-O2` dans un firmware en `-Os`, sans changer un pixel.
-- **Déterminisme** : le temps vient de `now_ms`, jamais de `millis()` ni d’une horloge ; le hasard vient seulement
-  du `Rng` reçu (ici, la couleur de départ, tirée dans `start`).
-- **Mémoire courte** : une image ne dépend que de la graine et du temps. Un miroir qui arrive en retard ne rejoue
-  que la dernière minute.
-- **Les mêmes flottants partout** : pas de `std::sin`, `std::cos`, `std::exp` ni `std::pow`, qui n’arrondissent pas
-  de la même façon sur l’ESP32, sur le PC et en WebAssembly. À la place : `fx::sin_phase(temps, période)`,
-  `fx::isin`, `fx::wave`.
-- **Des entiers de même type** : sur l’ESP32 et l’ESP32-S3, `uint32_t` est un `unsigned long`, alors que c’est un
-  `unsigned int` sur le PC. `std::min(t, 7000u)` compile donc sur le PC et échoue pour l’appareil ; `fx::min` et
-  `fx::max` acceptent deux types d’entiers.
+- **`hot.h` on the first line**: the file is compiled with `-O2` in a `-Os` firmware, without changing a pixel.
+- **Determinism**: the time comes from `now_ms`, never from `millis()` or a clock; randomness comes only from the
+  `Rng` received (here, the starting colour, drawn in `start`).
+- **Short memory**: a frame depends only on the seed and the time. A mirror that arrives late replays only the last
+  minute.
+- **The same floats everywhere**: no `std::sin`, `std::cos`, `std::exp` or `std::pow`, which do not round the same way
+  on the ESP32, on the PC and in WebAssembly. Instead: `fx::sin_phase(time, period)`, `fx::isin`, `fx::wave`.
+- **Integers of the same type**: on the ESP32 and the ESP32-S3, `uint32_t` is an `unsigned long`, whereas it is an
+  `unsigned int` on the PC. `std::min(t, 7000u)` therefore builds on the PC and fails for the device; `fx::min` and
+  `fx::max` accept two integer types.
 
-Les kits de dessin évitent de tout réécrire : `zilloscope_gfx` (le canevas, ses formes, ses couleurs), `zilloscope_fx`
-(`fx.h` : table de sinus, `Fb`, sprites, dégradés), et ceux des projets (`kit.h` de la Zillominee, `cycles.h` et
-`palette.h` de Megazillo). Les effets existants du projet sont les meilleurs modèles.
+The drawing kits save rewriting everything: `zilloscope_gfx` (the canvas, its shapes, its colours), `zilloscope_fx`
+(`fx.h`: sine table, `Fb`, sprites, gradients), and the projects’ own (the Zillominee’s `kit.h`, Megazillo’s
+`cycles.h` and `palette.h`). The project’s existing effects are the best models.
 
-### Un effet qui se sert de capabilities
+### An effect that uses capabilities
 
-Un effet qui se sert d’une capability (voir [Capabilities](/user/capabilities/overview)) la déclare en C++ comme
-dans son enregistrement Python, et dessine dans `draw_step` au lieu de `render` :
+An effect that uses a capability (see [Capabilities](/user/capabilities/overview)) declares it in C++ as in its
+Python registration, and draws in `draw_step` instead of `render`:
 
 ```cpp
 // Sand that slides with the tilt (motion, required), brighter with the room's light (light, optional).
@@ -152,36 +147,36 @@ class SandEffect : public zilloscope::Effect {
 };
 ```
 
-| Membre | Rôle |
+| Member | Role |
 |---|---|
-| `capabilities()` | `required` : sans elles, l’effet montre son écran d’indisponibilité ; `optional` : il tourne sans, privé de ce qui en dépend ; `live` : celles dont il **dessine** les valeurs |
-| `draw_step(canvas, ctx)` | dessine un pas ; `ctx.now_ms`, `ctx.rng` comme `render`, plus `ctx.has(…)` (la capability est-elle là à ce pas) et `ctx.sensed` (ses valeurs, arrondies) |
-| `render_unavailable(canvas, ctx, missing)` | dessine un pas quand une capability obligatoire manque ; par défaut l’écran du socle (« NO » et les capabilities manquantes, `unavailable.h`), dont les morceaux (`draw_missing_labels`, `draw_crossed_circle`, `unavailable_color`) servent à un écran maison |
+| `capabilities()` | `required`: without them, the effect shows its unavailable screen; `optional`: it runs without them, minus what depends on them; `live`: those whose values it **draws** |
+| `draw_step(canvas, ctx)` | draws a step; `ctx.now_ms`, `ctx.rng` as in `render`, plus `ctx.has(…)` (is the capability there at this step) and `ctx.sensed` (its values, rounded) |
+| `render_unavailable(canvas, ctx, missing)` | draws a step when a required capability is missing; by default the core’s screen (“NO” and the missing capabilities, `unavailable.h`), whose pieces (`draw_missing_labels`, `draw_crossed_circle`, `unavailable_color`) serve for a screen of your own |
 
-Le socle garde ces effets déterministes :
+The core keeps these effects deterministic:
 
-- les valeurs ne se lisent que dans `ctx.sensed`, relevées une fois au début du pas : jamais le capteur lui-même ;
-- quand une capability dont l’effet se sert (obligatoire ou optionnelle) arrive ou disparaît, le contrôleur
-  **redémarre** l’effet à ce pas : son état ne dépend jamais du moment du changement, et un miroir le rejoue depuis
-  ce pas, avec la présence que lui donne l’état de l’afficheur ;
-- un effet `live` dessine des valeurs que les miroirs ne calculent pas : il peut donc garder un état d’un pas à
-  l’autre (une petite simulation : les billes de `marbles`, dans `megazillo_effects/marbles.cpp`). Les miroirs le
-  suivent s’il sait **se sauver** (plus bas) ; sinon, tant que ses capabilities sont là, la carte montre un
-  remplaçant (« LIVE ») sur un écran sombre. Son écran d’indisponibilité, lui, est reflété ;
-- `ctx.sensed.acceleration` suit les axes d’un téléphone (x à droite, y en haut, z vers celui qui regarde ; la mesure
-  de l’accéléromètre, `(0, 1, 0)` debout) : la gravité sur la toile, dont l’axe y descend, est `(-x, y)` ;
-- un effet qui se sert de motion reçoit les tapes (`ctx.sensed.taps` change) : l’`on_tap` du YAML ne joue pas tant
-  qu’il tourne.
+- the values are only read from `ctx.sensed`, taken once at the start of the step: never the sensor itself;
+- when a capability the effect uses (required or optional) appears or goes, the controller **restarts** the effect at
+  that step: its state never depends on when the change happened, and a mirror replays it from that step, with the
+  presence the display state gives it;
+- a `live` effect draws values the mirrors do not compute: it may therefore keep a state from one step to the next
+  (a small simulation: the marbles of `marbles`, in `megazillo_effects/marbles.cpp`). The mirrors follow it if it can
+  **save itself** (below); otherwise, while its capabilities are there, the card shows a placeholder (“LIVE”) on a
+  dark screen. Its unavailable screen, on the other hand, is mirrored;
+- `ctx.sensed.acceleration` follows a phone’s axes (x to the right, y up, z toward the viewer; the accelerometer’s
+  measurement, `(0, 1, 0)` upright): gravity on the canvas, whose y axis goes down, is `(-x, y)`;
+- an effect that uses motion receives the taps (`ctx.sensed.taps` changes): the YAML’s `on_tap` does not play while
+  it runs.
 
-Un nom de méthode à part (`draw_step`, pas `draw`) : une fonction `draw()` de l’effet la masquerait.
+A method name of its own (`draw_step`, not `draw`): a `draw()` function of the effect would hide it.
 
-### Un effet live qui se sauve
+### A live effect that saves itself
 
-Pour suivre un effet live, un miroir (la carte, la page du simulateur) part d’un **instantané** pris par l’appareil
-à un pas, puis rejoue les pas suivants avec les valeurs que l’appareil a captées : les mêmes pixels, au même pas.
-L’appareil les envoie par la fonction `live` de sa page web (`zilloscope_web`) ; le relais de l’add-on les passe aux
-cartes, le simulateur à sa page. L’instantané garde le pas, le générateur et les valeurs captées ; l’effet, lui,
-écrit et relit son propre état :
+To follow a live effect, a mirror (the card, the simulator’s page) starts from a **snapshot** the device took at a
+step, then replays the following steps with the values the device sensed: the same pixels, at the same step. The
+device sends them through the `live` feature of its web page (`zilloscope_web`); the add-on’s relay passes them to the
+cards, the simulator to its page. The snapshot keeps the step, the generator and the sensed values; the effect itself
+writes and reads back its own state:
 
 ```cpp
 bool saves_state() const override { return true; }
@@ -220,25 +215,25 @@ bool MarblesEffect::load_state(zilloscope::StateReader &in) {
 }
 ```
 
-| Membre | Rôle |
+| Member | Role |
 |---|---|
-| `saves_state()` | vrai : l’effet sait se sauver, les miroirs le suivent |
-| `save_state(out)` | écrit, après un pas, tout ce dont ses pas suivants dépendent, hors du générateur et des valeurs captées (le contrôleur les garde) |
-| `load_state(in)` | relit ce que `save_state` a écrit, sur un effet du même type et des mêmes options, démarré de la même façon ; `false` s’il ne peut pas (rien de changé alors) |
+| `saves_state()` | true: the effect can save itself, the mirrors follow it |
+| `save_state(out)` | writes, after a step, everything its following steps depend on, apart from the generator and the sensed values (the controller keeps those) |
+| `load_state(in)` | reads back what `save_state` wrote, on an effect of the same type and options, started the same way; `false` if it cannot (nothing changed then) |
 
-`StateWriter` et `StateReader` (`components/zilloscope/live_state.h`) écrivent et lisent `u8`, `u16`, `u32`, `i16`,
-`f32` et `text`, petit-boutistes. Les flottants passent **bit pour bit** : une simulation s’écarte de la moindre
-erreur. Au-delà de la fin, toute lecture donne 0 et `ok()` devient faux : `load_state` vérifie `ok()` et `at_end()`
-une fois, à la fin, et refuse une valeur qui n’est pas un nombre fini avant qu’elle n’atteigne un `int`.
+`StateWriter` and `StateReader` (`components/zilloscope/live_state.h`) write and read `u8`, `u16`, `u32`, `i16`,
+`f32` and `text`, little endian. Floats travel **bit for bit**: a simulation drifts apart from the smallest error.
+Past the end, every read gives 0 and `ok()` becomes false: `load_state` checks `ok()` and `at_end()` once, at the
+end, and refuses a value that is not a finite number before it reaches an `int`.
 
-`tests/live_effects_test.cpp` vérifie qu’un miroir parti d’un instantané pris à un pas quelconque, nourri des mêmes
-valeurs, dessine les images de l’appareil ; `tests/join_test.cpp` compte les effets live suivis ainsi.
+`tests/live_effects_test.cpp` checks that a mirror started from a snapshot taken at any step, fed with the same
+values, draws the device’s frames; `tests/join_test.cpp` counts the live effects followed this way.
 
-## 2. L’enregistrement
+## 2. The registration
 
-Le type s’enregistre deux fois, sous le même nom.
+The type is registered twice, under the same name.
 
-**En C++**, une fonction `register_<type>` ajoute la fabrique au registre, à la fin de `sweep.cpp` :
+**In C++**, a `register_<type>` function adds the factory to the registry, at the end of `sweep.cpp`:
 
 ```cpp
 void register_sweep(Registry &registry) {
@@ -248,7 +243,7 @@ void register_sweep(Registry &registry) {
 }
 ```
 
-**En Python**, une ligne dans le `__init__.py` du composant déclare le type, sa taille, ses options et ses fichiers :
+**In Python**, a line in the component’s `__init__.py` declares the type, its size, its options and its files:
 
 ```python
 # sweep: a bar of light sweeping across the display and back.
@@ -256,13 +251,13 @@ void register_sweep(Registry &registry) {
 _effect("sweep", cv.Schema({cv.Optional("speed"): cv.float_range(0.25, 4)}))
 ```
 
-`_effect` appelle `registry.register_effect` avec la taille du projet (`registry.exactly(192, 64)` : ESPHome refuse
-l’effet sur un afficheur d’une autre taille) et les fichiers `sweep.cpp` et `sweep.h`. Le schéma valide les options du
-YAML et donne ses champs au banc du simulateur (voir [Les options](/dev/custom/component-options)).
-Un effet qui se sert d’une **capability** (une fonction matérielle optionnelle de l’afficheur : carte SD, capteur
-de mouvement, de présence, de luminosité, son…, voir [Capabilities](/user/capabilities/overview)) la déclare,
-obligatoire ou optionnelle, dans `extensions=` (une capability est une **extension** du socle, et un effet peut
-exiger toute extension de la même façon), et une option qui en a besoin passe par `registry.needs` :
+`_effect` calls `registry.register_effect` with the project’s size (`registry.exactly(192, 64)`: ESPHome refuses the
+effect on a display of another size) and the files `sweep.cpp` and `sweep.h`. The schema validates the YAML’s options
+and gives its fields to the simulator’s test bench (see [Options](/dev/custom/component-options)).
+An effect that uses a **capability** (an optional hardware function of the display: SD card, motion, presence or
+light sensor, sound…, see [Capabilities](/user/capabilities/overview)) declares it, required or optional, in
+`extensions=` (a capability is an **extension** of the core, and an effect can require any extension the same way),
+and an option that needs it goes through `registry.needs`:
 
 ```python
 registry.register_effect("sand", "megazillo::register_sand", sizes=_SIZE,
@@ -270,36 +265,36 @@ registry.register_effect("sand", "megazillo::register_sand", sizes=_SIZE,
                          schema=cv.Schema({cv.Optional("tilt"): registry.needs("motion", cv.boolean)}))
 ```
 
-| Déclaration | Sur un afficheur qui n’a pas l’extension |
+| Declaration | On a display without the extension |
 |---|---|
-| `REQUIRED` | `esphome config` refuse l’effet |
-| `OPTIONAL` | l’effet est accepté, et tourne sans ce qui en dépend |
-| `needs(…)` sur une option | `esphome config` refuse l’option écrite dans le YAML (sa valeur par défaut ne demande rien) |
+| `REQUIRED` | `esphome config` refuses the effect |
+| `OPTIONAL` | the effect is accepted, and runs without what depends on it |
+| `needs(…)` on an option | `esphome config` refuses the option written in the YAML (its default asks for nothing) |
 
-`FILTER_SOURCE_FILES = registry.source_filter(__name__)` ne laisse compiler sur l’appareil que les effets que son YAML
-nomme. Le test natif, lui, prend tous les `.cpp` des projets : rien à y ajouter.
+`FILTER_SOURCE_FILES = registry.source_filter(__name__)` only lets the device compile the effects its YAML names. The
+native test takes all the projects’ `.cpp` files: nothing to add there.
 
-## 3. L’essayer dans le simulateur
+## 3. Trying it in the simulator
 
-Le simulateur compile **tous** les types du projet, même ceux que le YAML n’utilise pas : l’effet s’essaie avant
-d’être ajouté à la configuration.
+The simulator compiles **all** the project’s types, even those the YAML does not use: the effect can be tried before
+it is added to the configuration.
 
 ```bash
 python3 tools/simulator.py megazillo build
 python3 tools/simulator.py megazillo run
 ```
 
-Dans la page du simulateur, la carte **Test bench** propose le type `sweep` et le champ de son option `speed` :
-l’effet s’applique sur l’appareil simulé et sur le miroir de la page, et y reste jusqu’à `back to the YAML`.
+In the simulator’s page, the **Test bench** card offers the `sweep` type and the field of its `speed` option: the
+effect applies to the simulated device and to the page’s mirror, and stays there until `back to the YAML`.
 
-## 4. Le mesurer
+## 4. Measuring it
 
-Sur l’appareil, un effet dessine à chaque pas de 33 ms, avec la sortie des LED et le réseau dans la même boucle.
-Trop lent, il fait sauter des pas et l’image saccade. La mesure se fait en trois étages, du moins cher au plus
-lourd ; les deux premiers sont ici, le troisième et le budget de chaque puce sont dans
-[Rapide sur l’ESP32](/dev/custom/component-performance) et dans [la fiche du socle](https://github.com/docteurzoidberg/zilloscope-sdk/blob/main/components/zilloscope_fx/PERFORMANCE.md).
+On the device, an effect draws at each 33 ms step, with the LED output and the network in the same loop. Too slow, it
+makes steps be missed and the picture stutters. The measurement goes in three stages, from the cheapest to the
+heaviest; the first two are here, the third and each chip’s budget are in
+[Fast on the ESP32](/dev/custom/component-performance) and in [the core’s sheet](https://github.com/docteurzoidberg/zilloscope-sdk/blob/main/components/zilloscope_fx/PERFORMANCE.md).
 
-### Sur le PC
+### On the PC
 
 ```bash
 python3 tools/bench_effects.py megazillo sweep
@@ -311,32 +306,31 @@ effect  frames vs HEAD  before  after  max
 sweep              new           11.6  136
 ```
 
-Le banc dessine chaque effet seul, 1 000 pas depuis trois instants (0, un jour, 23 jours), et compare ses images à
-celles du dernier commit (`new` pour un effet nouveau, `same` ou `CHANGED` ensuite). Un nom absent du YAML est pris
-comme un type du projet, avec ses options par défaut. Le temps du PC classe les effets, mais ne dit pas celui de
-l’ESP32.
+The bench draws each effect alone, 1,000 steps from three start times (0, a day, 23 days), and compares its frames
+with those of the last commit (`new` for a new effect, `same` or `CHANGED` afterwards). A name absent from the YAML is
+taken as a type of the project, with its default options. The PC’s time ranks the effects, but does not tell the
+ESP32’s.
 
-### Sur la puce de l’afficheur : le firmware de banc
+### On the display’s chip: the bench firmware
 
-Le firmware de banc (`tools/effect_bench/board/`) est un firmware ESP-IDF tout simple, sans ESPHome, sans LED, sans
-réseau. Il est construit avec les effets du projet et les réglages de compilation de l’afficheur : `-Os`, 240 MHz, et
-ceux de la puce (`sdkconfig.defaults.<puce>`). Il dessine chaque effet sur la puce et renvoie ses temps et l’empreinte
-de ses images par USB.
+The bench firmware (`tools/effect_bench/board/`) is a very plain ESP-IDF firmware, without ESPHome, without LEDs,
+without network. It is built with the project’s effects and the display’s build settings: `-Os`, 240 MHz, and the
+chip’s own (`sdkconfig.defaults.<chip>`). It draws each effect on the chip and sends back its times and the
+fingerprint of its frames over USB.
 
-Il faut une carte de la puce de l’afficheur, celle de son YAML matériel :
+It needs a board of the display’s chip, the one of its hardware YAML:
 
-| Projet | Puce | Carte de banc | Port |
+| Project | Chip | Bench board | Port |
 |---|---|---|---|
-| Zillominee | ESP32 | une carte ESP32 nue (DevKit) | pont USB : `/dev/ttyUSB0` |
-| Megazillo | ESP32-S3 | sa propre carte, tant qu’elle n’est pas en service | USB de la puce : `/dev/ttyACM0` |
+| Zillominee | ESP32 | a bare ESP32 board (DevKit) | USB bridge: `/dev/ttyUSB0` |
+| Megazillo | ESP32-S3 | its own board, while it is not in service | the chip’s USB: `/dev/ttyACM0` |
 
-::: warning Le banc flashe la carte
-Il remplace son firmware. Une carte de test, ou la carte d’un afficheur pas encore en service, jamais un afficheur
-en usage.
+::: warning The bench flashes the board
+It replaces its firmware. A test board, or the board of a display not in service yet, never a display in use.
 :::
 
-L’ESP-IDF est celui qu’ESPHome installe : compilez une fois un afficheur ESP32 avant le premier banc. Sous WSL, la
-carte passe par `usbipd` (dans un PowerShell administrateur pour `bind`, une seule fois par carte) :
+The ESP-IDF is the one ESPHome installs: compile an ESP32 display once before the first bench. Under WSL, the board
+goes through `usbipd` (in an administrator PowerShell for `bind`, once per board):
 
 ```powershell
 usbipd list
@@ -347,8 +341,8 @@ usbipd bind --busid <id>
 "/mnt/c/Program Files/usbipd-win/usbipd.exe" attach --wsl --auto-attach --busid <id>
 ```
 
-`--auto-attach` laisse la commande tourner : la console USB de l’ESP32-S3 disparaît à chaque reset, et revient
-seule. Puis, dans un autre terminal :
+`--auto-attach` keeps the command running: the ESP32-S3’s USB console disappears at each reset, and comes back by
+itself. Then, in another terminal:
 
 ```bash
 python3 tools/bench_effects.py megazillo sweep --port /dev/ttyACM0
@@ -363,20 +357,20 @@ effect   avg   max  frames vs PC
 sweep   0.85  0.86          same
 ```
 
-| Colonne | Sens |
+| Column | Meaning |
 |---|---|
-| `avg`, `max` | le temps de dessin d’une image sur la puce, en millisecondes : le calcul seul, sans la boucle de l’appareil (environ 15 % de moins que dans la boucle, mesuré sur la Zillominee) |
-| `frames vs PC` | `same` : la puce dessine exactement les images du PC ; `DIFFERENT` : un calcul n’arrondit pas pareil (une fonction de bibliothèque, un `double`) |
+| `avg`, `max` | a frame’s render time on the chip, in milliseconds: the computation alone, without the device’s loop (about 15 % less than in the loop, measured on the Zillominee) |
+| `frames vs PC` | `same`: the chip draws exactly the PC’s frames; `DIFFERENT`: a computation does not round the same way (a library function, a `double`) |
 
-La première compilation prend quelques minutes ; les suivantes, quelques secondes. Plusieurs effets se mesurent
-d’un coup (`bench_effects.py megazillo sweep plasma --port …`), et sans nom, tous ceux du YAML. `--chip esp32s3`
-force la puce, `--steps N` change le nombre de pas.
+The first build takes a few minutes; the following ones, a few seconds. Several effects are measured at once
+(`bench_effects.py megazillo sweep plasma --port …`), and without a name, all those of the YAML. `--chip esp32s3`
+forces the chip, `--steps N` changes the number of steps.
 
-## 5. L’ajouter à l’afficheur
+## 5. Adding it to the display
 
-**Le YAML** : une ligne dans la liste `zilloscope_effects:` du YAML partagé du projet
-(`projects/megazillo/esphome/devices/megazillo.yaml`), à la place voulue dans la liste ; son nom est celui de
-Home Assistant et la graine de son hasard (voir [Les effets](/user/customize/effects)).
+**The YAML**: a line in the `zilloscope_effects:` list of the project’s shared YAML
+(`projects/megazillo/esphome/devices/megazillo.yaml`), at the wanted place in the list; its name is Home Assistant’s
+and the seed of its randomness (see [Effects](/user/customize/effects)).
 
 ```yaml
 zilloscope_effects:
@@ -384,38 +378,38 @@ zilloscope_effects:
   - sweep: { name: sweep, speed: 1.5 }
 ```
 
-Puis la vérification de la configuration, sans compiler :
+Then the configuration check, without compiling:
 
 ```bash
 python3 tools/toolchain.py run esphome config projects/megazillo/esphome/devices/megazillo-waveshare.yaml
 ```
 
-**Le tableau de bord** : chaque effet du YAML a son icône dans `EFFECT_ICONS` de
-`projects/<projet>/home-assistant/dashboard.py` (un test le vérifie) :
+**The dashboard**: each effect of the YAML has its icon in `EFFECT_ICONS` of
+`projects/<project>/home-assistant/dashboard.py` (a test checks it):
 
 ```python
     "sweep": "mdi:arrow-left-right",
 ```
 
-**Les tests** :
+**The tests**:
 
 ```bash
 python3 tools/run_tests.py
 python3 tools/simulator.py megazillo test mirror
 ```
 
-| Test | Ce qu’il vérifie |
+| Test | What it checks |
 |---|---|
-| le témoin du projet (`witness`) | les images d’un scénario rejoué. Un effet ajouté au YAML change le témoin : c’est voulu, on l’enregistre à nouveau avec `python3 tools/run_tests.py --record-witness`, et on le dit dans le commit |
-| la jonction (`join`) | chaque effet du YAML, rejoint après 4 000 pas par un miroir neuf : il doit dessiner la même chose (la mémoire courte) |
-| `test mirror` | le miroir WebAssembly face au simulateur, mode par mode : `0 / N steps differ` |
+| the project’s witness (`witness`) | the frames of a replayed scenario. An effect added to the YAML changes the witness: that is deliberate, record it again with `python3 tools/run_tests.py --record-witness`, and say so in the commit |
+| the join (`join`) | each effect of the YAML, joined after 4,000 steps by a fresh mirror: it must draw the same thing (the short memory) |
+| `test mirror` | the WebAssembly mirror against the simulator, mode by mode: `0 / N steps differ` |
 
-Le détail des tests est dans [Tester](/dev/custom/component-testing). Enfin, le firmware de l’afficheur se
-recompile et se téléverse (voir [Flasher l’afficheur](/user/firmware/flash)), et le module miroir de la carte se
-recopie dans Home Assistant : son empreinte suit le code et le YAML.
+The tests in detail are in [Testing](/dev/custom/component-testing). Finally, the display’s firmware is rebuilt and
+uploaded (see [Flashing the display](/user/firmware/flash)), and the card’s mirror module is copied to Home Assistant
+again: its fingerprint follows the code and the YAML.
 
-## Et la documentation
+## And the documentation
 
-Un effet de Megazillo prend place dans `illustrations/megazillo.yaml` de ce site, et ses images se dessinent depuis
-`zilloscope-sdk` (`npm run illustrate -- megazillo` dans `web/`). La liste des types du projet, dans
-[Les effets](/user/customize/effects), gagne une ligne, avec ses options.
+A Megazillo effect takes its place in this site’s `illustrations/megazillo.yaml`, and its images are drawn from
+`zilloscope-sdk` (`npm run illustrate -- megazillo` in `web/`). The list of the project’s types, in
+[Effects](/user/customize/effects), gains a line, with its options.

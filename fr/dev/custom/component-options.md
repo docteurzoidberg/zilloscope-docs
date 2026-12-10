@@ -1,0 +1,89 @@
+# Les options
+
+Les options d’un type (un effet, une vue, un écran, une plateforme de mode) s’écrivent dans le YAML, sont validées
+par un **schéma** ESPHome, puis arrivent au C++ **en texte**. Le même schéma donne au banc du simulateur ses
+formulaires.
+
+```text
+YAML ──► schéma (Python) ──► texte ──► Params (C++) ──► param_float, param_int…
+             │
+             └──► catalogue (config.json) ──► formulaires du banc
+```
+
+## Le schéma
+
+Le schéma se passe à la déclaration du type (`schema=`) :
+
+```python
+registry.register_effect("sweep", "megazillo::register_sweep", sizes=_SIZE,
+                         schema=cv.Schema({cv.Optional("speed"): cv.float_range(0.25, 4)}),
+                         sources=["sweep.cpp"], component=__name__)
+```
+
+Les options sont **facultatives** (`cv.Optional`), sans valeur par défaut dans le schéma de préférence : le C++ a la
+sienne (`param_float(params, "speed", 1.0f)`), la même pour l’appareil, le simulateur et le banc. Une option donnée
+avec `default=` passe quand même, en texte.
+
+## Ce que le banc en comprend
+
+`registry.describe_options` lit le schéma et décrit chaque option pour le banc (`config.json`, `catalog`) :
+
+| Validateur | Genre | Ce que le banc propose |
+|---|---|---|
+| `cv.boolean` | `bool` | une case |
+| `cv.int_`, `cv.int_range(a, b)` | `int` | un nombre entier, avec ses bornes |
+| `cv.float_`, `cv.float_range(a, b)` | `float` | un nombre, avec ses bornes |
+| `cv.one_of(...)` | `choice` | une liste |
+| autre chose | `text` | un champ de texte |
+
+Un validateur maison se décrit par `@registry.option_kind` : son genre, et une aide pour le champ.
+
+```python
+@registry.option_kind("color")
+def _color(value):
+    """A colour as 0xRRGGBB (a number in YAML) or "#RRGGBB", given to the C++ as "#RRGGBB"."""
+    ...
+    return f"#{value:06x}"
+
+
+@registry.option_kind("text", hint="below:#rrggbb;...;:#rrggbb (ascending, the last one without below)")
+def _temp_colors(value):
+    ...
+```
+
+Ces deux exemples viennent de la Zillominee (`zillominee_screens/__init__.py`) : les couleurs de sa vue d’horloge, et
+les couleurs de sa température par paliers, qu’un validateur transforme en une ligne de texte que lit la vue.
+
+## Une option qui a besoin d’une capability
+
+Une option qui n’a de sens qu’avec une extension passe par `registry.needs` :
+
+```python
+schema=cv.Schema({cv.Optional("tilt"): registry.needs("motion", cv.boolean)})
+```
+
+Écrite dans le YAML d’un afficheur sans la capability `motion`, l’option est refusée par `esphome config`, avec ce
+qu’il faut ajouter. Sa valeur par défaut, elle, ne demande rien. Le banc marque l’option (`needs`).
+
+## Des valeurs en texte
+
+Le C++ reçoit les options en `Params` (`components/zilloscope/params.h`), une table de textes : le code généré pour
+l’appareil et la configuration du simulateur passent le même texte, lu de la même façon.
+
+| Fonction | Lit | Une valeur illisible |
+|---|---|---|
+| `param_text(params, clé, défaut)` | le texte | — |
+| `param_int` | un entier décimal, ou hexadécimal après `0x` | le défaut |
+| `param_float` | un flottant ; `nan` et `inf` sont refusés | le défaut |
+| `param_bool` | `true`, `1`, `yes`, `on` et leurs contraires | le défaut |
+| `param_color` | `0xRRGGBB`, `#RRGGBB` ou un nombre décimal | le défaut |
+
+Le banc envoie du texte libre : chaque lecture **retombe sur le défaut** plutôt que d’accepter une valeur que le
+schéma n’aurait pas laissée passer. Un constructeur borne aussi ce qu’il lit quand une valeur hors bornes casserait
+le dessin (`std::max(1L, …)`).
+
+## Les options et l’empreinte
+
+Les options font partie de la configuration : en changer une dans le YAML change l’empreinte de l’afficheur, et le
+module miroir de la carte doit être reconstruit. Les essais du banc, eux, restent hors de la configuration et de
+l’empreinte.
