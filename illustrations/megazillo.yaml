@@ -30,6 +30,8 @@ illustrations:
   screens/stream-waiting: { screen: stream_waiting }
   screens/stream-remote: { screen: stream_remote }
   screens/offline: { screen: offline }
+  # The screen of an effect whose capability is missing: marbles without the motion capability (absent in a recording)
+  screens/no-capability: { effect: marbles, seconds: 3 }
   # Notifications: each type (0 information, 1 warning, 2 alert), with words read the same in English and French
   notifications/info: { notify: { type: 0, content: "TAXI" }, seconds: 3.5 }
   notifications/warning: { notify: { type: 1, content: "BUS 5 MIN" }, seconds: 3.5 }

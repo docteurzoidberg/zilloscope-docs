@@ -50,6 +50,8 @@ says so in Home Assistant.
 An effect that needs an absent capability shows in its place the **NO** screen, followed by the name of what is
 missing (`NO MOTION`, `NO SD CARD`…), pulsing slowly. It comes back as soon as the hardware does.
 
+![Megazillo's NO MOTION screen: the marbles effect without its IMU](/media/megazillo/screens/no-capability.webp)
+
 ## The setup assistants
 
 Each capability has an **assistant** in the **Setup** tab of the display's page: it checks the hardware, and for

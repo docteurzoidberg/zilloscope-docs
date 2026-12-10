@@ -51,6 +51,8 @@ un capteur, une carte insérée pour `sd`. Sinon elle est **absente**, et l’af
 Un effet qui exige une capability absente montre à sa place l’écran **NO**, suivi du nom de ce qui manque (`NO
 MOTION`, `NO SD CARD`…), qui pulse doucement. Il reprend dès que le matériel revient.
 
+![L’écran NO MOTION de Megazillo : l’effet marbles sans son IMU](/media/megazillo/screens/no-capability.webp)
+
 ## Les assistants de mise en place
 
 Chaque capability a un **assistant** dans l’onglet **Setup** de la page de l’afficheur : il vérifie le matériel, et

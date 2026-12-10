@@ -114,6 +114,11 @@
     "frames": "1056b33803540187",
     "render": "9149812702be3216"
   },
+  "screens/no-capability": {
+    "recording": "8b9fff7624572c4b",
+    "frames": "29d058ea747fa992",
+    "render": "c13cde8930c47965"
+  },
   "screens/offline": {
     "recording": "4deb136093fc85af",
     "frames": "91ceff88854fdd05",

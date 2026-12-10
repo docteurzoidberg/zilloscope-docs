@@ -57,6 +57,9 @@ Depuis la page web de l’afficheur, l’onglet **Paint** dessine directement su
 `paint` et montre le dessin pendant qu’il se trace, dans tous les navigateurs ouverts sur la page et, avec l’add-on
 Cast, dans la carte de Home Assistant. Le dessin reste jusqu’au redémarrage de l’afficheur.
 
+![Un dessin fait depuis l’onglet Paint de la page de Megazillo](/media/web/paint-dark.webp){.zs-dark}
+![Un dessin fait depuis l’onglet Paint de la page de Megazillo](/media/web/paint-light.webp){.zs-light}
+
 Un dessin se garde comme image : dans le navigateur, sur l’afficheur lui-même, sur sa carte microSD ou dans la
 galerie de l’add-on Cast. Une image gardée se remontre depuis la page, ou depuis une automatisation avec le service
 `paint_show` et son nom. Voir [Le dessin](/fr/user/web/paint).

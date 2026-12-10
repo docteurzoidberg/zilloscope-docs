@@ -55,6 +55,9 @@ From the display's web page, the **Paint** tab draws right on the screen: the di
 and shows the drawing as it is traced, in every browser open on the page and, with the Cast add-on, in the Home
 Assistant card. The drawing stays until the display restarts.
 
+![A drawing made from the Paint tab of Megazillo's page](/media/web/paint-dark.webp){.zs-dark}
+![A drawing made from the Paint tab of Megazillo's page](/media/web/paint-light.webp){.zs-light}
+
 A drawing can be kept as an image: in the browser, on the display itself, on its microSD card or in the Cast add-on's
 gallery. A kept image is shown again from the page, or from an automation with the `paint_show` service and its name.
 See [Drawing](/user/web/paint).

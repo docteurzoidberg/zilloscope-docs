@@ -86,6 +86,7 @@ LED look (`web/common/display.ts`, `devices/megazillo.simulator.json`) and the r
 | `megazillo/screens/stream-waiting` | the stream mode, no stream yet | `user/streaming/e131` | `S/ota_stream.cpp` |
 | `megazillo/screens/stream-remote` | the card during a stream, without relay | `user/home-assistant/card` | `S/ota_stream.cpp` |
 | `megazillo/screens/offline` | the card when the device is offline | `user/home-assistant/card`, `user/appendix/troubleshooting`, `index` | `S/offline.cpp` |
+| `megazillo/screens/no-capability` | an effect whose capability is missing: `marbles` without the motion capability, `NO MOTION` | `user/capabilities/overview` | `components/zilloscope/unavailable.cpp` |
 | `megazillo/scenarios/boot` | power-on: the splash, the wait, the clock | `user/start/everyday-use`, `index` | `S/splash.cpp`, `S/waiting.cpp`, `controller.cpp` |
 | `megazillo/scenarios/ota` | an update from the clock to the reboot | — | `S/ota_stream.cpp`, `controller.cpp` |
 | `megazillo/scenarios/stream` | a pixel stream arriving and ending | `user/start/everyday-use`, `user/streaming/e131`, `index` | `S/ota_stream.cpp`, `controller.cpp`, `web/simulator/tools/record.ts` (the pattern) |
@@ -119,8 +120,8 @@ languages.
 |---|---|---|---|
 | `web/home-dark` | the Home tab, 760 px wide: the display live (the clock), the quick buttons, the Modes section open | `user/web/overview` | `web/embed/src/elements/home/`, `web/embed/src/elements/app.ts` |
 | `web/home-light` | the same, light theme | `user/web/overview` | the same |
-| `web/paint-dark` | the Paint tab, 1280 px wide: a drawing (a house, HELLO, the moon), the tools, the colours | `user/web/paint` | `web/embed/src/elements/paint/` |
-| `web/paint-light` | the same, light theme | `user/web/paint` | the same |
+| `web/paint-dark` | the Paint tab, 1280 px wide: a drawing (a house, HELLO, the moon), the tools, the colours | `user/start/everyday-use`, `user/web/paint` | `web/embed/src/elements/paint/` |
+| `web/paint-light` | the same, light theme | `user/start/everyday-use`, `user/web/paint` | the same |
 | `web/paint-images-dark` | the same, with the images drawer open on the display's images, the drawing saved | `user/web/paint` | `web/embed/src/elements/paint/paint-files.ts` |
 | `web/paint-images-light` | the same, light theme | `user/web/paint` | the same |
 | `web/setup-dark` | the Setup tab, 760 px wide: Megazillo's five assistants, none set | `user/web/setup` | `web/embed/src/elements/setup/`, the capabilities of `megazillo.yaml` |
