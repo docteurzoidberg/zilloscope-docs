@@ -62,18 +62,23 @@ partout.
 |---|---|
 | `fx::floor` | `std::floor` exact, sans appel de bibliothèque |
 | `fx::sqrt(v)`, `fx::divide(a, b)` | la racine carrée et la division, les mêmes flottants sans appel de bibliothèque |
+| `fx::length(x, y)` | la longueur d’un vecteur, le même flottant partout |
 | `fx::clamp01(v)`, `fx::lerp(a, b, t)` | une valeur bornée à 0..1 ; le chemin de a à b |
 | `fx::isin`, `fx::icos`, `fx::isin8` | la table de sinus, 256 pas par tour |
 | `fx::wave(a)`, `fx::cowave(a)` | la table lue entre ses pas, sinus et cosinus |
 | `fx::sin_phase(phase, période)`, `cos_phase` | le sinus d’une fraction de tour, exact quelle que soit la durée écoulée |
 | `fx::tmul`, `fx::round_js`, `fx::below`, `fx::rangef` | les calculs du laboratoire, à l’identique |
-| `fx::turn(now, period)`, `fx::units(radians)`, `fx::wrapf(x, n)` | un angle sur la table qui fait un tour par période ; des radians en pas de la table ; une position dans un monde qui boucle |
+| `fx::turn(now, period)`, `fx::units(radians)` | un angle sur la table qui fait un tour par période ; des radians en pas de la table |
+| `fx::wrapf(x, n)`, `fx::wrapi(x, n)` | une position dans un monde qui boucle, en flottants ou entière |
 | `fx::channel(v)` | une composante de couleur arrondie une fois et bornée à 0..255 |
 | `fx::smoothstep(t)`, `smoothstep(a, b, v)`, `ease(t)` | le pas lissé 3t² − 2t³, de t, de v entre a et b, ou d’un t quelconque (0 avant 0, 1 après 1) |
 | `fx::bounce(v, n)` | l’aller-retour entre 0 et n |
 | `fx::turn_of(x, y)`, `fx::angle_of(x, y)` | la direction d’un vecteur sur la table de sinus (256 par tour), le même flottant partout : une arctangente rapide de 0 à 256, à un quart de pas près, et une précise de −128 à 128, pour ce qui dirige un jeu |
+| `fx::half_turn(a)` | un angle ramené entre −128 et 128 |
 | `fx::decay(x)` | e⁻ˣ pour x ≥ 0, le même flottant partout |
 | `fx::hsvf(h, s, v)` | une teinte en tours, une saturation et une valeur vers une couleur en flottants (`fx::Colorf`), à arrondir une fois mélangée |
+| `fx::colorf(rgb)`, `fx::mix(a, b, k)`, `fx::scaled(c, k)`, `fx::rounded(c)` | une couleur en flottants à partir d’une couleur entière ; deux d’entre elles mélangées ; une couleur sous une lumière ; celle à dessiner, arrondie une fois |
+| `fx::part256(k)` | une part de 0 à 1 dans les 256es que prennent les lumières du crayon |
 | `fx::word(rgb)`, `color_of`, `write(q, word)`, `between(a, b, k)` | une couleur en un mot, dans l’ordre des octets du canevas, pour les boucles rapides : ses trois octets écrits, deux couleurs mélangées |
 | `fx::table_phase(now, rate)` | un angle sur la table tournant de `rate` millièmes de pas par seconde, exact quelle que soit la durée |
 | `fx::gradient` | une table de couleurs depuis des arrêts |

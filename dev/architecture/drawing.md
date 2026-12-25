@@ -59,18 +59,23 @@ Hashes, for what is drawn from a number rather than from a generator (a particle
 |---|---|
 | `fx::floor` | `std::floor`, exact, without a library call |
 | `fx::sqrt(v)`, `fx::divide(a, b)` | the square root and the division, the same floats without a library call |
+| `fx::length(x, y)` | the length of a vector, the same float everywhere |
 | `fx::clamp01(v)`, `fx::lerp(a, b, t)` | a value bounded to 0..1; the way from a to b |
 | `fx::isin`, `fx::icos`, `fx::isin8` | the sine table, 256 steps per turn |
 | `fx::wave(a)`, `fx::cowave(a)` | the table read between its steps, sine and cosine |
 | `fx::sin_phase(phase, period)`, `cos_phase` | the sine of a fraction of a turn, exact however long the time elapsed |
 | `fx::tmul`, `fx::round_js`, `fx::below`, `fx::rangef` | the lab’s computations, identical |
-| `fx::turn(now, period)`, `fx::units(radians)`, `fx::wrapf(x, n)` | an angle on the table turning once a period; radians as table steps; a position in a looping world |
+| `fx::turn(now, period)`, `fx::units(radians)` | an angle on the table turning once a period; radians as table steps |
+| `fx::wrapf(x, n)`, `fx::wrapi(x, n)` | a position in a looping world, in floats or whole |
 | `fx::channel(v)` | a colour channel rounded once and bounded to 0..255 |
 | `fx::smoothstep(t)`, `smoothstep(a, b, v)`, `ease(t)` | the smooth step 3t² − 2t³, of t, of v between a and b, or of any t (0 before 0, 1 after 1) |
 | `fx::bounce(v, n)` | there and back between 0 and n |
 | `fx::turn_of(x, y)`, `fx::angle_of(x, y)` | the direction of a vector on the sine table (256 per turn), the same float everywhere: a quick arctangent from 0 to 256, within a quarter of a step, and a fine one from −128 to 128, for what steers a game |
+| `fx::half_turn(a)` | an angle brought back between −128 and 128 |
 | `fx::decay(x)` | e⁻ˣ for x ≥ 0, the same float everywhere |
 | `fx::hsvf(h, s, v)` | a hue in turns, a saturation and a value to a colour in floats (`fx::Colorf`), to round once it is mixed |
+| `fx::colorf(rgb)`, `fx::mix(a, b, k)`, `fx::scaled(c, k)`, `fx::rounded(c)` | a colour in floats from a whole one; two of them mixed; one in a light; the one to draw, rounded once |
+| `fx::part256(k)` | a part from 0 to 1 in the 256ths that the pen’s lights take |
 | `fx::word(rgb)`, `color_of`, `write(q, word)`, `between(a, b, k)` | a colour in one word, in the order of the canvas’s bytes, for fast loops: its three bytes written, two of them mixed |
 | `fx::table_phase(now, rate)` | an angle on the table turning at `rate` thousandths of a step per second, exact however long the time |
 | `fx::gradient` | a colour table from stops |
