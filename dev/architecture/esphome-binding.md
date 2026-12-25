@@ -6,7 +6,9 @@ the controller.
 
 ## What `zilloscope_esphome` does
 
-`components/zilloscope/zilloscope_esphome.h` is the only file of the `zilloscope` component that knows ESPHome. It:
+`components/zilloscope/zilloscope_esphome.h` is the binding of the `zilloscope` component. Three files
+serve it: `service_adapter_esphome.h` (a Home Assistant action made from its declaration), `capability_esphome.h` (the
+base of the capabilities’ bindings) and `icon_downloader_esphome.h` (the icons and the pictures downloaded). It:
 
 | Role | How |
 |---|---|
