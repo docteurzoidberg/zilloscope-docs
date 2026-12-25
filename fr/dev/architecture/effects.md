@@ -65,8 +65,9 @@ dessin par pas ([Rapide sur l’ESP32](/fr/dev/custom/component-performance)).
 
 ## Où ils vivent
 
-Les effets sont dessinés pour une taille : ils vont dans les projets
-(`projects/<nom>/esphome/components/<nom>_effects/`), une paire `<type>.cpp` / `<type>.h` et une fonction
-`register_<type>` chacun. L’appareil ne compile que ceux que son YAML nomme.
+Les effets sont dessinés pour une taille : ils vont dans les projets, chacun dans un composant à lui
+(`projects/<nom>/esphome/components/<nom>_effect_<type>/`) avec son code, ses options, son icône et ses tests.
+L’appareil ne compile que ceux que son YAML nomme. Le socle n’a aucun effet, seulement ce avec quoi ils dessinent
+([Le dessin](/fr/dev/architecture/drawing)).
 
 L’écrire : [Un effet, pas à pas](/fr/dev/custom/component-effect).

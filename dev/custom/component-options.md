@@ -14,9 +14,8 @@ YAML ──► schema (Python) ──► text ──► Params (C++) ──► p
 The schema is passed in the type’s declaration (`schema=`):
 
 ```python
-registry.register_effect("sweep", "megazillo::register_sweep", sizes=_SIZE,
-                         schema=cv.Schema({cv.Optional("speed"): registry.SPEED}),
-                         sources=["sweep.cpp"], component=__name__)
+registry.register_effect("sweep", "megazillo::register_sweep", sizes=registry.exactly(192, 64),
+                         schema=cv.Schema({cv.Optional("speed"): registry.SPEED}))
 ```
 
 Options are **optional** (`cv.Optional`), preferably without a default in the schema: the C++ has its own

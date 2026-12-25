@@ -32,6 +32,10 @@ Les écrans, les vues et les effets dessinés pour une taille vont dans leur pro
 qu’il accepte (`registry.exactly(192, 64)`, `registry.between(...)`), et ESPHome refuse un type sur un afficheur d’une
 autre taille. Le socle ne fournit aucun écran : chaque projet les apporte tous.
 
+À l’inverse, une fonction générique de maths ou de dessin va dans le socle, même pour un seul effet, après avoir regardé
+ce que le socle a déjà : `components/zilloscope_fx/README.md` et `components/zilloscope_gfx/README.md` en donnent la
+liste, fonction par fonction. Un effet ne se sert jamais des fichiers d’un autre effet.
+
 ## Du code sans plateforme
 
 Le code partagé est en **C++17**, sans ESPHome, sans ESP-IDF, sans Emscripten : il est compilé pour l’appareil, en
@@ -40,8 +44,8 @@ WebAssembly.
 
 ## Des composants à plat
 
-ESPHome ne compile que les fichiers à la racine d’un composant : **pas de sous-dossier**. Une paire `<type>.h` /
-`<type>.cpp` par effet, à côté de son `__init__.py`.
+ESPHome ne compile que les fichiers à la racine d’un composant : **pas de sous-dossier**. Un effet a un composant à lui :
+`<type>.h` / `<type>.cpp` à côté de son `__init__.py` ; ses tests sont dans `tests/`, qu’ESPHome laisse de côté.
 
 ## Pas de lambda dans le YAML
 

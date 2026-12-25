@@ -14,9 +14,10 @@ How to read the tables:
   `.png`; the pages show the `.webp`.
 - **Used in**: the pages, by their English path (the French twin is included). `index` is the home page
   (`ZsHome.vue`, `ZsVisual.vue`), `_stubs` the "under construction" pages (`ZsConstruction.vue`), `—` nowhere.
-- **Depends on**: paths in `zilloscope-sdk`. `E/` is `projects/megazillo/esphome/components/megazillo_effects/`,
-  `E:snow` is `projects/megazillo/esphome/components/megazillo_effect_snow/`, the component of an effect on its own, and
-  `S/` is `projects/megazillo/esphome/components/megazillo_screens/`.
+- **Depends on**: paths in `zilloscope-sdk`. `E:snow` is `projects/megazillo/esphome/components/megazillo_effect_snow/`,
+  the component of an effect, `E:plasma/plasma.cpp` a file of one, `Z:snow` is
+  `projects/zillominee/esphome/components/zillominee_effect_snow/`, one of the Zillominee's, and `S/` is
+  `projects/megazillo/esphome/components/megazillo_screens/`.
 
 ## How each kind is made
 
@@ -40,10 +41,10 @@ LED look (`web/common/display.ts`, `devices/megazillo.simulator.json`) and the r
 
 | Change in zilloscope-sdk | Regenerate | Also check |
 |---|---|---|
-| an effect (`E/<effect>.cpp` or `E:<effect>`) or its options in `megazillo.yaml` | its `megazillo/effects/…`, and `megazillo/home/…` for aurora, matrix, sunset | the social cards, if `home/sunset` changed |
+| an effect (`E:<effect>`) or its options in `megazillo.yaml` | its `megazillo/effects/…`, and `megazillo/home/…` for aurora, matrix, sunset | the social cards, if `home/sunset` changed |
 | a screen (`S/<screen>.cpp`, `S/style.cpp`) | its `megazillo/screens/…`, the scenarios that show it | the dashboard screenshots, if the card shows it |
 | the notification screen (`S/notification.cpp`), its speed or its font | `megazillo/notifications/…` | `DOORBELL` frame times in `ZsHome.vue`; the figures of `user/home-assistant/notifications` (11 characters, 64 px/s, 4 s) |
-| an effect of the Zillominee (`projects/zillominee/esphome/components/zillominee_effects/`) or its options in `zillominee.yaml` | its `zillominee/effects/…` (`npm run illustrate -- zillominee`) | — |
+| an effect of the Zillominee (`Z:<effect>`) or its options in `zillominee.yaml` | its `zillominee/effects/…` (`npm run illustrate -- zillominee`) | — |
 | a view (`S/clock_view.cpp`, `S/weather_view.cpp`, `S/weather_icons.cpp`, `S/media_view.cpp`, `S/tiles_view.cpp`, `S/flights_view.cpp`) | `megazillo/views/…`, `zillominee/cover` for the Zillominee's | — |
 | the lifecycle or the stream (`components/zilloscope/controller.cpp`) | `megazillo/scenarios/…` | — |
 | the LED look (`web/common/display.ts`, `megazillo.simulator.json`) | every recording (`npm run illustrate` does it alone) | the social cards |
@@ -51,7 +52,7 @@ LED look (`web/common/display.ts`, `devices/megazillo.simulator.json`) and the r
 | the card (`web/card/`) | the dashboard screenshots | — |
 | the entity names in `megazillo.yaml` | `ZsVisual:entities`, the dashboard screenshots | the entity tables of the pages (text) |
 | the skills `/setup` writes (their templates, `.claude/setup/templates/`) | `ZsVisual:agent` (`SKILLS`) | — |
-| `E/plasma.cpp` | `ZsVisual:code`, `ZsVisual:editor` (code excerpts) | — |
+| `E:plasma/plasma.cpp` | `ZsVisual:code`, `ZsVisual:editor` (code excerpts) | — |
 | `tools/new_display.py` | `ZsVisual:terminal` (its output) | — |
 | the add-on's options, name, description or version (`addon/zilloscope_cast/config.yaml`, `translations/`) | the add-on screenshots (`home-assistant/cast-…`) | the option tables of `user/home-assistant/cast-addon` (text) |
 | the display's web page (`web/embed/`), its tabs or the setup assistants (`components/*/…_setup.cpp`) | the web page screenshots (`web/…`) | the tab tables of `user/web/overview` (text) |
@@ -61,117 +62,117 @@ LED look (`web/common/display.ts`, `devices/megazillo.simulator.json`) and the r
 
 | Image | Shows | Used in | Depends on |
 |---|---|---|---|
-| `megazillo/effects/fire` | the fire effect | `user/projects/megazillo`, `user/projects/megazillo-effects` | `E/fire.cpp` |
-| `megazillo/effects/fire-fine` | fire, 1 × 1 cells (`fire_fine`) | `user/projects/megazillo-effects` | `E/fire.cpp` |
-| `megazillo/effects/fire-coarse` | fire, 4 × 4 cells (`fire_coarse`) | `user/projects/megazillo-effects` | `E/fire.cpp` |
-| `megazillo/effects/bubbles` | the bubbles effect | `user/projects/megazillo-effects` | `E/bubbles.cpp` |
+| `megazillo/effects/fire` | the fire effect | `user/projects/megazillo`, `user/projects/megazillo-effects` | `E:fire` |
+| `megazillo/effects/fire-fine` | fire, 1 × 1 cells (`fire_fine`) | `user/projects/megazillo-effects` | `E:fire` |
+| `megazillo/effects/fire-coarse` | fire, 4 × 4 cells (`fire_coarse`) | `user/projects/megazillo-effects` | `E:fire` |
+| `megazillo/effects/bubbles` | the bubbles effect | `user/projects/megazillo-effects` | `E:bubbles` |
 | `megazillo/effects/snow` | the snow effect | `user/projects/megazillo-effects` | `E:snow` |
-| `megazillo/effects/matrix` | the matrix effect | `user/projects/megazillo-effects` | `E/matrix.cpp` |
-| `megazillo/effects/trees` | the trees effect | `user/projects/megazillo-effects` | `E/trees.cpp` |
-| `megazillo/effects/aliens` | the aliens effect | `user/start/everyday-use`, `index`, `user/projects/megazillo-effects` | `E/aliens.cpp` |
-| `megazillo/effects/aurora` | the aurora effect | `index`, `user/projects/megazillo`, `user/projects/megazillo-effects` | `E/aurora.cpp` |
-| `megazillo/effects/warp` | the warp effect | `user/projects/megazillo-effects` | `E/warp.cpp`, `E/warp_stars.h` |
-| `megazillo/effects/sunset` | the sunset effect | `user/home-assistant/automations`, `user/projects/megazillo`, `user/projects/megazillo-effects` | `E/sunset.cpp` |
-| `megazillo/effects/plasma` | the plasma effect | `index`, `user/projects/megazillo-effects` | `E/plasma.cpp` |
-| `megazillo/effects/aquarium` | the aquarium effect | `user/projects/megazillo-effects` | `E/aquarium.cpp` |
-| `megazillo/effects/aquarium-full` | the aquarium_full effect (a variant of `aquarium`, its options in `megazillo.yaml`) | `user/projects/megazillo`, `user/projects/megazillo-effects` | `E/aquarium.cpp` |
-| `megazillo/effects/crystals` | the crystals effect | `user/projects/megazillo-effects` | `E/crystals.cpp` |
-| `megazillo/effects/matrix-origin` | the matrix_origin effect (a variant of `matrix`, its options in `megazillo.yaml`) | `user/projects/megazillo-effects` | `E/matrix.cpp` |
-| `megazillo/effects/hyperspace` | the hyperspace effect (a variant of `warp`, its options in `megazillo.yaml`) | `user/projects/megazillo-effects` | `E/warp.cpp`, `E/warp_stars.h` |
-| `megazillo/effects/warp-tunnel` | the warp_tunnel effect (a variant of `warp`, its options in `megazillo.yaml`) | `user/projects/megazillo-effects` | `E/warp.cpp`, `E/warp_stars.h` |
-| `megazillo/effects/warp-rainbow` | the warp_rainbow effect (a variant of `warp`, its options in `megazillo.yaml`) | `user/projects/megazillo-effects` | `E/warp.cpp`, `E/warp_stars.h` |
-| `megazillo/effects/warp-ludicrous` | the warp_ludicrous effect (`ludicrous: tour`, its first jump up to the tunnel of tartan) | `user/projects/megazillo-effects` | `E/warp*` |
-| `megazillo/effects/sunset-cycle` | the sunset_cycle effect (a variant of `sunset`, its options in `megazillo.yaml`) | `user/projects/megazillo-effects` | `E/sunset.cpp` |
-| `megazillo/effects/sunset-city` | the sunset_city effect (a variant of `sunset`, its options in `megazillo.yaml`) | `user/projects/megazillo`, `user/projects/megazillo-effects` | `E/sunset.cpp` |
-| `megazillo/effects/sunset-sea` | the sunset_sea effect (a variant of `sunset`, its options in `megazillo.yaml`) | `user/projects/megazillo-effects` | `E/sunset.cpp` |
-| `megazillo/effects/sunset-all` | the sunset_all effect (a variant of `sunset`, its options in `megazillo.yaml`) | `user/projects/megazillo-effects` | `E/sunset.cpp` |
-| `megazillo/effects/plasma-lava` | the plasma_lava effect (a variant of `plasma`, its options in `megazillo.yaml`) | `user/projects/megazillo`, `user/projects/megazillo-effects` | `E/plasma.cpp` |
-| `megazillo/effects/plasma-neon` | the plasma_neon effect (a variant of `plasma`, its options in `megazillo.yaml`) | `user/projects/megazillo-effects` | `E/plasma.cpp` |
-| `megazillo/effects/marbles` | the marbles effect, the display moved (record.ts `motion`: tilted, laid flat, tapped) | `user/projects/megazillo-effects` | `E/marbles.cpp` |
-| `megazillo/effects/bricks` | the bricks effect (a brick breaker, 12 s from the start of a level) | `user/projects/megazillo`, `user/projects/megazillo-effects` | `E/bricks.cpp`, `components/zilloscope_fx/brick_game.cpp` |
-| `megazillo/effects/bricks-duel` | the bricks_duel effect (style `duel`) | `user/projects/megazillo-effects` | `E/bricks.cpp`, `components/zilloscope_fx/brick_game.cpp` |
-| `megazillo/effects/bricks-pictures` | the bricks_pictures effect (style `pictures`) | `user/projects/megazillo-effects` | `E/bricks.cpp`, `components/zilloscope_fx/brick_game.cpp` |
-| `megazillo/effects/life` | the life effect (the Game of Life, 12 s from the start of a board) | `user/projects/megazillo-effects` | `E/life.cpp`, `components/zilloscope_fx/life.cpp` |
-| `megazillo/effects/life-mandala` | the life_mandala effect (style `mandala`) | `user/projects/megazillo-effects` | `E/life.cpp`, `components/zilloscope_fx/life.cpp` |
-| `megazillo/effects/life-machines` | the life_machines effect (style `machines`) | `user/projects/megazillo-effects` | `E/life.cpp`, `components/zilloscope_fx/life.cpp` |
-| `megazillo/effects/plumber` | the plumber effect (a platform game, 12 s from the start of a level) | `user/projects/megazillo-effects` | `E/plumber.cpp` |
-| `megazillo/effects/meteors` | the meteors effect (a ship in a field of rocks, 14 s from the start of a wave) | `user/projects/megazillo-effects` | `E/meteors.cpp`, `components/zilloscope_fx/rock_game.cpp` |
-| `megazillo/effects/meteors-neon` | the meteors_neon effect (style `neon`) | `user/projects/megazillo-effects` | `E/meteors.cpp`, `components/zilloscope_fx/rock_game.cpp` |
-| `megazillo/effects/meteors-relief` | the meteors_relief effect (style `relief`) | `user/projects/megazillo-effects` | `E/meteors.cpp`, `components/zilloscope_fx/rock_game.cpp` |
-| `megazillo/effects/meteors-deep` | the meteors_deep effect (style `deep`) | `user/projects/megazillo-effects` | `E/meteors.cpp`, `components/zilloscope_fx/rock_game.cpp` |
-| `megazillo/effects/shooter` | the shooter effect (a side-scrolling shooter, 11 s from the start of a raid) | `user/projects/megazillo-effects` | `E/shooter.cpp` |
-| `megazillo/effects/shooter-shadows` | the shooter_shadows effect (style `shadows`) | `user/projects/megazillo-effects` | `E/shooter.cpp` |
-| `megazillo/effects/train` | the train effect (trains seen from outside, 6 s from the start of the tour) | `user/projects/megazillo-effects` | `E/train.cpp` |
-| `megazillo/effects/train-steam` | the train_steam effect (style `steam`) | `user/projects/megazillo-effects` | `E/train.cpp` |
-| `megazillo/effects/train-bullet` | the train_bullet effect (style `bullet`) | `user/projects/megazillo-effects` | `E/train.cpp` |
-| `megazillo/effects/train-freight` | the train_freight effect (style `freight`) | `user/projects/megazillo-effects` | `E/train.cpp` |
-| `megazillo/effects/train-night` | the train_night effect (style `night`) | `user/projects/megazillo-effects` | `E/train.cpp` |
-| `megazillo/effects/train-frontier` | the train_frontier effect (style `frontier`) | `user/projects/megazillo-effects` | `E/train.cpp` |
-| `megazillo/effects/train-metro` | the train_metro effect (style `metro`) | `user/projects/megazillo-effects` | `E/train.cpp` |
-| `megazillo/effects/bombers` | the bombers effect (four players in a maze, 12 s from the start of a round) | `user/projects/megazillo-effects` | `E/bombers.cpp` |
-| `megazillo/effects/bombers-dark` | the bombers_dark effect (style `dark`) | `user/projects/megazillo-effects` | `E/bombers.cpp` |
-| `megazillo/effects/screensavers-pipes` | the screensavers effect, style `pipes`: pipes that fill the space | `user/projects/megazillo-effects` | `E/screensavers.cpp`, `E/screensavers_pipes.cpp` |
-| `megazillo/effects/screensavers-flying` | the screensavers effect, style `flying`: winged television sets | `user/projects/megazillo-effects` | `E/screensavers.cpp`, `E/screensavers_flying.cpp` |
-| `megazillo/effects/screensavers-lines` | the screensavers effect, style `lines`: shapes that bounce, and their echoes | `user/projects/megazillo-effects` | `E/screensavers.cpp`, `E/screensavers_lines.cpp` |
-| `megazillo/effects/screensavers-logo` | the screensavers effect, style `logo`: the logo that bounces | `user/projects/megazillo-effects` | `E/screensavers.cpp`, `E/screensavers_logo.cpp` |
-| `megazillo/effects/screensavers-maze` | the screensavers effect, style `maze`: the walk in the maze | `user/projects/megazillo-effects` | `E/screensavers.cpp`, `E/screensavers_maze.cpp` |
-| `megazillo/effects/screensavers-skyline` | the screensavers effect, style `skyline`: the town's windows | `user/projects/megazillo-effects` | `E/screensavers.cpp`, `E/screensavers_skyline.cpp` |
-| `megazillo/effects/marble-run` | the marble_run effect (the whole machine) | `user/projects/megazillo-effects` | `E/marble_run.cpp` |
-| `megazillo/effects/marble-run-neon` | the marble_run_neon effect (`neon`) | `user/projects/megazillo-effects` | `E/marble_run.cpp` |
-| `megazillo/effects/marble-run-close-up` | the marble_run_close_up effect (style `close_up`: a marble from the lift to the see-saw) | `user/projects/megazillo-effects` | `E/marble_run.cpp` |
-| `megazillo/effects/fireworks` | the fireworks effect (the first shells of a show, over the town) | `user/projects/megazillo-effects` | `E/fireworks.cpp` |
-| `megazillo/effects/fireworks-new-year` | the fireworks_new_year effect (`new_year`: the countdown, then the wishes) | `user/projects/megazillo-effects` | `E/fireworks.cpp` |
-| `megazillo/effects/fireworks-close-up` | the fireworks_close_up effect (`close_up`) | `user/projects/megazillo-effects` | `E/fireworks.cpp` |
-| `megazillo/effects/racer` | the racer effect (style `coast`: the car, from the start of a stage) | `user/projects/megazillo-effects` | `E/racer.cpp` |
-| `megazillo/effects/racer-motorbike` | the racer_motorbike effect (`vehicle: motorbike`, in the desert) | `user/projects/megazillo-effects` | `E/racer.cpp` |
-| `megazillo/effects/racer-formula` | the racer_formula effect (`vehicle: formula`: the lights, the start, the first cars overtaken) | `user/projects/megazillo-effects` | `E/racer.cpp` |
-| `megazillo/effects/gold-runner` | the gold_runner effect (the glacier, from the start of the level, a guard in a hole) | `user/projects/megazillo-effects` | `E/gold_runner*` |
-| `megazillo/effects/gold-runner-retro` | the gold_runner_retro effect (`style: retro`, the level of the mine) | `user/projects/megazillo-effects` | `E/gold_runner*` |
-| `megazillo/effects/lightbikes` | the lightbikes effect (style `above`, from the start of a round) | `user/projects/megazillo-effects` | `E/lightbikes*` |
-| `megazillo/effects/lightbikes-arena` | the lightbikes_arena effect (`style: arena`, from the start of a round) | `user/projects/megazillo-effects` | `E/lightbikes*` |
-| `megazillo/effects/lightbikes-behind` | the lightbikes_behind effect (`style: behind`, from the start of a round) | `user/projects/megazillo-effects` | `E/lightbikes*` |
-| `megazillo/effects/speedster` | the speedster and speedster_course effects (the side view: the large hare, then the small one, a loop in each of the four zones) | `user/projects/megazillo-effects` | `E/speedster*` |
-| `megazillo/effects/speedster-pipe` | the speedster_pipe effect (`style: pipe`, seen from behind, in each of the four zones) | `user/projects/megazillo-effects` | `E/speedster*` |
-| `megazillo/effects/blocks` | the blocks effect (two animals who play falling blocks, a stretch of a game) | `user/projects/megazillo-effects` | `E/blocks*` |
-| `megazillo/effects/demons` | the demons effect (a soldier alone against demons, seen through his eyes, the start of a map in the moon base) | `user/projects/megazillo-effects` | `E/demons*` |
-| `megazillo/effects/tiny-racers-cars` | the tiny_racers effect (four tiny racers seen from above: the cars, in each of their four places) | `user/projects/megazillo-effects` | `E/tiny_racers*` |
-| `megazillo/effects/tiny-racers-boats` | the tiny_racers effect (the boats, in the bath, then on the pond) | `user/projects/megazillo-effects` | `E/tiny_racers*` |
-| `megazillo/effects/tiny-racers-planes` | the tiny_racers effect (the planes, in the bedroom, then over the garden) | `user/projects/megazillo-effects` | `E/tiny_racers*` |
-| `megazillo/effects/muncher` | the muncher effect (a hungry hero in a maze, hunted by four pursuers, a moment in each of the four worlds) | `user/projects/megazillo-effects` | `E/muncher*` |
-| `megazillo/effects/muncher-retro` | the muncher_retro effect (`style: retro`, a moment in each of the four worlds) | `user/projects/megazillo-effects` | `E/muncher*` |
-| `megazillo/effects/artillery` | the artillery effect (two teams of moles who shoot at each other, the first two shots of a battle in the canyon) | `user/projects/megazillo-effects` | `E/artillery*` |
-| `megazillo/effects/crossing` | the crossing effect (animals who cross roads, rails and rivers by themselves, the start of a round in the country) | `user/projects/megazillo-effects` | `E/crossing*` |
-| `megazillo/effects/dungeon` | the dungeon effect (`speed: 2`, four adventurers in a dungeon, seen through their eyes, from the start of a level in the temple to its first fight) | `user/projects/megazillo-effects` | `E/dungeon*`, `E/stones.h` |
-| `megazillo/effects/storm-window` | the storm effect (behind a window, the city out of focus, the drops and the cat) | `user/projects/megazillo-effects` | `E/storm*` |
-| `megazillo/effects/storm-street` | the storm effect (in the street, the shops, the umbrellas and a car) | `user/projects/megazillo-effects` | `E/storm*` |
-| `megazillo/effects/storm-sea` | the storm effect (at sea, the lighthouse, the boat and two strikes of lightning) | `user/projects/megazillo-effects` | `E/storm*` |
-| `megazillo/effects/vu-meter` | the vu_meter effect (`finish: cream`), a sound that grows, then silence (record.ts `sound`) | `user/home-assistant/voice-assistant`, `user/projects/megazillo-effects` | `E/vu_meter*` |
-| `megazillo/effects/vu-meter-cassette` | the vu_meter_cassette effect, the same sound | `user/projects/megazillo-effects` | `E/vu_meter*` |
-| `megazillo/effects/demo` | the demo effect (`chapter: copper`, the copper bars around the name, the words that go by) | `user/projects/megazillo-effects` | `E/demo.*`, `E/demo_*` |
-| `megazillo/effects/demo-pc` | the demo_pc effect (`speed: 2`, the plate under its two lamps, then the cloud of dots) | `user/projects/megazillo-effects` | `E/demo.*`, `E/demo_*` |
-| `megazillo/effects/rescue` | the rescue effect (`speed: 2`, the clockworks, the ice caves, the old mine, then under the garden: two bombs, a ramp, the way home) | `user/projects/megazillo-effects` | `E/rescue*` |
-| `megazillo/effects/koi-day` | the koi effect (`style: day`, the carps of a pond in summer, the lines of light, the dragonfly) | `user/projects/megazillo-effects` | `E/koi*` |
-| `megazillo/effects/koi-night` | the koi effect (`style: night`, the same pond under the lanterns and the moon) | `user/projects/megazillo-effects` | `E/koi*` |
-| `megazillo/effects/orrery` | the orrery effect (from the whole Solar System down to Saturn, then down to Jupiter) | `user/projects/megazillo-effects` | `E/orrery*` |
-| `megazillo/effects/orrery-orbit` | the orrery effect (`style: orbit`, `planet: earth`, by day, then as night falls and the cities light up) | `user/projects/megazillo-effects` | `E/orrery*` |
-| `megazillo/effects/getaway` | the getaway effect (`district: downtown`, the chase by day, the helicopter, the leap over the road block) | `user/projects/megazillo-effects` | `E/getaway*` |
-| `megazillo/effects/getaway-dynamic` | the getaway effect (`zoom_level: dynamic`, `time: cycling`, from the start of the car to full speed, the view that goes up) | `user/projects/megazillo-effects` | `E/getaway*` |
-| `megazillo/effects/fretboard` | the fretboard effect (`stage: club`, a riff, then `stage: arena`, the chorus of the blue neck) | `user/projects/megazillo-effects` | `E/fretboard*` |
-| `megazillo/effects/fretboard-horizontal` | the fretboard effect (`orientation: horizontal`, `stage: festival`, a riff, then `stage: club`, the chorus of the blue neck) | `user/projects/megazillo-effects` | `E/fretboard*` |
-| `megazillo/effects/war-room` | the war_room effect (the end of the alert, the missiles over the world, the flash and the cloud) | `user/projects/megazillo-effects` | `E/war_room*` |
-| `megazillo/effects/war-room-cinema` | the war_room_cinema effect (the countdown, the launch, the blast over the city) | `user/projects/megazillo-effects` | `E/war_room*` |
-| `megazillo/effects/war-room-archive` | the war_room_archive effect (the leader, the launch, the cloud) | `user/projects/megazillo-effects` | `E/war_room*` |
-| `megazillo/effects/ducks` | the ducks effect (two of the things that happen on the pond, by day and at sunset) | `user/projects/megazillo-effects` | `E/ducks*`, `E/toon*` |
-| `megazillo/effects/ducks-bath` | the ducks_bath effect (the bathtub, then the large wave) | `user/projects/megazillo-effects` | `E/ducks*`, `E/toon*` |
-| `megazillo/effects/ducks-dance` | the ducks_dance effect (three moves of the troupe) | `user/projects/megazillo-effects` | `E/ducks*`, `E/toon*` |
-| `megazillo/effects/ducks-squadron` | the ducks_squadron effect (the loops by day, the duck under its balloons at sunset) | `user/projects/megazillo-effects` | `E/ducks*`, `E/toon*` |
-| `megazillo/effects/ducks-popart` | the ducks_popart effect (the portraits, then the change of inks) | `user/projects/megazillo-effects` | `E/ducks*`, `E/toon*` |
+| `megazillo/effects/matrix` | the matrix effect | `user/projects/megazillo-effects` | `E:matrix` |
+| `megazillo/effects/trees` | the trees effect | `user/projects/megazillo-effects` | `E:trees` |
+| `megazillo/effects/aliens` | the aliens effect | `user/start/everyday-use`, `index`, `user/projects/megazillo-effects` | `E:aliens` |
+| `megazillo/effects/aurora` | the aurora effect | `index`, `user/projects/megazillo`, `user/projects/megazillo-effects` | `E:aurora` |
+| `megazillo/effects/warp` | the warp effect | `user/projects/megazillo-effects` | `E:warp` |
+| `megazillo/effects/sunset` | the sunset effect | `user/home-assistant/automations`, `user/projects/megazillo`, `user/projects/megazillo-effects` | `E:sunset` |
+| `megazillo/effects/plasma` | the plasma effect | `index`, `user/projects/megazillo-effects` | `E:plasma` |
+| `megazillo/effects/aquarium` | the aquarium effect | `user/projects/megazillo-effects` | `E:aquarium` |
+| `megazillo/effects/aquarium-full` | the aquarium_full effect (a variant of `aquarium`, its options in `megazillo.yaml`) | `user/projects/megazillo`, `user/projects/megazillo-effects` | `E:aquarium` |
+| `megazillo/effects/crystals` | the crystals effect | `user/projects/megazillo-effects` | `E:crystals` |
+| `megazillo/effects/matrix-origin` | the matrix_origin effect (a variant of `matrix`, its options in `megazillo.yaml`) | `user/projects/megazillo-effects` | `E:matrix` |
+| `megazillo/effects/hyperspace` | the hyperspace effect (a variant of `warp`, its options in `megazillo.yaml`) | `user/projects/megazillo-effects` | `E:warp` |
+| `megazillo/effects/warp-tunnel` | the warp_tunnel effect (a variant of `warp`, its options in `megazillo.yaml`) | `user/projects/megazillo-effects` | `E:warp` |
+| `megazillo/effects/warp-rainbow` | the warp_rainbow effect (a variant of `warp`, its options in `megazillo.yaml`) | `user/projects/megazillo-effects` | `E:warp` |
+| `megazillo/effects/warp-ludicrous` | the warp_ludicrous effect (`ludicrous: tour`, its first jump up to the tunnel of tartan) | `user/projects/megazillo-effects` | `E:warp` |
+| `megazillo/effects/sunset-cycle` | the sunset_cycle effect (a variant of `sunset`, its options in `megazillo.yaml`) | `user/projects/megazillo-effects` | `E:sunset` |
+| `megazillo/effects/sunset-city` | the sunset_city effect (a variant of `sunset`, its options in `megazillo.yaml`) | `user/projects/megazillo`, `user/projects/megazillo-effects` | `E:sunset` |
+| `megazillo/effects/sunset-sea` | the sunset_sea effect (a variant of `sunset`, its options in `megazillo.yaml`) | `user/projects/megazillo-effects` | `E:sunset` |
+| `megazillo/effects/sunset-all` | the sunset_all effect (a variant of `sunset`, its options in `megazillo.yaml`) | `user/projects/megazillo-effects` | `E:sunset` |
+| `megazillo/effects/plasma-lava` | the plasma_lava effect (a variant of `plasma`, its options in `megazillo.yaml`) | `user/projects/megazillo`, `user/projects/megazillo-effects` | `E:plasma` |
+| `megazillo/effects/plasma-neon` | the plasma_neon effect (a variant of `plasma`, its options in `megazillo.yaml`) | `user/projects/megazillo-effects` | `E:plasma` |
+| `megazillo/effects/marbles` | the marbles effect, the display moved (record.ts `motion`: tilted, laid flat, tapped) | `user/projects/megazillo-effects` | `E:marbles` |
+| `megazillo/effects/bricks` | the bricks effect (a brick breaker, 12 s from the start of a level) | `user/projects/megazillo`, `user/projects/megazillo-effects` | `E:bricks`, `components/zilloscope_fx/brick_game.cpp` |
+| `megazillo/effects/bricks-duel` | the bricks_duel effect (style `duel`) | `user/projects/megazillo-effects` | `E:bricks`, `components/zilloscope_fx/brick_game.cpp` |
+| `megazillo/effects/bricks-pictures` | the bricks_pictures effect (style `pictures`) | `user/projects/megazillo-effects` | `E:bricks`, `components/zilloscope_fx/brick_game.cpp` |
+| `megazillo/effects/life` | the life effect (the Game of Life, 12 s from the start of a board) | `user/projects/megazillo-effects` | `E:life`, `components/zilloscope_fx/life.cpp` |
+| `megazillo/effects/life-mandala` | the life_mandala effect (style `mandala`) | `user/projects/megazillo-effects` | `E:life`, `components/zilloscope_fx/life.cpp` |
+| `megazillo/effects/life-machines` | the life_machines effect (style `machines`) | `user/projects/megazillo-effects` | `E:life`, `components/zilloscope_fx/life.cpp` |
+| `megazillo/effects/plumber` | the plumber effect (a platform game, 12 s from the start of a level) | `user/projects/megazillo-effects` | `E:plumber` |
+| `megazillo/effects/meteors` | the meteors effect (a ship in a field of rocks, 14 s from the start of a wave) | `user/projects/megazillo-effects` | `E:meteors`, `components/zilloscope_fx/rock_game.cpp` |
+| `megazillo/effects/meteors-neon` | the meteors_neon effect (style `neon`) | `user/projects/megazillo-effects` | `E:meteors`, `components/zilloscope_fx/rock_game.cpp` |
+| `megazillo/effects/meteors-relief` | the meteors_relief effect (style `relief`) | `user/projects/megazillo-effects` | `E:meteors`, `components/zilloscope_fx/rock_game.cpp` |
+| `megazillo/effects/meteors-deep` | the meteors_deep effect (style `deep`) | `user/projects/megazillo-effects` | `E:meteors`, `components/zilloscope_fx/rock_game.cpp` |
+| `megazillo/effects/shooter` | the shooter effect (a side-scrolling shooter, 11 s from the start of a raid) | `user/projects/megazillo-effects` | `E:shooter` |
+| `megazillo/effects/shooter-shadows` | the shooter_shadows effect (style `shadows`) | `user/projects/megazillo-effects` | `E:shooter` |
+| `megazillo/effects/train` | the train effect (trains seen from outside, 6 s from the start of the tour) | `user/projects/megazillo-effects` | `E:train` |
+| `megazillo/effects/train-steam` | the train_steam effect (style `steam`) | `user/projects/megazillo-effects` | `E:train` |
+| `megazillo/effects/train-bullet` | the train_bullet effect (style `bullet`) | `user/projects/megazillo-effects` | `E:train` |
+| `megazillo/effects/train-freight` | the train_freight effect (style `freight`) | `user/projects/megazillo-effects` | `E:train` |
+| `megazillo/effects/train-night` | the train_night effect (style `night`) | `user/projects/megazillo-effects` | `E:train` |
+| `megazillo/effects/train-frontier` | the train_frontier effect (style `frontier`) | `user/projects/megazillo-effects` | `E:train` |
+| `megazillo/effects/train-metro` | the train_metro effect (style `metro`) | `user/projects/megazillo-effects` | `E:train` |
+| `megazillo/effects/bombers` | the bombers effect (four players in a maze, 12 s from the start of a round) | `user/projects/megazillo-effects` | `E:bombers` |
+| `megazillo/effects/bombers-dark` | the bombers_dark effect (style `dark`) | `user/projects/megazillo-effects` | `E:bombers` |
+| `megazillo/effects/screensavers-pipes` | the screensavers effect, style `pipes`: pipes that fill the space | `user/projects/megazillo-effects` | `E:screensavers/screensavers_pipes.cpp` |
+| `megazillo/effects/screensavers-flying` | the screensavers effect, style `flying`: winged television sets | `user/projects/megazillo-effects` | `E:screensavers/screensavers_flying.cpp` |
+| `megazillo/effects/screensavers-lines` | the screensavers effect, style `lines`: shapes that bounce, and their echoes | `user/projects/megazillo-effects` | `E:screensavers/screensavers_lines.cpp` |
+| `megazillo/effects/screensavers-logo` | the screensavers effect, style `logo`: the logo that bounces | `user/projects/megazillo-effects` | `E:screensavers/screensavers_logo.cpp` |
+| `megazillo/effects/screensavers-maze` | the screensavers effect, style `maze`: the walk in the maze | `user/projects/megazillo-effects` | `E:screensavers/screensavers_maze.cpp` |
+| `megazillo/effects/screensavers-skyline` | the screensavers effect, style `skyline`: the town's windows | `user/projects/megazillo-effects` | `E:screensavers/screensavers_skyline.cpp` |
+| `megazillo/effects/marble-run` | the marble_run effect (the whole machine) | `user/projects/megazillo-effects` | `E:marble_run` |
+| `megazillo/effects/marble-run-neon` | the marble_run_neon effect (`neon`) | `user/projects/megazillo-effects` | `E:marble_run` |
+| `megazillo/effects/marble-run-close-up` | the marble_run_close_up effect (style `close_up`: a marble from the lift to the see-saw) | `user/projects/megazillo-effects` | `E:marble_run` |
+| `megazillo/effects/fireworks` | the fireworks effect (the first shells of a show, over the town) | `user/projects/megazillo-effects` | `E:fireworks` |
+| `megazillo/effects/fireworks-new-year` | the fireworks_new_year effect (`new_year`: the countdown, then the wishes) | `user/projects/megazillo-effects` | `E:fireworks` |
+| `megazillo/effects/fireworks-close-up` | the fireworks_close_up effect (`close_up`) | `user/projects/megazillo-effects` | `E:fireworks` |
+| `megazillo/effects/racer` | the racer effect (style `coast`: the car, from the start of a stage) | `user/projects/megazillo-effects` | `E:racer` |
+| `megazillo/effects/racer-motorbike` | the racer_motorbike effect (`vehicle: motorbike`, in the desert) | `user/projects/megazillo-effects` | `E:racer` |
+| `megazillo/effects/racer-formula` | the racer_formula effect (`vehicle: formula`: the lights, the start, the first cars overtaken) | `user/projects/megazillo-effects` | `E:racer` |
+| `megazillo/effects/gold-runner` | the gold_runner effect (the glacier, from the start of the level, a guard in a hole) | `user/projects/megazillo-effects` | `E:gold_runner` |
+| `megazillo/effects/gold-runner-retro` | the gold_runner_retro effect (`style: retro`, the level of the mine) | `user/projects/megazillo-effects` | `E:gold_runner` |
+| `megazillo/effects/lightbikes` | the lightbikes effect (style `above`, from the start of a round) | `user/projects/megazillo-effects` | `E:lightbikes` |
+| `megazillo/effects/lightbikes-arena` | the lightbikes_arena effect (`style: arena`, from the start of a round) | `user/projects/megazillo-effects` | `E:lightbikes` |
+| `megazillo/effects/lightbikes-behind` | the lightbikes_behind effect (`style: behind`, from the start of a round) | `user/projects/megazillo-effects` | `E:lightbikes` |
+| `megazillo/effects/speedster` | the speedster and speedster_course effects (the side view: the large hare, then the small one, a loop in each of the four zones) | `user/projects/megazillo-effects` | `E:speedster` |
+| `megazillo/effects/speedster-pipe` | the speedster_pipe effect (`style: pipe`, seen from behind, in each of the four zones) | `user/projects/megazillo-effects` | `E:speedster` |
+| `megazillo/effects/blocks` | the blocks effect (two animals who play falling blocks, a stretch of a game) | `user/projects/megazillo-effects` | `E:blocks` |
+| `megazillo/effects/demons` | the demons effect (a soldier alone against demons, seen through his eyes, the start of a map in the moon base) | `user/projects/megazillo-effects` | `E:demons` |
+| `megazillo/effects/tiny-racers-cars` | the tiny_racers effect (four tiny racers seen from above: the cars, in each of their four places) | `user/projects/megazillo-effects` | `E:tiny_racers` |
+| `megazillo/effects/tiny-racers-boats` | the tiny_racers effect (the boats, in the bath, then on the pond) | `user/projects/megazillo-effects` | `E:tiny_racers` |
+| `megazillo/effects/tiny-racers-planes` | the tiny_racers effect (the planes, in the bedroom, then over the garden) | `user/projects/megazillo-effects` | `E:tiny_racers` |
+| `megazillo/effects/muncher` | the muncher effect (a hungry hero in a maze, hunted by four pursuers, a moment in each of the four worlds) | `user/projects/megazillo-effects` | `E:muncher` |
+| `megazillo/effects/muncher-retro` | the muncher_retro effect (`style: retro`, a moment in each of the four worlds) | `user/projects/megazillo-effects` | `E:muncher` |
+| `megazillo/effects/artillery` | the artillery effect (two teams of moles who shoot at each other, the first two shots of a battle in the canyon) | `user/projects/megazillo-effects` | `E:artillery` |
+| `megazillo/effects/crossing` | the crossing effect (animals who cross roads, rails and rivers by themselves, the start of a round in the country) | `user/projects/megazillo-effects` | `E:crossing` |
+| `megazillo/effects/dungeon` | the dungeon effect (`speed: 2`, four adventurers in a dungeon, seen through their eyes, from the start of a level in the temple to its first fight) | `user/projects/megazillo-effects` | `E:dungeon`, `components/zilloscope_fx/stones.h` |
+| `megazillo/effects/storm-window` | the storm effect (behind a window, the city out of focus, the drops and the cat) | `user/projects/megazillo-effects` | `E:storm` |
+| `megazillo/effects/storm-street` | the storm effect (in the street, the shops, the umbrellas and a car) | `user/projects/megazillo-effects` | `E:storm` |
+| `megazillo/effects/storm-sea` | the storm effect (at sea, the lighthouse, the boat and two strikes of lightning) | `user/projects/megazillo-effects` | `E:storm` |
+| `megazillo/effects/vu-meter` | the vu_meter effect (`finish: cream`), a sound that grows, then silence (record.ts `sound`) | `user/home-assistant/voice-assistant`, `user/projects/megazillo-effects` | `E:vu_meter` |
+| `megazillo/effects/vu-meter-cassette` | the vu_meter_cassette effect, the same sound | `user/projects/megazillo-effects` | `E:vu_meter` |
+| `megazillo/effects/demo` | the demo effect (`chapter: copper`, the copper bars around the name, the words that go by) | `user/projects/megazillo-effects` | `E:demo` |
+| `megazillo/effects/demo-pc` | the demo_pc effect (`speed: 2`, the plate under its two lamps, then the cloud of dots) | `user/projects/megazillo-effects` | `E:demo` |
+| `megazillo/effects/rescue` | the rescue effect (`speed: 2`, the clockworks, the ice caves, the old mine, then under the garden: two bombs, a ramp, the way home) | `user/projects/megazillo-effects` | `E:rescue` |
+| `megazillo/effects/koi-day` | the koi effect (`style: day`, the carps of a pond in summer, the lines of light, the dragonfly) | `user/projects/megazillo-effects` | `E:koi` |
+| `megazillo/effects/koi-night` | the koi effect (`style: night`, the same pond under the lanterns and the moon) | `user/projects/megazillo-effects` | `E:koi` |
+| `megazillo/effects/orrery` | the orrery effect (from the whole Solar System down to Saturn, then down to Jupiter) | `user/projects/megazillo-effects` | `E:orrery` |
+| `megazillo/effects/orrery-orbit` | the orrery effect (`style: orbit`, `planet: earth`, by day, then as night falls and the cities light up) | `user/projects/megazillo-effects` | `E:orrery` |
+| `megazillo/effects/getaway` | the getaway effect (`district: downtown`, the chase by day, the helicopter, the leap over the road block) | `user/projects/megazillo-effects` | `E:getaway` |
+| `megazillo/effects/getaway-dynamic` | the getaway effect (`zoom_level: dynamic`, `time: cycling`, from the start of the car to full speed, the view that goes up) | `user/projects/megazillo-effects` | `E:getaway` |
+| `megazillo/effects/fretboard` | the fretboard effect (`stage: club`, a riff, then `stage: arena`, the chorus of the blue neck) | `user/projects/megazillo-effects` | `E:fretboard` |
+| `megazillo/effects/fretboard-horizontal` | the fretboard effect (`orientation: horizontal`, `stage: festival`, a riff, then `stage: club`, the chorus of the blue neck) | `user/projects/megazillo-effects` | `E:fretboard` |
+| `megazillo/effects/war-room` | the war_room effect (the end of the alert, the missiles over the world, the flash and the cloud) | `user/projects/megazillo-effects` | `E:war_room` |
+| `megazillo/effects/war-room-cinema` | the war_room_cinema effect (the countdown, the launch, the blast over the city) | `user/projects/megazillo-effects` | `E:war_room` |
+| `megazillo/effects/war-room-archive` | the war_room_archive effect (the leader, the launch, the cloud) | `user/projects/megazillo-effects` | `E:war_room` |
+| `megazillo/effects/ducks` | the ducks effect (two of the things that happen on the pond, by day and at sunset) | `user/projects/megazillo-effects` | `E:ducks` |
+| `megazillo/effects/ducks-bath` | the ducks_bath effect (the bathtub, then the large wave) | `user/projects/megazillo-effects` | `E:ducks` |
+| `megazillo/effects/ducks-dance` | the ducks_dance effect (three moves of the troupe) | `user/projects/megazillo-effects` | `E:ducks` |
+| `megazillo/effects/ducks-squadron` | the ducks_squadron effect (the loops by day, the duck under its balloons at sunset) | `user/projects/megazillo-effects` | `E:ducks` |
+| `megazillo/effects/ducks-popart` | the ducks_popart effect (the portraits, then the change of inks) | `user/projects/megazillo-effects` | `E:ducks` |
 | `megazillo/effects/llamas` | the llamas effect (a fall in the smoke, the jet of water on the glass) | `user/projects/megazillo-effects` | `E:llamas` |
 | `megazillo/effects/llamas-wool` | the llamas_wool effect (the gallop, the head that turns and spits) | `user/projects/megazillo-effects` | `E:llamas` |
 | `megazillo/effects/llamas-weaving` | the llamas_weaving effect (the fall, the llama in its hat and its jet of water) | `user/projects/megazillo-effects` | `E:llamas` |
-| `megazillo/home/aurora` | aurora, a 12 s seamless loop: background of the home page | `index` | `E/aurora.cpp` |
-| `megazillo/home/matrix` | matrix, a 12 s seamless loop: background of the home page | `index` | `E/matrix.cpp` |
-| `megazillo/home/sunset` | sunset, a 12 s seamless loop: background of the home page; its still is the social cards' picture | `index` | `E/sunset.cpp` |
+| `megazillo/home/aurora` | aurora, a 12 s seamless loop: background of the home page | `index` | `E:aurora` |
+| `megazillo/home/matrix` | matrix, a 12 s seamless loop: background of the home page | `index` | `E:matrix` |
+| `megazillo/home/sunset` | sunset, a 12 s seamless loop: background of the home page; its still is the social cards' picture | `index` | `E:sunset` |
 | `megazillo/notifications/info` | an info notification, "TAXI" | `user/home-assistant/notifications` | `S/notification.cpp` |
 | `megazillo/notifications/warning` | a warning notification, "BUS 5 MIN" | `user/home-assistant/notifications` | `S/notification.cpp` |
 | `megazillo/notifications/alert` | an alert notification, "INTRUSION" | `user/home-assistant/notifications` | `S/notification.cpp` |
@@ -204,33 +205,33 @@ LED look (`web/common/display.ts`, `devices/megazillo.simulator.json`) and the r
 | Image | Shows | Used in | Depends on |
 |---|---|---|---|
 | `zillominee/cover` | the Zillominee's time view, 35 × 25 | `index`, `user/projects/index`, `user/projects/zillominee` | `projects/zillominee/esphome/`, `illustrations/zillominee.yaml` |
-| `zillominee/effects/feu` | the feu effect, 35 × 25 | `user/projects/zillominee-effects` | `projects/zillominee/esphome/components/zillominee_effects/fire.cpp`, `zillominee.yaml` |
-| `zillominee/effects/aquarium` | the aquarium effect, 35 × 25 | `user/projects/zillominee`, `user/projects/zillominee-effects` | `projects/zillominee/esphome/components/zillominee_effects/aquarium.cpp`, `zillominee.yaml` |
-| `zillominee/effects/sapin` | the sapin effect, 35 × 25 | `user/projects/zillominee`, `user/projects/zillominee-effects` | `projects/zillominee/esphome/components/zillominee_effects/sapin.cpp`, `zillominee.yaml` |
-| `zillominee/effects/neige` | the neige effect, 35 × 25 | `user/projects/zillominee-effects` | `projects/zillominee/esphome/components/zillominee_effects/snow.cpp`, `zillominee.yaml` |
-| `zillominee/effects/aliens` | the aliens effect, 35 × 25 | `user/projects/zillominee-effects` | `projects/zillominee/esphome/components/zillominee_effects/aliens.cpp`, `zillominee.yaml` |
-| `zillominee/effects/aurora` | the aurora effect, 35 × 25 | `user/projects/zillominee`, `user/projects/zillominee-effects` | `projects/zillominee/esphome/components/zillominee_effects/aurora.cpp`, `zillominee.yaml` |
-| `zillominee/effects/matrice` | the matrice effect, 35 × 25 | `user/projects/zillominee-effects` | `projects/zillominee/esphome/components/zillominee_effects/matrix.cpp`, `zillominee.yaml` |
-| `zillominee/effects/matrice-glyphes` | the matrice_glyphes effect, 35 × 25 | `user/projects/zillominee`, `user/projects/zillominee-effects` | `projects/zillominee/esphome/components/zillominee_effects/matrix.cpp`, `zillominee.yaml` |
-| `zillominee/effects/matrice-origine` | the matrice_origine effect, 35 × 25 | `user/projects/zillominee-effects` | `projects/zillominee/esphome/components/zillominee_effects/matrix.cpp`, `zillominee.yaml` |
-| `zillominee/effects/plasma` | the plasma effect, 35 × 25 | `user/projects/zillominee-effects` | `projects/zillominee/esphome/components/zillominee_effects/plasma.cpp`, `zillominee.yaml` |
-| `zillominee/effects/plasma-arc-en-ciel` | the plasma_arc_en_ciel effect, 35 × 25 | `user/projects/zillominee-effects` | `projects/zillominee/esphome/components/zillominee_effects/plasma.cpp`, `zillominee.yaml` |
-| `zillominee/effects/plasma-lave` | the plasma_lave effect, 35 × 25 | `user/projects/zillominee`, `user/projects/zillominee-effects` | `projects/zillominee/esphome/components/zillominee_effects/plasma.cpp`, `zillominee.yaml` |
-| `zillominee/effects/plasma-neon` | the plasma_neon effect, 35 × 25 | `user/projects/zillominee-effects` | `projects/zillominee/esphome/components/zillominee_effects/plasma.cpp`, `zillominee.yaml` |
-| `zillominee/effects/warp` | the warp effect, 35 × 25 | `user/projects/zillominee-effects` | `projects/zillominee/esphome/components/zillominee_effects/warp.cpp`, `zillominee.yaml` |
-| `zillominee/effects/hyperespace` | the hyperespace effect, 35 × 25 | `user/projects/zillominee-effects` | `projects/zillominee/esphome/components/zillominee_effects/warp.cpp`, `zillominee.yaml` |
-| `zillominee/effects/warp-tunnel` | the warp_tunnel effect, 35 × 25 | `user/projects/zillominee-effects` | `projects/zillominee/esphome/components/zillominee_effects/warp.cpp`, `zillominee.yaml` |
-| `zillominee/effects/warp-arc-en-ciel` | the warp_arc_en_ciel effect, 35 × 25 | `user/projects/zillominee-effects` | `projects/zillominee/esphome/components/zillominee_effects/warp.cpp`, `zillominee.yaml` |
-| `zillominee/effects/sunset` | the sunset effect, 35 × 25 | `user/projects/zillominee`, `user/projects/zillominee-effects` | `projects/zillominee/esphome/components/zillominee_effects/sunset.cpp`, `zillominee.yaml` |
-| `zillominee/effects/sunset-coucher` | the sunset_coucher effect, 35 × 25 | `user/projects/zillominee-effects` | `projects/zillominee/esphome/components/zillominee_effects/sunset.cpp`, `zillominee.yaml` |
-| `zillominee/effects/sunset-ville` | the sunset_ville effect, 35 × 25 | `user/projects/zillominee-effects` | `projects/zillominee/esphome/components/zillominee_effects/sunset.cpp`, `zillominee.yaml` |
-| `zillominee/effects/sunset-mer` | the sunset_mer effect, 35 × 25 | `user/projects/zillominee-effects` | `projects/zillominee/esphome/components/zillominee_effects/sunset.cpp`, `zillominee.yaml` |
-| `zillominee/effects/briques` | the briques effect, 35 × 25, 12 s from the start of a level | `user/projects/zillominee-effects` | `projects/zillominee/esphome/components/zillominee_effects/bricks.cpp`, `zillominee.yaml` |
-| `zillominee/effects/briques-duel` | the briques_duel effect, 35 × 25, 12 s from the start of a level | `user/projects/zillominee-effects` | `projects/zillominee/esphome/components/zillominee_effects/bricks.cpp`, `zillominee.yaml` |
-| `zillominee/effects/briques-images` | the briques_images effect, 35 × 25, 12 s from the start of a level | `user/projects/zillominee-effects` | `projects/zillominee/esphome/components/zillominee_effects/bricks.cpp`, `zillominee.yaml` |
-| `zillominee/effects/vie` | the vie effect (the Game of Life), 35 × 25, 12 s from the start of a board | `user/projects/zillominee-effects` | `projects/zillominee/esphome/components/zillominee_effects/life.cpp`, `components/zilloscope_fx/life.cpp`, `zillominee.yaml` |
-| `zillominee/effects/vie-mandala` | the vie_mandala effect (the Game of Life), 35 × 25, 12 s from the start of a board | `user/projects/zillominee-effects` | `projects/zillominee/esphome/components/zillominee_effects/life.cpp`, `components/zilloscope_fx/life.cpp`, `zillominee.yaml` |
-| `zillominee/effects/vie-machines` | the vie_machines effect (the Game of Life), 35 × 25, 12 s from the start of a board | `user/projects/zillominee-effects` | `projects/zillominee/esphome/components/zillominee_effects/life.cpp`, `components/zilloscope_fx/life.cpp`, `zillominee.yaml` |
+| `zillominee/effects/feu` | the feu effect, 35 × 25 | `user/projects/zillominee-effects` | `Z:fire`, `zillominee.yaml` |
+| `zillominee/effects/aquarium` | the aquarium effect, 35 × 25 | `user/projects/zillominee`, `user/projects/zillominee-effects` | `Z:aquarium`, `zillominee.yaml` |
+| `zillominee/effects/sapin` | the sapin effect, 35 × 25 | `user/projects/zillominee`, `user/projects/zillominee-effects` | `Z:sapin`, `zillominee.yaml` |
+| `zillominee/effects/neige` | the neige effect, 35 × 25 | `user/projects/zillominee-effects` | `Z:snow`, `zillominee.yaml` |
+| `zillominee/effects/aliens` | the aliens effect, 35 × 25 | `user/projects/zillominee-effects` | `Z:aliens`, `zillominee.yaml` |
+| `zillominee/effects/aurora` | the aurora effect, 35 × 25 | `user/projects/zillominee`, `user/projects/zillominee-effects` | `Z:aurora`, `zillominee.yaml` |
+| `zillominee/effects/matrice` | the matrice effect, 35 × 25 | `user/projects/zillominee-effects` | `Z:matrix`, `zillominee.yaml` |
+| `zillominee/effects/matrice-glyphes` | the matrice_glyphes effect, 35 × 25 | `user/projects/zillominee`, `user/projects/zillominee-effects` | `Z:matrix`, `zillominee.yaml` |
+| `zillominee/effects/matrice-origine` | the matrice_origine effect, 35 × 25 | `user/projects/zillominee-effects` | `Z:matrix`, `zillominee.yaml` |
+| `zillominee/effects/plasma` | the plasma effect, 35 × 25 | `user/projects/zillominee-effects` | `Z:plasma`, `zillominee.yaml` |
+| `zillominee/effects/plasma-arc-en-ciel` | the plasma_arc_en_ciel effect, 35 × 25 | `user/projects/zillominee-effects` | `Z:plasma`, `zillominee.yaml` |
+| `zillominee/effects/plasma-lave` | the plasma_lave effect, 35 × 25 | `user/projects/zillominee`, `user/projects/zillominee-effects` | `Z:plasma`, `zillominee.yaml` |
+| `zillominee/effects/plasma-neon` | the plasma_neon effect, 35 × 25 | `user/projects/zillominee-effects` | `Z:plasma`, `zillominee.yaml` |
+| `zillominee/effects/warp` | the warp effect, 35 × 25 | `user/projects/zillominee-effects` | `Z:warp`, `zillominee.yaml` |
+| `zillominee/effects/hyperespace` | the hyperespace effect, 35 × 25 | `user/projects/zillominee-effects` | `Z:warp`, `zillominee.yaml` |
+| `zillominee/effects/warp-tunnel` | the warp_tunnel effect, 35 × 25 | `user/projects/zillominee-effects` | `Z:warp`, `zillominee.yaml` |
+| `zillominee/effects/warp-arc-en-ciel` | the warp_arc_en_ciel effect, 35 × 25 | `user/projects/zillominee-effects` | `Z:warp`, `zillominee.yaml` |
+| `zillominee/effects/sunset` | the sunset effect, 35 × 25 | `user/projects/zillominee`, `user/projects/zillominee-effects` | `Z:sunset`, `zillominee.yaml` |
+| `zillominee/effects/sunset-coucher` | the sunset_coucher effect, 35 × 25 | `user/projects/zillominee-effects` | `Z:sunset`, `zillominee.yaml` |
+| `zillominee/effects/sunset-ville` | the sunset_ville effect, 35 × 25 | `user/projects/zillominee-effects` | `Z:sunset`, `zillominee.yaml` |
+| `zillominee/effects/sunset-mer` | the sunset_mer effect, 35 × 25 | `user/projects/zillominee-effects` | `Z:sunset`, `zillominee.yaml` |
+| `zillominee/effects/briques` | the briques effect, 35 × 25, 12 s from the start of a level | `user/projects/zillominee-effects` | `Z:bricks`, `zillominee.yaml` |
+| `zillominee/effects/briques-duel` | the briques_duel effect, 35 × 25, 12 s from the start of a level | `user/projects/zillominee-effects` | `Z:bricks`, `zillominee.yaml` |
+| `zillominee/effects/briques-images` | the briques_images effect, 35 × 25, 12 s from the start of a level | `user/projects/zillominee-effects` | `Z:bricks`, `zillominee.yaml` |
+| `zillominee/effects/vie` | the vie effect (the Game of Life), 35 × 25, 12 s from the start of a board | `user/projects/zillominee-effects` | `Z:life`, `components/zilloscope_fx/life.cpp`, `zillominee.yaml` |
+| `zillominee/effects/vie-mandala` | the vie_mandala effect (the Game of Life), 35 × 25, 12 s from the start of a board | `user/projects/zillominee-effects` | `Z:life`, `components/zilloscope_fx/life.cpp`, `zillominee.yaml` |
+| `zillominee/effects/vie-machines` | the vie_machines effect (the Game of Life), 35 × 25, 12 s from the start of a board | `user/projects/zillominee-effects` | `Z:life`, `components/zilloscope_fx/life.cpp`, `zillominee.yaml` |
 
 ## Home Assistant screenshots
 
@@ -294,11 +295,11 @@ are in the tables above (`index`).
 | `ZsVisual:card` | a dashboard with the card, the weather view | the recording |
 | `ZsVisual:cast` | casting from a phone, the plasma effect | the recording |
 | `ZsVisual:simulator` | the simulator in a browser, the boot scenario | the recording |
-| `ZsVisual:code` | an excerpt of the plasma effect's code | `E/plasma.cpp` (`CODE.code`) |
+| `ZsVisual:code` | an excerpt of the plasma effect's code | `E:plasma/plasma.cpp` (`CODE.code`) |
 | `ZsVisual:lambda` | a planned YAML lambda | `plans/study-custom-lambdas.md` (not in the code yet; `CODE.lambda`) |
 | `ZsVisual:sizes` | the Zillominee and Megazillo side by side | the recordings |
 | `ZsVisual:terminal` | creating a display with `tools/new_display.py` | `tools/new_display.py` (its output, `CODE.terminal`) |
-| `ZsVisual:editor` | the plasma effect's code in an editor | `E/plasma.cpp` (`CODE.editor`) |
+| `ZsVisual:editor` | the plasma effect's code in an editor | `E:plasma/plasma.cpp` (`CODE.editor`) |
 | `ZsVisual:output` | what the editor's code draws: plasma | the recording |
 | `ZsVisual:agent` | a coding agent with the skills `/setup` writes | `.claude/setup/templates/` (`SKILLS`) |
 

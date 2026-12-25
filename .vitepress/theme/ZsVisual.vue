@@ -1,7 +1,7 @@
 <!-- One illustration of the home page, by kind: recordings of Megazillo (public/media, several in turn for some),
      or a small mock-up drawn here (Home Assistant entities and card, casting from a phone, the simulator in a
      browser, code, a terminal). The code shown is the repository's: the plasma effect of Megazillo
-     (projects/megazillo/esphome/components/megazillo_effects/plasma.cpp), tools/new_display.py, and a planned YAML
+     (projects/megazillo/esphome/components/megazillo_effect_plasma/plasma.cpp), tools/new_display.py, and a planned YAML
      lambda. Texts on the display are the device's own, the same in both languages,
      but for the doorbell notification. -->
 <script setup lang="ts">
@@ -54,7 +54,7 @@ const CODE: Record<string, { lang: 'cpp' | 'yaml' | 'shell'; file?: string; line
     '      const uint8_t v = …;',
     '      canvas.set(x, y, hsv(uint8_t(v + t), 230, 200));',
   ] },
-  editor: { lang: 'cpp', file: 'megazillo_effects/plasma.cpp', lines: [
+  editor: { lang: 'cpp', file: 'megazillo_effect_plasma/plasma.cpp', lines: [
     'void PlasmaEffect::render(Canvas &canvas, uint64_t now_ms, …) {',
     '  const uint32_t t = now_ms / 16;',
     '  for (int y = 0; y < canvas.height(); y++) {',
@@ -73,7 +73,7 @@ const CODE: Record<string, { lang: 'cpp' | 'yaml' | 'shell'; file?: string; line
   terminal: { lang: 'shell', lines: [
     '$ tools/new_display.py demo --size 64x32',
     'write projects/demo/esphome/components/demo_screens/…',
-    'write projects/demo/esphome/components/demo_effects/…',
+    'write projects/demo/esphome/components/demo_effect_gradient/…',
     'write projects/demo/esphome/devices/demo.yaml',
     'write projects/demo/esphome/devices/demo.simulator.json',
     'demo: 64 x 32, simulator page 8774, API 6057, E1.31 5598',

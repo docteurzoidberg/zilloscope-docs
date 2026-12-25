@@ -15,9 +15,8 @@ YAML ──► schéma (Python) ──► texte ──► Params (C++) ──►
 Le schéma se passe à la déclaration du type (`schema=`) :
 
 ```python
-registry.register_effect("sweep", "megazillo::register_sweep", sizes=_SIZE,
-                         schema=cv.Schema({cv.Optional("speed"): registry.SPEED}),
-                         sources=["sweep.cpp"], component=__name__)
+registry.register_effect("sweep", "megazillo::register_sweep", sizes=registry.exactly(192, 64),
+                         schema=cv.Schema({cv.Optional("speed"): registry.SPEED}))
 ```
 
 Les options sont **facultatives** (`cv.Optional`), sans valeur par défaut dans le schéma de préférence : le C++ a la

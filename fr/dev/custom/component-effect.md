@@ -4,7 +4,7 @@ Un effet est un **type** du mode `effects`, dessiné par un projet d’afficheur
 endroits : sur l’appareil, dans le simulateur et dans le miroir WebAssembly de la carte. Les trois doivent dessiner
 **les mêmes pixels au même pas**. Cette page suit la création d’un effet, de la première ligne de C++ jusqu’à sa
 mesure sur la puce de l’afficheur, avec un exemple réel : `sweep`, une barre de lumière qui balaie Megazillo
-(`projects/megazillo/esphome/components/megazillo_effects/sweep.cpp`).
+(`projects/megazillo/esphome/components/megazillo_effect_sweep/sweep.cpp`).
 
 | Étape | Où | Ce qu’on obtient |
 |---|---|---|
@@ -12,7 +12,7 @@ mesure sur la puce de l’afficheur, avec un exemple réel : `sweep`, une barre 
 | 2. L’enregistrement | `register_<type>`, `__init__.py` | le type connu d’ESPHome et du simulateur, avec ses options |
 | 3. L’essai | banc du simulateur | l’effet à l’écran, avant de toucher au YAML |
 | 4. La mesure | `bench_effects.py`, sur le PC puis sur la puce | ses images identiques partout, son temps de dessin |
-| 5. La configuration | YAML du projet, tableau de bord, tests | l’effet sur l’afficheur et dans Home Assistant |
+| 5. La configuration | YAML du projet, ses tests | l’effet sur l’afficheur et dans Home Assistant |
 
 Les commandes de cette page se lancent à la racine du dépôt `zilloscope-sdk`.
 
@@ -35,8 +35,19 @@ Le skill `new-effect` suit ces étapes, après des maquettes animées parmi lesq
 
 ## 1. La classe et son dessin
 
-Les effets d’un projet sont dans son composant `projects/<projet>/esphome/components/<projet>_effects/` : une paire
-`<type>.h` et `<type>.cpp` par effet, **à la racine du composant** (ESPHome ne compile que ces fichiers-là).
+Chaque effet est **un composant ESPHome à lui**, dans son projet :
+`projects/<projet>/esphome/components/<projet>_effect_<type>/`. Le dossier contient tout ce qui le concerne :
+
+| Fichier | Contenu |
+|---|---|
+| `__init__.py` | sa description, sa taille, son icône, ses options |
+| `<type>.h`, `<type>.cpp` | la classe et sa fonction d’enregistrement |
+| `<type>_<partie>.h`, `.cpp` | les parties d’un gros effet (son décor, ses dessins…) |
+| `tests/` | ses tests |
+
+ESPHome ne compile que les fichiers **à la racine du composant** : les tests restent hors du firmware. Un effet inclut
+le socle et ses propres fichiers, jamais un autre effet : ce que deux effets veulent va dans le socle
+([Le dessin](/fr/dev/architecture/drawing)).
 
 La classe dérive de `zilloscope::Effect` (`components/zilloscope/effect.h`) :
 
@@ -171,7 +182,7 @@ Le socle garde ces effets déterministes :
   **redémarre** l’effet à ce pas : son état ne dépend jamais du moment du changement, et un miroir le rejoue depuis
   ce pas, avec la présence que lui donne l’état de l’afficheur ;
 - un effet `live` dessine des valeurs que les miroirs ne calculent pas : il peut donc garder un état d’un pas à
-  l’autre (une petite simulation : les billes de `marbles`, dans `megazillo_effects/marbles.cpp`). Les miroirs le
+  l’autre (une petite simulation : les billes de `marbles`, dans `megazillo_effect_marbles/marbles.cpp`). Les miroirs le
   suivent s’il sait **se sauver** (plus bas) ; sinon, tant que ses capabilities sont là, la carte montre un
   remplaçant (« LIVE ») sur un écran sombre. Son écran d’indisponibilité, lui, est reflété ;
 - `ctx.sensed.acceleration` suit les axes d’un téléphone (x à droite, y en haut, z vers celui qui regarde ; la mesure
@@ -250,26 +261,35 @@ Le type s’enregistre deux fois, sous le même nom.
 void register_sweep(Registry &registry) { registry.effects().add<SweepEffect>("sweep"); }
 ```
 
-**En Python**, une ligne dans le `__init__.py` du composant déclare le type, sa taille, ses options et ses fichiers :
+**En Python**, le `__init__.py` du composant déclare le type, sa taille, son icône et ses options. Le voici en entier :
 
 ```python
-# sweep: a bar of light sweeping across the display and back.
-# speed: pace of the sweep, 1 = one way and back in 4 s.
-_effect("sweep", cv.Schema({cv.Optional("speed"): registry.SPEED}))
+"""sweep: a bar of light sweeping across the display and back, its colour slowly turning. For 192 x 64.
+
+speed: pace of the sweep, 1 = one way and back in 4 s."""
+import esphome.config_validation as cv
+from esphome.components.zilloscope import registry
+
+CODEOWNERS = []
+DEPENDENCIES = ["zilloscope"]
+CONFIG_SCHEMA = cv.Schema({})
+
+registry.register_effect(
+    "sweep", "megazillo::register_sweep", sizes=registry.exactly(192, 64), icon="mdi:arrow-left-right",
+    schema=cv.Schema({cv.Optional("speed"): registry.SPEED}))
 ```
 
-`_effect`, fait une fois par `registry.effects_of("megazillo", _SIZE, __name__)`, appelle `registry.register_effect`
-avec la fonction du type `megazillo::register_sweep` et la taille du projet (`registry.exactly(192, 64)` : ESPHome refuse
-l’effet sur un afficheur d’une autre taille) et les fichiers `sweep.cpp` et `sweep.h` ; un effet écrit en plus de
-fichiers nomme les autres dans `sources=` (`screensavers` de Megazillo). Le schéma valide les options du
-YAML et donne ses champs au banc du simulateur (voir [Les options](/fr/dev/custom/component-options)).
+`sizes=` est la taille du projet : ESPHome refuse l’effet sur un afficheur d’une autre taille. `icon=` est l’icône de ses
+boutons sur le tableau de bord. Le schéma valide les options du YAML et donne ses champs au banc du simulateur (voir
+[Les options](/fr/dev/custom/component-options)).
+
 Un effet qui se sert d’une **capability** (une fonction matérielle optionnelle de l’afficheur : carte SD, capteur
 de mouvement, de présence, de luminosité, son…, voir [Les capabilities](/fr/user/capabilities/overview)) la déclare,
 obligatoire ou optionnelle, dans `extensions=` (une capability est une **extension** du socle, et un effet peut
 exiger toute extension de la même façon), et une option qui en a besoin passe par `registry.needs` :
 
 ```python
-registry.register_effect("sand", "megazillo::register_sand", sizes=_SIZE,
+registry.register_effect("sand", "megazillo::register_sand", sizes=registry.exactly(192, 64),
                          extensions={"motion": registry.REQUIRED, "mic": registry.OPTIONAL},
                          schema=cv.Schema({cv.Optional("tilt"): registry.needs("motion", cv.boolean)}))
 ```
@@ -280,8 +300,9 @@ registry.register_effect("sand", "megazillo::register_sand", sizes=_SIZE,
 | `OPTIONAL` | l’effet est accepté, et tourne sans ce qui en dépend |
 | `needs(…)` sur une option | `esphome config` refuse l’option écrite dans le YAML (sa valeur par défaut ne demande rien) |
 
-`FILTER_SOURCE_FILES = registry.source_filter(__name__)` ne laisse compiler sur l’appareil que les effets que son YAML
-nomme. Le test natif, lui, prend tous les `.cpp` des projets : rien à y ajouter.
+Il n’y a rien à déclarer ailleurs : une ligne du YAML qui nomme le type charge son composant. L’appareil ne compile donc
+que les effets que son YAML nomme. La compilation native, les tests, le banc et le tableau de bord trouvent le dossier
+d’eux-mêmes.
 
 ## 3. L’essayer dans le simulateur
 
@@ -394,14 +415,28 @@ Puis la vérification de la configuration, sans compiler :
 python3 tools/toolchain.py run esphome config projects/megazillo/esphome/devices/megazillo-waveshare.yaml
 ```
 
-**Le tableau de bord** : chaque effet du YAML a une icône, celle de son type (`icon=` de `registry.register_effect`), ou
-la sienne dans `EFFECT_ICONS` de `projects/<projet>/home-assistant/dashboard.py` (un test le vérifie) :
+**Le tableau de bord** : le bouton de l’effet a l’icône de son type. Une ligne du YAML qui en veut une autre l’a dans
+`EFFECT_ICONS` de `projects/<projet>/home-assistant/dashboard.py` :
 
 ```python
-    "sweep": "mdi:arrow-left-right",
+    "sweep_fast": "mdi:fast-forward",
 ```
 
-**Les tests** :
+**Le test de l’effet**, `tests/sweep_test.cpp` dans son composant. `StatelessCheck` (`tests/stateless_effect.h`) vérifie
+qu’une image dessinée seule, à n’importe quel moment, est celle dessinée après toutes les autres :
+
+```cpp
+#include "../sweep.h"
+#include "stateless_effect.h"
+
+int main() {
+  zilloscope_test::StatelessCheck stateless(192, 64);
+  stateless("sweep", 64 * 3, [] { return megazillo::SweepEffect({}); });
+  return stateless.failures() ? 1 : 0;
+}
+```
+
+**Tous les tests** :
 
 ```bash
 python3 tools/run_tests.py
@@ -410,6 +445,7 @@ python3 tools/simulator.py megazillo test mirror
 
 | Test | Ce qu’il vérifie |
 |---|---|
+| ceux de l’effet (`<composant>/tests/`) | ce que l’effet promet : une image dessinée seule est la même, les règles de son jeu, ses options (`test_options.py`) |
 | le témoin du projet (`witness`) | les images d’un scénario rejoué. Un effet ajouté au YAML change le témoin : c’est voulu, on l’enregistre à nouveau avec `python3 tools/run_tests.py --record-witness`, et on le dit dans le commit |
 | la jonction (`join`) | chaque effet du YAML, rejoint après 4 000 pas par un miroir neuf : il doit dessiner la même chose (la mémoire courte) |
 | `test mirror` | le miroir WebAssembly face au simulateur, mode par mode : `0 / N steps differ` |

@@ -10,8 +10,7 @@ configuration.
 
 ```python
 registry.register_effect("fire", "megazillo::register_fire",
-                         sizes=registry.exactly(192, 64), schema=FIRE_SCHEMA,
-                         sources=["fire.cpp"], component=__name__)
+                         sizes=registry.exactly(192, 64), icon="mdi:fire", schema=FIRE_SCHEMA)
 ```
 
 | Function | Declares |
@@ -45,9 +44,10 @@ A component that brings types **is not declared in the YAML**:
 - `discover()`: an unknown type makes the local external components import;
 - `auto_load()`: the components that name types (`zilloscope`, `zilloscope_mode`, `zilloscope_effects`) load those
   that bring them;
-- `source_filter()`: a type that has its own sources (`sources=`, `component=__name__`) is compiled only when used.
-  The device compiles only the effects its YAML names; the simulator compiles all of them, for its test bench. An effect
-  in a component of its own does not need it: the device loads that component only when its YAML names the effect.
+- `source_filter()`: a view that names its own sources (`sources=`, `component=__name__`) is compiled only when used.
+
+An effect is alone in its component: the device loads, and compiles, only the effects its YAML names. The simulator
+compiles all of them, for its test bench.
 
 ## The C++ side
 

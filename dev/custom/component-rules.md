@@ -31,6 +31,10 @@ The screens, views and effects drawn for one size go in their project. Each type
 (`registry.exactly(192, 64)`, `registry.between(...)`), and ESPHome refuses a type on a display of another size. The
 core provides no screen: each project brings all of them.
 
+The other way round, a generic function of maths or of drawing goes in the core, even for a single effect, after a look
+at what the core already has: `components/zilloscope_fx/README.md` and `components/zilloscope_gfx/README.md` list it
+function by function. An effect never uses the files of another effect.
+
 ## Platform-free code
 
 The shared code is **C++17**, without ESPHome, ESP-IDF or Emscripten: it is compiled for the device, to WebAssembly
@@ -38,8 +42,8 @@ and natively for the tests. What depends on ESPHome goes in the `*_esphome.*` fi
 
 ## Flat components
 
-ESPHome only compiles the files at the root of a component: **no subfolder**. A pair `<type>.h` / `<type>.cpp` per
-effect, next to its `__init__.py`.
+ESPHome only compiles the files at the root of a component: **no subfolder**. An effect has a component of its own:
+`<type>.h` / `<type>.cpp` next to its `__init__.py`; its tests are in `tests/`, which ESPHome leaves out.
 
 ## No lambda in the YAML
 

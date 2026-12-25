@@ -9,8 +9,7 @@ où chaque composant déclare ses types à l’import, et C++, où chaque compos
 
 ```python
 registry.register_effect("fire", "megazillo::register_fire",
-                         sizes=registry.exactly(192, 64), schema=FIRE_SCHEMA,
-                         sources=["fire.cpp"], component=__name__)
+                         sizes=registry.exactly(192, 64), icon="mdi:fire", schema=FIRE_SCHEMA)
 ```
 
 | Fonction | Déclare |
@@ -44,9 +43,11 @@ Un composant qui apporte des types **ne se déclare pas dans le YAML** :
 - `discover()` : un type inconnu fait importer les composants externes locaux ;
 - `auto_load()` : les composants qui nomment des types (`zilloscope`, `zilloscope_mode`, `zilloscope_effects`)
   chargent ceux qui les apportent ;
-- `source_filter()` : un type qui a ses propres sources (`sources=`, `component=__name__`) n’est compilé que s’il sert.
-  L’appareil ne compile que les effets que son YAML nomme ; le simulateur les compile tous, pour son banc de test. Un
-  effet seul dans son composant s’en passe : l’appareil ne charge ce composant que si son YAML nomme l’effet.
+- `source_filter()` : une vue qui nomme ses propres sources (`sources=`, `component=__name__`) n’est compilée que si elle
+  sert.
+
+Un effet est seul dans son composant : l’appareil ne charge, et ne compile, que les effets que son YAML nomme. Le
+simulateur les compile tous, pour son banc de test.
 
 ## Côté C++
 
