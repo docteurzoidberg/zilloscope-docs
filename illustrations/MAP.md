@@ -15,6 +15,7 @@ How to read the tables:
 - **Used in**: the pages, by their English path (the French twin is included). `index` is the home page
   (`ZsHome.vue`, `ZsVisual.vue`), `_stubs` the "under construction" pages (`ZsConstruction.vue`), `—` nowhere.
 - **Depends on**: paths in `zilloscope-sdk`. `E/` is `projects/megazillo/esphome/components/megazillo_effects/`,
+  `E:snow` is `projects/megazillo/esphome/components/megazillo_effect_snow/`, the component of an effect on its own, and
   `S/` is `projects/megazillo/esphome/components/megazillo_screens/`.
 
 ## How each kind is made
@@ -39,7 +40,7 @@ LED look (`web/common/display.ts`, `devices/megazillo.simulator.json`) and the r
 
 | Change in zilloscope-sdk | Regenerate | Also check |
 |---|---|---|
-| an effect (`E/<effect>.cpp`) or its options in `megazillo.yaml` | its `megazillo/effects/…`, and `megazillo/home/…` for aurora, matrix, sunset | the social cards, if `home/sunset` changed |
+| an effect (`E/<effect>.cpp` or `E:<effect>`) or its options in `megazillo.yaml` | its `megazillo/effects/…`, and `megazillo/home/…` for aurora, matrix, sunset | the social cards, if `home/sunset` changed |
 | a screen (`S/<screen>.cpp`, `S/style.cpp`) | its `megazillo/screens/…`, the scenarios that show it | the dashboard screenshots, if the card shows it |
 | the notification screen (`S/notification.cpp`), its speed or its font | `megazillo/notifications/…` | `DOORBELL` frame times in `ZsHome.vue`; the figures of `user/home-assistant/notifications` (11 characters, 64 px/s, 4 s) |
 | an effect of the Zillominee (`projects/zillominee/esphome/components/zillominee_effects/`) or its options in `zillominee.yaml` | its `zillominee/effects/…` (`npm run illustrate -- zillominee`) | — |
@@ -64,7 +65,7 @@ LED look (`web/common/display.ts`, `devices/megazillo.simulator.json`) and the r
 | `megazillo/effects/fire-fine` | fire, 1 × 1 cells (`fire_fine`) | `user/projects/megazillo-effects` | `E/fire.cpp` |
 | `megazillo/effects/fire-coarse` | fire, 4 × 4 cells (`fire_coarse`) | `user/projects/megazillo-effects` | `E/fire.cpp` |
 | `megazillo/effects/bubbles` | the bubbles effect | `user/projects/megazillo-effects` | `E/bubbles.cpp` |
-| `megazillo/effects/snow` | the snow effect | `user/projects/megazillo-effects` | `E/snow.cpp` |
+| `megazillo/effects/snow` | the snow effect | `user/projects/megazillo-effects` | `E:snow` |
 | `megazillo/effects/matrix` | the matrix effect | `user/projects/megazillo-effects` | `E/matrix.cpp` |
 | `megazillo/effects/trees` | the trees effect | `user/projects/megazillo-effects` | `E/trees.cpp` |
 | `megazillo/effects/aliens` | the aliens effect | `user/start/everyday-use`, `index`, `user/projects/megazillo-effects` | `E/aliens.cpp` |
@@ -165,9 +166,9 @@ LED look (`web/common/display.ts`, `devices/megazillo.simulator.json`) and the r
 | `megazillo/effects/ducks-dance` | the ducks_dance effect (three moves of the troupe) | `user/projects/megazillo-effects` | `E/ducks*`, `E/toon*` |
 | `megazillo/effects/ducks-squadron` | the ducks_squadron effect (the loops by day, the duck under its balloons at sunset) | `user/projects/megazillo-effects` | `E/ducks*`, `E/toon*` |
 | `megazillo/effects/ducks-popart` | the ducks_popart effect (the portraits, then the change of inks) | `user/projects/megazillo-effects` | `E/ducks*`, `E/toon*` |
-| `megazillo/effects/llamas` | the llamas effect (a fall in the smoke, the jet of water on the glass) | `user/projects/megazillo-effects` | `E/llamas*` |
-| `megazillo/effects/llamas-wool` | the llamas_wool effect (the gallop, the head that turns and spits) | `user/projects/megazillo-effects` | `E/llamas*` |
-| `megazillo/effects/llamas-weaving` | the llamas_weaving effect (the fall, the llama in its hat and its jet of water) | `user/projects/megazillo-effects` | `E/llamas*` |
+| `megazillo/effects/llamas` | the llamas effect (a fall in the smoke, the jet of water on the glass) | `user/projects/megazillo-effects` | `E:llamas` |
+| `megazillo/effects/llamas-wool` | the llamas_wool effect (the gallop, the head that turns and spits) | `user/projects/megazillo-effects` | `E:llamas` |
+| `megazillo/effects/llamas-weaving` | the llamas_weaving effect (the fall, the llama in its hat and its jet of water) | `user/projects/megazillo-effects` | `E:llamas` |
 | `megazillo/home/aurora` | aurora, a 12 s seamless loop: background of the home page | `index` | `E/aurora.cpp` |
 | `megazillo/home/matrix` | matrix, a 12 s seamless loop: background of the home page | `index` | `E/matrix.cpp` |
 | `megazillo/home/sunset` | sunset, a 12 s seamless loop: background of the home page; its still is the social cards' picture | `index` | `E/sunset.cpp` |
