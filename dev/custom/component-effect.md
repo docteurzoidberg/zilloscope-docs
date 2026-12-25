@@ -392,8 +392,8 @@ Then the configuration check, without compiling:
 python3 tools/toolchain.py run esphome config projects/megazillo/esphome/devices/megazillo-waveshare.yaml
 ```
 
-**The dashboard**: each effect of the YAML has its icon in `EFFECT_ICONS` of
-`projects/<project>/home-assistant/dashboard.py` (a test checks it):
+**The dashboard**: each effect of the YAML has an icon, that of its type (`icon=` of `registry.register_effect`), or one
+of its own in `EFFECT_ICONS` of `projects/<project>/home-assistant/dashboard.py` (a test checks it):
 
 ```python
     "sweep": "mdi:arrow-left-right",

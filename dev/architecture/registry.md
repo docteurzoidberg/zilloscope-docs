@@ -19,7 +19,7 @@ registry.register_effect("fire", "megazillo::register_fire",
 | `register_screen(name, register, sizes=, schema=, slots=)` | a screen; `slots=` keeps it for some slots |
 | `register_notification(name, register, …)` | a notification screen |
 | `register_view(mode_type, name, register, …, extensions=)` | the view of a mode type |
-| `register_effect(name, register, …, extensions=)` | an effect |
+| `register_effect(name, register, …, extensions=, icon=)` | an effect; `icon=`: its icon on the Home Assistant dashboard |
 | `register_mode_platform(platform, mode_type, register, …)` | a mode platform |
 | `register_extension(name, …)` | an extension ([Extensions and capabilities](/dev/architecture/extensions)) |
 
@@ -46,7 +46,8 @@ A component that brings types **is not declared in the YAML**:
 - `auto_load()`: the components that name types (`zilloscope`, `zilloscope_mode`, `zilloscope_effects`) load those
   that bring them;
 - `source_filter()`: a type that has its own sources (`sources=`, `component=__name__`) is compiled only when used.
-  The device compiles only the effects its YAML names; the simulator compiles all of them, for its test bench.
+  The device compiles only the effects its YAML names; the simulator compiles all of them, for its test bench. An effect
+  in a component of its own does not need it: the device loads that component only when its YAML names the effect.
 
 ## The C++ side
 

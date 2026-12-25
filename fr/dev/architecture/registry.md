@@ -18,7 +18,7 @@ registry.register_effect("fire", "megazillo::register_fire",
 | `register_screen(name, register, sizes=, schema=, slots=)` | un écran ; `slots=` le réserve à certains emplacements |
 | `register_notification(name, register, …)` | un écran de notification |
 | `register_view(mode_type, name, register, …, extensions=)` | la vue d’un type de mode |
-| `register_effect(name, register, …, extensions=)` | un effet |
+| `register_effect(name, register, …, extensions=, icon=)` | un effet ; `icon=` : son icône sur le tableau de bord Home Assistant |
 | `register_mode_platform(platform, mode_type, register, …)` | une plateforme de mode |
 | `register_extension(name, …)` | une extension ([Extensions et capabilities](/fr/dev/architecture/extensions)) |
 
@@ -45,7 +45,8 @@ Un composant qui apporte des types **ne se déclare pas dans le YAML** :
 - `auto_load()` : les composants qui nomment des types (`zilloscope`, `zilloscope_mode`, `zilloscope_effects`)
   chargent ceux qui les apportent ;
 - `source_filter()` : un type qui a ses propres sources (`sources=`, `component=__name__`) n’est compilé que s’il sert.
-  L’appareil ne compile que les effets que son YAML nomme ; le simulateur les compile tous, pour son banc de test.
+  L’appareil ne compile que les effets que son YAML nomme ; le simulateur les compile tous, pour son banc de test. Un
+  effet seul dans son composant s’en passe : l’appareil ne charge ce composant que si son YAML nomme l’effet.
 
 ## Côté C++
 
