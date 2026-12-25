@@ -130,8 +130,8 @@ What this example respects, and every effect must respect (in detail in [The rul
 
 The drawing kits save rewriting everything: `zilloscope_gfx` (the canvas, its shapes, its colours, the drawings in
 letters of `drawing.h`), `zilloscope_fx` (`fx.h`: sine table, gradients; `pen.h`: the pen of pixel art; `cycles.h`:
-draws from the time only; `tour.h`: an effect with several places), and the Zillominee’s own `kit.h`. The project’s
-existing effects are the best models.
+draws from the time only; `frame.h`: a frame blended in floats; `tour.h`: an effect with several places). The
+project’s existing effects are the best models.
 
 ### An effect that uses capabilities
 

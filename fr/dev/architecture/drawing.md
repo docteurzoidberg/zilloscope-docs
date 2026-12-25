@@ -119,8 +119,13 @@ tous à tour de rôle (`registry.tour(...)` dans son schéma). `zilloscope_fx/st
 textures des murs et des sols vus de l’intérieur, quelques rangées par pas. `zilloscope_fx/palette.h` contient les sept
 couleurs que les afficheurs partagent (`fx::kLegacy`).
 
-La Zillominee a aussi son propre kit, `kit.h`. Une fonction générique, de calcul ou de dessin,
-va dans `zilloscope_fx`, même pour un seul effet.
+`zilloscope_fx/frame.h` (`fx::Frame`) est une image en flottants, pour les scènes douces : les lumières s’y mélangent
+telles quelles, peuvent dépasser 255 en s’ajoutant, et tout est arrondi une seule fois, quand l’image va au canevas. Le
+crayon, lui, arrondit chaque pixel qu’il dessine : c’est moins coûteux, et juste pour le pixel art. Ses couleurs sont
+des `fx::Colorf`, avec `fx::mix`, `fx::hsvf` et `fx::gradient_at`.
+
+Les projets n’ont pas de kit à eux : une fonction générique, de calcul ou de dessin, va dans `zilloscope_fx`, même pour
+un seul effet.
 
 ## Les polices
 

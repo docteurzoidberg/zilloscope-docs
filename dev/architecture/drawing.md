@@ -115,8 +115,12 @@ takes them all in turn (`registry.tour(...)` in its schema). `zilloscope_fx/ston
 textures of walls and floors seen from inside, a few rows a step. `zilloscope_fx/palette.h` has the seven colours that
 the displays share (`fx::kLegacy`).
 
-The Zillominee also has a kit of its own, `kit.h`. A generic
-function, of maths or of drawing, goes into `zilloscope_fx`, even for a single effect.
+`zilloscope_fx/frame.h` (`fx::Frame`) is a frame in floats, for soft scenes: lights are blended as they are, may add up
+past 255, and everything is rounded once, when the frame goes to the canvas. The pen rounds every pixel it draws, which
+is cheaper and right for pixel art. Its colours are `fx::Colorf`, with `fx::mix`, `fx::hsvf` and `fx::gradient_at`.
+
+The projects have no kit of their own: a generic function, of maths or of drawing, goes into `zilloscope_fx`, even for
+a single effect.
 
 ## The fonts
 
