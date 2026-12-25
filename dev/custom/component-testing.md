@@ -43,8 +43,8 @@ gives the sensed values (tilt, taps, sound, light, presence) and inserts the SD 
 python3 tools/run_tests.py
 ```
 
-It runs the tools’ and the registry’s tests, builds and runs the shared code’s native tests (`tests/*.cpp`), then the
-add-on’s Rust tests and the TypeScript tests of `web/`. A suite that cannot run here (no `cargo`, no
+It runs the tools’ and the registry’s tests, builds and runs the native tests, the shared code’s (`tests/*.cpp`) and
+those of each effect, in its component (`<component>/tests/`), then the add-on’s Rust tests and the TypeScript tests of `web/`. A suite that cannot run here (no `cargo`, no
 `web/node_modules`) is skipped and listed at the end; `--strict` makes that a failure.
 
 | Test | What it checks |

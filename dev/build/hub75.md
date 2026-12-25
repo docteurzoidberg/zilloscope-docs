@@ -120,7 +120,7 @@ In 10 bits the output takes longer (about 3 ms more on the bench; not measured i
 pixels: `life`, whose average was 9 ms but whose worst frame took 17 (0.4 % of its steps late; 5.5 ms and 9 since), and
 the Earth of `orrery_orbit`, at 12.5 ms a frame (1.3 % late; 11.9 ms since, and none late). The Earth is the heaviest
 frame of the display, with little margin left; the other effects measured, whose worst frame stays under 13 ms, miss
-no step.
+no step, but for the close-up of a llama that spits (`llamas`, 11 to 18 ms).
 
 ## How many panels
 

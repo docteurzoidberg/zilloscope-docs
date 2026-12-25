@@ -125,7 +125,7 @@ En 10 bits la sortie est plus longue (environ 3 ms de plus sur le banc ; pas mes
 identiques : `life`, à 9 ms en moyenne mais dont la pire image prenait 17 ms (0,4 % de ses pas en retard ; 5,5 ms et 9
 depuis), et la Terre d’`orrery_orbit`, à 12,5 ms par image (1,3 % en retard ; 11,9 ms depuis, et plus aucun). La Terre
 est l’image la plus lourde de l’afficheur, avec peu de marge ; les autres effets mesurés, dont la pire image reste sous
-13 ms, ne ratent aucun pas.
+13 ms, ne ratent aucun pas, sauf au gros plan d’un lama qui crache (`llamas`, 11 à 18 ms).
 
 ## Combien de dalles
 

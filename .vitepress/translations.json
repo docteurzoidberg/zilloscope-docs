@@ -88,12 +88,12 @@
     "fr": "1939fb84cb3a7edf"
   },
   "dev/architecture/registry.md": {
-    "en": "fce17b7d0d3b12e4",
-    "fr": "2248896aa1cc9c25"
+    "en": "dab6a43aa02ce510",
+    "fr": "5e639094ba9956df"
   },
   "dev/architecture/screens-modes-views.md": {
-    "en": "33a03056474f13e8",
-    "fr": "ffbdd539af3d8c7d"
+    "en": "8d90c3f803b83241",
+    "fr": "46c1e12d19f0121d"
   },
   "dev/architecture/setup-assistants.md": {
     "en": "746beea5892db2e3",
@@ -120,8 +120,8 @@
     "fr": "88eaf80c70bf2c21"
   },
   "dev/build/hub75.md": {
-    "en": "5c684c7797606f9c",
-    "fr": "f9b1547201e47448"
+    "en": "f971b30f26a6a156",
+    "fr": "467d2d5484f490ae"
   },
   "dev/build/yaml-layout.md": {
     "en": "1e2ddb95d6148411",
@@ -144,8 +144,8 @@
     "fr": "cb62cbd534ca220a"
   },
   "dev/custom/component-performance.md": {
-    "en": "53290dad7faecb63",
-    "fr": "fec523561c43963e"
+    "en": "7010c8821a8cc531",
+    "fr": "a786071a742d9df2"
   },
   "dev/custom/component-rules.md": {
     "en": "b503f23523c907c0",
@@ -156,8 +156,8 @@
     "fr": "41dad1a0dcbb6c34"
   },
   "dev/custom/component-testing.md": {
-    "en": "ea14e08503093320",
-    "fr": "c1147e24c304db28"
+    "en": "adab6a42fd3011bb",
+    "fr": "8b71fe374b08a508"
   },
   "dev/reference/display-state.md": {
     "en": "df0ee7485e3cd979",
@@ -172,8 +172,8 @@
     "fr": "007a38679feb78e9"
   },
   "dev/reference/types.md": {
-    "en": "ecf1e9861aaab54e",
-    "fr": "9e94289972aea376"
+    "en": "94ade2a0b6495d11",
+    "fr": "9168b7ebbb19168c"
   },
   "dev/reference/yaml.md": {
     "en": "399dfd62f4d78cf9",
@@ -192,8 +192,8 @@
     "fr": "e0bb8a0e44595cb8"
   },
   "dev/start/overview.md": {
-    "en": "b409d6f4c875d230",
-    "fr": "4b2f24eb3ad25dc6"
+    "en": "b1bcc4cc68a1761a",
+    "fr": "de54742abe60fbd0"
   },
   "dev/start/setup.md": {
     "en": "846ab00bd0edabee",
@@ -228,8 +228,8 @@
     "fr": "cb74dc7f52d8254f"
   },
   "dev/tools/new-display.md": {
-    "en": "d644518683d355ff",
-    "fr": "10b37a884a3728c9"
+    "en": "5bbb3408cb8853e7",
+    "fr": "98fdcc70c165b6aa"
   },
   "dev/tools/overview.md": {
     "en": "18456c8bfc16d4c7",

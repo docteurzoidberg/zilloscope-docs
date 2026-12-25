@@ -32,11 +32,12 @@ work on a display without having it in front of you.
 
 | Folder | What it holds |
 |---|---|
-| `components/` | the core, as ESPHome components: controller, modes, effects, fonts, drawing kit, web page, capabilities |
+| `components/` | the core, as ESPHome components: controller, modes, fonts, drawing kits, web page, capabilities |
 | `projects/<name>/` | a display: its components (screens, effects, views), its YAML, its Home Assistant dashboard, its tests |
 | `sim/`, `web/` | the simulator (WebAssembly and Node server), its page, the display’s page, the Home Assistant card, the mirror |
 | `tools/` | the Python tools: the machine’s state, builds, simulators, tests, fonts, new display, copy to Home Assistant, `/setup` |
 | `addon/` | the Home Assistant add-on “Zilloscope Cast”: E1.31 relay, DLNA casting (Rust) |
+| `integrations/` | the Home Assistant integrations (`zilloscope-flights`: the aircraft around the home) |
 | `tests/` | native tests, tests of the tools, shared vectors, the core’s test display (`testbed`, 192 × 64) |
 | `docker/` | the image of the build tools, if you choose it |
 | `.claude/` | the `/setup` skill, the repository’s skills and the templates of the skills `/setup` writes |

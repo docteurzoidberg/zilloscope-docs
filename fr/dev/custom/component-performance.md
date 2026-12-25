@@ -14,8 +14,9 @@ qui garde toutes les mesures ; l’agent la lit avant d’écrire un effet (skil
 | Megazillo | ESP32-S3 à 240 MHz | 12 288 | **moins de 12 ms** | les dalles prennent 13,7 ms par image (16,4 au pire ; mesuré en 8 bits, un peu plus dans les 10 bits où il tourne), le tick du socle environ 3 ms, le reste 1,5 ms : il reste environ 14 ms |
 
 Les mesures de la Zillominee datent d’avant la boucle continue (2026-12-06) : elle laisse plus de place à un effet, à
-mesurer de nouveau. Sur Megazillo, les 33 effets tiennent 30 images par seconde sans pas en retard ; le plus lourd
-(`life`, les colonies du jeu de la vie) dessine en 8,9 ms dans la boucle.
+mesurer de nouveau. Sur Megazillo, l’image la plus lourde qui ne manque aucun pas est la Terre d’`orrery_orbit`, 11,9 ms
+en moyenne dans la boucle ; un moment en manque encore, le gros plan d’un lama qui crache (`llamas`, 11 à 18 ms). Les
+temps mesurés, effet par effet, sont dans `components/zilloscope_fx/PERFORMANCE.md`.
 
 **Un coût par pixel se paie 14 fois sur Megazillo** : 1 µs par pixel fait 12 ms par image. Un effet porté d’un petit
 afficheur se redessine pour sa taille, il ne s’agrandit pas.

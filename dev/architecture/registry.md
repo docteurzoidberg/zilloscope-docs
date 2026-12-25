@@ -68,8 +68,9 @@ registry.effects().add("fire", [](const Params &params, Registry &) -> std::uniq
 | `views<V>()` | the views of a mode type (`ClockView`, `WeatherView`…) |
 | `extensions()` | the extensions’ implementations |
 
-Each component registers its types **explicitly**, through a `<component>_register(Registry &)` function, never
-through a static initialiser, which a linker may drop. A type already registered keeps the first one.
+Each component registers its types **explicitly**, through the function its Python declaration names
+(`<component>_register(Registry &)`, or `register_<type>(Registry &)` for an effect), never through a static
+initialiser, which a linker may drop. A type already registered keeps the first one.
 
 ## The options
 

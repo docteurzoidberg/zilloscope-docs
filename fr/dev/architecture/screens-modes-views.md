@@ -53,6 +53,9 @@ class Mode {
 |---|---|---|
 | `clock` | `zilloscope_mode_clock` | l’heure |
 | `weather` | `zilloscope_mode_weather` | la météo de Home Assistant |
+| `tiles` | `zilloscope_mode_tiles` | une liste de valeurs de Home Assistant montrées tour à tour, chacune avec son icône |
+| `media` | `zilloscope_mode_media` | ce que jouent les lecteurs multimédia de Home Assistant, un à la fois |
+| `flights` | `zilloscope_mode_flights` | les avions autour de la maison, donnés par l’intégration Zilloscope Flights |
 | `effects` | `zilloscope_mode_effects` | rien : le contrôleur montre l’effet courant |
 | `paint` | `zilloscope_mode_paint` | un dessin envoyé par la page ; pas suivi par les miroirs (`mirrored()` faux) |
 | `stream` | le contrôleur | le pseudo-mode du flux E1.31 |

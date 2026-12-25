@@ -37,9 +37,11 @@ d’extensions.
 | `glow` | effet | `sd` facultative |
 | `roll` | effet | exige `motion` |
 | `tilt` | effet | exige `motion`, `light` facultative |
+| `icon` | effet | `icon`, une icône compilée de 16 × 16 |
+| `ripple` | effet, dans un composant à lui (`zilloscope_test_effect_ripple`) | `speed` |
 | `test_screen` | écran (tout emplacement) | `color`, `label`, `duration_ms` |
 | `test_notification` | notification | |
-| `test_clock`, `test_weather` | vues | |
+| `test_clock`, `test_weather`, `test_media`, `test_flights` | vues | |
 | `test_tiles` | vue du mode `tiles` | icônes de 16 × 16, 2 lignes, les styles `value` et `gauge`, les animations `none`, `roll` et `flash` |
 
 ## Les modes

@@ -36,9 +36,11 @@ The core’s test project (`tests/esphome/devices/testbed.yaml`): simple types f
 | `glow` | effect | `sd` optional |
 | `roll` | effect | requires `motion` |
 | `tilt` | effect | requires `motion`, `light` optional |
+| `icon` | effect | `icon`, a compiled icon of 16 × 16 |
+| `ripple` | effect, in a component of its own (`zilloscope_test_effect_ripple`) | `speed` |
 | `test_screen` | screen (any slot) | `color`, `label`, `duration_ms` |
 | `test_notification` | notification | |
-| `test_clock`, `test_weather` | views | |
+| `test_clock`, `test_weather`, `test_media`, `test_flights` | views | |
 | `test_tiles` | view of the `tiles` mode | icons of 16 × 16, 2 rows, the styles `value` and `gauge`, the animations `none`, `roll` and `flash` |
 
 ## The modes

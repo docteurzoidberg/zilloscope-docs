@@ -68,8 +68,9 @@ registry.effects().add("fire", [](const Params &params, Registry &) -> std::uniq
 | `views<V>()` | les vues d’un type de mode (`ClockView`, `WeatherView`…) |
 | `extensions()` | les implémentations des extensions |
 
-Chaque composant enregistre ses types **explicitement**, par une fonction `<composant>_register(Registry &)`, jamais
-par un initialiseur statique, qu’un éditeur de liens peut supprimer. Un type déjà enregistré garde le premier.
+Chaque composant enregistre ses types **explicitement**, par la fonction que nomme sa déclaration Python
+(`<composant>_register(Registry &)`, ou `register_<type>(Registry &)` pour un effet), jamais par un initialiseur
+statique, qu’un éditeur de liens peut supprimer. Un type déjà enregistré garde le premier.
 
 ## Les options
 

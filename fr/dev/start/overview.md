@@ -32,11 +32,12 @@ permet de mettre au point un afficheur sans l’avoir sous les yeux.
 
 | Dossier | Ce qu’il contient |
 |---|---|
-| `components/` | le socle, en composants ESPHome : contrôleur, modes, effets, polices, kit de dessin, page web, capabilities |
+| `components/` | le socle, en composants ESPHome : contrôleur, modes, polices, kits de dessin, page web, capabilities |
 | `projects/<nom>/` | un afficheur : ses composants (écrans, effets, vues), son YAML, son tableau de bord Home Assistant, ses tests |
 | `sim/`, `web/` | le simulateur (WebAssembly et serveur Node), sa page, la page de l’afficheur, la carte Home Assistant, le miroir |
 | `tools/` | les outils Python : état de la machine, constructions, simulateurs, tests, polices, nouvel afficheur, copie vers Home Assistant, `/setup` |
 | `addon/` | l’add-on Home Assistant « Zilloscope Cast » : relais E1.31, diffusion DLNA (Rust) |
+| `integrations/` | les intégrations Home Assistant (`zilloscope-flights` : les avions autour de la maison) |
 | `tests/` | tests natifs, tests des outils, vecteurs partagés, l’afficheur d’essai du socle (`testbed`, 192 × 64) |
 | `docker/` | l’image des outils de construction, si vous la choisissez |
 | `.claude/` | le skill `/setup`, les skills du dépôt et les gabarits des skills que `/setup` écrit |

@@ -43,8 +43,8 @@ carte **Capabilities** donne les valeurs captées (inclinaison, tapes, son, lumi
 python3 tools/run_tests.py
 ```
 
-Il lance les tests des outils et du registre, construit et lance les tests natifs du code partagé (`tests/*.cpp`),
-puis les tests Rust de l’add-on et les tests TypeScript de `web/`. Une suite qui ne peut pas tourner ici (pas de
+Il lance les tests des outils et du registre, construit et lance les tests natifs, ceux du code partagé (`tests/*.cpp`)
+et ceux de chaque effet, dans son composant (`<composant>/tests/`), puis les tests Rust de l’add-on et les tests TypeScript de `web/`. Une suite qui ne peut pas tourner ici (pas de
 `cargo`, pas de `web/node_modules`) est sautée et listée à la fin ; `--strict` en fait un échec.
 
 | Test | Ce qu’il vérifie |
