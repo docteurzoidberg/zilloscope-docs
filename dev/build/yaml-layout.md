@@ -66,6 +66,16 @@ The components of the core and the project are ESPHome **external components**. 
 them from the shared YAML; only the components that bring blocks are declared, those that only bring types are loaded
 from the types chosen ([The registry](/dev/architecture/registry)).
 
+ESPHome looks for components at one level only. The effects of a project, a component each, are gathered in the folder
+`<project>_effects/`, which is not a component itself: the shared YAML names it as well.
+
+```yaml
+external_components:
+  - source: { type: local, path: ../../../../components }           # the core
+  - source: { type: local, path: ../components }                    # megazillo_screens
+  - source: { type: local, path: ../components/megazillo_effects }  # the effects, megazillo_effect_<type>
+```
+
 ## Capability bindings
 
 A capability is **enabled** in the shared YAML, and **bound** in the hardware YAML, to an ordinary ESPHome component:

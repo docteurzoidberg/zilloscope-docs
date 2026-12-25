@@ -28,7 +28,7 @@ avant tout vrai dessin :
 | Créé | Contenu |
 |---|---|
 | `esphome/components/<nom>_screens/` | un écran provisoire pour chaque emplacement (son nom, une couleur, la ligne d’état), un écran de notification et une vue d’horloge, pour cette taille seulement |
-| `esphome/components/<nom>_effect_gradient/` | un effet d’exemple, dans un composant à lui : code, options, icône, test |
+| `esphome/components/<nom>_effects/<nom>_effect_gradient/` | un effet d’exemple, dans un composant à lui : code, options, icône, test |
 | `esphome/devices/<nom>.yaml` | le YAML partagé : écrans, modes `clock`, `effects` et `paint`, entités du tableau de bord |
 | `esphome/devices/<nom>.simulator.json` | des ports libres pour le simulateur et une MAC à lui, mDNS coupé |
 | `CLAUDE.md`, `README.md` | les consignes et la présentation du projet |

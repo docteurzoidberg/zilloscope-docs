@@ -14,10 +14,11 @@ How to read the tables:
   `.png`; the pages show the `.webp`.
 - **Used in**: the pages, by their English path (the French twin is included). `index` is the home page
   (`ZsHome.vue`, `ZsVisual.vue`), `_stubs` the "under construction" pages (`ZsConstruction.vue`), `—` nowhere.
-- **Depends on**: paths in `zilloscope-sdk`. `E:snow` is `projects/megazillo/esphome/components/megazillo_effect_snow/`,
-  the component of an effect, `E:plasma/plasma.cpp` a file of one, `Z:snow` is
-  `projects/zillominee/esphome/components/zillominee_effect_snow/`, one of the Zillominee's, and `S/` is
-  `projects/megazillo/esphome/components/megazillo_screens/`.
+- **Depends on**: paths in `zilloscope-sdk`. `E:snow` is
+  `projects/megazillo/esphome/components/megazillo_effects/megazillo_effect_snow/`, the component of an effect,
+  `E:plasma/plasma.cpp` a file of one, `Z:snow` is
+  `projects/zillominee/esphome/components/zillominee_effects/zillominee_effect_snow/`, one of the Zillominee's, and `S/`
+  is `projects/megazillo/esphome/components/megazillo_screens/`.
 
 ## How each kind is made
 

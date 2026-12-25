@@ -42,8 +42,8 @@ draws, `frame.h` for soft scenes in floats). It follows the rules of the core:
 - a short memory: what moves is computed from the time elapsed and a seed, so that a late mirror catches up with the
   device.
 
-The effect gets a component of its own, `projects/<name>/esphome/components/<name>_effect_<type>/`, with its code, its
-options, its icon and its tests. The agent then adds its line to the project’s YAML.
+The effect gets a component of its own, `projects/<name>/esphome/components/<name>_effects/<name>_effect_<type>/`, with
+its code, its options, its icon and its tests. The agent then adds its line to the project’s YAML.
 
 ### Fast on the ESP32
 

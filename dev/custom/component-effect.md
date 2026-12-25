@@ -4,7 +4,7 @@ An effect is a **type** of the `effects` mode, drawn by a display project for it
 the device, in the simulator and in the card’s WebAssembly mirror. All three must draw **the same pixels at the same
 step**. This page follows the making of an effect, from the first line of C++ to its measurement on the display’s
 chip, with a real example: `sweep`, a bar of light sweeping across Megazillo
-(`projects/megazillo/esphome/components/megazillo_effect_sweep/sweep.cpp`).
+(`projects/megazillo/esphome/components/megazillo_effects/megazillo_effect_sweep/sweep.cpp`).
 
 | Step | Where | What you get |
 |---|---|---|
@@ -36,7 +36,8 @@ The `new-effect` skill follows these steps, after animated mock-ups you choose f
 ## 1. The class and its drawing
 
 Each effect is **an ESPHome component of its own**, in its project:
-`projects/<project>/esphome/components/<project>_effect_<type>/`. The folder holds everything about it:
+`projects/<project>/esphome/components/<project>_effects/<project>_effect_<type>/`. The folder holds everything about
+it:
 
 | File | Content |
 |---|---|

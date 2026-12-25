@@ -67,6 +67,16 @@ Les composants du socle et du projet sont des **composants externes** d’ESPHom
 d’après le YAML partagé ; seuls les composants qui apportent des blocs se déclarent, ceux qui n’apportent que des types
 sont chargés d’après les types choisis ([Le registre](/fr/dev/architecture/registry)).
 
+ESPHome ne cherche les composants qu’à un seul niveau. Les effets d’un projet, un composant chacun, sont réunis dans le
+dossier `<projet>_effects/`, qui n’est pas lui-même un composant : le YAML partagé le nomme aussi.
+
+```yaml
+external_components:
+  - source: { type: local, path: ../../../../components }           # le socle
+  - source: { type: local, path: ../components }                    # megazillo_screens
+  - source: { type: local, path: ../components/megazillo_effects }  # les effets, megazillo_effect_<type>
+```
+
 ## Les liaisons des capabilities
 
 Une capability s’**active** dans le YAML partagé, et se **lie** dans le YAML du matériel, à un composant ordinaire

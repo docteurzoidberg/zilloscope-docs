@@ -66,8 +66,8 @@ step ([Fast on the ESP32](/dev/custom/component-performance)).
 ## Where they live
 
 Effects are drawn for a size: they go in the projects, each in a component of its own
-(`projects/<name>/esphome/components/<name>_effect_<type>/`) with its code, its options, its icon and its tests. The device
-compiles only those its YAML names. The core has no effect, only what they draw with
+(`projects/<name>/esphome/components/<name>_effects/<name>_effect_<type>/`) with its code, its options, its icon and its
+tests. The device compiles only those its YAML names. The core has no effect, only what they draw with
 ([Drawing](/dev/architecture/drawing)).
 
 Writing one: [An effect, step by step](/dev/custom/component-effect).

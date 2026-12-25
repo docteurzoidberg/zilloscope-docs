@@ -42,8 +42,8 @@ couleurs et les dessins en lettres (`drawing.h`) du socle, le kit `fx` (sinus en
 - une mémoire courte : ce qui bouge se calcule depuis le temps écoulé et une graine, pour qu’un miroir arrivé en route
   rattrape l’appareil.
 
-L’effet reçoit un composant à lui, `projects/<nom>/esphome/components/<nom>_effect_<type>/`, avec son code, ses options,
-son icône et ses tests. L’agent ajoute ensuite sa ligne au YAML du projet.
+L’effet reçoit un composant à lui, `projects/<nom>/esphome/components/<nom>_effects/<nom>_effect_<type>/`, avec son
+code, ses options, son icône et ses tests. L’agent ajoute ensuite sa ligne au YAML du projet.
 
 ### Rapide sur l’ESP32
 
