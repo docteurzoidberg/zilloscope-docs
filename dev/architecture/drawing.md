@@ -118,7 +118,8 @@ finds the same draws. `hash_xy(x, y)` is the hash of a place, for the grain of a
 `zilloscope_fx/tour.h` is for an effect with several places: `fx::place_of` reads the option that keeps one of them, or
 takes them all in turn (`registry.tour(...)` in its schema). `zilloscope_fx/stones.h` (`fx::StonePatterns`) paints the
 textures of walls and floors seen from inside, a few rows a step. `zilloscope_fx/palette.h` has the seven colours that
-the displays share (`fx::kLegacy`).
+the displays share (`fx::kLegacy`), and `zilloscope_fx/look.h` what their screens and views share: the colours of the texts
+and the gauges, the scrolling line of colours (`fx::color_line`), the page dots (`fx::page_dots`).
 
 `zilloscope_fx/frame.h` (`fx::Frame`) is a frame in floats, for soft scenes: lights are blended as they are, may add up
 past 255, and everything is rounded once, when the frame goes to the canvas. The pen rounds every pixel it draws, which

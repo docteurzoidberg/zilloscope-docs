@@ -17,9 +17,9 @@ socle ou dans un projet, et la vue de chaque projet.
 
 ## Ce que l’agent écrit
 
-- **Une vue ou un écran** : une classe C++ dans un composant du projet, enregistrée deux fois sous le même nom, en
-  Python (`register_view`, `register_screen`, `register_notification`, avec ses tailles et le schéma de ses options) et
-  en C++. Le YAML du projet le choisit.
+- **Une vue ou un écran** : une classe C++ dans un composant à elle, dans le projet, enregistrée deux fois sous le
+  même nom, en Python (`register_view`, `register_screen`, `register_notification`, avec ses tailles et le schéma de
+  ses options) et en C++. Le YAML du projet le choisit.
 - **Un mode** : une plateforme de mode (`register_mode_platform`), ses entrées Home Assistant, et ses entités ou ses
   services par une **extension**, jamais écrits à la main ([Une capability ou une extension](/fr/dev/agent/extensions)).
 

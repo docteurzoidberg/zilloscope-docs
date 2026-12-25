@@ -17,8 +17,9 @@ How to read the tables:
 - **Depends on**: paths in `zilloscope-sdk`. `E:snow` is
   `projects/megazillo/esphome/components/megazillo_effects/megazillo_effect_snow/`, the component of an effect,
   `E:plasma/plasma.cpp` a file of one, `Z:snow` is
-  `projects/zillominee/esphome/components/zillominee_effects/zillominee_effect_snow/`, one of the Zillominee's, and `S/`
-  is `projects/megazillo/esphome/components/megazillo_screens/`.
+  `projects/zillominee/esphome/components/zillominee_effects/zillominee_effect_snow/`, one of the Zillominee's. `S:splash`
+  is `projects/megazillo/esphome/components/megazillo_screens/megazillo_screen_splash/`, the component of a screen, and
+  `V:clock` is `projects/megazillo/esphome/components/megazillo_views/megazillo_view_clock/`, that of a view.
 
 ## How each kind is made
 
@@ -43,10 +44,11 @@ LED look (`web/common/display.ts`, `devices/megazillo.simulator.json`) and the r
 | Change in zilloscope-sdk | Regenerate | Also check |
 |---|---|---|
 | an effect (`E:<effect>`) or its options in `megazillo.yaml` | its `megazillo/effects/…`, and `megazillo/home/…` for aurora, matrix, sunset | the social cards, if `home/sunset` changed |
-| a screen (`S/<screen>.cpp`, `S/style.cpp`) | its `megazillo/screens/…`, the scenarios that show it | the dashboard screenshots, if the card shows it |
-| the notification screen (`S/notification.cpp`), its speed or its font | `megazillo/notifications/…` | `DOORBELL` frame times in `ZsHome.vue`; the figures of `user/home-assistant/notifications` (11 characters, 64 px/s, 4 s) |
+| a screen (`S:<screen>`) | its `megazillo/screens/…`, the scenarios that show it | the dashboard screenshots, if the card shows it |
+| the notification screen (`S:notification`), its speed or its font | `megazillo/notifications/…` | `DOORBELL` frame times in `ZsHome.vue`; the figures of `user/home-assistant/notifications` (11 characters, 64 px/s, 4 s) |
 | an effect of the Zillominee (`Z:<effect>`) or its options in `zillominee.yaml` | its `zillominee/effects/…` (`npm run illustrate -- zillominee`) | — |
-| a view (`S/clock_view.cpp`, `S/weather_view.cpp`, `S/weather_icons.cpp`, `S/media_view.cpp`, `S/tiles_view.cpp`, `S/flights_view.cpp`) | `megazillo/views/…`, `zillominee/cover` for the Zillominee's | — |
+| a view (`V:<view>`) | `megazillo/views/…`, `zillominee/cover` for the Zillominee's | — |
+| the look that they share (`components/zilloscope_fx/look.h`) | `megazillo/screens/…`, `megazillo/views/…`, `megazillo/notifications/…`, `zillominee/cover` | — |
 | the lifecycle or the stream (`components/zilloscope/controller.cpp`) | `megazillo/scenarios/…` | — |
 | the LED look (`web/common/display.ts`, `megazillo.simulator.json`) | every recording (`npm run illustrate` does it alone) | the social cards |
 | the dashboard (`projects/megazillo/home-assistant/dashboard.py`) | the dashboard YAML of the pages, the dashboard screenshots | — |
@@ -174,32 +176,32 @@ LED look (`web/common/display.ts`, `devices/megazillo.simulator.json`) and the r
 | `megazillo/home/aurora` | aurora, a 12 s seamless loop: background of the home page | `index` | `E:aurora` |
 | `megazillo/home/matrix` | matrix, a 12 s seamless loop: background of the home page | `index` | `E:matrix` |
 | `megazillo/home/sunset` | sunset, a 12 s seamless loop: background of the home page; its still is the social cards' picture | `index` | `E:sunset` |
-| `megazillo/notifications/info` | an info notification, "TAXI" | `user/home-assistant/notifications` | `S/notification.cpp` |
-| `megazillo/notifications/warning` | a warning notification, "BUS 5 MIN" | `user/home-assistant/notifications` | `S/notification.cpp` |
-| `megazillo/notifications/alert` | an alert notification, "INTRUSION" | `user/home-assistant/notifications` | `S/notification.cpp` |
-| `megazillo/notifications/doorbell-en` | the clock, the doorbell notification scrolling through in English, the clock | `user/start/everyday-use`, `user/home-assistant/notifications`, `user/home-assistant/automations`, `index` | `S/notification.cpp`, `S/clock_view.cpp` |
-| `megazillo/notifications/doorbell-fr` | the same in French | `user/start/everyday-use`, `user/home-assistant/notifications`, `user/home-assistant/automations`, `index` | `S/notification.cpp`, `S/clock_view.cpp` |
-| `megazillo/views/clock` | the clock mode's view | `index`, `user/customize/modes`, `user/projects/index`, `user/projects/megazillo`, `user/start/what-is-zilloscope` | `S/clock_view.cpp` |
-| `megazillo/views/weather` | the weather mode's view | `index`, `user/home-assistant/automations`, `user/projects/megazillo`, `user/start/everyday-use` | `S/weather_view.cpp`, `S/weather_icons.cpp` |
+| `megazillo/notifications/info` | an info notification, "TAXI" | `user/home-assistant/notifications` | `S:notification` |
+| `megazillo/notifications/warning` | a warning notification, "BUS 5 MIN" | `user/home-assistant/notifications` | `S:notification` |
+| `megazillo/notifications/alert` | an alert notification, "INTRUSION" | `user/home-assistant/notifications` | `S:notification` |
+| `megazillo/notifications/doorbell-en` | the clock, the doorbell notification scrolling through in English, the clock | `user/start/everyday-use`, `user/home-assistant/notifications`, `user/home-assistant/automations`, `index` | `S:notification`, `V:clock` |
+| `megazillo/notifications/doorbell-fr` | the same in French | `user/start/everyday-use`, `user/home-assistant/notifications`, `user/home-assistant/automations`, `index` | `S:notification`, `V:clock` |
+| `megazillo/views/clock` | the clock mode's view | `index`, `user/customize/modes`, `user/projects/index`, `user/projects/megazillo`, `user/start/what-is-zilloscope` | `V:clock` |
+| `megazillo/views/weather` | the weather mode's view | `index`, `user/home-assistant/automations`, `user/projects/megazillo`, `user/start/everyday-use` | `V:weather` |
 | `megazillo/views/weather-conditions` | the same view, six conditions one after the other (sun, rain, storm, snow, fog, a clear night) | `user/customize/modes` | the same |
-| `megazillo/views/tiles` | the tiles mode's view, four items in turn, with invented values (`scripts/live-recordings.ts`) | `user/customize/modes`, `user/projects/megazillo` | `S/tiles_view.cpp`, `components/zilloscope_mode_tiles/`, `projects/megazillo/assets/icons/`, the items of `megazillo.yaml` |
+| `megazillo/views/tiles` | the tiles mode's view, four items in turn, with invented values (`scripts/live-recordings.ts`) | `user/customize/modes`, `user/projects/megazillo` | `V:tiles`, `components/zilloscope_mode_tiles/`, `projects/megazillo/assets/icons/`, the items of `megazillo.yaml` |
 | `megazillo/views/tiles-change` | the same view, a counter that goes past its million: the digits roll, then the confetti (`scripts/live-recordings.ts`) | `user/customize/modes` | the same |
 | `megazillo/views/paint` | the paint mode, a drawing being made: a house, HELLO, the moon (`scripts/live-recordings.ts`) | `user/customize/modes`, `user/projects/megazillo`, `user/web/paint` | `components/zilloscope_paint/`, `web/common/paint.ts`, `web/common/protocol.ts` |
-| `megazillo/views/media` | the media mode's view: a track then a radio, invented, each with its cover (`inputs` of the list; the covers: `illustrations/covers/`, drawn by `scripts/covers.py`) | `user/customize/modes`, `user/home-assistant/automations`, `user/projects/megazillo` | `S/media_view.cpp` |
-| `megazillo/views/flights` | the flights mode's view, the radar and the cards (the sky of `megazillo.simulator.json`'s inputs) | `user/customize/modes`, `user/projects/megazillo` | `S/flights_view.cpp`, `components/zilloscope_mode_flights/radar.cpp`, `components/zilloscope_mode_flights/` |
+| `megazillo/views/media` | the media mode's view: a track then a radio, invented, each with its cover (`inputs` of the list; the covers: `illustrations/covers/`, drawn by `scripts/covers.py`) | `user/customize/modes`, `user/home-assistant/automations`, `user/projects/megazillo` | `V:media` |
+| `megazillo/views/flights` | the flights mode's view, the radar and the cards (the sky of `megazillo.simulator.json`'s inputs) | `user/customize/modes`, `user/projects/megazillo` | `V:flights`, `components/zilloscope_mode_flights/radar.cpp`, `components/zilloscope_mode_flights/` |
 | `megazillo/views/flights-radar` | the same view, the radar alone (`card: false`) | `user/customize/modes` | the same |
 | `megazillo/views/flights-board` | the same view, the departure board (`radar: false`) | `user/customize/modes` | the same |
 | `megazillo/views/flights-nearby` | the same view, the radar and the cards, with an invented busy sky (`inputs` of the list): an aircraft about to pass overhead, a light aircraft, an emergency | `user/home-assistant/flights-integration` | the same, `components/zilloscope_mode_flights/flights_contract.h` (the sky's format) |
-| `megazillo/screens/splash` | the start screen | `index`, `user/projects/megazillo` | `S/splash.cpp` |
-| `megazillo/screens/waiting` | the waiting screen: Wi-Fi, Home Assistant, time | `user/home-assistant/device`, `user/appendix/troubleshooting`, `user/firmware/flash`, `index` | `S/waiting.cpp` |
-| `megazillo/screens/ota` | an update's progress | `_stubs`, `index`, `user/appendix/troubleshooting`, `user/firmware/update`, `user/projects/megazillo`, `user/start/everyday-use` | `S/ota_stream.cpp` |
-| `megazillo/screens/stream-waiting` | the stream mode, no stream yet | `user/streaming/e131` | `S/ota_stream.cpp` |
-| `megazillo/screens/stream-remote` | the card during a stream, without relay | `user/home-assistant/card` | `S/ota_stream.cpp` |
-| `megazillo/screens/offline` | the card when the device is offline | `user/home-assistant/card`, `user/appendix/troubleshooting`, `index` | `S/offline.cpp` |
+| `megazillo/screens/splash` | the start screen | `index`, `user/projects/megazillo` | `S:splash` |
+| `megazillo/screens/waiting` | the waiting screen: Wi-Fi, Home Assistant, time | `user/home-assistant/device`, `user/appendix/troubleshooting`, `user/firmware/flash`, `index` | `S:waiting` |
+| `megazillo/screens/ota` | an update's progress | `_stubs`, `index`, `user/appendix/troubleshooting`, `user/firmware/update`, `user/projects/megazillo`, `user/start/everyday-use` | `S:ota` |
+| `megazillo/screens/stream-waiting` | the stream mode, no stream yet | `user/streaming/e131` | `S:stream_waiting` |
+| `megazillo/screens/stream-remote` | the card during a stream, without relay | `user/home-assistant/card` | `S:stream_remote` |
+| `megazillo/screens/offline` | the card when the device is offline | `user/home-assistant/card`, `user/appendix/troubleshooting`, `index` | `S:offline` |
 | `megazillo/screens/no-capability` | an effect whose capability is missing: `marbles` without the motion capability, `NO MOTION` | `user/capabilities/overview` | `components/zilloscope/unavailable.cpp` |
-| `megazillo/scenarios/boot` | power-on: the splash, the wait, the clock | `user/start/everyday-use`, `index` | `S/splash.cpp`, `S/waiting.cpp`, `controller.cpp` |
-| `megazillo/scenarios/ota` | an update from the clock to the reboot | — | `S/ota_stream.cpp`, `controller.cpp` |
-| `megazillo/scenarios/stream` | a pixel stream arriving and ending | `user/start/everyday-use`, `user/streaming/e131`, `index` | `S/ota_stream.cpp`, `controller.cpp`, `web/simulator/tools/record.ts` (the pattern) |
+| `megazillo/scenarios/boot` | power-on: the splash, the wait, the clock | `user/start/everyday-use`, `index` | `S:splash`, `S:waiting`, `controller.cpp` |
+| `megazillo/scenarios/ota` | an update from the clock to the reboot | — | `S:ota`, `controller.cpp` |
+| `megazillo/scenarios/stream` | a pixel stream arriving and ending | `user/start/everyday-use`, `user/streaming/e131`, `index` | `S:stream_waiting`, `controller.cpp`, `web/simulator/tools/record.ts` (the pattern) |
 
 ## Recordings of the Zillominee
 

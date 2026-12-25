@@ -66,13 +66,15 @@ The components of the core and the project are ESPHome **external components**. 
 them from the shared YAML; only the components that bring blocks are declared, those that only bring types are loaded
 from the types chosen ([The registry](/dev/architecture/registry)).
 
-ESPHome looks for components at one level only. The effects of a project, a component each, are gathered in the folder
-`<project>_effects/`, which is not a component itself: the shared YAML names it as well.
+ESPHome looks for components at one level only. The screens, the views and the effects of a project, a component each, are
+gathered in the folders `<project>_screens/`, `<project>_views/` and `<project>_effects/`, which are not components
+themselves: the shared YAML names the three of them.
 
 ```yaml
 external_components:
   - source: { type: local, path: ../../../../components }           # the core
-  - source: { type: local, path: ../components }                    # megazillo_screens
+  - source: { type: local, path: ../components/megazillo_screens }  # the screens, megazillo_screen_<name>
+  - source: { type: local, path: ../components/megazillo_views }    # the views of the modes, megazillo_view_<name>
   - source: { type: local, path: ../components/megazillo_effects }  # the effects, megazillo_effect_<type>
 ```
 

@@ -5,9 +5,9 @@ the stream, the device’s absence. Each project brings **all** of them, drawn f
 configuration that lacks one is refused. The principle and the list of slots:
 [Screens, modes and views](/dev/architecture/screens-modes-views).
 
-A project’s screens live in its `<project>_screens` component. Megazillo’s
-(`projects/megazillo/esphome/components/megazillo_screens/`) serve as the example; `tools/new_display.py` writes
-temporary ones for a new project.
+Each screen has a component of its own,
+`projects/<project>/esphome/components/<project>_screens/<project>_screen_<name>/`: its code, its options, its tests.
+Megazillo’s serve as the example; `tools/new_display.py` writes temporary ones for a new project.
 
 ## With the agent
 
@@ -71,31 +71,30 @@ bool NotificationScreen::render(Canvas &canvas, const Notification &notification
 `ctx.elapsed_ms` counts from the start of the notification. The screen decides its end itself, from the text and the
 length: it returns `false`, and the mode comes back at the next step.
 
+## The shared look
+
+`components/zilloscope_fx/look.h` has what the screens and the views of the displays share: the colours of the texts and
+the gauges (`fx::kKhaki`, `fx::kGaugeEmpty`…), the scrolling line of colours (`fx::color_line`), the page dots of a view
+that shows items in turn (`fx::page_dots`). A colour that one display alone has stays in its screens.
+
 ## The registration
 
-In C++, a function of the component adds all its screens:
+In C++, a function of the component adds its screen (`registry.notifications()` for a notification screen):
 
 ```cpp
-void megazillo_screens_register(Registry &registry) {
-  auto &screens = registry.screens();
-  screens.add<SplashScreen>("megazillo_splash");
-  // waiting, ota, stream_waiting, stream_remote, offline...
-  registry.notifications().add<NotificationScreen>("megazillo_notification");
-}
+void register_splash_screen(Registry &registry) { registry.screens().add<SplashScreen>("megazillo_splash"); }
 ```
 
-In Python, one declaration per screen, with the slot it can fill:
+In Python (`__init__.py`), its declaration, with the slot it can fill:
 
 ```python
-_SIZE = registry.exactly(192, 64)
-
-for _slot in ("splash", "waiting", "ota", "stream_waiting", "stream_remote", "offline"):
-    registry.register_screen(f"megazillo_{_slot}", _REGISTER, sizes=_SIZE, slots=(_slot,))
-registry.register_notification("megazillo_notification", _REGISTER, sizes=_SIZE)
+registry.register_screen("megazillo_splash", "megazillo::register_splash_screen", sizes=registry.exactly(192, 64),
+                         slots=("splash",))
 ```
 
-`slots=` keeps a screen for some slots (without it, it goes anywhere). A screen can have options (`schema=`), like an
-effect: the style of the Zillominee’s notifications (`banner`, `icon`, `big`).
+A notification screen is declared by `registry.register_notification`, without a slot. `slots=` keeps a screen for
+some slots (without it, it goes anywhere). A screen can have options (`schema=`), like an effect: the style of the
+Zillominee’s notifications (`banner`, `icon`, `big`).
 
 ## In the YAML
 

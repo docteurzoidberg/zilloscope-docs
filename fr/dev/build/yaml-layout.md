@@ -67,13 +67,15 @@ Les composants du socle et du projet sont des **composants externes** d’ESPHom
 d’après le YAML partagé ; seuls les composants qui apportent des blocs se déclarent, ceux qui n’apportent que des types
 sont chargés d’après les types choisis ([Le registre](/fr/dev/architecture/registry)).
 
-ESPHome ne cherche les composants qu’à un seul niveau. Les effets d’un projet, un composant chacun, sont réunis dans le
-dossier `<projet>_effects/`, qui n’est pas lui-même un composant : le YAML partagé le nomme aussi.
+ESPHome ne cherche les composants qu’à un seul niveau. Les écrans, les vues et les effets d’un projet, un composant
+chacun, sont réunis dans les dossiers `<projet>_screens/`, `<projet>_views/` et `<projet>_effects/`, qui ne sont pas
+eux-mêmes des composants : le YAML partagé nomme les trois.
 
 ```yaml
 external_components:
   - source: { type: local, path: ../../../../components }           # le socle
-  - source: { type: local, path: ../components }                    # megazillo_screens
+  - source: { type: local, path: ../components/megazillo_screens }  # les écrans, megazillo_screen_<nom>
+  - source: { type: local, path: ../components/megazillo_views }    # les vues des modes, megazillo_view_<nom>
   - source: { type: local, path: ../components/megazillo_effects }  # les effets, megazillo_effect_<type>
 ```
 

@@ -73,6 +73,7 @@ const CODE: Record<string, { lang: 'cpp' | 'yaml' | 'shell'; file?: string; line
   terminal: { lang: 'shell', lines: [
     '$ tools/new_display.py demo --size 64x32',
     'write projects/demo/esphome/components/demo_screens/…',
+    'write projects/demo/esphome/components/demo_views/…',
     'write projects/demo/esphome/components/demo_effects/…',
     'write projects/demo/esphome/devices/demo.yaml',
     'write projects/demo/esphome/devices/demo.simulator.json',

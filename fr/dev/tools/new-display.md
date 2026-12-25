@@ -14,13 +14,16 @@ python3 tools/new_display.py <nom> --size 64x32 [--title "Mon afficheur"] [--dry
 
 | Fichier | Contenu |
 |---|---|
-| `esphome/components/<nom>_screens/` | un écran provisoire pour chaque emplacement (son nom, une couleur, la ligne d’état, un point tiré par le générateur du pas), un écran de notification et une vue d’horloge, pour cette taille seulement |
-| `esphome/components/<nom>_effects/<nom>_effect_gradient/` | un effet d’exemple, dans un composant à lui comme tout effet : son code, ses options, son icône et son test ; l’appareil ne compile que les effets que son YAML nomme |
+| `esphome/components/<nom>_screens/<nom>_screen_placeholder/` | un écran provisoire pour chaque emplacement (son nom, une couleur, la ligne d’état, un point tiré par le générateur du pas) |
+| `esphome/components/<nom>_screens/<nom>_screen_notification/` | un écran de notification |
+| `esphome/components/<nom>_views/<nom>_view_clock/` | la vue du mode `clock` |
+| `esphome/components/<nom>_effects/<nom>_effect_gradient/` | un effet d’exemple : son code, ses options, son icône et son test |
 | `esphome/devices/<nom>.yaml` | le YAML partagé : les écrans, les modes `clock`, `effects` et `paint`, les entités du tableau de bord |
 | `esphome/devices/<nom>.simulator.json` | des ports libres pour le simulateur (page, API, E1.31) et sa propre MAC, mDNS coupé |
 | `CLAUDE.md`, `README.md` | les instructions du projet pour l’agent, et sa présentation |
 
-Le projet se construit et tourne aussitôt dans le simulateur :
+Chaque écran, chaque vue et chaque effet est un composant à lui, pour cette taille seulement ; l’appareil ne compile que
+ceux que son YAML nomme. Le projet se construit et tourne aussitôt dans le simulateur :
 
 ```sh
 python3 tools/simulator.py <nom> build

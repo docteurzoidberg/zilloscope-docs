@@ -44,8 +44,9 @@ def _temp_colors(value):
     ...
 ```
 
-These two examples come from the Zillominee (`zillominee_screens/__init__.py`): the colours of its clock view, and
-the colours of its temperature by steps, which a validator turns into a line of text the view reads.
+The clock view of the Zillominee (`zillominee_view_clock/__init__.py`) takes its colours by the first; its weather view
+(`zillominee_view_meteo/__init__.py`) has the second, for the colours of its temperature by steps: the validator turns
+them into a line of text that the view reads.
 
 ## An option that needs a capability
 

@@ -5,8 +5,8 @@ mise à jour, le flux, l’absence de l’appareil. Chaque projet les apporte **
 n’en a aucun, et une configuration à qui il en manque un est refusée. Le principe et la liste des emplacements :
 [Écrans, modes et vues](/fr/dev/architecture/screens-modes-views).
 
-Les écrans d’un projet vivent dans son composant `<projet>_screens`. Ceux de Megazillo
-(`projects/megazillo/esphome/components/megazillo_screens/`) servent d’exemple ; `tools/new_display.py` en écrit des
+Chaque écran a son propre composant, `projects/<projet>/esphome/components/<projet>_screens/<projet>_screen_<nom>/` :
+son code, ses options, ses tests. Ceux de Megazillo servent d’exemple ; `tools/new_display.py` en écrit des
 provisoires pour un nouveau projet.
 
 ## Avec l’agent
@@ -71,31 +71,31 @@ bool NotificationScreen::render(Canvas &canvas, const Notification &notification
 `ctx.elapsed_ms` compte depuis le début de la notification. L’écran décide lui-même de sa fin, d’après le texte et la
 durée : il renvoie `false`, et le mode revient au pas suivant.
 
+## L’aspect commun
+
+`components/zilloscope_fx/look.h` contient ce que les écrans et les vues des afficheurs partagent : les couleurs des
+textes et des jauges (`fx::kKhaki`, `fx::kGaugeEmpty`…), la ligne de couleurs qui défile (`fx::color_line`), les points de
+page d’une vue qui montre des éléments à tour de rôle (`fx::page_dots`). Une couleur propre à un seul afficheur reste dans
+ses écrans.
+
 ## L’enregistrement
 
-En C++, une fonction du composant ajoute tous ses écrans :
+En C++, une fonction du composant ajoute son écran (`registry.notifications()` pour un écran de notification) :
 
 ```cpp
-void megazillo_screens_register(Registry &registry) {
-  auto &screens = registry.screens();
-  screens.add<SplashScreen>("megazillo_splash");
-  // waiting, ota, stream_waiting, stream_remote, offline...
-  registry.notifications().add<NotificationScreen>("megazillo_notification");
-}
+void register_splash_screen(Registry &registry) { registry.screens().add<SplashScreen>("megazillo_splash"); }
 ```
 
-En Python, une déclaration par écran, avec l’emplacement qu’il peut remplir :
+En Python (`__init__.py`), sa déclaration, avec l’emplacement qu’il peut remplir :
 
 ```python
-_SIZE = registry.exactly(192, 64)
-
-for _slot in ("splash", "waiting", "ota", "stream_waiting", "stream_remote", "offline"):
-    registry.register_screen(f"megazillo_{_slot}", _REGISTER, sizes=_SIZE, slots=(_slot,))
-registry.register_notification("megazillo_notification", _REGISTER, sizes=_SIZE)
+registry.register_screen("megazillo_splash", "megazillo::register_splash_screen", sizes=registry.exactly(192, 64),
+                         slots=("splash",))
 ```
 
-`slots=` réserve un écran à certains emplacements (sans lui, il va partout). Un écran peut avoir des options
-(`schema=`), comme un effet : le style des notifications de la Zillominee (`banner`, `icon`, `big`).
+Un écran de notification se déclare par `registry.register_notification`, sans emplacement. `slots=` réserve un écran
+à certains emplacements (sans lui, il va partout). Un écran peut avoir des options (`schema=`), comme un effet : le
+style des notifications de la Zillominee (`banner`, `icon`, `big`).
 
 ## Dans le YAML
 

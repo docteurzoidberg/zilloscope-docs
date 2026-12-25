@@ -122,7 +122,9 @@ en retard retrouve les mêmes tirages. `hash_xy(x, y)` est le hachage d’un end
 `zilloscope_fx/tour.h` sert à un effet qui a plusieurs lieux : `fx::place_of` lit l’option qui en garde un, ou les prend
 tous à tour de rôle (`registry.tour(...)` dans son schéma). `zilloscope_fx/stones.h` (`fx::StonePatterns`) peint les
 textures des murs et des sols vus de l’intérieur, quelques rangées par pas. `zilloscope_fx/palette.h` contient les sept
-couleurs que les afficheurs partagent (`fx::kLegacy`).
+couleurs que les afficheurs partagent (`fx::kLegacy`), et `zilloscope_fx/look.h` ce que leurs écrans et leurs vues ont en
+commun : les couleurs des textes et des jauges, la ligne de couleurs qui défile (`fx::color_line`), les points de page
+(`fx::page_dots`).
 
 `zilloscope_fx/frame.h` (`fx::Frame`) est une image en flottants, pour les scènes douces : les lumières s’y mélangent
 telles quelles, peuvent dépasser 255 en s’ajoutant, et tout est arrondi une seule fois, quand l’image va au canevas. Le

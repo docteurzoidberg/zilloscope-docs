@@ -9,7 +9,7 @@ Assistant. Dans chaque **projet**, une **vue** les dessine pour la taille de l�
 | l’interface de la vue et les données | `components/zilloscope_mode_<nom>/<nom>_mode.h` | `WeatherView`, `WeatherData` |
 | la classe du mode | `<nom>_mode.h`, `<nom>_mode.cpp` | `WeatherMode` |
 | la plateforme ESPHome | `components/zilloscope_mode_<nom>/zilloscope_mode.py` | les options `entity_id`, `low_entity_id`, `high_entity_id` |
-| la vue de chaque projet | `projects/<projet>/esphome/components/<projet>_screens/` | `megazillo::WeatherView` |
+| la vue de chaque projet | `projects/<projet>/esphome/components/<projet>_views/<projet>_view_<nom>/` | `megazillo::WeatherView` |
 
 Un nouveau type de mode est donc un composant du socle et une vue dans **chaque** projet qui s’en sert.
 
@@ -158,14 +158,17 @@ void WeatherView::render(Canvas &canvas, const WeatherData &weather, const ViewC
 }
 ```
 
-Elle s’enregistre deux fois, comme un effet :
+Chaque vue a son propre composant, `<projet>_views/<projet>_view_<nom>/`, avec son code, ses options et ses tests. Elle
+s’enregistre deux fois, comme un effet :
 
 ```cpp
-registry.views<zilloscope::WeatherView>().add<WeatherView>("megazillo_weather");
+void register_weather_view(Registry &registry) {
+  registry.views<zilloscope::WeatherView>().add<WeatherView>("megazillo_weather");
+}
 ```
 
 ```python
-registry.register_view("weather", "megazillo_weather", _REGISTER, sizes=_SIZE)
+registry.register_view("weather", "megazillo_weather", "megazillo::register_weather_view", sizes=registry.exactly(192, 64))
 ```
 
 Une vue peut avoir ses propres options (`schema=`) : les couleurs de la vue d’horloge de la Zillominee, par exemple

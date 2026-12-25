@@ -8,12 +8,12 @@
     "fr": "7683e61f02c2cff8"
   },
   "dev/agent/modes-and-screens.md": {
-    "en": "a382e6b194ed6809",
-    "fr": "fbd294f377c2da4b"
+    "en": "09ebb8486e2a3dcf",
+    "fr": "94c292e823e94d0a"
   },
   "dev/agent/new-display.md": {
-    "en": "5713a3545474e92b",
-    "fr": "203527da3dd9eccb"
+    "en": "307456fc2f77e660",
+    "fr": "48a08643ee25eb57"
   },
   "dev/agent/new-effect.md": {
     "en": "00d3627ce797343d",
@@ -52,8 +52,8 @@
     "fr": "2147f3f9e81f502b"
   },
   "dev/architecture/drawing.md": {
-    "en": "7bccc2eb2d2a2d6f",
-    "fr": "717210a44bb03367"
+    "en": "174d46102782449d",
+    "fr": "c118542e791b974e"
   },
   "dev/architecture/e131.md": {
     "en": "d221a8160fd45e48",
@@ -88,8 +88,8 @@
     "fr": "1939fb84cb3a7edf"
   },
   "dev/architecture/registry.md": {
-    "en": "dab6a43aa02ce510",
-    "fr": "5e639094ba9956df"
+    "en": "110ebb1ac12456a3",
+    "fr": "2bf5f11649471942"
   },
   "dev/architecture/screens-modes-views.md": {
     "en": "8d90c3f803b83241",
@@ -124,8 +124,8 @@
     "fr": "467d2d5484f490ae"
   },
   "dev/build/yaml-layout.md": {
-    "en": "9b2547b30fbd8ebd",
-    "fr": "d8ab00b324a2ca09"
+    "en": "caaf105efc78034c",
+    "fr": "7817945d1171bbe1"
   },
   "dev/custom/component-effect.md": {
     "en": "5f0251d3f8f8bc05",
@@ -136,12 +136,12 @@
     "fr": "9c2d0575446af651"
   },
   "dev/custom/component-mode.md": {
-    "en": "6cd01230fdb61a42",
-    "fr": "811f7cfc9257e28e"
+    "en": "dd38545bd4b07c71",
+    "fr": "f0667e426d3c28d6"
   },
   "dev/custom/component-options.md": {
-    "en": "3efc3c3723e13a11",
-    "fr": "cb62cbd534ca220a"
+    "en": "bbe5c9ca90415486",
+    "fr": "8078aa7d3805a762"
   },
   "dev/custom/component-performance.md": {
     "en": "7010c8821a8cc531",
@@ -152,8 +152,8 @@
     "fr": "4a12e602f549d751"
   },
   "dev/custom/component-screen.md": {
-    "en": "3faf421382f460df",
-    "fr": "41dad1a0dcbb6c34"
+    "en": "52bc55b451ff1302",
+    "fr": "444b18cc0cf63b0f"
   },
   "dev/custom/component-testing.md": {
     "en": "adab6a42fd3011bb",
@@ -228,8 +228,8 @@
     "fr": "cb74dc7f52d8254f"
   },
   "dev/tools/new-display.md": {
-    "en": "a9e30878986a3845",
-    "fr": "019c1cfbe1f43c41"
+    "en": "e6e6b3c64812789b",
+    "fr": "c2c0e7fe802daaf3"
   },
   "dev/tools/overview.md": {
     "en": "18456c8bfc16d4c7",

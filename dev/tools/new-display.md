@@ -14,13 +14,16 @@ python3 tools/new_display.py <name> --size 64x32 [--title "My display"] [--dry-r
 
 | File | Content |
 |---|---|
-| `esphome/components/<name>_screens/` | a temporary screen for every slot (its name, a colour, the status line, a dot drawn by the step’s generator), a notification screen and a clock view, for this size only |
-| `esphome/components/<name>_effects/<name>_effect_gradient/` | an example effect, in a component of its own as every effect: its code, its options, its icon and its test; the device only compiles the effects its YAML names |
+| `esphome/components/<name>_screens/<name>_screen_placeholder/` | a temporary screen for every slot (its name, a colour, the status line, a dot drawn by the step’s generator) |
+| `esphome/components/<name>_screens/<name>_screen_notification/` | a notification screen |
+| `esphome/components/<name>_views/<name>_view_clock/` | the view of the `clock` mode |
+| `esphome/components/<name>_effects/<name>_effect_gradient/` | an example effect: its code, its options, its icon and its test |
 | `esphome/devices/<name>.yaml` | the shared YAML: the screens, the `clock`, `effects` and `paint` modes, the dashboard’s entities |
 | `esphome/devices/<name>.simulator.json` | free ports for the simulator (page, API, E1.31) and its own MAC, mDNS off |
 | `CLAUDE.md`, `README.md` | the project’s instructions for the agent, and its presentation |
 
-The project builds and runs in the simulator at once:
+Each screen, each view and each effect is a component of its own, for this size only; the device only compiles those its
+YAML names. The project builds and runs in the simulator at once:
 
 ```sh
 python3 tools/simulator.py <name> build

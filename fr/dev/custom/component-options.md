@@ -45,8 +45,9 @@ def _temp_colors(value):
     ...
 ```
 
-Ces deux exemples viennent de la Zillominee (`zillominee_screens/__init__.py`) : les couleurs de sa vue d’horloge, et
-les couleurs de sa température par paliers, qu’un validateur transforme en une ligne de texte que lit la vue.
+La vue d’horloge de la Zillominee (`zillominee_view_clock/__init__.py`) prend ses couleurs par le premier ; sa vue météo
+(`zillominee_view_meteo/__init__.py`) a le second, pour les couleurs de sa température par paliers : le validateur les
+transforme en une ligne de texte que lit la vue.
 
 ## Une option qui a besoin d’une capability
 

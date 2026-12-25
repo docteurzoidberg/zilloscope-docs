@@ -42,12 +42,10 @@ Un composant qui apporte des types **ne se déclare pas dans le YAML** :
 
 - `discover()` : un type inconnu fait importer les composants externes locaux ;
 - `auto_load()` : les composants qui nomment des types (`zilloscope`, `zilloscope_mode`, `zilloscope_effects`)
-  chargent ceux qui les apportent ;
-- `source_filter()` : une vue qui nomme ses propres sources (`sources=`, `component=__name__`) n’est compilée que si elle
-  sert.
+  chargent ceux qui les apportent.
 
-Un effet est seul dans son composant : l’appareil ne charge, et ne compile, que les effets que son YAML nomme. Le
-simulateur les compile tous, pour son banc de test.
+Un écran, une vue ou un effet est seul dans son composant : l’appareil ne charge, et ne compile, que ceux que son YAML
+nomme. Le simulateur les compile tous, pour son banc de test.
 
 ## Côté C++
 
@@ -69,7 +67,7 @@ registry.effects().add("fire", [](const Params &params, Registry &) -> std::uniq
 | `extensions()` | les implémentations des extensions |
 
 Chaque composant enregistre ses types **explicitement**, par la fonction que nomme sa déclaration Python
-(`<composant>_register(Registry &)`, ou `register_<type>(Registry &)` pour un effet), jamais par un initialiseur
+(`register_splash_screen(Registry &)`, `register_clock_view`, `register_fire`…), jamais par un initialiseur
 statique, qu’un éditeur de liens peut supprimer. Un type déjà enregistré garde le premier.
 
 ## Les options

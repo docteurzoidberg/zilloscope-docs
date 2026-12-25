@@ -43,11 +43,10 @@ A component that brings types **is not declared in the YAML**:
 
 - `discover()`: an unknown type makes the local external components import;
 - `auto_load()`: the components that name types (`zilloscope`, `zilloscope_mode`, `zilloscope_effects`) load those
-  that bring them;
-- `source_filter()`: a view that names its own sources (`sources=`, `component=__name__`) is compiled only when used.
+  that bring them.
 
-An effect is alone in its component: the device loads, and compiles, only the effects its YAML names. The simulator
-compiles all of them, for its test bench.
+A screen, a view or an effect is alone in its component: the device loads, and compiles, only those its YAML names. The
+simulator compiles all of them, for its test bench.
 
 ## The C++ side
 
@@ -69,7 +68,7 @@ registry.effects().add("fire", [](const Params &params, Registry &) -> std::uniq
 | `extensions()` | the extensions’ implementations |
 
 Each component registers its types **explicitly**, through the function its Python declaration names
-(`<component>_register(Registry &)`, or `register_<type>(Registry &)` for an effect), never through a static
+(`register_splash_screen(Registry &)`, `register_clock_view`, `register_fire`…), never through a static
 initialiser, which a linker may drop. A type already registered keeps the first one.
 
 ## The options

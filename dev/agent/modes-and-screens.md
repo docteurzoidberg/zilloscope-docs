@@ -17,9 +17,9 @@ in a project, and each project’s view.
 
 ## What the agent writes
 
-- **A view or a screen**: a C++ class in a component of the project, registered twice under the same name, in Python
-  (`register_view`, `register_screen`, `register_notification`, with its sizes and the schema of its options) and in
-  C++. The project’s YAML chooses it.
+- **A view or a screen**: a C++ class in a component of its own, in the project, registered twice under the same name,
+  in Python (`register_view`, `register_screen`, `register_notification`, with its sizes and the schema of its
+  options) and in C++. The project’s YAML chooses it.
 - **A mode**: a mode platform (`register_mode_platform`), its Home Assistant inputs, and its entities or services
   through an **extension**, never written by hand ([A capability or an extension](/dev/agent/extensions)).
 
