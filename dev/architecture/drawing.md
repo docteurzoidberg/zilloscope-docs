@@ -94,6 +94,10 @@ line from an animation written in floats, the same pen takes float coordinates c
 coordinate that is not a number draws nothing. The size is the template’s, so that the width stays a constant in every
 loop: an effect names its pen once, at the size of its display (`using Pen = fx::Pen<192, 64>;`).
 
+`zilloscope_fx/toon.h` draws cartoon figures: `fx::toon::Toon` describes one in shapes (ellipses, strokes that taper,
+polygons) with a dark outline around each group of them, then bakes it into a `Picture` of a byte a pixel. An effect
+bakes a figure when its pose changes, and only stamps the picture in between.
+
 `zilloscope_fx/noise.h` is the smooth noise of textures and slow motions: draws on a grid, joined by smooth steps. In
 floats, `fx::noise_row` fills a row at once and `fx::NoiseCursor` reads along a row, from a draw of one’s own (or
 `fx::unit`); in whole numbers, `fx::lattice_noise` and `fx::LatticeColumns<W>` read a lattice of bytes, for what is

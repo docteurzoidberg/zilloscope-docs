@@ -97,6 +97,10 @@ coordonnées flottantes coupées vers zéro et des composantes entières : `set`
 rien. La taille est celle du patron, pour que la largeur reste une constante dans chaque boucle : un effet nomme son
 crayon une fois, à la taille de son afficheur (`using Pen = fx::Pen<192, 64>;`).
 
+`zilloscope_fx/toon.h` dessine des personnages de dessin animé : `fx::toon::Toon` décrit un personnage en formes simples
+(ellipses, traits qui s’affinent, polygones), avec un contour sombre autour de chaque groupe, puis en fait une image
+(`Picture`) d’un octet par pixel. Un effet refait l’image quand la pose change, et ne fait que la poser entre-temps.
+
 `zilloscope_fx/noise.h` est le bruit lissé des textures et des mouvements lents : des tirages sur une grille, joints
 par des pas lissés. En flottants, `fx::noise_row` remplit une rangée d’un coup et `fx::NoiseCursor` lit le long d’une
 rangée, à partir d’un tirage à soi (ou de `fx::unit`) ; en entiers, `fx::lattice_noise` et `fx::LatticeColumns<W>`
