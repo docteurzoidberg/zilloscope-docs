@@ -89,8 +89,8 @@ ou non ; `letters` pour des couleurs à soi ; `draw_scaled`, étiré) et des let
 `centred`). Pour un effet porté ligne à ligne depuis une animation écrite en flottants, le même crayon prend des
 coordonnées flottantes coupées vers zéro et des composantes entières : `set`, `add` (saturé), `max`, `fill_rect`,
 `line`, `circle`, `fill_circle`, et `text` dans la police 5 × 7 ; une coordonnée qui n’est pas un nombre ne dessine
-rien. La taille est celle du patron, pour que la largeur reste une constante dans chaque boucle : un projet nomme son
-crayon une fois (Megazillo : `megazillo::Pen`, dans son `pen.h`).
+rien. La taille est celle du patron, pour que la largeur reste une constante dans chaque boucle : un effet nomme son
+crayon une fois, à la taille de son afficheur (`using Pen = fx::Pen<192, 64>;`).
 
 `zilloscope_fx/noise.h` est le bruit lissé des textures et des mouvements lents : des tirages sur une grille, joints
 par des pas lissés. En flottants, `fx::noise_row` remplit une rangée d’un coup et `fx::NoiseCursor` lit le long d’une
@@ -114,8 +114,13 @@ deux projets).
 `zilloscope_fx/cycles.h` tire au hasard à partir du temps seul (`hash32`, `rng_of`, `cycle_at`) : un miroir qui arrive
 en retard retrouve les mêmes tirages. `hash_xy(x, y)` est le hachage d’un endroit, pour le grain d’une texture.
 
-Chaque projet a aussi son kit, qui reste dans le projet : `kit.h` de la Zillominee ; `palette.h` de Megazillo, et son
-`pen.h`, le crayon du socle à sa taille. Une aide voulue par deux projets va dans `zilloscope_fx`.
+`zilloscope_fx/tour.h` sert à un effet qui a plusieurs lieux : `fx::place_of` lit l’option qui en garde un, ou les prend
+tous à tour de rôle (`registry.tour(...)` dans son schéma). `zilloscope_fx/stones.h` (`fx::StonePatterns`) peint les
+textures des murs et des sols vus de l’intérieur, quelques rangées par pas. `zilloscope_fx/palette.h` contient les sept
+couleurs que les afficheurs partagent (`fx::kLegacy`).
+
+La Zillominee a aussi son propre kit, `kit.h`. Une fonction générique, de calcul ou de dessin,
+va dans `zilloscope_fx`, même pour un seul effet.
 
 ## Les polices
 

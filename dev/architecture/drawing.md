@@ -87,7 +87,7 @@ one’s own; `draw_scaled`, stretched) and 3 × 5 letters (`text`, `outlined`, `
 line from an animation written in floats, the same pen takes float coordinates cut toward zero and whole channels:
 `set`, `add` (saturated), `max`, `fill_rect`, `line`, `circle`, `fill_circle`, and `text` in the 5 × 7 font; a
 coordinate that is not a number draws nothing. The size is the template’s, so that the width stays a constant in every
-loop: a project names its pen once (Megazillo: `megazillo::Pen`, in its `pen.h`).
+loop: an effect names its pen once, at the size of its display (`using Pen = fx::Pen<192, 64>;`).
 
 `zilloscope_fx/noise.h` is the smooth noise of textures and slow motions: draws on a grid, joined by smooth steps. In
 floats, `fx::noise_row` fills a row at once and `fx::NoiseCursor` reads along a row, from a draw of one’s own (or
@@ -110,8 +110,13 @@ project gives the seeds and the colours (the `life` of both projects).
 `zilloscope_fx/cycles.h` draws at random from the time only (`hash32`, `rng_of`, `cycle_at`): a mirror that joins late
 finds the same draws. `hash_xy(x, y)` is the hash of a place, for the grain of a texture.
 
-Each project also has its kit, which stays in the project: the Zillominee’s `kit.h`; Megazillo’s `palette.h`, and its
-`pen.h`, the core’s pen at its size. A helper wanted by two projects goes into `zilloscope_fx`.
+`zilloscope_fx/tour.h` is for an effect with several places: `fx::place_of` reads the option that keeps one of them, or
+takes them all in turn (`registry.tour(...)` in its schema). `zilloscope_fx/stones.h` (`fx::StonePatterns`) paints the
+textures of walls and floors seen from inside, a few rows a step. `zilloscope_fx/palette.h` has the seven colours that
+the displays share (`fx::kLegacy`).
+
+The Zillominee also has a kit of its own, `kit.h`. A generic
+function, of maths or of drawing, goes into `zilloscope_fx`, even for a single effect.
 
 ## The fonts
 

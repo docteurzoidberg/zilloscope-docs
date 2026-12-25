@@ -131,8 +131,8 @@ Ce que cet exemple respecte, et que tout effet doit respecter (le détail est da
 
 Les kits de dessin évitent de tout réécrire : `zilloscope_gfx` (le canevas, ses formes, ses couleurs, les dessins en
 lettres de `drawing.h`), `zilloscope_fx` (`fx.h` : table de sinus, dégradés ; `pen.h` : le crayon du pixel art ;
-`cycles.h` : tirages à partir du temps seul), et ceux des projets (`kit.h` de la Zillominee, `palette.h` de Megazillo).
-Les effets existants du projet sont les meilleurs modèles.
+`cycles.h` : tirages à partir du temps seul ; `tour.h` : un effet à plusieurs lieux), et celui de la Zillominee,
+`kit.h`. Les effets existants du projet sont les meilleurs modèles.
 
 ### Un effet qui se sert de capabilities
 
