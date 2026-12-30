@@ -172,7 +172,7 @@ class SandEffect : public zilloscope::Effect {
 | Member | Role |
 |---|---|
 | `capabilities()` | `required`: without them, the effect shows its unavailable screen; `optional`: it runs without them, minus what depends on them; `live`: those whose values it **draws** |
-| `draw_step(canvas, ctx)` | draws a step; `ctx.now_ms`, `ctx.rng` as in `render`, plus `ctx.has(…)` (is the capability there at this step) and `ctx.sensed` (its values, rounded) |
+| `draw_step(canvas, ctx)` | draws a step; `ctx.now_ms`, `ctx.rng` as in `render`, plus `ctx.has(…)` (is the capability there at this step), `ctx.sensed` (its values, rounded) and `ctx.clock` (the local time shown: to draw from, never to keep in the effect’s state) |
 | `render_unavailable(canvas, ctx, missing)` | draws a step when a required capability is missing; by default the core’s screen (“NO” and the missing capabilities, `unavailable.h`), whose pieces (`draw_missing_labels`, `draw_crossed_circle`, `unavailable_color`) serve for a screen of your own |
 
 The core keeps these effects deterministic:

@@ -2,7 +2,7 @@
 
 Every effect of [the Zillominee](/user/projects/zillominee), one by one: what it shows, its image, and what sets it.
 
-The Zillominee has 32 effects, made from 15 effect types drawn for its size: one type gives several effects with
+The Zillominee has 39 effects, made from 22 effect types drawn for its size: one type gives several effects with
 different options. In brackets, the options of each one in the YAML.
 
 Two come from the original display: `feu` and `matrice_origine`. The others are new, often taken from Megazillo and
@@ -185,6 +185,55 @@ and four coloured beams.
 
 ![The boule_a_facettes effect](/media/zillominee/effects/boule-a-facettes.webp)
 
+## The champagne cork
+
+**`bouchon`** (type `cork`): a bottle of champagne that shakes harder and harder, then pops. The cork bounces
+off the edges, the foam falls back and rises from the bottom.
+
+![The bouchon effect](/media/zillominee/effects/bouchon.webp)
+
+## The DJ
+
+**`dj`** (type `dj`): a DJ in a cap behind two decks, a wall of equaliser behind, the crowd in front. Every other time, all
+hands go up. The beat is made up: no microphone is used.
+
+![The dj effect](/media/zillominee/effects/dj.webp)
+
+## The conga line
+
+**`chenille`** (type `conga`): a conga line under the garlands, in pointed hats, with a dog at the end. It comes back
+the other way with other people.
+
+![The chenille effect](/media/zillominee/effects/chenille.webp)
+
+## The jukebox
+
+**`jukebox`** (type `jukebox`): an old jukebox, its neon running along the arch, the bubbles in its tubes, its record
+turning, notes that fly away.
+
+![The jukebox effect](/media/zillominee/effects/jukebox.webp)
+
+## The party
+
+**`cotillons`** (type `party`): balloons that rise and burst, curled streamers, and two people who blow their party
+blowers at each other.
+
+![The cotillons effect](/media/zillominee/effects/cotillons.webp)
+
+## The fireworks
+
+**`feu_d_artifice`** (type `fireworks`): fireworks over a small town whose roofs light up at each burst, with a finale
+every 24 seconds.
+
+![The feu_d_artifice effect](/media/zillominee/effects/feu-d-artifice.webp)
+
+## The glass of champagne
+
+**`champagne`** (type `bubbly`): the display is the glass. It fills, foams, settles and sparkles, then empties
+after 40 seconds.
+
+![The champagne effect](/media/zillominee/effects/champagne.webp)
+
 ## The New Year
 
 Three effects for one evening (type `midnight`).
@@ -205,7 +254,7 @@ back.
 ![The celebration effect](/media/zillominee/effects/celebration.webp)
 
 ::: tip Being on time at midnight
-An effect does not know the time of day: it counts from the moment it starts. Have a Home Assistant automation start
+The countdown runs from the moment it starts, whatever the time. Have a Home Assistant automation start
 `compte_a_rebours` at 23:50:00, with the display’s `start_effect` action. Turn off any automation that changes the
 effect during those ten minutes: it would interrupt the countdown.
 :::
@@ -221,12 +270,19 @@ faster), `1` by default, unless stated otherwise.
 | `aquarium` | `speed` |
 | `aurora` | `speed` |
 | `bricks` | `style`: `classic` (a paddle at the bottom, the default), `duel` (two paddles at the sides, the wall between them, each one’s bricks counted) or `pictures` (the wall is one large picture); `speed` (at `1`, a new wall every 45 s) |
+| `bubbly` | `speed` (at `1`, a glass every 40 s) |
+| `conga` | `speed` (at `1`, a pass every 11 s) |
+| `cork` | `speed` (at `1`, a bottle every 12 s) |
 | `dancefloor` | `speed` (at `1`, 121 beats a minute) |
+| `dj` | `speed` (at `1`, 121 beats a minute) |
 | `fire` | `speed`: another scale, the original display’s, a whole number from `1` to `100` (`10` by default) |
+| `fireworks` | `speed` (at `1`, a finale every 24 s) |
+| `jukebox` | `speed` (at `1`, 121 beats a minute) |
 | `life` | `style`: `colonies` (three colours that grow, meet and take land from each other, the default), `mandala` (a rosette) or `machines` (the famous patterns, four scenes in turn); `speed` (at `1`, a new board every 15 s) |
 | `matrix` | `style`: `rain` (Megazillo’s rain, one LED per character, the default), `glyphs` (its glyphs, in 3 × 4 LEDs) or `origin` (the original effect, lines falling over a dark green background); `speed` |
-| `midnight` | `part`: `countdown` (it goes on to the finale by itself, the default), `finale` or `celebration`; `countdown`: seconds before midnight, from `10` to `3600` (`600` by default); `year`: the year that comes (`2027` by default) |
+| `midnight` | `part`: `countdown` (it goes on to the finale by itself, the default), `finale` or `celebration`; `countdown`: seconds before midnight, from `10` to `3600` (`600` by default); `year`: the year shown (by default, that of the nearest New Year, from the display’s clock) |
 | `mirror_ball` | `speed` (at `1`, a turn every 13 s) |
+| `party` | `speed` |
 | `plasma` | `style`: `megazillo` (Megazillo’s plasma, the default), `rainbow` (a slower, softer plasma), `lava` (a lava lamp) or `neon` (the contour lines of a plasma, in neon); `speed` |
 | `sapin` | `speed` |
 | `snow` | `speed` |

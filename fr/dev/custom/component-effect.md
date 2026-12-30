@@ -173,7 +173,7 @@ class SandEffect : public zilloscope::Effect {
 | Membre | Rôle |
 |---|---|
 | `capabilities()` | `required` : sans elles, l’effet montre son écran d’indisponibilité ; `optional` : il tourne sans, privé de ce qui en dépend ; `live` : celles dont il **dessine** les valeurs |
-| `draw_step(canvas, ctx)` | dessine un pas ; `ctx.now_ms`, `ctx.rng` comme `render`, plus `ctx.has(…)` (la capability est-elle là à ce pas) et `ctx.sensed` (ses valeurs, arrondies) |
+| `draw_step(canvas, ctx)` | dessine un pas ; `ctx.now_ms`, `ctx.rng` comme `render`, plus `ctx.has(…)` (la capability est-elle là à ce pas), `ctx.sensed` (ses valeurs, arrondies) et `ctx.clock` (l’heure locale affichée : pour dessiner, jamais à garder dans l’état de l’effet) |
 | `render_unavailable(canvas, ctx, missing)` | dessine un pas quand une capability obligatoire manque ; par défaut l’écran du socle (« NO » et les capabilities manquantes, `unavailable.h`), dont les morceaux (`draw_missing_labels`, `draw_crossed_circle`, `unavailable_color`) servent à un écran maison |
 
 Le socle garde ces effets déterministes :

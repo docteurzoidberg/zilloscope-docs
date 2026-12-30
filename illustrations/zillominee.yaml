@@ -39,6 +39,14 @@ illustrations:
   effects/vie-machines: { effect: vie_machines, seconds: 12, still: 4 }
   effects/piste-de-danse: { effect: piste_de_danse, seconds: 12 }
   effects/boule-a-facettes: { effect: boule_a_facettes, seconds: 6 }
+  # bouchon: the bottle shakes, then pops at 5.2 s
+  effects/bouchon: { effect: bouchon, seconds: 12, still: 6 }
+  effects/dj: { effect: dj, seconds: 12, still: 5 }
+  effects/chenille: { effect: chenille, seconds: 20, still: 3 }
+  effects/jukebox: { effect: jukebox, seconds: 10 }
+  effects/cotillons: { effect: cotillons, seconds: 12, still: 5 }
+  effects/feu-d-artifice: { effect: feu_d_artifice, seconds: 12, still: 2 }
+  effects/champagne: { effect: champagne, seconds: 12, still: 7 }
   # midnight: the start of the countdown, then its last seconds and the finale, from a shorter one
   effects/compte-a-rebours:
     effect_type: midnight
