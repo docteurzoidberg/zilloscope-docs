@@ -3,7 +3,7 @@
 Tous les effets de [la Zillominee](/fr/user/projects/zillominee), un par un : ce qu’on voit, son image, et ce qui
 le règle.
 
-La Zillominee a 27 effets, tirés de 12 types d’effets dessinés pour sa taille : un même type donne plusieurs effets
+La Zillominee a 32 effets, tirés de 15 types d’effets dessinés pour sa taille : un même type donne plusieurs effets
 avec des options différentes. Entre parenthèses, les options de chacun dans le YAML.
 
 Deux viennent de l’afficheur d’origine : `feu` et `matrice_origine`. Les autres sont nouveaux, souvent repris de
@@ -177,6 +177,46 @@ le mot ZILLO qui se dissout, une flotte de vaisseaux, un pulsar percuté par des
 
 ![L’effet vie_machines](/media/zillominee/effects/vie-machines.webp)
 
+## La piste de danse
+
+**`piste_de_danse`** (type `dancefloor`) : trois danseurs sur une piste dont les dalles s’allument en rythme, 121 fois
+par minute, sous une petite boule à facettes et ses trois faisceaux. Ils dansent ensemble, puis chacun à sa façon.
+
+![L’effet piste_de_danse](/media/zillominee/effects/piste-de-danse.webp)
+
+## La boule à facettes
+
+**`boule_a_facettes`** (type `mirror_ball`) : une grande boule à facettes qui tourne, ses taches de lumière qui courent
+sur les murs, et quatre faisceaux colorés.
+
+![L’effet boule_a_facettes](/media/zillominee/effects/boule-a-facettes.webp)
+
+## Le Nouvel An
+
+Trois effets pour un soir (type `midnight`).
+
+**`compte_a_rebours`** : un compte à rebours de 10 minutes, en minutes et secondes, avec une fusée à chaque minute
+pleine. La dernière minute prend toute la hauteur, et les dix derniers chiffres éclatent en étincelles. À zéro, il
+enchaîne seul sur l’apothéose.
+
+![L’effet compte_a_rebours](/media/zillominee/effects/compte-a-rebours.webp)
+
+**`apotheose`** (`part: finale`) : un flash blanc, un bouquet de feux d’artifice, puis la nouvelle année en or sous les
+fusées et les confettis.
+
+![L’effet apotheose](/media/zillominee/effects/apotheose.webp)
+
+**`celebration`** (`part: celebration`) : BONNE ANNÉE se pose lettre par lettre, deux flûtes trinquent, et la nouvelle
+année revient.
+
+![L’effet celebration](/media/zillominee/effects/celebration.webp)
+
+::: tip Être à l’heure à minuit
+Un effet ne connaît pas l’heure : il compte à partir de son lancement. Faites lancer `compte_a_rebours` à 23:50:00 par
+une automatisation de Home Assistant, avec l’action `start_effect` de l’afficheur. Coupez toute automatisation qui
+change d’effet pendant ces dix minutes : elle interromprait le compte à rebours.
+:::
+
 ## Les options des types
 
 Toutes les options sont facultatives. `speed` règle l’allure de tout l’effet : de `0.25` (quatre fois plus lent) à `4`
@@ -188,9 +228,12 @@ Toutes les options sont facultatives. `speed` règle l’allure de tout l’effe
 | `aquarium` | `speed` |
 | `aurora` | `speed` |
 | `bricks` | `style` : `classic` (une raquette en bas, par défaut), `duel` (deux raquettes sur les côtés, le mur entre elles, les briques de chacune comptées) ou `pictures` (le mur est une grande image) ; `speed` (à `1`, un nouveau mur toutes les 45 s) |
+| `dancefloor` | `speed` (à `1`, 121 temps par minute) |
 | `fire` | `speed` : une autre échelle, celle de l’afficheur d’origine, un nombre entier de `1` à `100` (`10` par défaut) |
 | `life` | `style` : `colonies` (trois couleurs qui grandissent, se rencontrent et se prennent du terrain, par défaut), `mandala` (une rosace) ou `machines` (les motifs célèbres, quatre scènes à tour de rôle) ; `speed` (à `1`, un nouveau plateau toutes les 15 s) |
 | `matrix` | `style` : `rain` (la pluie de Megazillo, une LED par caractère, par défaut), `glyphs` (ses glyphes, en 3 × 4 LED) ou `origin` (l’effet d’origine, des traits qui tombent sur un fond vert sombre) ; `speed` |
+| `midnight` | `part` : `countdown` (il enchaîne seul sur l’apothéose, par défaut), `finale` ou `celebration` ; `countdown` : les secondes avant minuit, de `10` à `3600` (`600` par défaut) ; `year` : l’année qui arrive (`2027` par défaut) |
+| `mirror_ball` | `speed` (à `1`, un tour toutes les 13 s) |
 | `plasma` | `style` : `megazillo` (le plasma de Megazillo, par défaut), `rainbow` (un plasma plus lent et plus doux), `lava` (une lampe à lave) ou `neon` (les lignes de niveau d’un plasma, en néon) ; `speed` |
 | `sapin` | `speed` |
 | `snow` | `speed` |

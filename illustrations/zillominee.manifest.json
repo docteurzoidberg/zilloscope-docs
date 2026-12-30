@@ -9,6 +9,11 @@
     "frames": "1f60a0f94f9aec1a",
     "render": "8e0b3b7439c5043f"
   },
+  "effects/apotheose": {
+    "recording": "2353b54109c43933",
+    "frames": "07502e1ee10ad6be",
+    "render": "974b219f86d389db"
+  },
   "effects/aquarium": {
     "recording": "77f5bd6de248f6fc",
     "frames": "2ac9a0ae5317fc3b",
@@ -17,6 +22,11 @@
   "effects/aurora": {
     "recording": "da2b7d78e89a5d60",
     "frames": "eff5c315ce46e0e2",
+    "render": "8e0b3b7439c5043f"
+  },
+  "effects/boule-a-facettes": {
+    "recording": "b7461d3f2d05e18f",
+    "frames": "50c06c5b5d92b815",
     "render": "8e0b3b7439c5043f"
   },
   "effects/briques": {
@@ -33,6 +43,16 @@
     "recording": "3645698344ea21ff",
     "frames": "c18b26283e5745ff",
     "render": "22cab9fbf804a1ba"
+  },
+  "effects/celebration": {
+    "recording": "eda99ee6b4eb155b",
+    "frames": "5d2b7760047df67d",
+    "render": "3a5f6726a418c194"
+  },
+  "effects/compte-a-rebours": {
+    "recording": "da86ee9701e2282f",
+    "frames": "83e5ca2cab8eb245",
+    "render": "7eff3b0f43c76908"
   },
   "effects/feu": {
     "recording": "a85a226e26e153e2",
@@ -62,6 +82,11 @@
   "effects/neige": {
     "recording": "5d789a9581f954b6",
     "frames": "08fb235758a61dcb",
+    "render": "8e0b3b7439c5043f"
+  },
+  "effects/piste-de-danse": {
+    "recording": "e8edd18a06ebe2db",
+    "frames": "231f54891f030c18",
     "render": "8e0b3b7439c5043f"
   },
   "effects/plasma": {

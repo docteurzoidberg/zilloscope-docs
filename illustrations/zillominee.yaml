@@ -37,3 +37,14 @@ illustrations:
   effects/vie: { effect: vie, seconds: 12, still: 4 }
   effects/vie-mandala: { effect: vie_mandala, seconds: 12, still: 4 }
   effects/vie-machines: { effect: vie_machines, seconds: 12, still: 4 }
+  effects/piste-de-danse: { effect: piste_de_danse, seconds: 12 }
+  effects/boule-a-facettes: { effect: boule_a_facettes, seconds: 6 }
+  # midnight: the start of the countdown, then its last seconds and the finale, from a shorter one
+  effects/compte-a-rebours:
+    effect_type: midnight
+    still: 1
+    parts:
+      - { seconds: 3 }
+      - { options: { countdown: '13' }, from: 2, seconds: 15 }
+  effects/apotheose: { effect: apotheose, seconds: 12, still: 4 }
+  effects/celebration: { effect: celebration, seconds: 24, still: 3 }

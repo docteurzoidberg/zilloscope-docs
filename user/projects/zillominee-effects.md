@@ -2,7 +2,7 @@
 
 Every effect of [the Zillominee](/user/projects/zillominee), one by one: what it shows, its image, and what sets it.
 
-The Zillominee has 27 effects, made from 12 effect types drawn for its size: one type gives several effects with
+The Zillominee has 32 effects, made from 15 effect types drawn for its size: one type gives several effects with
 different options. In brackets, the options of each one in the YAML.
 
 Two come from the original display: `feu` and `matrice_origine`. The others are new, often taken from Megazillo and
@@ -171,6 +171,45 @@ dissolving, a fleet of spaceships, a pulsar hit by gliders.
 
 ![The vie_machines effect](/media/zillominee/effects/vie-machines.webp)
 
+## The dance floor
+
+**`piste_de_danse`** (type `dancefloor`): three dancers on a floor whose tiles light up on the beat, 121 a minute, under
+a small mirror ball and its three beams. They dance together, then each on their own.
+
+![The piste_de_danse effect](/media/zillominee/effects/piste-de-danse.webp)
+
+## The mirror ball
+
+**`boule_a_facettes`** (type `mirror_ball`): a large mirror ball that turns, its spots of light running along the walls,
+and four coloured beams.
+
+![The boule_a_facettes effect](/media/zillominee/effects/boule-a-facettes.webp)
+
+## The New Year
+
+Three effects for one evening (type `midnight`).
+
+**`compte_a_rebours`**: a countdown of 10 minutes, in minutes and seconds, with a rocket at each whole minute. The last
+minute takes the whole height, and the last ten digits burst into sparks. At zero it goes on to the finale by itself.
+
+![The compte_a_rebours effect](/media/zillominee/effects/compte-a-rebours.webp)
+
+**`apotheose`** (`part: finale`): a white flash, a volley of fireworks, then the new year in gold under fireworks and
+confetti.
+
+![The apotheose effect](/media/zillominee/effects/apotheose.webp)
+
+**`celebration`** (`part: celebration`): BONNE ANNÉE lands letter by letter, two flutes clink, and the new year comes
+back.
+
+![The celebration effect](/media/zillominee/effects/celebration.webp)
+
+::: tip Being on time at midnight
+An effect does not know the time of day: it counts from the moment it starts. Have a Home Assistant automation start
+`compte_a_rebours` at 23:50:00, with the display’s `start_effect` action. Turn off any automation that changes the
+effect during those ten minutes: it would interrupt the countdown.
+:::
+
 ## Type options
 
 All options are optional. `speed` sets the pace of the whole effect: from `0.25` (four times slower) to `4` (four times
@@ -182,9 +221,12 @@ faster), `1` by default, unless stated otherwise.
 | `aquarium` | `speed` |
 | `aurora` | `speed` |
 | `bricks` | `style`: `classic` (a paddle at the bottom, the default), `duel` (two paddles at the sides, the wall between them, each one’s bricks counted) or `pictures` (the wall is one large picture); `speed` (at `1`, a new wall every 45 s) |
+| `dancefloor` | `speed` (at `1`, 121 beats a minute) |
 | `fire` | `speed`: another scale, the original display’s, a whole number from `1` to `100` (`10` by default) |
 | `life` | `style`: `colonies` (three colours that grow, meet and take land from each other, the default), `mandala` (a rosette) or `machines` (the famous patterns, four scenes in turn); `speed` (at `1`, a new board every 15 s) |
 | `matrix` | `style`: `rain` (Megazillo’s rain, one LED per character, the default), `glyphs` (its glyphs, in 3 × 4 LEDs) or `origin` (the original effect, lines falling over a dark green background); `speed` |
+| `midnight` | `part`: `countdown` (it goes on to the finale by itself, the default), `finale` or `celebration`; `countdown`: seconds before midnight, from `10` to `3600` (`600` by default); `year`: the year that comes (`2027` by default) |
+| `mirror_ball` | `speed` (at `1`, a turn every 13 s) |
 | `plasma` | `style`: `megazillo` (Megazillo’s plasma, the default), `rainbow` (a slower, softer plasma), `lava` (a lava lamp) or `neon` (the contour lines of a plasma, in neon); `speed` |
 | `sapin` | `speed` |
 | `snow` | `speed` |

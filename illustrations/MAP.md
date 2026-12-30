@@ -238,6 +238,11 @@ LED look (`web/common/display.ts`, `devices/megazillo.simulator.json`) and the r
 | `zillominee/effects/vie` | the vie effect (the Game of Life), 35 × 25, 12 s from the start of a board | `user/projects/zillominee-effects` | `Z:life`, `components/zilloscope_fx/life.cpp`, `zillominee.yaml` |
 | `zillominee/effects/vie-mandala` | the vie_mandala effect (the Game of Life), 35 × 25, 12 s from the start of a board | `user/projects/zillominee-effects` | `Z:life`, `components/zilloscope_fx/life.cpp`, `zillominee.yaml` |
 | `zillominee/effects/vie-machines` | the vie_machines effect (the Game of Life), 35 × 25, 12 s from the start of a board | `user/projects/zillominee-effects` | `Z:life`, `components/zilloscope_fx/life.cpp`, `zillominee.yaml` |
+| `zillominee/effects/piste-de-danse` | the piste_de_danse effect, 35 × 25 | `user/projects/zillominee-effects` | `Z:dancefloor`, `zillominee.yaml` |
+| `zillominee/effects/boule-a-facettes` | the boule_a_facettes effect, 35 × 25 | `user/projects/zillominee-effects` | `Z:mirror_ball`, `zillominee.yaml` |
+| `zillominee/effects/compte-a-rebours` | the compte_a_rebours effect, 35 × 25, its start, then its end and the finale | `user/projects/zillominee-effects` | `Z:midnight`, `zillominee.yaml` |
+| `zillominee/effects/apotheose` | the apotheose effect, 35 × 25 | `user/projects/zillominee-effects` | `Z:midnight`, `zillominee.yaml` |
+| `zillominee/effects/celebration` | the celebration effect, 35 × 25 | `user/projects/zillominee-effects` | `Z:midnight`, `zillominee.yaml` |
 
 ## Home Assistant screenshots
 
