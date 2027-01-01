@@ -57,7 +57,8 @@ During the update, the display shows its progress itself, but publishes nothing 
 "update" in place of the display, then draws it again.
 
 Home Assistant's card draws the display with its project's module (`megazillo.js`). This module must come from the
-same code and the same configuration as the firmware: after an update, copy the module built with this firmware into
+same code and the same configuration as the firmware: after an update, copy the module built with this
+firmware, and the `assets/` folder that comes with it, into
 `/config/www/zilloscope/`, as when [installing the card](../home-assistant/card#installing-the-card).
 
 Otherwise, the card says so:

@@ -300,7 +300,53 @@ registry.register_effect("sand", "megazillo::register_sand", sizes=registry.exac
 | `OPTIONAL` | the effect is accepted, and runs without what depends on it |
 | `needs(…)` on an option | `esphome config` refuses the option written in the YAML (its default asks for nothing) |
 
-There is nothing to declare elsewhere: a line of the YAML that names the type loads its component. The device therefore
+### An effect with heavy data
+
+Pictures or sceneries prepared beforehand, large tables: this data goes in a **pack of assets**, a `<type>.zsp` file at
+the root of the component, and not in a C++ array. The firmware then holds it only once: the mirror module embedded in
+it asks the display for the pack ([Simulator and mirror](/dev/architecture/simulator-and-mirror#the-mirror)).
+
+A script in the component’s `art/` folder writes the pack, with `components/zilloscope/assets.py`:
+
+```python
+FILE.write_bytes(assets.write("mosaic", {"colors": colors, "pictures": pictures}))  # bytes, by section
+```
+
+The `__init__.py` declares it:
+
+```python
+registry.register_effect("mosaic", "zilloscope_test::register_mosaic", icon="mdi:view-grid", assets="mosaic.zsp")
+```
+
+And the effect gets it when it is built, then reads it in place, without a copy:
+
+```cpp
+void register_mosaic(Registry &registry) {
+  registry.effects().add("mosaic", [](const Params &, Registry &types) {
+    return std::unique_ptr<Effect>(new MosaicEffect(types.assets().pack("mosaic")));
+  });
+}
+
+MosaicEffect::MosaicEffect(const AssetPack &pack) {
+  const AssetSection colors = pack.section("colors");
+  colors_ = colors.array<uint32_t>();  // nullptr without the pack
+  color_count_ = colors.count<uint32_t>();
+  // ...
+}
+```
+
+- The pack has **the name of the effect’s type**.
+- Without its bytes the effect draws **black** and does not read them: a mirror always starts so, and the effect is
+  built anew when the pack comes.
+- The pack’s identity is in the fingerprint: other pictures, another fingerprint.
+- It takes flash, not render time. The heavier it is, the longer a mirror waits when the effect starts.
+
+The complete example is the test display’s `mosaic` effect
+(`tests/esphome/components/zilloscope_test_effect_mosaic/`); on Megazillo, `fighters` has a pack of 951 KB.
+
+### Nothing to declare elsewhere
+
+A line of the YAML that names the type loads its component. The device therefore
 compiles only the effects its YAML names. The native build, the tests, the bench and the dashboard find the folder by
 themselves.
 

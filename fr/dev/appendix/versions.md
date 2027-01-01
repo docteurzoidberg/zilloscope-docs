@@ -28,7 +28,7 @@ porte une version, ce sont **les contrats entre les parties**, montés quand un 
 |---|---|---|
 | l’état d’affichage | 2 (son premier champ) | `display_state.h` ; un champ ajouté va à la fin, sans changer de version |
 | le canal web | 2 (le premier octet de chaque message) | `protocol.json` |
-| les appels du module miroir | 3 (`zsm_abi`) | `sim/mirror/mirror.cpp`, `web/common/mirror.ts` |
+| les appels du module miroir | 5 (`zsm_abi`) | `sim/mirror/mirror.cpp`, `web/common/mirror.ts` |
 | l’add-on | la version de `config.yaml`, montée à chaque mise à jour (`build_addon.py --bump`) | `addon/zilloscope_cast/config.yaml` |
 
 Un appareil, une carte ou un relais d’une autre version le disent au lieu de se tromper : la carte refuse un module

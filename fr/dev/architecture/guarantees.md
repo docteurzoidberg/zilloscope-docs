@@ -28,6 +28,7 @@ commit** (un témoin enregistré de nouveau, une liste de référence récrite, 
 |---|---|---|
 | l’état d’affichage | `display_state.cpp` | `test_core_tables.py` : `web/common/display-state.ts` a les mêmes champs |
 | les appels du module miroir, versionnés | `sim/mirror/mirror.cpp`, `web/common/mirror.ts` | `mirror.test.ts` ; la carte refuse un module d’une autre version |
+| les paquets de ressources : le même format en Python et en C++ ; un miroir les demande par leur nom et leur condensé, les contrôle en entier, puis dessine les images de l’appareil | `assets.h`, `assets.py`, `asset_loader.h`, `web/common/assets.ts` | `tests/assets/vectors.txt` en natif et en WebAssembly ; `controller_test` ; `web/common/assets.test.ts` ; `test mirror` |
 | le canal web | `protocol.json` | `gen_protocol.py --check`, `test_protocol.py`, les vecteurs de `tests/web-channel/` |
 | les opérations de dessin de paint | `paint.h`, `web/common/paint.ts` | `tests/paint/vectors.txt` |
 | le texte d’une valeur selon un format (celui du mode tiles) | `value_format.h`, `wall_time.h` | `tests/format/vectors.txt`, en natif et en WebAssembly |

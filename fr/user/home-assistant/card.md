@@ -11,12 +11,13 @@ Une seule carte sert pour tous les afficheurs. Elle charge, pour chacun, un modu
 
 ## Installer la carte
 
-La carte tient en deux sortes de fichiers, à copier dans le dossier `/config/www/zilloscope/` de Home Assistant :
+La carte tient en trois sortes de fichiers, à copier dans le dossier `/config/www/zilloscope/` de Home Assistant :
 
 | Fichier | Rôle |
 |---|---|
 | `zilloscope-card.js` | la carte elle-même, la même pour tous les afficheurs |
 | `<projet>.js` | le module d’un afficheur : `megazillo.js`, `zillominee.js` |
+| `assets/` | un dossier : les images des effets qui en ont beaucoup, comme `fighters` de Megazillo ; la carte les charge quand l’effet démarre |
 
 Ces fichiers se construisent depuis le dépôt, dans `build/card/` : voir
 [La carte, côté outils](/fr/dev/tools/card) dans le guide développeur.

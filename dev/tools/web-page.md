@@ -24,8 +24,9 @@ sources: after a change in `web/embed/`, run `npm run embed` again.
 ## The embedded mirror
 
 With `mirror: true` in the `zilloscope_web:` block of the device’s YAML, the project’s mirror module is embedded in
-the firmware and served at `/zilloscope/mirror.js`: the Home tab shows the display live. It weighs about 64 KB
-compressed for Megazillo ([Configuration and WebAssembly](/dev/tools/config-and-wasm)).
+the firmware and served at `/zilloscope/mirror.js`: the Home tab shows the display live. It weighs about 740 KB
+compressed for Megazillo ([Configuration and WebAssembly](/dev/tools/config-and-wasm)), without the effects’ pictures:
+it asks the display for them, under `/zilloscope/assets/`, when an effect that has some starts.
 
 ## Trying it
 

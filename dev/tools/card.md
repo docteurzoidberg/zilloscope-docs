@@ -7,6 +7,7 @@ The Home Assistant card `custom:zilloscope-card` and the projects’ mirror modu
 |---|---|---|
 | `zilloscope-card.js` | the card, a dashboard resource | the code of `web/card/` changes |
 | `<project>.js` | a project’s mirror module, its WebAssembly included | the YAML or the drawing code changes |
+| `assets/<name>-<digest>` | an effect’s heavy data (its pictures), which the module asks for when the effect starts | that data changes; its name then changes too |
 
 ## With the agent
 
@@ -26,8 +27,10 @@ cd web && npm run card
 ```
 
 Vite builds the card, then `tools/build_card.py` gathers in `build/card/` the card and the mirror module of every
-display built to WebAssembly (`build/wasm/<project>_web.mjs` becomes `<project>.js`). Any other file is removed from
-it, such as a renamed project’s module: the folder keeps only what Home Assistant must serve.
+display built to WebAssembly (`build/wasm/<project>_web.mjs` becomes `<project>.js`), and in `build/card/assets/` the
+[packs of assets](/dev/custom/component-effect#an-effect-with-heavy-data) these modules ask for.
+Any other file is removed from it, such as a renamed project’s module: the folder keeps only what Home Assistant must
+serve.
 
 ## Copying to Home Assistant
 
@@ -38,10 +41,11 @@ python3 tools/deploy_card.py [--dry-run] [--no-build] [project…]
 It builds the mirror modules (`build_wasm.py <project> web`) and the card, then copies into `/config/www/zilloscope/`
 **only the files that changed** (compared by SHA-256):
 
-- **the modules before the card**: a new card never looks for a missing module;
+- **the packs of assets, then the modules, then the card**: a new card never looks for a missing module, nor a module
+  for a missing pack;
 - **each file whole**: it is written under a temporary name, then renamed; a cut copy leaves the old file, never a
   truncated one;
-- by default, every display but `testbed`.
+- by default, every display but `testbed`; the packs no longer used are then removed from Home Assistant.
 
 The copy goes through `ZS_HA_COPY`: the Samba share (`unc` on Windows, `smb` with a user), a mounted folder (`mount`),
 the SSH add-on (`ssh`), or `manual` (nothing is copied, the script says which files go where).

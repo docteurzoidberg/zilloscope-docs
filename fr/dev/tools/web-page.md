@@ -25,8 +25,9 @@ construction des sources : après un changement de `web/embed/`, relancez `npm r
 ## Le miroir embarqué
 
 Avec `mirror: true` dans le bloc `zilloscope_web:` du YAML de l’appareil, le module miroir du projet est embarqué dans
-le firmware et servi sur `/zilloscope/mirror.js` : l’onglet Home montre l’afficheur en direct. Il pèse environ 64 Ko
-compressé pour Megazillo ([Configuration et WebAssembly](/fr/dev/tools/config-and-wasm)).
+le firmware et servi sur `/zilloscope/mirror.js` : l’onglet Home montre l’afficheur en direct. Il pèse environ 740 Ko
+compressé pour Megazillo ([Configuration et WebAssembly](/fr/dev/tools/config-and-wasm)), sans les images des effets :
+il les demande à l’afficheur, sous `/zilloscope/assets/`, quand un effet qui en a démarre.
 
 ## L’essayer
 

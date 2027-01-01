@@ -10,12 +10,13 @@ A single card serves every display. For each one, it loads a module of its own p
 
 ## Installing the card
 
-The card comes as two kinds of files, to copy into Home Assistant's `/config/www/zilloscope/` folder:
+The card comes as three kinds of files, to copy into Home Assistant's `/config/www/zilloscope/` folder:
 
 | File | Role |
 |---|---|
 | `zilloscope-card.js` | the card itself, the same for every display |
 | `<project>.js` | a display's module: `megazillo.js`, `zillominee.js` |
+| `assets/` | a folder: the pictures of the effects that have many, such as Megazillo's `fighters`; the card loads them when the effect starts |
 
 These files are built from the repository, in `build/card/`: see [The card, tools side](/dev/tools/card) in the
 developer guide.

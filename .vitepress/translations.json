@@ -40,8 +40,8 @@
     "fr": "7190d3f1cc404e80"
   },
   "dev/appendix/versions.md": {
-    "en": "2ae703a3bb8de990",
-    "fr": "4d9d02965363b6a0"
+    "en": "d26825f41426a8cb",
+    "fr": "363dc728ee67ec55"
   },
   "dev/architecture/addon.md": {
     "en": "bd859a47a234010a",
@@ -72,8 +72,8 @@
     "fr": "9e2f763ece6f59c8"
   },
   "dev/architecture/guarantees.md": {
-    "en": "d78081768f274fc8",
-    "fr": "23568ebc70f234cd"
+    "en": "3d2a826c9845ba69",
+    "fr": "60ba0baaf5e30e3b"
   },
   "dev/architecture/image-storage.md": {
     "en": "bd79dd8a29158b18",
@@ -100,16 +100,16 @@
     "fr": "e9894b41ec72a94c"
   },
   "dev/architecture/simulator-and-mirror.md": {
-    "en": "7c0d47a53f9bfbfc",
-    "fr": "8e59b732bc2f731b"
+    "en": "54e9c37a18fe0b80",
+    "fr": "28ed78d1d88d3308"
   },
   "dev/architecture/steps-and-determinism.md": {
     "en": "af1717b45e6a87f4",
     "fr": "ecb81a1806f01b44"
   },
   "dev/architecture/web-channel.md": {
-    "en": "e2e283529e4bfb52",
-    "fr": "8ad1f847dff71250"
+    "en": "141fe11fd68628c1",
+    "fr": "06c465f5b5ef3345"
   },
   "dev/build/compile-and-flash.md": {
     "en": "16e821e9a9ee269f",
@@ -128,8 +128,8 @@
     "fr": "7817945d1171bbe1"
   },
   "dev/custom/component-effect.md": {
-    "en": "f285e37a49664566",
-    "fr": "2aca521b759d7033"
+    "en": "12d0e1f08883c9c7",
+    "fr": "af9eb37489012f2d"
   },
   "dev/custom/component-extension.md": {
     "en": "0a3b632ae21dfd4c",
@@ -204,16 +204,16 @@
     "fr": "ad3cf67779cd2e4d"
   },
   "dev/tools/card.md": {
-    "en": "3d93097514ca9183",
-    "fr": "b72b58466685e051"
+    "en": "c394c0713d7a0724",
+    "fr": "c27c629be950f215"
   },
   "dev/tools/cast-addon.md": {
     "en": "dd58c9dc99c7e7f1",
     "fr": "43755f9986d8ccb8"
   },
   "dev/tools/config-and-wasm.md": {
-    "en": "41c26f524b212c33",
-    "fr": "01acd3025f5acf94"
+    "en": "460e76f2b5910362",
+    "fr": "d6de1dde3ff47034"
   },
   "dev/tools/docs-tools.md": {
     "en": "c1a0edeecba39f96",
@@ -260,8 +260,8 @@
     "fr": "f572d426c0449a40"
   },
   "dev/tools/web-page.md": {
-    "en": "0a4145517b0c1ac7",
-    "fr": "acbb893aa612b281"
+    "en": "fe3feb3d0ed8fb7b",
+    "fr": "e5f763c8b2782338"
   },
   "guides.md": {
     "en": "115577347fa4be4a",
@@ -280,8 +280,8 @@
     "fr": "4cc6b3791de4debd"
   },
   "user/appendix/troubleshooting.md": {
-    "en": "ed31048e580aefec",
-    "fr": "6e177fb9434f9116"
+    "en": "5d5956c00624a974",
+    "fr": "2fd9cf48fa280a06"
   },
   "user/capabilities/light.md": {
     "en": "95b21078edbf948f",
@@ -336,16 +336,16 @@
     "fr": "bfa089bfdbbebfc3"
   },
   "user/firmware/update.md": {
-    "en": "c598865f421ffc40",
-    "fr": "8400722f29d61c1c"
+    "en": "3c837432171e903c",
+    "fr": "9d9f4cb18b0b41ab"
   },
   "user/home-assistant/automations.md": {
     "en": "aa811a256aa5433e",
     "fr": "32352f85c52680c8"
   },
   "user/home-assistant/card.md": {
-    "en": "69ea376fbc0b3662",
-    "fr": "7fb80b0120873228"
+    "en": "d6062f1c713313ac",
+    "fr": "d1e399e4eef37c3e"
   },
   "user/home-assistant/cast-addon.md": {
     "en": "63e2a323494ec8d5",

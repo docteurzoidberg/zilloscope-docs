@@ -28,6 +28,7 @@ recorded again, a reference list rewritten, a version raised).
 |---|---|---|
 | the display state | `display_state.cpp` | `test_core_tables.py`: `web/common/display-state.ts` has the same fields |
 | the mirror module’s calls, versioned | `sim/mirror/mirror.cpp`, `web/common/mirror.ts` | `mirror.test.ts`; the card refuses a module of another version |
+| the packs of assets: the same format in Python and in C++; a mirror asks for them by name and digest, checks them whole, then draws the device’s frames | `assets.h`, `assets.py`, `asset_loader.h`, `web/common/assets.ts` | `tests/assets/vectors.txt` natively and in WebAssembly; `controller_test`; `web/common/assets.test.ts`; `test mirror` |
 | the web channel | `protocol.json` | `gen_protocol.py --check`, `test_protocol.py`, the vectors of `tests/web-channel/` |
 | paint’s drawing operations | `paint.h`, `web/common/paint.ts` | `tests/paint/vectors.txt` |
 | the text of a value by a format (the tiles mode’s) | `value_format.h`, `wall_time.h` | `tests/format/vectors.txt`, natively and in WebAssembly |

@@ -7,6 +7,7 @@ La carte Home Assistant `custom:zilloscope-card` et les modules miroirs des proj
 |---|---|---|
 | `zilloscope-card.js` | la carte, une ressource du tableau de bord | le code de `web/card/` change |
 | `<projet>.js` | le module miroir d’un projet, son WebAssembly inclus | le YAML ou le code qui dessine change |
+| `assets/<nom>-<condensé>` | les données lourdes d’un effet (ses images), que le module demande quand l’effet démarre | ces données changent ; le nom change alors aussi |
 
 ## Avec l’agent
 
@@ -27,8 +28,10 @@ cd web && npm run card
 ```
 
 Vite construit la carte, puis `tools/build_card.py` rassemble dans `build/card/` la carte et le module miroir de chaque
-afficheur construit en WebAssembly (`build/wasm/<projet>_web.mjs` devient `<projet>.js`). Tout autre fichier en est
-retiré, comme le module d’un projet renommé : le dossier ne garde que ce que Home Assistant doit servir.
+afficheur construit en WebAssembly (`build/wasm/<projet>_web.mjs` devient `<projet>.js`), et dans `build/card/assets/`
+les [paquets de ressources](/fr/dev/custom/component-effect#un-effet-aux-donnees-lourdes) que ces
+modules demandent. Tout autre fichier en est retiré, comme le module d’un projet renommé : le dossier ne garde que ce
+que Home Assistant doit servir.
 
 ## Copier dans Home Assistant
 
@@ -39,10 +42,11 @@ python3 tools/deploy_card.py [--dry-run] [--no-build] [projet…]
 Il construit les modules miroirs (`build_wasm.py <projet> web`) et la carte, puis copie dans `/config/www/zilloscope/`
 **seulement les fichiers qui ont changé** (comparés par SHA-256) :
 
-- **les modules avant la carte** : une carte nouvelle ne cherche jamais un module absent ;
+- **les paquets de ressources, puis les modules, puis la carte** : une carte nouvelle ne cherche jamais un module absent,
+  ni un module un paquet absent ;
 - **chaque fichier entier** : il est écrit sous un nom temporaire, puis renommé ; une copie coupée laisse l’ancien
   fichier, jamais un fichier tronqué ;
-- par défaut, tous les afficheurs sauf `testbed`.
+- par défaut, tous les afficheurs sauf `testbed` ; les paquets qui ne servent plus sont alors retirés de Home Assistant.
 
 La copie passe par `ZS_HA_COPY` : le partage Samba (`unc` sous Windows, `smb` avec un utilisateur), un dossier monté
 (`mount`), le module SSH (`ssh`), ou `manual` (rien n’est copié, le script dit quels fichiers vont où).

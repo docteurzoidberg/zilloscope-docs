@@ -25,6 +25,7 @@ lui-même, avec les schémas du socle et du projet, dans un matériel de remplac
 |---|---|---|
 | `zilloscope_config.h` | les mêmes appels que la liaison ESPHome (`set_screen`, `add_mode`, `add_effect`, les fonctions d’enregistrement) | compilé dans le simulateur et les miroirs |
 | `config.json` | la taille, les entités qu’annonce le simulateur (celles des extensions comprises), l’empreinte, le catalogue du banc de test, les fonctions de la page de l’afficheur | le serveur Node |
+| `assets/<nom>-<condensé>.zsp` | les paquets de ressources des effets | servis aux miroirs, copiés avec la carte |
 
 **`--check`** fait aussi générer par ESPHome le `main.cpp` de l’appareil, en mémoire : ses appels doivent être ceux du
 fichier généré, et ses réglages (taille, graine…) ceux de la configuration du contrôleur. Sinon, le simulateur ne
@@ -46,11 +47,13 @@ Pour chaque afficheur nommé (ou tous, plus le `testbed` du socle) : la configur
 | Construction | Pour | Mémoire |
 |---|---|---|
 | `<projet>_sim.mjs` | l’appareil simulé, dans Node ; il lit les fichiers de l’hôte (les images gardées) | 8 Mo, fixe |
-| `<projet>_web.mjs` | le miroir, dans le navigateur : un seul module, son WebAssembly inclus | 2 Mo, fixe |
+| `<projet>_web.mjs` | le miroir, dans le navigateur : un seul module, son WebAssembly inclus | 2 Mo, jusqu’à 32 Mo pour un paquet de ressources |
 
-La mémoire est **fixe**, sans croissance : un débordement doit se voir ici, pas sur l’appareil. Le miroir de
-Megazillo en utilise 273 Ko, après tous ses modes et effets. Le WebAssembly est construit en `-Oz` : le module miroir
-peut être embarqué dans le firmware (`mirror: true`), il doit être petit (environ 64 Ko compressé pour Megazillo).
+La mémoire du simulateur est **fixe**, sans croissance : un débordement doit se voir ici, pas sur l’appareil. Celle du
+miroir grandit pour le paquet de ressources de l’effet montré : le module est compilé sans les paquets et les demande
+([Simulateur et miroir](/fr/dev/architecture/simulator-and-mirror#le-miroir)). Le WebAssembly est construit en
+`-Oz` : le module miroir peut être embarqué dans le firmware (`mirror: true`), il doit être petit (environ 740 Ko
+compressé pour Megazillo).
 
 `npm run firmware` (dans `web/`) lance le même script. La date de construction est celle du dernier commit. Emscripten
 vient du `PATH`, sinon de `EMSDK_DIR` ou `~/sdk/emsdk`.

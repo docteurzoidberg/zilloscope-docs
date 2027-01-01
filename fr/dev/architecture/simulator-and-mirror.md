@@ -36,9 +36,23 @@ dessine les mêmes pixels au même pas, **sans qu’aucune image ne voyage**.
 | la page du simulateur | sa WebSocket |
 | l’onglet Home de la page de l’afficheur | le canal web, avec `mirror: true` |
 
-**La version de ses appels.** Le module exporte `zsm_abi()` (3 aujourd’hui) ; `web/common/mirror.ts` connaît la sienne
+**La version de ses appels.** Le module exporte `zsm_abi()` (5 aujourd’hui) ; `web/common/mirror.ts` connaît la sienne
 (`MIRROR_ABI`), qui figure aussi dans l’adresse du module. Une carte refuse un module d’une autre version avec un
 message, plutôt que d’échouer à chaque image.
+
+**Les images des effets.** Le module est compilé **sans** les
+[paquets de ressources](/fr/dev/custom/component-effect#un-effet-aux-donnees-lourdes) des effets : embarqué dans le firmware,
+il les y mettrait une seconde fois. Quand un tel effet démarre, le miroir demande son paquet à côté de son module, sous
+`assets/<nom>-<condensé>` :
+
+| Où | L’adresse |
+|---|---|
+| la page de l’afficheur, celle du simulateur | `/zilloscope/assets/…` |
+| la carte | `/local/zilloscope/assets/…` |
+
+En l’attendant, il garde son image, 10 s au plus ; puis l’effet passe pour inconnu, jusqu’à l’arrivée du paquet. Le
+paquet est contrôlé en entier, l’effet rattrapé, et le miroir dessine les mêmes pixels que l’appareil. Il n’en garde
+qu’un à la fois (`components/zilloscope/asset_loader.h`, `web/common/assets.ts`).
 
 ## L’état d’affichage
 
@@ -69,6 +83,7 @@ Le miroir sait dire quand son image n’est pas celle de l’appareil, et la car
 |---|---|
 | le mode paint | le dessin n’est que sur l’appareil ; le relais de l’add-on le passe aux cartes |
 | un effet live non suivi | ses valeurs ne sont pas arrivées ([Les effets live](/fr/dev/architecture/live-effects)) |
+| un effet sans ses images | son paquet de ressources n’est pas encore là, ou n’a pas pu être chargé ; le miroir le redemande |
 | une OTA | l’appareil ne publie rien pendant la mise à jour |
 | un flux E1.31 | les images du flux viennent du relais ; sans lui, l’écran `stream_remote` |
 

@@ -301,7 +301,54 @@ registry.register_effect("sand", "megazillo::register_sand", sizes=registry.exac
 | `OPTIONAL` | l’effet est accepté, et tourne sans ce qui en dépend |
 | `needs(…)` sur une option | `esphome config` refuse l’option écrite dans le YAML (sa valeur par défaut ne demande rien) |
 
-Il n’y a rien à déclarer ailleurs : une ligne du YAML qui nomme le type charge son composant. L’appareil ne compile donc
+### Un effet aux données lourdes
+
+Des images ou des décors préparés d’avance, de grandes tables : ces données vont dans un **paquet de ressources**, un
+fichier `<type>.zsp` à la racine du composant, et non dans un tableau C++. Le firmware ne les contient alors qu’une fois :
+le module miroir qu’il embarque demande le paquet à l’afficheur
+([Simulateur et miroir](/fr/dev/architecture/simulator-and-mirror#le-miroir)).
+
+Un script du dossier `art/` du composant écrit le paquet, avec `components/zilloscope/assets.py` :
+
+```python
+FILE.write_bytes(assets.write("mosaic", {"colors": colors, "pictures": pictures}))  # des octets, par section
+```
+
+Le `__init__.py` le déclare :
+
+```python
+registry.register_effect("mosaic", "zilloscope_test::register_mosaic", icon="mdi:view-grid", assets="mosaic.zsp")
+```
+
+Et l’effet le reçoit à sa construction, puis le lit sur place, sans copie :
+
+```cpp
+void register_mosaic(Registry &registry) {
+  registry.effects().add("mosaic", [](const Params &, Registry &types) {
+    return std::unique_ptr<Effect>(new MosaicEffect(types.assets().pack("mosaic")));
+  });
+}
+
+MosaicEffect::MosaicEffect(const AssetPack &pack) {
+  const AssetSection colors = pack.section("colors");
+  colors_ = colors.array<uint32_t>();  // nullptr sans le paquet
+  color_count_ = colors.count<uint32_t>();
+  // ...
+}
+```
+
+- Le paquet porte **le nom du type** de l’effet.
+- Sans ses octets, l’effet dessine du **noir** et ne les lit pas : un miroir commence toujours ainsi, et l’effet est
+  reconstruit quand le paquet arrive.
+- L’identité du paquet est dans l’empreinte : d’autres images, une autre empreinte.
+- Il prend de la flash, pas du temps de rendu. Plus il est lourd, plus un miroir attend au démarrage de l’effet.
+
+L’exemple complet est l’effet `mosaic` de l’afficheur de test
+(`tests/esphome/components/zilloscope_test_effect_mosaic/`) ; sur Megazillo, `fighters` a un paquet de 951 Ko.
+
+### Rien à déclarer ailleurs
+
+Une ligne du YAML qui nomme le type charge son composant. L’appareil ne compile donc
 que les effets que son YAML nomme. La compilation native, les tests, le banc et le tableau de bord trouvent le dossier
 d’eux-mêmes.
 

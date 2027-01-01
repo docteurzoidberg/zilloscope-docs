@@ -58,7 +58,8 @@ redémarrage : la carte affiche « update » à la place de l’afficheur, puis 
 
 La carte de Home Assistant dessine l’afficheur avec le module de son projet (`megazillo.js`). Ce module doit venir du
 même code et de la même configuration que le firmware : après une mise à jour, copiez le module construit avec ce
-firmware dans `/config/www/zilloscope/`, comme à l’[installation de la carte](../home-assistant/card#installer-la-carte).
+firmware, et le dossier `assets/` qui l’accompagne, dans
+`/config/www/zilloscope/`, comme à l’[installation de la carte](../home-assistant/card#installer-la-carte).
 
 Sinon, la carte le dit :
 

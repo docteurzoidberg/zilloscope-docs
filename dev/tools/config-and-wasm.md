@@ -25,6 +25,7 @@ the YAML. The result goes to `build/generated/<project>/`:
 |---|---|---|
 | `zilloscope_config.h` | the same calls as the ESPHome binding (`set_screen`, `add_mode`, `add_effect`, the registration functions) | compiled into the simulator and the mirrors |
 | `config.json` | the size, the entities the simulator announces (the extensions’ included), the fingerprint, the test bench’s catalogue, the features of the display’s page | the Node server |
+| `assets/<name>-<digest>.zsp` | the effects’ packs of assets | served to the mirrors, copied with the card |
 
 **`--check`** also makes ESPHome generate the device’s `main.cpp`, in memory: its calls must be those of the generated
 file, and its settings (size, seed…) those of the controller’s configuration. Otherwise, the simulator would not do
@@ -46,11 +47,13 @@ For each display named (or all of them, plus the core’s `testbed`): the config
 | Build | For | Memory |
 |---|---|---|
 | `<project>_sim.mjs` | the simulated device, in Node; it reads the host’s files (the kept images) | 8 MB, fixed |
-| `<project>_web.mjs` | the mirror, in the browser: a single module, its WebAssembly included | 2 MB, fixed |
+| `<project>_web.mjs` | the mirror, in the browser: a single module, its WebAssembly included | 2 MB, up to 32 MB for a pack of assets |
 
-The memory is **fixed**, without growth: an overflow must show up here, not on the device. Megazillo’s mirror uses
-273 KB, after all its modes and effects. The WebAssembly is built with `-Oz`: the mirror module can be embedded in the
-firmware (`mirror: true`), it must be small (about 64 KB compressed for Megazillo).
+The simulator’s memory is **fixed**, without growth: an overflow must show up here, not on the device. The mirror’s
+grows for the pack of assets of the effect shown: the module is compiled without the packs and asks for them
+([Simulator and mirror](/dev/architecture/simulator-and-mirror#the-mirror)). The WebAssembly is built with
+`-Oz`: the mirror module can be embedded in the firmware (`mirror: true`), it must be small (about 740 KB
+compressed for Megazillo).
 
 `npm run firmware` (in `web/`) runs the same script. The build date is the last commit’s. Emscripten comes from the
 `PATH`, else from `EMSDK_DIR` or `~/sdk/emsdk`.

@@ -28,7 +28,7 @@ is **the contracts between the parts**, raised when a change makes them incompat
 |---|---|---|
 | the display state | 2 (its first field) | `display_state.h`; an added field goes at the end, without changing the version |
 | the web channel | 2 (the first byte of each message) | `protocol.json` |
-| the mirror module’s calls | 3 (`zsm_abi`) | `sim/mirror/mirror.cpp`, `web/common/mirror.ts` |
+| the mirror module’s calls | 5 (`zsm_abi`) | `sim/mirror/mirror.cpp`, `web/common/mirror.ts` |
 | the add-on | the version of `config.yaml`, raised at each update (`build_addon.py --bump`) | `addon/zilloscope_cast/config.yaml` |
 
 A device, a card or a relay of another version says so instead of going wrong: the card refuses a module of another

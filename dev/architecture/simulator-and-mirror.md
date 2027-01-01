@@ -36,9 +36,23 @@ it draws the same pixels at the same step, **without any frame travelling**.
 | the simulator’s page | its WebSocket |
 | the Home tab of the display’s page | the web channel, with `mirror: true` |
 
-**The version of its calls.** The module exports `zsm_abi()` (3 today); `web/common/mirror.ts` knows its own
+**The version of its calls.** The module exports `zsm_abi()` (5 today); `web/common/mirror.ts` knows its own
 (`MIRROR_ABI`), which also appears in the module’s address. A card refuses a module of another version with a
 message, rather than failing at every frame.
+
+**The effects’ pictures.** The module is compiled **without** the effects’
+[packs of assets](/dev/custom/component-effect#an-effect-with-heavy-data): embedded in the firmware, it would put them
+there a second time. When such an effect starts, the mirror asks for its pack beside its module, as
+`assets/<name>-<digest>`:
+
+| Where | The address |
+|---|---|
+| the display’s page, the simulator’s | `/zilloscope/assets/…` |
+| the card | `/local/zilloscope/assets/…` |
+
+While it waits it holds its frame, 10 s at most; the effect then counts as unknown, until the pack comes. The pack is
+checked whole, the effect caught up, and the mirror draws the same pixels as the device. It keeps only one at a time
+(`components/zilloscope/asset_loader.h`, `web/common/assets.ts`).
 
 ## The display state
 
@@ -69,6 +83,7 @@ The mirror can tell when its frame is not the device’s, and the card then show
 |---|---|
 | the paint mode | the drawing is only on the device; the add-on’s relay passes it to the cards |
 | a live effect not followed | its values have not arrived ([Live effects](/dev/architecture/live-effects)) |
+| an effect without its pictures | its pack of assets is not there yet, or could not be loaded; the mirror asks for it again |
 | an OTA | the device publishes nothing during the update |
 | an E1.31 stream | the stream’s frames come from the relay; without it, the `stream_remote` screen |
 

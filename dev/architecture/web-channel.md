@@ -12,6 +12,7 @@ The `zilloscope_web` component builds on ESPHome’s `web_server_base`, **withou
 |---|---|
 | `/` | our page (`page.html`, compressed into the firmware), before `web_server`’s handler |
 | `/zilloscope/info` | the display’s description: its size, its features, its tabs, the channel’s version |
+| `/zilloscope/mirror.js`, `/zilloscope/assets/<name>-<digest>` | with `mirror: true`: the mirror module, and the packs of assets it asks for |
 | a second ESP-IDF HTTP server, port 81 (`ws_port`) | the web channel’s **WebSocket** |
 | an HTTP fallback | the same channel over HTTP requests, when the WebSocket does not get through |
 
