@@ -3,7 +3,7 @@
 Tous les effets de [Megazillo](/fr/user/projects/megazillo), un par un : ce qu’on voit, son image, et ce qui le
 règle.
 
-Megazillo a 105 effets, tirés de 46 types d’effets : un même type donne plusieurs effets avec des options différentes.
+Megazillo a 106 effets, tirés de 47 types d’effets : un même type donne plusieurs effets avec des options différentes.
 Entre parenthèses, les options de chacun dans le YAML.
 
 ::: info Les images sont des extraits
@@ -873,6 +873,21 @@ entière, de la tête aux nageoires.
 
 ![L’effet beach_waterline : un lama sur un flamant rose gonflable, des coraux sous l’eau, Nessie vue en entier](/media/megazillo/effects/beach-waterline.webp)
 
+## Les combattants
+
+Un jeu de combat qui joue tout seul, à la manière des salles d’arcade (type `fighters`). Six personnages à lui : Squall,
+qui navigue dans les tempêtes ; Kiln, qui souffle le verre ; Brine, qui plonge en eau profonde ; Thistle, qui jardine
+depuis toujours ; Volta, qui fait rouler les trams ; Moth, qui danse la nuit. Chacun frappe par enchaînements, qu’un
+compteur additionne, se protège à sa manière, lance quelque chose de loin et a un coup spécial : une trombe d’eau, des
+lames de verre en fusion, une ancre au bout de sa chaîne, des ronces, un tram de lumière, une nuée de papillons.
+
+**`fighters`** : un match toutes les 66 secondes, gagné en deux manches ; une marque à côté du nom pour chaque manche
+gagnée. Jamais le même personnage des deux côtés, et les six passent tous les trois matchs. Un autre lieu à chaque fois :
+un port au soleil couchant, une verrerie, un marché de nuit sous la pluie, une serre, un observatoire dans la neige, le
+hall d’un aquarium.
+
+![L’effet fighters](/media/megazillo/effects/fighters.webp)
+
 ## Les options des types
 
 Toutes les options sont facultatives. `speed` règle l’allure de tout l’effet : de `0.25` (quatre fois plus lent) à `4`
@@ -895,6 +910,7 @@ Toutes les options sont facultatives. `speed` règle l’allure de tout l’effe
 | `demons` | `place` : `tour` (les quatre lieux à tour de rôle, par défaut) ou celui où rester : `base` (la base lunaire), `citadel` (la citadelle), `foundry` (la fonderie) ou `inferno` (l’enfer) ; `hud` : la barre sous la vue (`true` par défaut ; sans elle, la vue prend toute la hauteur, et seuls restent l’arme, le nom du lieu et le score à la fin) ; `speed` (à `1`, une nouvelle carte toutes les 45 s) |
 | `ducks` | `style` : `pond` (une mère et ses canetons, par défaut), `bath` (la baignoire), `dance` (la troupe), `squadron` (en formation dans le ciel) ou `popart` (les portraits) ; `ducks` : combien, de `2` à `9`, `6` par défaut (les canetons de la mare ; 7 au plus dans la danse ; de 2 à 6 portraits) ; `plumage` : `mixed` (mélangés, par défaut) ou celui de tous : `yellow` (jaune), `white` (blanc), `mallard` (colvert), `pink` (rose) ou `blue` (bleu) (pas avec `popart`) ; `costume` : `random` (chacun le sien, par défaut), `none` (aucun), ou celui de tous : `party` (chapeau de fête), `crown` (couronne), `top_hat` (haut-de-forme), `pirate`, `cap` (casquette), `propeller` (casquette à hélice), `viking`, `santa` (bonnet de Noël), `bow` (nœud) ou `shades` (lunettes noires) ; `time` : `cycling` (une journée en 96 s, par défaut), `day` (le jour), `sunset` (le coucher du soleil) ou `night` (la nuit) (`pond` et `squadron` seulement) ; `quack` : ce qu’ils disent, `quack` (par défaut), `coin` (en français) ou `none` (rien) ; `gags` : ce qui leur arrive de temps en temps (`true` par défaut) ; `bubbles` : de `0` à `30`, `14` par défaut (`bath` seulement) ; `speed`. La configuration refuse une option que le style n’a pas |
 | `dungeon` | `place` : `tour` (les quatre lieux à tour de rôle, par défaut) ou celui où rester : `crypt` (la crypte), `sewers` (les égouts), `temple` (le temple) ou `forge` (la forge) ; `hud` : les quatre visages et leur vie, la carte et la ligne de texte (`true` par défaut ; sans eux, le nom du lieu reste, et pendant un combat le nom du monstre, sa force et les chiffres des coups) ; `speed` (à `1`, un nouveau niveau toutes les 45 s) |
+| `fighters` | `place` : `in_turn` (un autre lieu à chaque match, par défaut) ou celui où rester : `harbour` (le port), `glassworks` (la verrerie), `market` (le marché), `greenhouse` (la serre), `observatory` (l’observatoire) ou `aquarium` ; `left`, `right` : qui se bat de ce côté, `any` (au hasard, par défaut), `squall`, `kiln`, `brine`, `thistle`, `volta` ou `moth` (la configuration refuse le même des deux côtés) ; `bars` : les barres de vie, les noms et les manches gagnées ; `combos` : le compteur des coups qui s’enchaînent (`true` par défaut tous les deux) |
 | `fire` | `block` : la taille des cellules du feu, `1`, `2` (par défaut) ou `4` pixels ; `speed` : `2` au plus (un feu plus rapide calcule plus de pas par image) |
 | `fireworks` | `new_year` : un compte à rebours et des vœux en étincelles au début de chaque feu ; `close_up` : sans la ville, des fusées presque deux fois plus grandes (les deux `false` par défaut, ils se combinent librement) ; `speed` (à `1`, un nouveau feu toutes les 45 s) |
 | `fretboard` | `orientation` : `vertical` (le manche en perspective, le groupe des deux côtés, par défaut) ou `horizontal` (le manche le long de l’afficheur, le groupe au-dessus) ; `stage` : `tour` (les trois scènes à tour de rôle, par défaut) ou celle où rester : `club` (le club), `arena` (la grande salle) ou `festival` (le festival) ; `hud` : le score, le multiplicateur, la série et l’aiguille (`true` par défaut ; sans eux, le titre du morceau, le décompte et le résultat restent) ; `speed` (à `1`, un autre morceau toutes les 50 s) |

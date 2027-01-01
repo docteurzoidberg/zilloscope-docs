@@ -2,7 +2,7 @@
 
 Every effect of [Megazillo](/user/projects/megazillo), one by one: what it shows, its image, and what sets it.
 
-Megazillo has 105 effects, made from 46 effect types: one type gives several effects with different options. In
+Megazillo has 106 effects, made from 47 effect types: one type gives several effects with different options. In
 brackets, the options of each one in the YAML.
 
 ::: info The images are excerpts
@@ -838,6 +838,20 @@ below, corals, fish and a chest that lets bubbles out. Here Nessie is seen whole
 
 ![The beach_waterline effect: a llama on an inflatable flamingo, corals under the water, Nessie seen whole](/media/megazillo/effects/beach-waterline.webp)
 
+## The fighters
+
+A fighting game that plays by itself, in the manner of the arcades (type `fighters`). Six characters of its own: Squall,
+a storm sailor; Kiln, a glass smith; Brine, a deep-sea diver; Thistle, an old gardener; Volta, who keeps the trams
+running; Moth, a dancer of the night. Each one strikes in chains that a counter adds up, guards in a way of its own,
+throws something from afar, and has a special move: a waterspout, blades of molten glass, an anchor on its chain,
+brambles, a tram made of light, a swarm of moths.
+
+**`fighters`**: a match every 66 seconds, won by the first to take two rounds; a mark by the name for each round won. The
+two sides are never the same fighter, and the six of them play in every three matches. Another place each time: a harbour
+at sunset, a glassworks, a night market in the rain, a greenhouse, an observatory in the snow, the hall of an aquarium.
+
+![The fighters effect](/media/megazillo/effects/fighters.webp)
+
 ## Type options
 
 All options are optional. `speed` sets the pace of the whole effect: from `0.25` (four times slower) to `4` (four times
@@ -860,6 +874,7 @@ faster), `1` by default, unless stated otherwise.
 | `demons` | `place`: `tour` (the four places in turn, the default) or the one to stay in: `base` (the moon base), `citadel`, `foundry` or `inferno`; `hud`: the bar under the view (`true` by default; without it, the view takes the whole height, and only the weapon, the name of the place and the score at the end stay); `speed` (at `1`, a new map every 45 s) |
 | `ducks` | `style`: `pond` (a mother and her ducklings, the default), `bath` (the bathtub), `dance` (the troupe), `squadron` (in formation in the sky) or `popart` (the portraits); `ducks`: how many, from `2` to `9`, `6` by default (the ducklings of the pond; at most 7 in the dance; 2 to 6 portraits); `plumage`: `mixed` (the default) or the one they all have: `yellow`, `white`, `mallard`, `pink` or `blue` (not with `popart`); `costume`: `random` (each its own, the default), `none`, or the one they all wear: `party`, `crown`, `top_hat`, `pirate`, `cap`, `propeller`, `viking`, `santa`, `bow` or `shades`; `time`: `cycling` (a day in 96 s, the default), `day`, `sunset` or `night` (`pond` and `squadron` only); `quack`: what they say, `quack` (the default), `coin` (in French) or `none`; `gags`: what happens to them from time to time (`true` by default); `bubbles`: from `0` to `30`, `14` by default (`bath` only); `speed`. The configuration refuses an option that the style does not have |
 | `dungeon` | `place`: `tour` (the four places in turn, the default) or the one to stay in: `crypt`, `sewers`, `temple` or `forge`; `hud`: the four faces and their life, the map and the line of text (`true` by default; without them, the name of the place stays, and in a fight the name of the monster, its strength and the figures of the blows); `speed` (at `1`, a new level every 45 s) |
+| `fighters` | `place`: `in_turn` (another place each match, the default) or the one to stay in: `harbour`, `glassworks`, `market`, `greenhouse`, `observatory` or `aquarium`; `left`, `right`: who fights on that side, `any` (drawn, the default), `squall`, `kiln`, `brine`, `thistle`, `volta` or `moth` (the configuration refuses the same one on both sides); `bars`: the health bars, the names and the rounds won; `combos`: the counter of the blows that follow each other (both `true` by default) |
 | `fire` | `block`: the size of the fire’s cells, `1`, `2` (default) or `4` pixels; `speed`: `2` at most (a faster fire computes more steps per frame) |
 | `fireworks` | `new_year`: a countdown and wishes made of sparks at the start of each show; `close_up`: no town, shells almost twice as large (both `false` by default, they combine freely); `speed` (at `1`, a new show every 45 s) |
 | `fretboard` | `orientation`: `vertical` (the neck in perspective, the band on both sides, the default) or `horizontal` (the neck along the display, the band above); `stage`: `tour` (the three stages in turn, the default) or the one to stay on: `club`, `arena` or `festival`; `hud`: the score, the multiplier, the streak and the needle (`true` by default; without them, the title of the song, the countdown and the result stay); `speed` (at `1`, another song every 50 s) |

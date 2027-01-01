@@ -146,6 +146,7 @@ LED look (`web/common/display.ts`, `devices/megazillo.simulator.json`) and the r
 | `megazillo/effects/artillery` | the artillery effect (two teams of moles who shoot at each other, the first two shots of a battle in the canyon) | `user/projects/megazillo-effects` | `E:artillery` |
 | `megazillo/effects/crossing` | the crossing effect (animals who cross roads, rails and rivers by themselves, the start of a round in the country) | `user/projects/megazillo-effects` | `E:crossing` |
 | `megazillo/effects/dungeon` | the dungeon effect (`speed: 2`, four adventurers in a dungeon, seen through their eyes, from the start of a level in the temple to its first fight) | `user/projects/megazillo-effects` | `E:dungeon`, `components/zilloscope_fx/stones.h` |
+| `megazillo/effects/fighters` | the fighters effect (two of its six characters on the harbour, chains of blows and a special move) | `user/projects/megazillo-effects` | `E:fighters` |
 | `megazillo/effects/storm-window` | the storm effect (behind a window, the city out of focus, the drops and the cat) | `user/projects/megazillo-effects` | `E:storm` |
 | `megazillo/effects/storm-street` | the storm effect (in the street, the shops, the umbrellas and a car) | `user/projects/megazillo-effects` | `E:storm` |
 | `megazillo/effects/storm-sea` | the storm effect (at sea, the lighthouse, the boat and two strikes of lightning) | `user/projects/megazillo-effects` | `E:storm` |
