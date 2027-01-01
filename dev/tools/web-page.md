@@ -28,6 +28,9 @@ the firmware and served at `/zilloscope/mirror.js`: the Home tab shows the displ
 compressed for Megazillo ([Configuration and WebAssembly](/dev/tools/config-and-wasm)), without the effects’ pictures:
 it asks the display for them, under `/zilloscope/assets/`, when an effect that has some starts.
 
+The browser keeps the page, the module and these pictures. At each opening it only asks whether the page and the module
+have changed (an ETag, the digest of their content): the display sends them again only after a firmware update.
+
 ## Trying it
 
 **On the simulator.** The simulator serves the display’s page on its `web_port` (8783 for Megazillo), from its

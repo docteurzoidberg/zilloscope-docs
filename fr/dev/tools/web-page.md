@@ -29,6 +29,9 @@ le firmware et servi sur `/zilloscope/mirror.js` : l’onglet Home montre l’af
 compressé pour Megazillo ([Configuration et WebAssembly](/fr/dev/tools/config-and-wasm)), sans les images des effets :
 il les demande à l’afficheur, sous `/zilloscope/assets/`, quand un effet qui en a démarre.
 
+Le navigateur garde la page, le module et ces images. À chaque ouverture, il demande seulement si la page et le module ont
+changé (un ETag, le condensé de leur contenu) : l’afficheur ne les renvoie qu’après une mise à jour du firmware.
+
 ## L’essayer
 
 **Sur le simulateur.** Le simulateur sert la page de l’afficheur sur son `web_port` (8783 pour Megazillo), depuis ses
