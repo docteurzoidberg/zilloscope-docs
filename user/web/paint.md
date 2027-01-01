@@ -58,8 +58,8 @@ One tab per place to keep images:
 
 **Display** is there only if the display has room for images (the `storage` option), and **Add-on** only if it
 knows its gallery (the `gallery` option): see [The web page's options](../customize/web-page). With a microSD card
-(the `sd` capability), the **Display** tab lists the images of both, those of the card marked **SD**, with the room
-taken on each; **Save** goes to the card while it is in.
+(the `sd` capability), the **Display** tab lists the images of both, each marked **SD** or **Flash**, with the room
+taken on each; **Save** and **Import** go to the card while it is in, as the tab says above the list.
 
 | Action | What it does |
 |---|---|

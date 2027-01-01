@@ -59,8 +59,9 @@ Un onglet par endroit où garder les images :
 
 **Display** n’est là que si l’afficheur a de la place pour des images (l’option `storage`), et **Add-on** que s’il
 connaît sa galerie (l’option `gallery`) : voir [Les options de la page](../customize/web-page). Avec une carte microSD
-(la capability `sd`), l’onglet **Display** liste les images des deux, celles de la carte marquées **SD**, avec la
-place prise sur chacun ; **Save** va sur la carte tant qu’elle est là.
+(la capability `sd`), l’onglet **Display** liste les images des deux, chacune marquée **SD** ou **Flash**, avec la
+place prise sur chacun ; **Save** et **Import** vont sur la carte tant qu’elle est là, comme l’onglet le dit au-dessus
+de la liste.
 
 | Action | Ce qu’elle fait |
 |---|---|

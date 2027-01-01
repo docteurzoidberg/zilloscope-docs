@@ -6,8 +6,8 @@ flash.
 ## Au quotidien
 
 Le tiroir **Images** de l’onglet [Paint](../web/paint#garder-des-images) liste, dans son onglet **Display**, les
-images de la flash et celles de la carte, marquées **SD**, avec la place prise sur chacune. **Save** va sur la carte
-tant qu’elle est là.
+images de la flash et celles de la carte, chacune marquée **Flash** ou **SD**, avec la place prise sur chacune.
+**Save** et **Import** vont sur la carte tant qu’elle est là, dans la flash sinon : l’onglet dit laquelle.
 
 La capability est **présente** tant qu’une carte est insérée : l’afficheur la cherche toutes les 2 s.
 

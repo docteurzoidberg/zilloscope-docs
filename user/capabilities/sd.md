@@ -5,7 +5,8 @@ The `sd` capability gives the display a microSD card for the images of its web p
 ## Day to day
 
 The **Images** drawer of the [Paint](../web/paint#keeping-images) tab lists, in its **Display** tab, the images of
-the flash and those of the card, marked **SD**, with the room taken on each. **Save** goes to the card while it is in.
+the flash and those of the card, each marked **Flash** or **SD**, with the room taken on each. **Save** and **Import**
+go to the card while it is in, to the flash otherwise: the tab says which.
 
 The capability is **present** while a card is in: the display looks for it every 2 s.
 
