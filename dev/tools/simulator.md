@@ -24,7 +24,7 @@ python3 tools/simulator.py status                        # the running instances
 python3 tools/simulator.py <project> [sim|web] build     # gen_config --check, then the WebAssembly
 python3 tools/simulator.py <project> run [--watch] [--mdns|--no-mdns]
 python3 tools/simulator.py <project> stop | restart | status | logs [n]
-python3 tools/simulator.py <project> test [config|native|mirror|all] [seconds]
+python3 tools/simulator.py <project> test [config|native|mirror|files|all] [seconds]
 python3 tools/simulator.py all stop
 ```
 
@@ -36,6 +36,7 @@ python3 tools/simulator.py all stop
 | `test config` | the simulator’s configuration against the device’s |
 | `test mirror` | the mirror against the simulated device, step by step, in virtual time |
 | `test native` | the native tests |
+| `test files` | the memory card’s files over HTTP, on a display that has the `sd` capability |
 
 The outputs are short: `OK`, or `FAILED` and the useful lines; the full log stays in the tools’ cache. In `docker`
 mode, the instance is a container `zs-sim-<project>` of the tools’ image.

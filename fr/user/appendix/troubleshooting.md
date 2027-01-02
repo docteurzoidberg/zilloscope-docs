@@ -213,6 +213,9 @@ L’effet a besoin d’une [capability](../capabilities/overview) absente : `NO 
 carte mémoire… L’entité `present` de la capability le confirme dans Home Assistant. Vérifiez sa liaison dans le YAML
 du matériel, et le matériel lui-même ; l’effet reprend dès que la capability revient.
 
+`NO FILE` ou `BAD FILE`, avec le nom d’un fichier : les images de l’effet manquent sur la carte mémoire, souvent après une
+mise à jour du firmware. Envoyez-les : voir [Les images des effets](../capabilities/sd#les-images-des-effets).
+
 ### La carte microSD n’est pas lue
 
 - Elle doit être en **FAT32** : l’exFAT, courant sur les cartes de 64 Go et plus, n’est pas lu, et l’afficheur ne

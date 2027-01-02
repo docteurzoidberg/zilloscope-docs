@@ -35,6 +35,7 @@ build_addon.py ──► build/addon/zilloscope_cast/ ──► deploy_addon.py 
 | `tools/deploy_integration.py` | les intégrations de Home Assistant, copiées dans Home Assistant | [Les intégrations](/fr/dev/tools/integrations) |
 | `tools/ha_api.py` | l’API de Home Assistant : la ressource de la carte, l’add-on, un redémarrage, l’état d’une intégration | [L’add-on Cast](/fr/dev/tools/cast-addon), [Les intégrations](/fr/dev/tools/integrations) |
 | `tools/new_display.py <nom> --size LxH` | le squelette d’un nouvel afficheur | [Un nouvel afficheur](/fr/dev/tools/new-display) |
+| `tools/sd_assets.py <adresse> [--dry-run] [--wait SECONDES]` | les images d’effets qui manquent à la carte mémoire d’un afficheur, envoyées par le réseau | [La carte mémoire](/fr/user/capabilities/sd#les-images-des-effets) |
 | `tools/make_font.py` | une police TTF en police bitmap | [Les polices](/fr/dev/tools/fonts) |
 | `tools/bench_effects.py`, `tools/measure_effects.py` | le temps de dessin des effets | [Rapide sur l’ESP32](/fr/dev/custom/component-performance) |
 | `record.ts`, `make_gif.py`, `npm run illustrate` | enregistrements et illustrations | [Les enregistrements](/fr/dev/tools/recording) |
@@ -53,6 +54,7 @@ L’agent passe par ses skills, qui savent dans quel ordre lancer ces outils et 
 | `integration-deploy` | `deploy_integration.py`, `ha_api.py restart`, `ha_api.py integration` |
 | `new-display` | `new_display.py`, puis le simulateur et la carte |
 | `new-effect` | `bench_effects.py`, `measure_effects.py`, `run_tests.py`, `simulator.py test mirror` |
+| `sd-assets` | `sd_assets.py` |
 | `setup` | `doctor.py`, `toolchain.py` |
 
 ## Les réglages

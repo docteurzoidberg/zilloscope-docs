@@ -18,6 +18,7 @@ Chaque ligne est un **type** d’effet (`fire`, `aurora`…), suivi de son nom e
 | l’ordre de la liste | l’ordre de `next_effect` et `previous_effect` |
 | `name` | le nom de l’effet dans Home Assistant (`start_effect`, entité **Current Display Effect**) ; minuscules, chiffres et `_`, 24 caractères au plus |
 | un même type plusieurs fois | autant d’effets, chacun avec son nom et ses options : `fire`, `fire_fine`, `fire_coarse` |
+| `assets: sd` | les images de l’effet sur la [carte mémoire](../capabilities/sd#les-images-des-effets), au lieu du firmware ; seulement pour un effet qui a des images à part, sur un afficheur qui a la capability `sd` |
 
 Le nom sert aussi de graine au hasard de l’effet : un effet renommé dessine d’autres flocons, d’autres étoiles.
 L’afficheur ne compile que les effets de sa liste : un effet retiré libère de la place en mémoire.

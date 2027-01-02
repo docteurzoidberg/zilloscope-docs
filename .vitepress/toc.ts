@@ -214,6 +214,23 @@ export const TOC: TocSection[] = [
         },
       },
       {
+        ...page('user/web/files', 'The Files tab', 'L’onglet Files',
+          'The files of the memory card, from a browser: sending, fetching, showing, renaming, moving, deleting them.',
+          'Les fichiers de la carte mémoire, depuis un navigateur : les envoyer, les récupérer, les voir, les renommer, les déplacer, les supprimer.'),
+        planned: {
+          en: [
+            'Finding your way: folders, order, room left; a picture, a text or a drawing shown.',
+            'What each button does; large files, and the screen that shows a file received in the effects mode.',
+            'The display’s own files, and the files option of the sd capability: own, all or none; Clean up.',
+          ],
+          fr: [
+            'S’y retrouver : les dossiers, l’ordre, la place libre ; une image, un texte ou un dessin montré.',
+            'Ce que fait chaque bouton ; les gros fichiers, et l’écran qui montre un fichier reçu en mode effects.',
+            'Les fichiers de l’afficheur, et l’option files de la capability sd : own, all ou none ; Clean up.',
+          ],
+        },
+      },
+      {
         ...page('user/web/setup', 'The Setup tab', 'L’onglet Setup',
           'The capabilities’ setup assistants: running one, what it keeps, the state of each, keeping it after a flash erase.',
           'Les assistants de mise en place des capabilities : en dérouler un, ce qu’il garde, l’état de chacun, le garder après un effacement de la flash.'),
@@ -340,17 +357,19 @@ export const TOC: TocSection[] = [
       },
       {
         ...page('user/capabilities/sd', 'Memory card', 'La carte mémoire',
-          'sd: a microSD card for the images of the web page, next to those of the flash.',
-          'sd : une carte microSD pour les images de la page web, à côté de celles de la flash.'),
+          'sd: a microSD card for the images of the web page, your files and the effects’ pictures.',
+          'sd : une carte microSD pour les images de la page web, vos fichiers et les images des effets.'),
         planned: {
           en: [
             'In everyday use: the Paint tab’s drawer lists the card’s images, marked SD; Save goes to the card while it is in.',
+            'The effects’ pictures on the card (assets: sd), sent over the network by tools/sd_assets.py; the unavailable screen without them.',
             'The card: FAT32 (not exFAT), looked for every 2 s, never formatted.',
             'The binding, zilloscope_sd: the pins of an SDMMC reader, 1 line; it needs zilloscope_web.',
             'The setup assistant: the card checked, a witness file written and read again with the speeds, Eject before taking it out.',
           ],
           fr: [
             'Au quotidien : le tiroir de l’onglet Paint liste les images de la carte, marquées SD ; Save va sur la carte tant qu’elle est là.',
+            'Les images des effets sur la carte (assets: sd), envoyées par le réseau par tools/sd_assets.py ; l’écran d’indisponibilité sans elles.',
             'La carte : en FAT32 (pas en exFAT), cherchée toutes les 2 s, jamais formatée.',
             'La liaison, zilloscope_sd : les broches d’un lecteur SDMMC, 1 ligne ; elle demande zilloscope_web.',
             'L’assistant de mise en place : la carte vérifiée, un fichier témoin écrit et relu avec les débits, Eject avant de la retirer.',

@@ -17,7 +17,7 @@ Le bloc du socle, dans le YAML partagé.
 | `display_id` | requis | l’affichage ESPHome où va l’image |
 | `width`, `height` | requis | la taille (1 à 1 024), vérifiée contre celle des types |
 | `time_id` | | la source de l’heure |
-| `screens` | requis | un type par emplacement : `splash`, `waiting`, `notification`, `ota`, `stream_waiting`, `stream_remote`, `offline`, **tous** |
+| `screens` | requis | un type par emplacement : `splash`, `waiting`, `notification`, `ota`, `stream_waiting`, `stream_remote`, `offline`, **tous** ; et `transfer`, facultatif : un fichier reçu sur la carte mémoire |
 | `capabilities` | aucune | les capabilities activées et leurs options (plus bas) |
 | `default_mode` | le premier | le mode au démarrage |
 | `splash` | `true` | `false` : pas d’écran de démarrage (il reste déclaré) |
@@ -71,7 +71,8 @@ zilloscope:
 
 | Capability | Option | Défaut | Rôle |
 |---|---|---|---|
-| `mic`, `rtc`, `sd` | | | aucune option |
+| `mic`, `rtc` | | | aucune option |
+| `sd` | `files` | `own` | ce que l’onglet [Files](/fr/user/web/files) de la page montre de la carte : `own`, les fichiers de l’utilisateur ; `all`, le dossier de l’afficheur aussi ; `none`, pas d’onglet |
 | `light` | `curve` | | la courbe de luminosité automatique : 1 à 8 points `{lux, brightness}`, par lux croissant ; le nombre de luminosité de Home Assistant en devient le plafond |
 | | `smoothing` | `10s` | le lissage de la mesure |
 | | `hysteresis` | `5%` | l’écart avant de changer |
@@ -292,6 +293,10 @@ zilloscope_effects:
 ```
 
 **Le nom fixe le hasard** de l’effet : le changer change ses images.
+
+Un effet dont le type a un [paquet de ressources](/fr/dev/custom/component-effect#dans-la-flash-ou-sur-la-carte-memoire)
+prend aussi `assets:`, `flash` (par défaut) ou `sd` : ses images sur la carte mémoire. Refusé sans la capability `sd` ou
+sans PSRAM, et quand deux lignes du type diffèrent.
 
 ## `zilloscope_paint:`
 

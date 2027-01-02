@@ -339,7 +339,30 @@ MosaicEffect::MosaicEffect(const AssetPack &pack) {
 - Without its bytes the effect draws **black** and does not read them: a mirror always starts so, and the effect is
   built anew when the pack comes.
 - The pack’s identity is in the fingerprint: other pictures, another fingerprint.
-- It takes flash, not render time. The heavier it is, the longer a mirror waits when the effect starts.
+- In the firmware, it takes flash, not render time. The heavier it is, the longer a mirror waits when the effect starts.
+
+#### In the flash, or on the memory card
+
+The component has nothing to do for it: the core gives every effect with a pack the option `assets:`, and the effect
+reads its pack the same way.
+
+| | `assets: flash`, the default | `assets: sd` |
+|---|---|---|
+| the bytes | compiled into the firmware | a file on the card, `zilloscope/assets/<name>-<digest>.zsp` |
+| read | in place, from the flash | whole into the PSRAM, by the card’s task, then checked |
+| when | always there | up to 4 MB ahead once the card is in (a quarter of the PSRAM if that is less); the others when their effect is asked for |
+| needs | room in the firmware | the `sd` capability and PSRAM |
+| without it | | the core’s unavailable screen, which says why and names the file; the effect starts once the pack comes |
+| how it gets there | with the firmware | over the network: `tools/sd_assets.py <address>` sends what the display lacks |
+
+- While a pack is read, the effect shown goes on; the next one then starts at a step of its own, an ordinary start for
+  the mirrors.
+- Two lines of a type share its pack: `assets: sd` on both, or on none.
+- The file’s name holds the pack’s digest: a pack drawn again is another file, to send after the update.
+- The fingerprint is the same either way, and so are the pixels.
+- On the simulator, the card is a folder; the same tool fills it: `tools/sd_assets.py localhost:<web_port>`.
+
+The loading is in `components/zilloscope/controller_assets.cpp`, the reading in `asset_files.h`.
 
 The complete example is the test display’s `mosaic` effect
 (`tests/esphome/components/zilloscope_test_effect_mosaic/`); on Megazillo, `fighters` has a pack of 951 KB.

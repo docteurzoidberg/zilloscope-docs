@@ -48,7 +48,7 @@ The board also brings features that Megazillo uses:
 | Feature | What Megazillo does with it |
 |---|---|
 | **Backed-up clock** (RTC chip) | the right time from start-up, before the network, when its battery is in |
-| **microSD card** | room for the pictures of the display’s web page |
+| **microSD card** | room for the pictures of the display’s web page, for the files of its [Files](/user/web/files) tab and for the pictures of the `fighters` effect |
 | **Motion sensor** (IMU) | the marbles of the `marbles` effect roll when the display is tilted; a tap on the frame moves to the next effect |
 | **Speaker** | a sound for the warning and alert notifications, except between 10 pm and 8 am; a [media player](/user/home-assistant/media-player) of Home Assistant |
 | **Microphones** | the sound level of the room, for the effects and for Home Assistant; what it takes to add a [voice assistant](/user/home-assistant/voice-assistant) |
@@ -139,7 +139,8 @@ zilloscope:
     rtc: {}                       # the backed-up clock
     motion:
       on_tap: next_effect         # a tap: the next effect
-    sd: {}                        # the microSD card
+    sd:
+      files: all                  # the microSD card, shown whole in the Files tab
     speaker:
       notifications: [warning, alert]
       quiet_hours: { from: "22:00", to: "08:00" }
@@ -182,6 +183,7 @@ Their names and their options in the YAML. A type without options has a single d
 | `megazillo_stream_waiting` | `stream_waiting` | |
 | `megazillo_stream_remote` | `stream_remote` | |
 | `megazillo_offline` | `offline` | |
+| `megazillo_transfer` | `transfer` | |
 | `megazillo_notification` | `notification` | |
 | `megazillo_clock` | view of the `clock` mode | |
 | `megazillo_weather` | view of the `weather` mode | |

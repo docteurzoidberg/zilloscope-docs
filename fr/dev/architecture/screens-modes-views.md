@@ -6,7 +6,7 @@ montre la plupart du temps ; et les **vues**, qui dessinent un mode pour un proj
 ## Les écrans
 
 Un écran par **emplacement**, et chaque projet les apporte tous, dessinés pour sa taille : sans l’un d’eux, la
-configuration est refusée.
+configuration est refusée. Seul `transfer` est facultatif.
 
 | Emplacement | Montré |
 |---|---|
@@ -17,6 +17,7 @@ configuration est refusée.
 | `stream_waiting` | en mode stream, tant qu’aucune source n’envoie |
 | `stream_remote` | dans un miroir, en mode stream, quand les images du flux ne lui arrivent pas |
 | `offline` | dans un miroir, quand l’appareil ne publie plus ; `status` : `SINCE 14:32` |
+| `transfer` | en mode effects, pendant que la carte mémoire reçoit un fichier dont il reste 300 Ko ou plus, à la place de l’effet, qui redémarre ensuite ; `progress` de 0 à 1, `status` : vide, `CHECKING`, `DONE` ou `ERROR`. Sans cet écran, l’effet continue et le fichier est reçu plus lentement |
 
 ```cpp
 class Screen {

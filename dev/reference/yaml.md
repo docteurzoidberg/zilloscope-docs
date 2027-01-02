@@ -17,7 +17,7 @@ The core’s block, in the shared YAML.
 | `display_id` | required | the ESPHome display the frame goes to |
 | `width`, `height` | required | the size (1 to 1,024), checked against the types’ |
 | `time_id` | | the time source |
-| `screens` | required | a type per slot: `splash`, `waiting`, `notification`, `ota`, `stream_waiting`, `stream_remote`, `offline`, **all of them** |
+| `screens` | required | a type per slot: `splash`, `waiting`, `notification`, `ota`, `stream_waiting`, `stream_remote`, `offline`, **all of them**; and `transfer`, optional: a file received on the memory card |
 | `capabilities` | none | the enabled capabilities and their options (below) |
 | `default_mode` | the first | the mode at start |
 | `splash` | `true` | `false`: no start screen (it stays declared) |
@@ -71,7 +71,8 @@ zilloscope:
 
 | Capability | Option | Default | Role |
 |---|---|---|---|
-| `mic`, `rtc`, `sd` | | | no option |
+| `mic`, `rtc` | | | no option |
+| `sd` | `files` | `own` | what of the card the page’s [Files](/user/web/files) tab shows: `own`, the user’s files; `all`, the display’s own folder too; `none`, no tab |
 | `light` | `curve` | | the automatic brightness curve: 1 to 8 points `{lux, brightness}`, by increasing lux; Home Assistant’s brightness number becomes its ceiling |
 | | `smoothing` | `10s` | the measurement’s smoothing |
 | | `hysteresis` | `5%` | the gap before changing |
@@ -288,6 +289,10 @@ zilloscope_effects:
 ```
 
 **The name seeds** the effect’s randomness: changing it changes its pictures.
+
+An effect whose type has a [pack of assets](/dev/custom/component-effect#in-the-flash-or-on-the-memory-card) also takes
+`assets:`, `flash` (the default) or `sd`: its pictures on the memory card. Refused without the `sd` capability or PSRAM,
+and when two lines of the type differ.
 
 ## `zilloscope_paint:`
 

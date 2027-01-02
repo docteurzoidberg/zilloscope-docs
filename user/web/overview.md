@@ -33,12 +33,13 @@ The display says itself which tabs it has, depending on what its firmware holds.
 |---|---|---|
 | **Home** | the display live, and what drives it day to day | always |
 | **Paint** | drawing on the display, keeping images and showing them again: see [Drawing](./paint) | with the paint extension |
+| **Files** | the files of the memory card: see [The Files tab](./files) | with the `sd` capability, while a card is in |
 | **Setup** | setting up the optional hardware: see [The Setup tab](./setup) | when a capability has a setup assistant |
 | **Logs** | the display's logs | with `esphome_ui` (the default) |
 | **ESPHome** | the display's entities and their states | with `esphome_ui` (the default) |
 
-An address ending in `#setup` (`http://megazillo.local/#setup`) opens the **Setup** tab straight away; `#paint` does
-the same for the **Paint** tab.
+An address ending in `#setup` (`http://megazillo.local/#setup`) opens the **Setup** tab straight away; `#paint` and
+`#files` do the same for the **Paint** and **Files** tabs.
 
 ## The Home tab
 

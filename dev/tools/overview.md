@@ -34,6 +34,7 @@ build_addon.py ──► build/addon/zilloscope_cast/ ──► deploy_addon.py 
 | `tools/deploy_integration.py` | the Home Assistant integrations, copied to Home Assistant | [The integrations](/dev/tools/integrations) |
 | `tools/ha_api.py` | Home Assistant’s API: the card’s resource, the add-on, a restart, an integration’s state | [The Cast add-on](/dev/tools/cast-addon), [The integrations](/dev/tools/integrations) |
 | `tools/new_display.py <name> --size WxH` | a new display’s skeleton | [A new display](/dev/tools/new-display) |
+| `tools/sd_assets.py <address> [--dry-run] [--wait SECONDS]` | the effects’ pictures a display’s memory card lacks, sent over the network | [Memory card](/user/capabilities/sd#the-effects-pictures) |
 | `tools/make_font.py` | a TTF font into a bitmap font | [Fonts](/dev/tools/fonts) |
 | `tools/bench_effects.py`, `tools/measure_effects.py` | the effects’ render time | [Fast on the ESP32](/dev/custom/component-performance) |
 | `record.ts`, `make_gif.py`, `npm run illustrate` | recordings and illustrations | [Recordings](/dev/tools/recording) |
@@ -52,6 +53,7 @@ The agent goes through its skills, which know in what order to run these tools a
 | `integration-deploy` | `deploy_integration.py`, `ha_api.py restart`, `ha_api.py integration` |
 | `new-display` | `new_display.py`, then the simulator and the card |
 | `new-effect` | `bench_effects.py`, `measure_effects.py`, `run_tests.py`, `simulator.py test mirror` |
+| `sd-assets` | `sd_assets.py` |
 | `setup` | `doctor.py`, `toolchain.py` |
 
 ## The settings

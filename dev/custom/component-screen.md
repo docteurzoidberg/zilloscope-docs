@@ -34,11 +34,12 @@ class Screen {
 
 | Member of `ScreenContext` | Content |
 |---|---|
-| `elapsed_ms` | `splash`, `waiting`: since the screen started; the others: the step’s time |
+| `elapsed_ms` | `splash`, `waiting`, `transfer`: since the screen started; the others: the step’s time |
 | `clock` | the time of day |
 | `rng` | the generator (see below) |
-| `status` | `waiting`: `STARTING` or `SYNCING TIME`; `offline`: `SINCE 14:32` or empty; `ota`: empty, `DONE` or `ERROR` |
-| `progress` | `ota`: from 0 to 1 |
+| `status` | `waiting`: `STARTING` or `SYNCING TIME`; `offline`: `SINCE 14:32` or empty; `ota`: empty, `DONE` or `ERROR`; `transfer`: the same, and `CHECKING` before the result |
+| `progress` | `ota`, `transfer`: from 0 to 1 |
+| `name`, `kilobytes` | `transfer`: the file’s name, 24 bytes at most, and its size |
 
 **What may keep a state.** The start screen and the waiting screen are created again at their start step, with a
 generator drawn from (seed, slot, start step): they may keep a state (the falling title, the radar), a mirror replays
@@ -108,6 +109,7 @@ zilloscope:
     stream_waiting: megazillo_stream_waiting
     stream_remote: megazillo_stream_remote
     offline: megazillo_offline
+    transfer: megazillo_transfer    # optional, for a display with a memory card
 ```
 
 A screen with options is written `{ type: ..., option: value }`.

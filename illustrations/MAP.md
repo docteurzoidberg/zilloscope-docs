@@ -200,6 +200,7 @@ LED look (`web/common/display.ts`, `devices/megazillo.simulator.json`) and the r
 | `megazillo/screens/waiting` | the waiting screen: Wi-Fi, Home Assistant, time | `user/home-assistant/device`, `user/appendix/troubleshooting`, `user/firmware/flash`, `index` | `S:waiting` |
 | `megazillo/screens/ota` | an update's progress | `_stubs`, `index`, `user/appendix/troubleshooting`, `user/firmware/update`, `user/projects/megazillo`, `user/start/everyday-use` | `S:ota` |
 | `megazillo/screens/stream-waiting` | the stream mode, no stream yet | `user/streaming/e131` | `S:stream_waiting` |
+| `megazillo/screens/transfer` | a file received on the memory card | `user/web/files` | `S:transfer` |
 | `megazillo/screens/stream-remote` | the card during a stream, without relay | `user/home-assistant/card` | `S:stream_remote` |
 | `megazillo/screens/offline` | the card when the device is offline | `user/home-assistant/card`, `user/appendix/troubleshooting`, `index` | `S:offline` |
 | `megazillo/screens/no-capability` | an effect whose capability is missing: `marbles` without the motion capability, `NO MOTION` | `user/capabilities/overview` | `components/zilloscope/unavailable.cpp` |
@@ -279,6 +280,8 @@ languages.
 | `web/paint-light` | the same, light theme | `user/start/everyday-use`, `user/web/paint` | the same |
 | `web/paint-images-dark` | the same, with the images drawer open on the display's images, the drawing saved | `user/web/paint` | `components/zilloscope_paint/web/paint-files.ts` |
 | `web/paint-images-light` | the same, light theme | `user/web/paint` | the same |
+| `web/files-dark` | the Files tab, 760 px wide: three folders, the display's own, four files (invented) | `user/web/files` | `components/zilloscope_sd/web/`, `files: all` of `megazillo.yaml` |
+| `web/files-light` | the same, light theme | `user/web/files` | the same |
 | `web/setup-dark` | the Setup tab, 760 px wide: Megazillo's five assistants, none set | `user/web/setup` | `web/embed/src/elements/setup/`, the capabilities of `megazillo.yaml` |
 | `web/setup-light` | the same, light theme | `user/web/setup` | the same |
 | `web/setup-run-dark` | the motion assistant at its first step, with its live values (cropped) | `user/web/setup` | `components/zilloscope_motion/motion_setup.cpp`, `web/embed/src/elements/setup/` |
@@ -366,7 +369,10 @@ Taken on the page that Megazillo's simulator serves (`http://localhost:8783/`, i
 5. `setup`: window 760 × 880, `#setup`. `setup-run`: the motion capability made present from the Capabilities card of
    the simulator's page (`http://localhost:8773/`), Start on the motion assistant, window 760 × 1500 (no scrollbar),
    cropped to its top 1180 pixels.
-6. Afterwards: Cancel the assistant, the motion capability absent again, the clock mode back; delete the saved drawing.
+6. `files`: window 760 × 620, `#files`; a few invented files and folders put in the simulated card's folder
+   (`web/simulator/.state/megazillo/storage/sd`), the card inserted from the Capabilities card of the simulator's page;
+   then the files removed and the card taken out.
+7. Afterwards: Cancel the assistant, the motion capability absent again, the clock mode back; delete the saved drawing.
 1. `logs`, `esphome`: on the Zillominee's page (`http://zillominee.local/`, the real display), window 760 × 880.
    `esphome` as it is. `logs`: the display writes almost nothing at the INFO level while left alone, so the lines are
    invented and given to the tab (`zs-logs`: `lines = []`, then `add([{when, level, tag, text}, …])`): ESPHome's

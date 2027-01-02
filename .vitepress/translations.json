@@ -24,8 +24,8 @@
     "fr": "56cc3d1a3889f370"
   },
   "dev/agent/skills.md": {
-    "en": "dcd97ec72e4b0085",
-    "fr": "5008ab3102dd7ae7"
+    "en": "6b8892452fa764b5",
+    "fr": "c441d760ff4fd753"
   },
   "dev/agent/try-and-ship.md": {
     "en": "fc510937f12cd02f",
@@ -72,8 +72,8 @@
     "fr": "951ea726bf6fb205"
   },
   "dev/architecture/guarantees.md": {
-    "en": "3d2a826c9845ba69",
-    "fr": "60ba0baaf5e30e3b"
+    "en": "ee22809fda2de52a",
+    "fr": "9f71a1bdaa5f1a57"
   },
   "dev/architecture/image-storage.md": {
     "en": "bd79dd8a29158b18",
@@ -92,8 +92,8 @@
     "fr": "2bf5f11649471942"
   },
   "dev/architecture/screens-modes-views.md": {
-    "en": "8d90c3f803b83241",
-    "fr": "46c1e12d19f0121d"
+    "en": "3e9c25da1c7e4a88",
+    "fr": "b59d7fb7ab2ca610"
   },
   "dev/architecture/setup-assistants.md": {
     "en": "746beea5892db2e3",
@@ -128,8 +128,8 @@
     "fr": "7817945d1171bbe1"
   },
   "dev/custom/component-effect.md": {
-    "en": "12d0e1f08883c9c7",
-    "fr": "af9eb37489012f2d"
+    "en": "c7ca1bfc9c106649",
+    "fr": "abf0e8991023dacd"
   },
   "dev/custom/component-extension.md": {
     "en": "371a72a93aaff76b",
@@ -152,8 +152,8 @@
     "fr": "4a12e602f549d751"
   },
   "dev/custom/component-screen.md": {
-    "en": "52bc55b451ff1302",
-    "fr": "444b18cc0cf63b0f"
+    "en": "34cee2e89400bdc1",
+    "fr": "e92840d6ba1edc37"
   },
   "dev/custom/component-testing.md": {
     "en": "adab6a42fd3011bb",
@@ -176,8 +176,8 @@
     "fr": "9168b7ebbb19168c"
   },
   "dev/reference/yaml.md": {
-    "en": "399dfd62f4d78cf9",
-    "fr": "436840ece6c45e4c"
+    "en": "77387a770ceaf96e",
+    "fr": "e7214fbd5e968c90"
   },
   "dev/start/first-simulator.md": {
     "en": "359cb5b2b1475ed0",
@@ -232,8 +232,8 @@
     "fr": "c2c0e7fe802daaf3"
   },
   "dev/tools/overview.md": {
-    "en": "18456c8bfc16d4c7",
-    "fr": "24536eb605ce9bb0"
+    "en": "0eb633203370a923",
+    "fr": "910df485a22226d4"
   },
   "dev/tools/recording.md": {
     "en": "fd8d4927ea8ea578",
@@ -244,8 +244,8 @@
     "fr": "5ce7ed40996f2f54"
   },
   "dev/tools/simulator.md": {
-    "en": "9e14045ed8f0b664",
-    "fr": "57becd311dfa6ee8"
+    "en": "eaafbe818c45ddfb",
+    "fr": "7d907eee939bfd80"
   },
   "dev/tools/stream-and-api.md": {
     "en": "975e6cb4b8f04ebb",
@@ -280,8 +280,8 @@
     "fr": "4cc6b3791de4debd"
   },
   "user/appendix/troubleshooting.md": {
-    "en": "5d5956c00624a974",
-    "fr": "2fd9cf48fa280a06"
+    "en": "f52e836557f96943",
+    "fr": "217699ba8f2929c0"
   },
   "user/capabilities/light.md": {
     "en": "95b21078edbf948f",
@@ -296,8 +296,8 @@
     "fr": "b21035a27831734e"
   },
   "user/capabilities/overview.md": {
-    "en": "d2f3eb9e6baa126b",
-    "fr": "1c88767e9fa51825"
+    "en": "ba2f4409ac38d297",
+    "fr": "f18dad524a1fa754"
   },
   "user/capabilities/presence.md": {
     "en": "0f3c26be56cb2d58",
@@ -308,16 +308,16 @@
     "fr": "c609a17c98f91bcc"
   },
   "user/capabilities/sd.md": {
-    "en": "4c993e7c86c94ae0",
-    "fr": "f67a9df33cf8d09d"
+    "en": "6d6a523d7588a869",
+    "fr": "79ce08fe082ecbd1"
   },
   "user/capabilities/speaker.md": {
     "en": "b71ddebca71ee5ce",
     "fr": "26b789003be2b86b"
   },
   "user/customize/effects.md": {
-    "en": "4320e273dd9670f7",
-    "fr": "0847d8deae80da50"
+    "en": "d579a73de948b071",
+    "fr": "022be0a4cc5c5604"
   },
   "user/customize/modes.md": {
     "en": "7a3e0ddba1bbe397",
@@ -400,8 +400,8 @@
     "fr": "20d91383fb8027e8"
   },
   "user/projects/megazillo.md": {
-    "en": "2ea5ce1cbefbc70c",
-    "fr": "f494855637e056e6"
+    "en": "d3e19d1a5fde224d",
+    "fr": "641e25a1302bd2fd"
   },
   "user/projects/zillominee-effects.md": {
     "en": "f78257e661a205c2",
@@ -435,9 +435,13 @@
     "en": "40486c8c08afa133",
     "fr": "d0878e2e6a900172"
   },
+  "user/web/files.md": {
+    "en": "42ead547980bf9fc",
+    "fr": "4a13be999ed0f8ec"
+  },
   "user/web/overview.md": {
-    "en": "10f90bb8e9b6ed07",
-    "fr": "5a039fb3d33e1680"
+    "en": "757a38121e0cf00f",
+    "fr": "9fe4566103723749"
   },
   "user/web/paint.md": {
     "en": "170d254185074627",

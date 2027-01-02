@@ -11,6 +11,7 @@ templates.
 | `setup` | you type `/setup` or `/setup check` | sets up your environment and writes the other skills ([/setup](/dev/start/setup)) |
 | `new-effect` | writing, porting, mocking up or speeding up an effect | animated mock-ups first, then the C++ on the drawing kits, the render budget and the measurement ([Writing an effect](/dev/agent/new-effect)) |
 | `new-icon` | drawing, changing or checking an icon of the tiles mode | one style for every icon: a module of `tools/icons/` on the shared kit, the GIFs at each project's size, a preview sheet beside the other icons, `tests/icons/` |
+| `sd-assets` | after a firmware update of a display with a memory card, or to put an effect's pictures on the card | asks the display which pictures it lacks, sends them over the network; puts them back in the firmware ([Memory card](/user/capabilities/sd#the-effects-pictures)) |
 | `zilloscope-review` | reviewing the repository by domain | a read-only review, then the corrections lot by lot ([Reviewing the repository](/dev/agent/review)) |
 
 ## Written by `/setup`

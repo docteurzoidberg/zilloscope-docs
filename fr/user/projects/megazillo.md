@@ -48,7 +48,7 @@ La carte apporte aussi des fonctions que Megazillo utilise :
 | Fonction | Ce que Megazillo en fait |
 |---|---|
 | **Horloge sauvegardée** (puce RTC) | l’heure juste dès le démarrage, avant le réseau, quand sa pile est en place |
-| **Carte microSD** | de la place pour les images de la page de l’afficheur |
+| **Carte microSD** | de la place pour les images de la page de l’afficheur, pour les fichiers de son onglet [Files](/fr/user/web/files) et pour les images de l’effet `fighters` |
 | **Capteur de mouvement** (IMU) | les billes de l’effet `marbles` roulent quand on penche l’afficheur ; une tape sur le cadre passe à l’effet suivant |
 | **Haut-parleur** | un son pour les notifications d’avertissement et d’alerte, sauf entre 22 h et 8 h ; un [lecteur multimédia](/fr/user/home-assistant/media-player) de Home Assistant |
 | **Microphones** | le niveau sonore de la pièce, pour les effets et pour Home Assistant ; de quoi ajouter un [assistant vocal](/fr/user/home-assistant/voice-assistant) |
@@ -140,7 +140,8 @@ zilloscope:
     rtc: {}                       # l’horloge sauvegardée
     motion:
       on_tap: next_effect         # une tape : l’effet suivant
-    sd: {}                        # la carte microSD
+    sd:
+      files: all                  # la carte microSD, montrée en entier dans l’onglet Files
     speaker:
       notifications: [warning, alert]
       quiet_hours: { from: "22:00", to: "08:00" }
@@ -183,6 +184,7 @@ Leurs noms et leurs options dans le YAML. Un type sans option n’a qu’un dess
 | `megazillo_stream_waiting` | `stream_waiting` | |
 | `megazillo_stream_remote` | `stream_remote` | |
 | `megazillo_offline` | `offline` | |
+| `megazillo_transfer` | `transfer` | |
 | `megazillo_notification` | `notification` | |
 | `megazillo_clock` | vue du mode `clock` | |
 | `megazillo_weather` | vue du mode `weather` | |

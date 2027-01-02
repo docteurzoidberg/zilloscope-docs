@@ -341,7 +341,31 @@ MosaicEffect::MosaicEffect(const AssetPack &pack) {
 - Sans ses octets, l’effet dessine du **noir** et ne les lit pas : un miroir commence toujours ainsi, et l’effet est
   reconstruit quand le paquet arrive.
 - L’identité du paquet est dans l’empreinte : d’autres images, une autre empreinte.
-- Il prend de la flash, pas du temps de rendu. Plus il est lourd, plus un miroir attend au démarrage de l’effet.
+- Dans le firmware, il prend de la flash, pas du temps de rendu. Plus il est lourd, plus un miroir attend au démarrage de l’effet.
+
+#### Dans la flash, ou sur la carte mémoire
+
+Le composant n’a rien à faire pour cela : le socle donne l’option `assets:` à tout effet qui a un paquet, et l’effet
+lit son paquet de la même façon.
+
+| | `assets: flash`, par défaut | `assets: sd` |
+|---|---|---|
+| les octets | compilés dans le firmware | un fichier de la carte, `zilloscope/assets/<nom>-<condensé>.zsp` |
+| lus | sur place, dans la flash | en entier vers la PSRAM, par la tâche de la carte, puis contrôlés |
+| quand | toujours là | jusqu’à 4 Mo d’avance dès que la carte est là (un quart de la PSRAM si c’est moins) ; les autres quand leur effet est demandé |
+| il faut | de la place dans le firmware | la capability `sd` et de la PSRAM |
+| sinon | | l’écran d’indisponibilité du socle, qui dit pourquoi et nomme le fichier ; l’effet démarre quand le paquet arrive |
+| comment il y arrive | avec le firmware | par le réseau : `tools/sd_assets.py <adresse>` envoie ce qui manque à l’afficheur |
+
+- Pendant la lecture d’un paquet, l’effet affiché continue ; le suivant démarre ensuite à un pas à lui, un départ
+  ordinaire pour les miroirs.
+- Deux lignes d’un même type partagent son paquet : `assets: sd` sur les deux, ou sur aucune.
+- Le nom du fichier contient le condensé du paquet : un paquet redessiné est un autre fichier, à envoyer après la mise à
+  jour.
+- L’empreinte est la même dans les deux cas, et les pixels aussi.
+- Au simulateur, la carte est un dossier ; le même outil la remplit : `tools/sd_assets.py localhost:<web_port>`.
+
+Le chargement est dans `components/zilloscope/controller_assets.cpp`, la lecture dans `asset_files.h`.
 
 L’exemple complet est l’effet `mosaic` de l’afficheur de test
 (`tests/esphome/components/zilloscope_test_effect_mosaic/`) ; sur Megazillo, `fighters` a un paquet de 951 Ko.

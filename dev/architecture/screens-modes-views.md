@@ -6,7 +6,7 @@ most of the time; and the **views**, which draw a mode for a project.
 ## The screens
 
 One screen per **slot**, and each project brings all of them, drawn for its size: without one of them, the
-configuration is refused.
+configuration is refused. Only `transfer` is optional.
 
 | Slot | Shown |
 |---|---|
@@ -17,6 +17,7 @@ configuration is refused.
 | `stream_waiting` | in stream mode, as long as no source sends |
 | `stream_remote` | in a mirror, in stream mode, when the stream’s frames do not reach it |
 | `offline` | in a mirror, when the device publishes nothing any more; `status`: `SINCE 14:32` |
+| `transfer` | in the effects mode, while the memory card receives a file with 300 KB or more to come, instead of the effect, which starts again afterwards; `progress` from 0 to 1, `status`: empty, `CHECKING`, `DONE` or `ERROR`. Without this screen, the effect goes on and the file is received more slowly |
 
 ```cpp
 class Screen {

@@ -11,6 +11,7 @@ ce qu’il faut vérifier. Le dépôt en a de deux sortes : ceux qui sont dans g
 | `setup` | vous tapez `/setup` ou `/setup check` | prépare votre environnement et écrit les autres skills ([/setup](/fr/dev/start/setup)) |
 | `new-effect` | écrire, porter, maquetter ou accélérer un effet | maquettes animées d’abord, puis le C++ sur les kits de dessin, le budget de dessin et la mesure ([Écrire un effet](/fr/dev/agent/new-effect)) |
 | `new-icon` | dessiner, changer ou vérifier une icône du mode tiles | un seul style pour toutes les icônes : un module de `tools/icons/` sur le kit commun, les GIF à la taille de chaque projet, une planche à côté des autres icônes, `tests/icons/` |
+| `sd-assets` | après une mise à jour du firmware d’un afficheur qui a une carte mémoire, ou pour mettre les images d’un effet sur la carte | demande à l’afficheur les images qui lui manquent, les envoie par le réseau ; les remet dans le firmware ([La carte mémoire](/fr/user/capabilities/sd#les-images-des-effets)) |
 | `zilloscope-review` | relire le dépôt par domaine | une revue en lecture seule, puis les corrections lot par lot ([Relire le dépôt](/fr/dev/agent/review)) |
 
 ## Écrits par `/setup`

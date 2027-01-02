@@ -207,6 +207,9 @@ The effect needs an absent [capability](../capabilities/overview): `NO MOTION` f
 memory card… The capability's `present` entity confirms it in Home Assistant. Check its binding in the hardware YAML,
 and the hardware itself; the effect comes back as soon as the capability does.
 
+`NO FILE` or `BAD FILE`, with the name of a file: the effect's pictures are missing from the memory card, often after a
+firmware update. Send them: see [The effects' pictures](../capabilities/sd#the-effects-pictures).
+
 ### The microSD card is not read
 
 - It must be **FAT32**: exFAT, common on cards of 64 GB and more, is not read, and the display never formats a card.

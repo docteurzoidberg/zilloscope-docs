@@ -18,6 +18,7 @@ Each line is an effect **type** (`fire`, `aurora`…), followed by its name and 
 | the order of the list | the order of `next_effect` and `previous_effect` |
 | `name` | the effect's name in Home Assistant (`start_effect`, **Current Display Effect** entity); lowercase letters, digits and `_`, 24 characters at most |
 | the same type several times | as many effects, each with its name and its options: `fire`, `fire_fine`, `fire_coarse` |
+| `assets: sd` | the effect's pictures on the [memory card](../capabilities/sd#the-effects-pictures) instead of in the firmware; only for an effect with pictures of its own file, on a display with the `sd` capability |
 
 The name is also the seed of the effect's randomness: a renamed effect draws other snowflakes, other stars. The
 display only compiles the effects of its list: a removed effect frees room in memory.

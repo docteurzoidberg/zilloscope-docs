@@ -1,7 +1,7 @@
 # La carte mémoire
 
-La capability `sd` donne à l’afficheur une carte microSD pour les images de sa page web, à côté de celles de la
-flash.
+La capability `sd` donne à l’afficheur une carte microSD : pour les images de sa page web, à côté de celles de la
+flash, et pour les images de ses effets, si on le choisit.
 
 ## Au quotidien
 
@@ -10,6 +10,42 @@ images de la flash et celles de la carte, chacune marquée **Flash** ou **SD**, 
 **Save** et **Import** vont sur la carte tant qu’elle est là, dans la flash sinon : l’onglet dit laquelle.
 
 La capability est **présente** tant qu’une carte est insérée : l’afficheur la cherche toutes les 2 s.
+
+## Vos fichiers
+
+L’onglet [Files](../web/files) de la page de l’afficheur gère la carte depuis un navigateur : envoyer, récupérer,
+renommer, supprimer des fichiers, sans sortir la carte.
+
+## Les images des effets
+
+Certains effets ont des images lourdes, comme `fighters` sur Megazillo (environ 950 Ko). Elles sont **dans le firmware
+par défaut** : rien à faire, et un afficheur sans carte marche ainsi. Avec la capability `sd`, elles peuvent être sur la
+carte, ce qui laisse cette place au firmware :
+
+```yaml
+zilloscope_effects:
+  - fighters: { name: fighters, assets: sd }
+```
+
+1. Compilez le firmware et mettez l’afficheur à jour.
+2. Envoyez les images sur la carte par le réseau, depuis le dossier de `zilloscope-sdk` :
+
+```sh
+python3 tools/sd_assets.py megazillo.local --wait 60
+```
+
+L’outil demande à l’afficheur ce qui lui manque et n’envoie que cela ; `--wait` laisse à l’afficheur le temps de
+redémarrer. Relancez-le **après chaque mise à jour du firmware** : elle peut apporter d’autres images. Quand rien ne
+manque, il n’envoie rien.
+
+Tant que ses images ne sont pas là, l’effet montre un écran d’**indisponibilité** qui dit pourquoi : `NO SD CARD`, ou
+`NO FILE` avec le nom du fichier manquant. Il démarre de lui-même quand elles sont arrivées.
+
+Environ 4 Mo d’images sont chargés en mémoire dès que la carte est là, moins sur un afficheur qui a peu de mémoire ; les
+autres quand leur effet est demandé, pendant que l’effet affiché continue. Carte retirée, les images déjà en mémoire
+servent encore.
+
+Pour revenir au firmware, enlevez `assets: sd` et mettez l’afficheur à jour : pas besoin de toucher à la carte.
 
 ## La carte
 

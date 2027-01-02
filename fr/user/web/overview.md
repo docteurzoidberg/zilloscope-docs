@@ -33,12 +33,13 @@ L’afficheur dit lui-même quels onglets il a, selon ce que son firmware contie
 |---|---|---|
 | **Home** | l’afficheur en direct, et ce qui le pilote au quotidien | toujours |
 | **Paint** | dessiner sur l’afficheur, garder et remontrer des images : voir [Le dessin](./paint) | avec l’extension paint |
+| **Files** | les fichiers de la carte mémoire : voir [L’onglet Files](./files) | avec la capability `sd`, tant qu’une carte est insérée |
 | **Setup** | mettre en place le matériel en option : voir [L’onglet Setup](./setup) | quand une capability a un assistant de mise en place |
 | **Logs** | les journaux de l’afficheur | avec `esphome_ui` (par défaut) |
 | **ESPHome** | les entités de l’afficheur et leurs états | avec `esphome_ui` (par défaut) |
 
 Une adresse qui finit par `#setup` (`http://megazillo.local/#setup`) ouvre directement l’onglet **Setup** ; de même
-`#paint` pour l’onglet **Paint**.
+`#paint` et `#files` pour les onglets **Paint** et **Files**.
 
 ## L’onglet Home
 
