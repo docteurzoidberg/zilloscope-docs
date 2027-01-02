@@ -147,10 +147,10 @@ dans le style de la série (`tools/icons/`) ; l’icône Wi-Fi à envoyer depuis
 
 Le mode `zilloscope_mode_media` montre ce que jouent les lecteurs multimédias de Home Assistant : le titre, l’artiste,
 l’album, l’état (en lecture, en pause, en chargement) et la progression, et le volume pendant 2 secondes quand il
-change. Megazillo l’a (vue `megazillo_media`) : la pochette à gauche (avec `cover: true` ; sinon, ou pendant qu’elle se charge, une note), les textes
+change. Megazillo l’a (vue `megazillo_media`) : la pochette à gauche (avec `cover: home_assistant` ; sinon, ou pendant qu’elle se charge, une note), les textes
 à droite, un titre long qui défile, puis le temps écoulé, la barre et la durée ; une radio, qui n’a pas de durée,
-montre un petit égaliseur. La Zillominee l’a aussi (vue `zillominee_media`, sans pochette) : un disque qui tourne avec
-le morceau (arrêté en pause), son étiquette d’une couleur tirée du titre, ses sillons extérieurs éclairés par le son ;
+montre un petit égaliseur. La Zillominee l’a aussi (vue `zillominee_media`) : un disque qui tourne avec
+le morceau (arrêté en pause), la pochette pour étiquette ou, sans elle, une couleur tirée du titre, ses sillons extérieurs éclairés par le son ;
 le titre traverse l’écran une fois, la dernière ligne montre la progression en ambre (un reflet qui la parcourt pour
 une radio).
 
@@ -160,7 +160,7 @@ une radio).
   - platform: zilloscope_mode_media
     name: media
     view: megazillo_media
-    cover: true
+    cover: home_assistant
     players:
       - entity_id: media_player.tv_salon
       - entity_id: media_player.tv_chambre
@@ -176,7 +176,7 @@ DLNA de l’add-on, celui de Music Assistant qui passe par lui) arrive sur l’a
 | `players` | les lecteurs montrés, 8 au plus : ceux qui jouent sont montrés à tour de rôle, chacun pendant son `dwell` ; quand aucun ne joue, ceux en pause ; aucun en pause non plus, l’écran « rien en lecture » |
 | `name` | le nom du lecteur à l’écran, et celui par lequel Home Assistant le choisit ; sans lui, l’écran montre son nom dans Home Assistant |
 | `show_volume` | le volume pendant 2 secondes quand il change (`true`) |
-| `cover` | la pochette du lecteur (`false`) : téléchargée à la taille de la vue, son carré central, montrée jusqu’à l’arrivée de celle du morceau suivant ; aucune quand le lecteur n’en donne pas. Megazillo : 48 × 48 à gauche ; la Zillominee : l’étiquette du disque (9 × 9), la lumière des sillons de la couleur de la pochette |
+| `cover` | qui donne la pochette du lecteur : `home_assistant`, ou personne sans cette option. Elle est montrée à la taille de la vue, son carré central, jusqu’à l’arrivée de celle du morceau suivant ; aucune quand le lecteur n’en donne pas. Megazillo : 48 × 48 à gauche ; la Zillominee : l’étiquette du disque (9 × 9), la lumière des sillons de la couleur de la pochette |
 | `dwell`, `transition` | le temps de chaque lecteur à l’écran (`8s`) quand plusieurs jouent, et la façon dont le suivant arrive |
 | `view: { type: megazillo_media, clock: true }` | Megazillo : l’heure sur l’écran « rien en lecture » (la vue `zillominee_media` de la Zillominee a la même option) |
 
@@ -186,13 +186,17 @@ Assistant choisit un lecteur comme il choisit un élément ([Services](../home-a
 mode ne vient pas seul quand la musique démarre : une automatisation s’en charge
 ([Automatisations](../home-assistant/automations#quand-la-musique-joue)).
 
-L’afficheur va chercher la pochette chez Home Assistant, à l’adresse qu’il trouve seul (celle d’où Home Assistant se
+L’afficheur demande toujours la pochette à Home Assistant, jamais à un autre serveur : Home Assistant va la chercher où
+elle est (Music Assistant, Internet). Il trouve seul l’adresse de Home Assistant (celle d’où Home Assistant se
 connecte, port 8123) ; en HTTPS, sur un autre port ou derrière un proxy, donnez-la dans `homeassistant_url:` du bloc
 `zilloscope:`. Une carte la prend aussi chez Home Assistant, et le simulateur à l’adresse de `ZS_HA_URL` (dans un
 conteneur, d’où il ne voit pas celle de Home Assistant). Une pochette JPEG se décode au fil du téléchargement, quelques kilo-octets tenus : la Zillominee, qui n’a pas la
 mémoire d’une photo entière, en montre une aussi (une image d’un autre format est lue en entier, et refusée si elle est
 trop grande). La pochette est une photo : elle arrive une seconde ou deux
 après le changement de morceau, et chaque écran (l’afficheur, une carte) la montre dès qu’il l’a.
+
+Les firmwares d’avant cette version avaient `cover: true` : cette écriture est désormais refusée, avec un message qui
+donne la nouvelle.
 
 Toutes les options : [la référence YAML](/fr/dev/reference/yaml#le-mode-media).
 

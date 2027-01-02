@@ -6,7 +6,8 @@ montre la plupart du temps ; et les **vues**, qui dessinent un mode pour un proj
 ## Les écrans
 
 Un écran par **emplacement**, et chaque projet les apporte tous, dessinés pour sa taille : sans l’un d’eux, la
-configuration est refusée. Seul `transfer` est facultatif.
+configuration est refusée. Deux sont facultatifs : `transfer`, et `unavailable`, qu’une configuration doit avoir dès qu’un
+de ses effets peut manquer de quelque chose.
 
 | Emplacement | Montré |
 |---|---|
@@ -18,6 +19,7 @@ configuration est refusée. Seul `transfer` est facultatif.
 | `stream_remote` | dans un miroir, en mode stream, quand les images du flux ne lui arrivent pas |
 | `offline` | dans un miroir, quand l’appareil ne publie plus ; `status` : `SINCE 14:32` |
 | `transfer` | en mode effects, pendant que la carte mémoire reçoit un fichier dont il reste 300 Ko ou plus, à la place de l’effet, qui redémarre ensuite ; `progress` de 0 à 1, `status` : vide, `CHECKING`, `DONE` ou `ERROR`. Sans cet écran, l’effet continue et le fichier est reçu plus lentement |
+| `unavailable` | à la place d’un effet à qui il manque quelque chose : une capability obligatoire (`missing`), ou son paquet de ressources sur la carte mémoire (`status`, `name`, `file`). Sans cet écran, une configuration qui a un tel effet est refusée |
 
 ```cpp
 class Screen {
@@ -94,11 +96,11 @@ que sa plateforme de mode refuse le reste à `esphome config`. Les vues du mode 
 icônes, les lignes d’un élément qu’elles montrent, leurs styles, leurs animations de changement et leur durée. Le mode
 `tiles` dessine un élément à la fois par sa vue ; le mode `media` un lecteur multimédia à la fois (`MediaView` :
 `render` pour un lecteur, `render_idle` pour l’écran « rien en lecture »), sa progression calculée à chaque pas
-(`zilloscope_mode_media/media_position.h`), et avec `cover: true` la pochette de chaque lecteur à la taille que demande
+(`zilloscope_mode_media/media_position.h`), et avec `cover: home_assistant` la pochette de chaque lecteur à la taille que demande
 la vue (`cover_size()`), donnée dans `MediaItem::cover` (une `Picture`, `zilloscope_gfx/picture.h`, dessinée par
-`draw_picture`). Un mode demande ces images à chaque pas (`Mode::pictures`, leurs adresses tirées de ses entrées) ; le
-socle les télécharge comme les icônes (`zilloscope/remote_icons.h`), sur l’appareil et dans chaque miroir, et le mode
-les trouve dans `ModeContext::images`. Ce que partagent tous les modes montrés élément par élément est au
+`draw_picture`). Un mode demande ces images à chaque pas (`Mode::pictures`, leurs adresses chez Home Assistant, tirées de ses
+entrées) ; le [composant des images](#le-composant-des-images) les télécharge comme les icônes, sur l’appareil et dans
+chaque miroir, et le mode les trouve dans `ModeContext::images`. Ce que partagent tous les modes montrés élément par élément est au
 socle (la base `RotatedMode`, `zilloscope/rotated_mode.h`, sur `zilloscope/item_rotation.h`, ses options YAML dans
 `item_rotation.py` ; le mode ne dit que les éléments qu’il peut montrer et en dessine un) : la rotation (chaque élément pendant
 sa durée, à tour de rôle, depuis l’époque, parmi ceux que le mode peut montrer), le choix de Home Assistant (le
@@ -115,3 +117,18 @@ en entiers). Ce qu’un avion montre est aussi au mode, le même sur tous les af
 en page.
 
 Les écrire : [Un mode et sa vue](/fr/dev/custom/component-mode), [Un écran](/fr/dev/custom/component-screen).
+
+## Le composant des images
+
+Les icônes et les images qui ne sont pas compilées dans le firmware (les icônes téléchargées ou gardées sur
+l’afficheur, les pochettes) viennent d’un composant à part, `zilloscope_images` : les décodeurs (GIF, PNG, JPEG), ce qui
+est demandé et gardé, et sur l’appareil le téléchargement. Le socle et les modes ne connaissent que son interface,
+`zilloscope/images.h`.
+
+- **Personne ne l’écrit dans le YAML** : ce qui en a besoin le charge (une icône dont la `source` n’est pas `compiled`,
+  `cover:`). Un afficheur sans image de ce genre n’a rien de son code.
+- **En `http://`**, l’appareil télécharge avec un petit client à nous (`plain_http_esphome.h`). TLS et le client
+  d’ESP-IDF ne sont compilés que si une adresse est en `https://` : celle d’une icône, ou `homeassistant_url` pour les
+  pochettes.
+- **Un mode qui a des images** le dit dans sa déclaration : `register_mode_platform(…, pictures=)`, une fonction de sa
+  configuration.

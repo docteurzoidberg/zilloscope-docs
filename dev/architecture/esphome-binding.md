@@ -6,9 +6,10 @@ the controller.
 
 ## What `zilloscope_esphome` does
 
-`components/zilloscope/zilloscope_esphome.h` is the binding of the `zilloscope` component. Three files
-serve it: `service_adapter_esphome.h` (a Home Assistant action made from its declaration), `capability_esphome.h` (the
-base of the capabilities’ bindings) and `icon_downloader_esphome.h` (the icons and the pictures downloaded). It:
+`components/zilloscope/zilloscope_esphome.h` is the binding of the `zilloscope` component. Two files
+serve it: `service_adapter_esphome.h` (a Home Assistant action made from its declaration) and `capability_esphome.h` (the
+base of the capabilities’ bindings). The download of the icons and the pictures is in
+[the images component](/dev/architecture/screens-modes-views#the-images-component). It:
 
 | Role | How |
 |---|---|

@@ -146,11 +146,11 @@ Every option: [the YAML reference](/dev/reference/yaml#the-tiles-mode). New icon
 
 The `zilloscope_mode_media` mode shows what Home Assistant's media players play: the title, the artist, the album,
 the state (playing, paused, loading) and the progress, and the volume for 2 seconds when it changes. Megazillo has it
-(view `megazillo_media`): the cover on the left (with `cover: true`; else, or while it loads, a note), the texts on
+(view `megazillo_media`): the cover on the left (with `cover: home_assistant`; else, or while it loads, a note), the texts on
 the right, a long title
 scrolling, then the elapsed time, the bar and the duration; a radio, which has no duration, shows a small equaliser.
-The Zillominee has it too (view `zillominee_media`, without a cover): a record turning with the track (still when
-paused), its label a colour drawn from the title, its outer grooves lit with the sound; the title crosses the screen
+The Zillominee has it too (view `zillominee_media`): a record turning with the track (still when
+paused), its label the cover, or without one a colour drawn from the title, its outer grooves lit with the sound; the title crosses the screen
 once, the bottom row shows the progress in amber (a glint running along it for a radio).
 
 ![Megazillo's media view: a song, then a radio, each with its cover](/media/megazillo/views/media.webp)
@@ -159,7 +159,7 @@ once, the bottom row shows the progress in amber (a glint running along it for a
   - platform: zilloscope_mode_media
     name: media
     view: megazillo_media
-    cover: true
+    cover: home_assistant
     players:
       - entity_id: media_player.tv_salon
       - entity_id: media_player.tv_chambre
@@ -175,7 +175,7 @@ Its speaker gives neither title nor cover:
 | `players` | the media players shown, 8 at most: those that play are shown in turn, each for its `dwell`; when none plays, those paused; none paused either, the "nothing playing" screen |
 | `name` | the player's name on the screen, and the one Home Assistant chooses it by; without it, the screen shows its name in Home Assistant |
 | `show_volume` | the volume for 2 seconds when it changes (`true`) |
-| `cover` | the player's cover (`false`): downloaded at the view's size, its centred square, shown until the next track's arrives; none when the player gives none. Megazillo: 48 x 48 on the left; the Zillominee: the record's label (9 x 9), the light on its grooves in the cover's colour |
+| `cover` | who gives the player's cover: `home_assistant`, or nobody without this option. It is shown at the view's size, its centred square, until the next track's arrives; none when the player gives none. Megazillo: 48 x 48 on the left; the Zillominee: the record's label (9 x 9), the light on its grooves in the cover's colour |
 | `dwell`, `transition` | each player's time on screen (`8s`) when several play, and how the next one comes |
 | `view: { type: megazillo_media, clock: true }` | Megazillo: the time on the "nothing playing" screen (the Zillominee's `zillominee_media` has the same option) |
 
@@ -184,13 +184,16 @@ it moves by whole seconds, and a player that publishes no position shows `-:--`.
 it chooses an item ([Services](../home-assistant/services#items)). The mode does not come on by itself when music
 starts: an automation does it ([Automations](../home-assistant/automations#when-music-plays)).
 
-The display fetches the cover from Home Assistant, at the address it finds by itself (the one Home Assistant connects
+The display always asks Home Assistant for the cover, never another server: Home Assistant fetches it from wherever it
+is (Music Assistant, the Internet). It finds Home Assistant's address by itself (the one Home Assistant connects
 from, port 8123); with HTTPS, another port or a proxy, give it in `homeassistant_url:` of the `zilloscope:` block. A
 card fetches it from Home Assistant too, and the simulator from the address of `ZS_HA_URL` (in a container, where it
 cannot see Home Assistant's). A JPEG cover is decoded as it downloads, a few kilobytes held: the Zillominee, without the memory for a whole
 photo, shows one too (another kind of image is read whole, and refused when it is too large). The cover is a photo:
 it takes a second or two to come after the track changes, and
 each screen (the display, a card) shows it from when it has it.
+
+Firmwares before this version had `cover: true`: it is now refused, with a message that gives the new writing.
 
 Every option: [the YAML reference](/dev/reference/yaml#the-media-mode).
 

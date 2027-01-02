@@ -18,9 +18,10 @@ display, and the choice of theme, light or dark.
 
 | Part | What serves it |
 |---|---|
-| the page itself, at `/` | ESPHome's built-in web server (`web_server_base`); Zilloscope's page takes the place of ESPHome's, which moves to the **ESPHome** tab |
+| the page itself, at `/` | ESPHome's built-in web server (`web_server_base`); Zilloscope's page takes the place of ESPHome's |
 | the page's channel (the display live, drawing, the assistants) | a WebSocket, on a second HTTP server of the ESP32, on port 81; as a fallback, HTTP requests on ESPHome's server |
-| the **Logs** and **ESPHome** tabs | ESPHome's `web_server` (the entities' states, the logs), with `esphome_ui`; ESPHome's interface is taken from the installed ESPHome at compile time, and served by the display |
+| the **Logs** and **ESPHome** tabs | ESPHome's `web_server` (the entities' states, the logs), with `esphome_ui` |
+| the **ESPHome v3** tab | ESPHome's own interface, taken from the installed ESPHome at compile time, with `zilloscope_web_original` |
 
 The page and the live display are compiled into the firmware: the picture the page shows comes from the same code as
 that of the LEDs.
@@ -37,6 +38,7 @@ The display says itself which tabs it has, depending on what its firmware holds.
 | **Setup** | setting up the optional hardware: see [The Setup tab](./setup) | when a capability has a setup assistant |
 | **Logs** | the display's logs | with `esphome_ui` (the default) |
 | **ESPHome** | the display's entities and their states | with `esphome_ui` (the default) |
+| **ESPHome v3** | ESPHome's own interface | with the [`zilloscope_web_original:`](../customize/web-page#esphome-s-own-interface) block |
 
 An address ending in `#setup` (`http://megazillo.local/#setup`) opens the **Setup** tab straight away; `#paint` and
 `#files` do the same for the **Paint** and **Files** tabs.
@@ -84,8 +86,10 @@ the lines filtered by a text, paused, and downloaded into a file. The logs are r
 ![The ESPHome tab of the Zillominee's page: its entities, and its state](/media/web/esphome-light.webp){.zs-light}
 
 The display's entities, as ESPHome publishes them, with their state and the means to change them. Those the **Home**
-tab already drives are hidden, unless you choose to show everything. ESPHome's own interface also opens from this
-tab, for what the page does not draw. Useful for a display used without Home Assistant.
+tab already drives are hidden, unless you choose to show everything. Useful for a display used without Home Assistant.
+
+For what this tab does not draw, the display can also have ESPHome's own interface, in a tab of its own:
+[ESPHome's own interface](../customize/web-page#esphome-s-own-interface).
 
 ## Several browsers
 

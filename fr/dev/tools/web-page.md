@@ -1,8 +1,8 @@
 # La page de l’afficheur
 
 La page que sert l’afficheur est écrite en TypeScript et Lit dans `web/embed/`, et construite en un seul fichier :
-`components/zilloscope_web/page.html`. Les onglets Paint et Files n’y sont pas : chacun est un fichier de son composant, que
-seuls les afficheurs qui ont l’onglet embarquent. Comment la page parle à l’afficheur :
+`components/zilloscope_web/page.html`. Les onglets Paint et Files ne sont pas dans ce fichier : chacun est un fichier de
+son composant, que `zilloscope_web` ajoute à la page quand il construit le firmware d’un afficheur qui a l’onglet. Comment la page parle à l’afficheur :
 [Le canal web](/fr/dev/architecture/web-channel).
 
 ## La construire
@@ -12,7 +12,7 @@ cd web && npm run embed
 ```
 
 Cette commande construit aussi les vues des onglets des composants (`components/zilloscope_paint/paint.js`,
-`components/zilloscope_sd/files.js`) : [Sa vue](/fr/dev/custom/component-extension#sa-vue).
+`components/zilloscope_sd/files.js`, `components/zilloscope_web_original/original.js`) : [Sa vue](/fr/dev/custom/component-extension#sa-vue).
 
 Ces fichiers sont **commités** : construire un firmware n’a pas besoin de Node. La page est minifiée de bout en bout (les gabarits
 HTML et CSS de Lit, les scripts et les styles inclus, la page elle-même), sur le modèle de la page de `web_server`

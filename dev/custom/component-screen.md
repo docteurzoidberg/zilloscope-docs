@@ -34,12 +34,14 @@ class Screen {
 
 | Member of `ScreenContext` | Content |
 |---|---|
-| `elapsed_ms` | `splash`, `waiting`, `transfer`: since the screen started; the others: the step’s time |
+| `elapsed_ms` | `splash`, `waiting`, `transfer`: since the screen started; `unavailable`: since the effect did; the others: the step’s time |
 | `clock` | the time of day |
 | `rng` | the generator (see below) |
-| `status` | `waiting`: `STARTING` or `SYNCING TIME`; `offline`: `SINCE 14:32` or empty; `ota`: empty, `DONE` or `ERROR`; `transfer`: the same, and `CHECKING` before the result |
+| `status` | `waiting`: `STARTING` or `SYNCING TIME`; `offline`: `SINCE 14:32` or empty; `ota`: empty, `DONE` or `ERROR`; `transfer`: the same, and `CHECKING` before the result; `unavailable`: what is wrong with the pack, `NO CARD`, `NO FILE`, `BAD FILE` or `NO MEMORY`, else empty |
 | `progress` | `ota`, `transfer`: from 0 to 1 |
-| `name`, `kilobytes` | `transfer`: the file’s name, 24 bytes at most, and its size |
+| `name`, `kilobytes` | `transfer`: the file’s name, 24 bytes at most, and its size; `unavailable`: the pack’s name |
+| `file` | `unavailable`: the pack’s file, to put on the card |
+| `missing` | `unavailable`: the required capabilities that are not there; 0 when the pack is what is missing |
 
 **What may keep a state.** The start screen and the waiting screen are created again at their start step, with a
 generator drawn from (seed, slot, start step): they may keep a state (the falling title, the radar), a mirror replays
@@ -110,6 +112,7 @@ zilloscope:
     stream_remote: megazillo_stream_remote
     offline: megazillo_offline
     transfer: megazillo_transfer    # optional, for a display with a memory card
+    unavailable: megazillo_unavailable  # for a display with an effect that may lack what it needs
 ```
 
 A screen with options is written `{ type: ..., option: value }`.

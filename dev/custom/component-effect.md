@@ -171,9 +171,8 @@ class SandEffect : public zilloscope::Effect {
 
 | Member | Role |
 |---|---|
-| `capabilities()` | `required`: without them, the effect shows its unavailable screen; `optional`: it runs without them, minus what depends on them; `live`: those whose values it **draws** |
+| `capabilities()` | `required`: without them, the project’s `unavailable` screen takes the effect’s place, and the configuration is refused if the project has none; `optional`: it runs without them, minus what depends on them; `live`: those whose values it **draws** |
 | `draw_step(canvas, ctx)` | draws a step; `ctx.now_ms`, `ctx.rng` as in `render`, plus `ctx.has(…)` (is the capability there at this step), `ctx.sensed` (its values, rounded) and `ctx.clock` (the local time shown: to draw from, never to keep in the effect’s state) |
-| `render_unavailable(canvas, ctx, missing)` | draws a step when a required capability is missing; by default the core’s screen (“NO” and the missing capabilities, `unavailable.h`), whose pieces (`draw_missing_labels`, `draw_crossed_circle`, `unavailable_color`) serve for a screen of your own |
 
 The core keeps these effects deterministic:
 
@@ -184,7 +183,7 @@ The core keeps these effects deterministic:
 - a `live` effect draws values the mirrors do not compute: it may therefore keep a state from one step to the next
   (a small simulation: the marbles of `marbles`, in `megazillo_effect_marbles/marbles.cpp`). The mirrors follow it if it can
   **save itself** (below); otherwise, while its capabilities are there, the card shows a placeholder (“LIVE”) on a
-  dark screen. Its unavailable screen, on the other hand, is mirrored;
+  dark screen. The `unavailable` screen, on the other hand, is mirrored;
 - `ctx.sensed.acceleration` follows a phone’s axes (x to the right, y up, z toward the viewer; the accelerometer’s
   measurement, `(0, 1, 0)` upright): gravity on the canvas, whose y axis goes down, is `(-x, y)`;
 - an effect that uses motion receives the taps (`ctx.sensed.taps` changes): the YAML’s `on_tap` does not play while
@@ -352,7 +351,7 @@ reads its pack the same way.
 | read | in place, from the flash | whole into the PSRAM, by the card’s task, then checked |
 | when | always there | up to 4 MB ahead once the card is in (a quarter of the PSRAM if that is less); the others when their effect is asked for |
 | needs | room in the firmware | the `sd` capability and PSRAM |
-| without it | | the core’s unavailable screen, which says why and names the file; the effect starts once the pack comes |
+| without it | | the project’s `unavailable` screen, required, which says why and names the file; the effect starts once the pack comes |
 | how it gets there | with the firmware | over the network: `tools/sd_assets.py <address>` sends what the display lacks |
 
 - While a pack is read, the effect shown goes on; the next one then starts at a step of its own, an ordinary start for

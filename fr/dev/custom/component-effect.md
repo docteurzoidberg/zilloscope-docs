@@ -172,9 +172,8 @@ class SandEffect : public zilloscope::Effect {
 
 | Membre | Rôle |
 |---|---|
-| `capabilities()` | `required` : sans elles, l’effet montre son écran d’indisponibilité ; `optional` : il tourne sans, privé de ce qui en dépend ; `live` : celles dont il **dessine** les valeurs |
+| `capabilities()` | `required` : sans elles, l’écran `unavailable` du projet prend la place de l’effet, et la configuration est refusée si le projet n’en a pas ; `optional` : il tourne sans, privé de ce qui en dépend ; `live` : celles dont il **dessine** les valeurs |
 | `draw_step(canvas, ctx)` | dessine un pas ; `ctx.now_ms`, `ctx.rng` comme `render`, plus `ctx.has(…)` (la capability est-elle là à ce pas), `ctx.sensed` (ses valeurs, arrondies) et `ctx.clock` (l’heure locale affichée : pour dessiner, jamais à garder dans l’état de l’effet) |
-| `render_unavailable(canvas, ctx, missing)` | dessine un pas quand une capability obligatoire manque ; par défaut l’écran du socle (« NO » et les capabilities manquantes, `unavailable.h`), dont les morceaux (`draw_missing_labels`, `draw_crossed_circle`, `unavailable_color`) servent à un écran maison |
 
 Le socle garde ces effets déterministes :
 
@@ -185,7 +184,7 @@ Le socle garde ces effets déterministes :
 - un effet `live` dessine des valeurs que les miroirs ne calculent pas : il peut donc garder un état d’un pas à
   l’autre (une petite simulation : les billes de `marbles`, dans `megazillo_effect_marbles/marbles.cpp`). Les miroirs le
   suivent s’il sait **se sauver** (plus bas) ; sinon, tant que ses capabilities sont là, la carte montre un
-  remplaçant (« LIVE ») sur un écran sombre. Son écran d’indisponibilité, lui, est reflété ;
+  remplaçant (« LIVE ») sur un écran sombre. L’écran `unavailable`, lui, est reflété ;
 - `ctx.sensed.acceleration` suit les axes d’un téléphone (x à droite, y en haut, z vers celui qui regarde ; la mesure
   de l’accéléromètre, `(0, 1, 0)` debout) : la gravité sur la toile, dont l’axe y descend, est `(-x, y)` ;
 - un effet qui se sert de motion reçoit les tapes (`ctx.sensed.taps` change) : l’`on_tap` du YAML ne joue pas tant
@@ -354,7 +353,7 @@ lit son paquet de la même façon.
 | lus | sur place, dans la flash | en entier vers la PSRAM, par la tâche de la carte, puis contrôlés |
 | quand | toujours là | jusqu’à 4 Mo d’avance dès que la carte est là (un quart de la PSRAM si c’est moins) ; les autres quand leur effet est demandé |
 | il faut | de la place dans le firmware | la capability `sd` et de la PSRAM |
-| sinon | | l’écran d’indisponibilité du socle, qui dit pourquoi et nomme le fichier ; l’effet démarre quand le paquet arrive |
+| sinon | | l’écran `unavailable` du projet, obligatoire, qui dit pourquoi et nomme le fichier ; l’effet démarre quand le paquet arrive |
 | comment il y arrive | avec le firmware | par le réseau : `tools/sd_assets.py <adresse>` envoie ce qui manque à l’afficheur |
 
 - Pendant la lecture d’un paquet, l’effet affiché continue ; le suivant démarre ensuite à un pas à lui, un départ

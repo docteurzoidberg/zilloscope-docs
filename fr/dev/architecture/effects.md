@@ -18,7 +18,6 @@ class Effect {
   virtual bool saves_state() const { return false; }
   virtual void save_state(ByteWriter &out) const {}
   virtual bool load_state(ByteReader &in) { return false; }
-  virtual void render_unavailable(Canvas &canvas, const EffectContext &ctx, CapabilityMask missing);
 };
 ```
 
@@ -38,7 +37,7 @@ Un effet qui utilise des capabilities le dit dans `capabilities()`, comme dans s
 
 | `EffectCapabilities` | Sens |
 |---|---|
-| `required` | sans l’une d’elles, l’effet montre l’**écran d’indisponibilité** (`render_unavailable`) : **NO**, puis le nom de ce qui manque |
+| `required` | sans l’une d’elles, l’[écran `unavailable`](/fr/dev/architecture/screens-modes-views#les-ecrans) du projet prend sa place et dit ce qui manque |
 | `optional` | il tourne sans elles, moins ce qui en dépend |
 | `live` | celles dont il dessine les valeurs : les miroirs ne les reçoivent pas sans le canal live |
 

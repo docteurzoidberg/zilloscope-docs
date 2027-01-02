@@ -18,9 +18,10 @@ l’afficheur, et le choix du thème, clair ou sombre.
 
 | Partie | Ce qui la sert |
 |---|---|
-| la page elle-même, à l’adresse `/` | le serveur web intégré d’ESPHome (`web_server_base`) ; la page de Zilloscope y prend la place de celle d’ESPHome, qui passe dans l’onglet **ESPHome** |
+| la page elle-même, à l’adresse `/` | le serveur web intégré d’ESPHome (`web_server_base`) ; la page de Zilloscope y prend la place de celle d’ESPHome |
 | le canal de la page (l’afficheur en direct, le dessin, les assistants) | une WebSocket, sur un second serveur HTTP de l’ESP32, au port 81 ; en repli, des requêtes HTTP sur le serveur d’ESPHome |
-| les onglets **Logs** et **ESPHome** | le `web_server` d’ESPHome (les états des entités, les journaux), avec `esphome_ui` ; l’interface d’ESPHome est prise à la compilation dans l’ESPHome installé, et servie par l’afficheur |
+| les onglets **Logs** et **ESPHome** | le `web_server` d’ESPHome (les états des entités, les journaux), avec `esphome_ui` |
+| l’onglet **ESPHome v3** | l’interface d’origine d’ESPHome, prise à la compilation dans l’ESPHome installé, avec `zilloscope_web_original` |
 
 La page et l’afficheur en direct sont compilés dans le firmware : l’image affichée par la page sort du même code que
 celle des LED.
@@ -37,6 +38,7 @@ L’afficheur dit lui-même quels onglets il a, selon ce que son firmware contie
 | **Setup** | mettre en place le matériel en option : voir [L’onglet Setup](./setup) | quand une capability a un assistant de mise en place |
 | **Logs** | les journaux de l’afficheur | avec `esphome_ui` (par défaut) |
 | **ESPHome** | les entités de l’afficheur et leurs états | avec `esphome_ui` (par défaut) |
+| **ESPHome v3** | l’interface d’origine d’ESPHome | avec le bloc [`zilloscope_web_original:`](../customize/web-page#l-interface-d-origine-d-esphome) |
 
 Une adresse qui finit par `#setup` (`http://megazillo.local/#setup`) ouvre directement l’onglet **Setup** ; de même
 `#paint` et `#files` pour les onglets **Paint** et **Files**.
@@ -85,8 +87,11 @@ fichier. Les journaux ne sont lus que tant que l’onglet est ouvert.
 ![L’onglet ESPHome de la page de la Zillominee : ses entités, et son état](/media/web/esphome-light.webp){.zs-light}
 
 Les entités de l’afficheur, telles qu’ESPHome les publie, avec leur état et de quoi les changer. Celles que l’onglet
-**Home** pilote déjà sont cachées, sauf si on choisit de tout montrer. L’interface d’ESPHome elle-même s’ouvre aussi
-depuis cet onglet, pour ce que la page ne dessine pas. Utile pour un afficheur utilisé sans Home Assistant.
+**Home** pilote déjà sont cachées, sauf si on choisit de tout montrer. Utile pour un afficheur utilisé sans Home
+Assistant.
+
+Pour ce que cet onglet ne dessine pas, l’afficheur peut aussi avoir l’interface d’origine d’ESPHome, dans un onglet à
+elle : [L’interface d’origine d’ESPHome](../customize/web-page#l-interface-d-origine-d-esphome).
 
 ## Plusieurs navigateurs
 

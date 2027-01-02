@@ -18,7 +18,6 @@ class Effect {
   virtual bool saves_state() const { return false; }
   virtual void save_state(ByteWriter &out) const {}
   virtual bool load_state(ByteReader &in) { return false; }
-  virtual void render_unavailable(Canvas &canvas, const EffectContext &ctx, CapabilityMask missing);
 };
 ```
 
@@ -38,7 +37,7 @@ at this step and their values (`Sensed`):
 
 | `EffectCapabilities` | Meaning |
 |---|---|
-| `required` | without one of them, the effect shows the **unavailable screen** (`render_unavailable`): **NO**, then the name of what is missing |
+| `required` | without one of them, the project’s [`unavailable` screen](/dev/architecture/screens-modes-views#the-screens) takes its place and says what is missing |
 | `optional` | it runs without them, minus what depends on them |
 | `live` | those whose values it draws: the mirrors do not receive them without the live channel |
 

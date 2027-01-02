@@ -203,7 +203,7 @@ LED look (`web/common/display.ts`, `devices/megazillo.simulator.json`) and the r
 | `megazillo/screens/transfer` | a file received on the memory card | `user/web/files` | `S:transfer` |
 | `megazillo/screens/stream-remote` | the card during a stream, without relay | `user/home-assistant/card` | `S:stream_remote` |
 | `megazillo/screens/offline` | the card when the device is offline | `user/home-assistant/card`, `user/appendix/troubleshooting`, `index` | `S:offline` |
-| `megazillo/screens/no-capability` | an effect whose capability is missing: `marbles` without the motion capability, `NO MOTION` | `user/capabilities/overview` | `components/zilloscope/unavailable.cpp` |
+| `megazillo/screens/no-capability` | an effect whose capability is missing: `marbles` without the motion capability, `NO MOTION` | `user/capabilities/overview` | `S:unavailable` |
 | `megazillo/scenarios/boot` | power-on: the splash, the wait, the clock | `user/start/everyday-use`, `index` | `S:splash`, `S:waiting`, `controller.cpp` |
 | `megazillo/scenarios/ota` | an update from the clock to the reboot | — | `S:ota`, `controller.cpp` |
 | `megazillo/scenarios/stream` | a pixel stream arriving and ending | `user/start/everyday-use`, `user/streaming/e131`, `index` | `S:stream_waiting`, `controller.cpp`, `web/simulator/tools/record.ts` (the pattern) |
@@ -288,7 +288,7 @@ languages.
 | `web/setup-run-light` | the same, light theme | `user/web/setup` | the same |
 | `web/logs-dark` | the Logs tab of the Zillominee's page, 760 px wide, with typical log lines (invented: ESPHome's state lines and the core's messages, at their real tags and lines) | `user/web/overview` | `web/embed/src/elements/logs-view.ts`, `web/embed/src/logs.ts` |
 | `web/logs-light` | the same, light theme | `user/web/overview` | the same |
-| `web/esphome-dark` | the ESPHome tab of the Zillominee's page, 760 px wide: its entities left by the Home tab, its diagnostics | `user/web/overview` | `web/embed/src/elements/esphome-tab.ts` |
+| `web/esphome-dark` | the ESPHome tab of the Zillominee's page, 760 px wide: its entities left by the Home tab, its diagnostics | `user/web/overview` | `web/embed/src/elements/esphome/entities-view.ts` |
 | `web/esphome-light` | the same, light theme | `user/web/overview` | the same |
 
 ## Diagrams and mock-ups in pages

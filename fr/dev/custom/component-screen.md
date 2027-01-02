@@ -34,12 +34,14 @@ class Screen {
 
 | Membre de `ScreenContext` | Contenu |
 |---|---|
-| `elapsed_ms` | `splash`, `waiting`, `transfer` : depuis le début de l’écran ; les autres : le temps du pas |
+| `elapsed_ms` | `splash`, `waiting`, `transfer` : depuis le début de l’écran ; `unavailable` : depuis celui de l’effet ; les autres : le temps du pas |
 | `clock` | l’heure du jour |
 | `rng` | le générateur (voir plus bas) |
-| `status` | `waiting` : `STARTING` ou `SYNCING TIME` ; `offline` : `SINCE 14:32` ou vide ; `ota` : vide, `DONE` ou `ERROR` ; `transfer` : pareil, et `CHECKING` avant le résultat |
+| `status` | `waiting` : `STARTING` ou `SYNCING TIME` ; `offline` : `SINCE 14:32` ou vide ; `ota` : vide, `DONE` ou `ERROR` ; `transfer` : pareil, et `CHECKING` avant le résultat ; `unavailable` : ce qui ne va pas avec le paquet, `NO CARD`, `NO FILE`, `BAD FILE` ou `NO MEMORY`, sinon vide |
 | `progress` | `ota`, `transfer` : de 0 à 1 |
-| `name`, `kilobytes` | `transfer` : le nom du fichier, 24 octets au plus, et sa taille |
+| `name`, `kilobytes` | `transfer` : le nom du fichier, 24 octets au plus, et sa taille ; `unavailable` : le nom du paquet |
+| `file` | `unavailable` : le fichier du paquet, à mettre sur la carte |
+| `missing` | `unavailable` : les capabilities obligatoires absentes ; 0 quand c’est le paquet qui manque |
 
 **Ce qui peut garder un état.** L’écran de démarrage et l’écran d’attente sont recréés à leur pas de départ, avec un
 générateur tiré de (graine, emplacement, pas de départ) : ils peuvent garder un état (le titre qui tombe, le radar),
@@ -111,6 +113,7 @@ zilloscope:
     stream_remote: megazillo_stream_remote
     offline: megazillo_offline
     transfer: megazillo_transfer    # facultatif, pour un afficheur qui a une carte mémoire
+    unavailable: megazillo_unavailable  # pour un afficheur dont un effet peut manquer de quelque chose
 ```
 
 Un écran avec des options s’écrit `{ type: ..., option: valeur }`.

@@ -10,17 +10,18 @@ The `zilloscope_web` component builds on ESPHome’s `web_server_base`, **withou
 
 | Address | What it serves |
 |---|---|
-| `/` | our page (`page.html`, compressed into the firmware), before `web_server`’s handler |
+| `/` | our page (`page.html` and the views of the display’s tabs, compressed together into the firmware), before `web_server`’s handler |
 | `/zilloscope/info` | the display’s description: its size, its features, its tabs, the channel’s version |
 | `/zilloscope/mirror.js`, `/zilloscope/assets/<name>-<digest>` | with `mirror: true`: the mirror module, and the packs of assets it asks for; sent by slices of 8 KB with a pause after each, not to freeze the animation |
-| `/zilloscope/tabs/<name>.js` | the view of an extension’s tab ([Its view](/dev/custom/component-extension#its-view)) |
+| `/zilloscope/tabs/<tab>/<script>.js` | a script that a tab’s view loads itself, made when the firmware is built ([Its view](/dev/custom/component-extension#its-view)) |
 | `POST /zilloscope/<name>` | what an extension answers, such as the memory card’s files (`files`): [The routes](/dev/custom/component-extension#the-routes) |
 | a second ESP-IDF HTTP server, port 81 (`ws_port`) | the web channel’s **WebSocket** |
 | an HTTP fallback | the same channel over HTTP requests, when the WebSocket does not get through |
 
 With `esphome_ui: true`, `web_server` is loaded for its C++ only (the states over `/events`, the entities’ REST, the
-logs); the script of its interface is taken at build time from the installed ESPHome’s embedded page, and served by
-us: the page’s ESPHome tab shows it. This is useful for a display without Home Assistant.
+logs): the page’s Logs and ESPHome tabs read them. This is useful for a display without Home Assistant. ESPHome’s own
+interface is a component apart, `zilloscope_web_original`: its script, taken at build time from the installed ESPHome’s
+embedded page, and its tab are only in a display with its block.
 
 ```yaml
 zilloscope_web:
@@ -86,6 +87,6 @@ thing ([Generated files](/dev/reference/generated-files)).
 
 ## The page
 
-The page is built from `web/embed` (`npm run embed`) into a single file, `page.html`, which `zilloscope_web`
-compresses into the firmware. The simulator serves the same page. Building and trying it:
+The page is built from `web/embed` (`npm run embed`) into a single file, `page.html`. `zilloscope_web` puts the built
+views of the display’s tabs in it and compresses the whole into the firmware. The simulator serves the same page. Building and trying it:
 [The display’s page](/dev/tools/web-page).

@@ -38,7 +38,8 @@ The tool asks the display what it lacks and sends only that; `--wait` gives the 
 again **after each firmware update**: an update can bring other pictures. When nothing is missing, it sends nothing.
 
 While its pictures are not there, the effect shows an **unavailable** screen that says why: `NO SD CARD`, or `NO FILE` with
-the name of the missing file. It starts by itself once they have come.
+the name of the missing file. It starts by itself once they have come. This screen is the display's own
+(`screens: unavailable:`, which Megazillo has): `assets: sd` is refused at compile time without it.
 
 About 4 MB of pictures are read into memory as soon as the card is in, less on a display with little memory; the others
 when their effect is asked for, while the effect shown goes on. With the card out, the pictures already in memory still

@@ -6,7 +6,8 @@ most of the time; and the **views**, which draw a mode for a project.
 ## The screens
 
 One screen per **slot**, and each project brings all of them, drawn for its size: without one of them, the
-configuration is refused. Only `transfer` is optional.
+configuration is refused. Two are optional: `transfer`, and `unavailable`, which a configuration needs as soon as one of
+its effects may lack something.
 
 | Slot | Shown |
 |---|---|
@@ -18,6 +19,7 @@ configuration is refused. Only `transfer` is optional.
 | `stream_remote` | in a mirror, in stream mode, when the stream’s frames do not reach it |
 | `offline` | in a mirror, when the device publishes nothing any more; `status`: `SINCE 14:32` |
 | `transfer` | in the effects mode, while the memory card receives a file with 300 KB or more to come, instead of the effect, which starts again afterwards; `progress` from 0 to 1, `status`: empty, `CHECKING`, `DONE` or `ERROR`. Without this screen, the effect goes on and the file is received more slowly |
+| `unavailable` | instead of an effect that lacks what it needs: a required capability (`missing`), or its pack of assets on the memory card (`status`, `name`, `file`). Without this screen, a configuration with such an effect is refused |
 
 ```cpp
 class Screen {
@@ -93,10 +95,10 @@ platform to refuse the rest at `esphome config`. The `tiles` mode's views declar
 they show, their styles, their change animations and how long these last. The `tiles` mode draws one item at a time
 through its view; the `media` mode one media player at a time (`MediaView`: `render` for a player, `render_idle` for
 the "nothing playing" screen), its progress computed at each step (`zilloscope_mode_media/media_position.h`), and
-with `cover: true` each player's cover at the size the view asks (`cover_size()`), given to it in `MediaItem::cover`
+with `cover: home_assistant` each player's cover at the size the view asks (`cover_size()`), given to it in `MediaItem::cover`
 (a `Picture`, `zilloscope_gfx/picture.h`, drawn by `draw_picture`). A mode asks for such pictures at each step
-(`Mode::pictures`, their addresses from its inputs); the core downloads them as it does the icons
-(`zilloscope/remote_icons.h`), on the device and in each mirror, and the mode finds them in `ModeContext::images`. What every mode shown item by item shares is the core's (the base `RotatedMode`, `zilloscope/rotated_mode.h`, on
+(`Mode::pictures`, their addresses on Home Assistant, from its inputs); the [images component](#the-images-component)
+downloads them as it does the icons, on the device and in each mirror, and the mode finds them in `ModeContext::images`. What every mode shown item by item shares is the core's (the base `RotatedMode`, `zilloscope/rotated_mode.h`, on
 `zilloscope/item_rotation.h`, its YAML options in `item_rotation.py`; the mode only says which items it can show and
 draws one): the rotation (each item for its dwell, in turn, from the epoch, among those the mode can
 show), Home Assistant's choice (the item service, Current Item, next and previous, Item Rotation) and the transition
@@ -111,3 +113,16 @@ What an aircraft shows is the mode's too, the same on every display (`flights::d
 `airline_band`, `light_aircraft`, `FlightsSky::live`): a view chooses only its colours and its layout.
 
 Writing them: [A mode and its view](/dev/custom/component-mode), [A screen](/dev/custom/component-screen).
+
+## The images component
+
+The icons and the pictures that are not compiled into the firmware (the icons downloaded or kept on the display, the
+covers) come from a component of their own, `zilloscope_images`: the decoders (GIF, PNG, JPEG), what is asked and kept,
+and on the device the download. The core and the modes only know its interface, `zilloscope/images.h`.
+
+- **Nobody writes it in the YAML**: what needs it loads it (an icon whose `source` is not `compiled`, `cover:`). A display
+  without such an image has none of its code.
+- **Over `http://`**, the device downloads with a small client of its own (`plain_http_esphome.h`). TLS and ESP-IDF's
+  client are compiled only when an address is `https://`: an icon's, or `homeassistant_url` for the covers.
+- **A mode with pictures** says so in its declaration: `register_mode_platform(…, pictures=)`, a function of its
+  configuration.

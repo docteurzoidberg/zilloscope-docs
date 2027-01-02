@@ -184,6 +184,7 @@ Their names and their options in the YAML. A type without options has a single d
 | `megazillo_stream_remote` | `stream_remote` | |
 | `megazillo_offline` | `offline` | |
 | `megazillo_transfer` | `transfer` | |
+| `megazillo_unavailable` | `unavailable` | |
 | `megazillo_notification` | `notification` | |
 | `megazillo_clock` | view of the `clock` mode | |
 | `megazillo_weather` | view of the `weather` mode | |

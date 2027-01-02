@@ -192,7 +192,7 @@ là, et `when=` est une fonction du bloc de l’extension qui dit si l’affiche
 #### Sa vue
 
 Un onglet montre sa description, sauf s’il a une **vue** : un élément propre à l’extension, écrit avec Lit. Seuls les
-afficheurs dont le YAML a l’extension l’embarquent, et la page la charge à la première ouverture de l’onglet. Tout est
+afficheurs dont le YAML a l’extension l’embarquent, compressée avec la page, qui la lance à la première ouverture de l’onglet. Tout est
 dans le composant :
 
 | Fichier | Ce que c’est |
@@ -250,6 +250,11 @@ Pour un composant d’un autre dépôt, donnez son dossier :
 ```sh
 npm --prefix <zilloscope-sdk>/web run embed -- <dossier du composant>
 ```
+
+Une vue peut aussi charger des scripts qui ne sont pas dans le dépôt mais produits à la compilation du firmware :
+`scripts=(("esphome", v3_script),)`, un nom et une fonction qui en donne les octets. L’appareil sert chacun à
+`/zilloscope/tabs/<onglet>/<nom>.js` ; le simulateur, non. L’interface d’origine d’ESPHome en est l’exemple
+(`components/zilloscope_web_original/`).
 
 Une vue construite dit pour quelle version du code partagé de la page elle est faite. Si cette version change, la
 configuration est refusée tant que la vue n’est pas reconstruite.
@@ -364,6 +369,21 @@ Une règle ne lit que son contexte : jamais l’horloge du système, jamais `mil
 l’état que l’appareil publie (luminosité, capabilities présentes). La luminosité, l’extinction et l’effet en cours
 arrivent donc aux miroirs sans rien de plus.
 :::
+
+### Prendre l’écran
+
+En mode effects, une extension peut prendre l’écran pendant qu’elle fait quelque chose qu’un effet ralentirait ou
+cacherait. L’effet s’arrête, un écran du projet se montre à sa place, et l’effet redémarre ensuite. `takeover()` renvoie un
+`ScreenTakeover` (`components/zilloscope/takeover.h`), que l’extension possède :
+
+| Méthode | Pour |
+|---|---|
+| `slot()` | l’écran qu’il lui faut ; un projet qui ne l’a pas ne donne jamais l’écran |
+| `step(possible)` | à chaque pas, ce qu’elle montre, en un texte court (38 octets avec le nom de l’extension, sans `;`) ; vide : rien, l’effet a l’écran |
+| `fill(text, ctx)` | sur l’appareil et ses miroirs, ce que l’écran reçoit d’après ce texte |
+
+Le texte est dans l’état de l’afficheur : les miroirs dessinent donc la même chose. Les transferts de la carte mémoire en
+sont l’exemple (`components/zilloscope_sd/card_transfer.h`, l’écran `transfer`).
 
 ### Répondre à une route
 

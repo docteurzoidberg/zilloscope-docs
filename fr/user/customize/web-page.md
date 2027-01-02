@@ -27,6 +27,17 @@ zilloscope_web:
 | `gallery` | — | l’adresse de la galerie de l’afficheur dans l’[add-on Cast](../home-assistant/cast-addon), partagée par tous les navigateurs |
 | `storage` | — | des images gardées sur l’afficheur : une partition de cette taille (`512KB`, `4MB`), prise sur les deux partitions du firmware |
 
+## L’interface d’origine d’ESPHome
+
+La page dessine elle-même les entités de l’afficheur, dans son onglet **ESPHome**. Pour avoir aussi l’interface
+d’origine d’ESPHome, dans un onglet nommé **ESPHome v3**, ajoutez son bloc ; il prend environ 25 Ko du firmware :
+
+```yaml
+zilloscope_web_original:
+```
+
+Il demande `esphome_ui: true` (par défaut). Sans le bloc, rien de cette interface n’est dans le firmware.
+
 ## L’extension paint
 
 L’onglet [Paint](../web/paint) de la page et le mode `paint` viennent avec l’**extension paint**, déclarée dans le YAML partagé de l’afficheur par son bloc et son mode (la place

@@ -10,17 +10,18 @@ Le composant `zilloscope_web` s’appuie sur `web_server_base` d’ESPHome, **sa
 
 | Adresse | Ce qu’elle sert |
 |---|---|
-| `/` | notre page (`page.html`, compressée dans le firmware), avant le gestionnaire de `web_server` |
+| `/` | notre page (`page.html` et les vues des onglets de l’afficheur, compressées ensemble dans le firmware), avant le gestionnaire de `web_server` |
 | `/zilloscope/info` | la description de l’afficheur : sa taille, ses fonctions, ses onglets, la version du canal |
 | `/zilloscope/mirror.js`, `/zilloscope/assets/<nom>-<condensé>` | avec `mirror: true` : le module miroir, et les paquets de ressources qu’il demande ; envoyés par morceaux de 8 Ko, avec une pause après chacun, pour ne pas figer l’animation |
-| `/zilloscope/tabs/<nom>.js` | la vue de l’onglet d’une extension ([Sa vue](/fr/dev/custom/component-extension#sa-vue)) |
+| `/zilloscope/tabs/<onglet>/<script>.js` | un script que la vue d’un onglet charge elle-même, produit à la compilation du firmware ([Sa vue](/fr/dev/custom/component-extension#sa-vue)) |
 | `POST /zilloscope/<nom>` | ce à quoi répond une extension, comme les fichiers de la carte mémoire (`files`) : [Les routes](/fr/dev/custom/component-extension#les-routes) |
 | un second serveur HTTP d’ESP-IDF, port 81 (`ws_port`) | la **WebSocket** du canal web |
 | un repli HTTP | le même canal en requêtes HTTP, quand la WebSocket ne passe pas |
 
 Avec `esphome_ui: true`, `web_server` est chargé pour son C++ seulement (les états par `/events`, le REST des entités,
-les journaux) ; le script de son interface est pris à la compilation dans la page embarquée de l’ESPHome installé, et
-servi par nous : l’onglet ESPHome de la page le montre. C’est utile pour un afficheur sans Home Assistant.
+les journaux) : les onglets Logs et ESPHome de la page les lisent. C’est utile pour un afficheur sans Home Assistant.
+L’interface d’origine d’ESPHome est un composant à part, `zilloscope_web_original` : son script, pris à la compilation
+dans la page embarquée de l’ESPHome installé, et son onglet ne sont que dans un afficheur qui a son bloc.
 
 ```yaml
 zilloscope_web:
@@ -87,6 +88,6 @@ chose ([Les fichiers générés](/fr/dev/reference/generated-files)).
 
 ## La page
 
-La page est construite depuis `web/embed` (`npm run embed`) en un seul fichier, `page.html`, que `zilloscope_web`
-compresse dans le firmware. Le simulateur sert la même page. La construire et l’essayer :
+La page est construite depuis `web/embed` (`npm run embed`) en un seul fichier, `page.html`. `zilloscope_web` y met les
+vues construites des onglets de l’afficheur et compresse le tout dans le firmware. Le simulateur sert la même page. La construire et l’essayer :
 [La page de l’afficheur](/fr/dev/tools/web-page).

@@ -193,7 +193,7 @@ says whether the display has it.
 #### Its view
 
 A tab shows its description, unless it has a **view**: an element of the extension’s own, written with Lit. Only the
-displays whose YAML has the extension carry it, and the page loads it when the tab is first opened. Everything is in
+displays whose YAML has the extension carry it, compressed with the page, which runs it when the tab is first opened. Everything is in
 the component:
 
 | File | What it is |
@@ -249,6 +249,11 @@ For a component of another repository, give its folder:
 ```sh
 npm --prefix <zilloscope-sdk>/web run embed -- <component folder>
 ```
+
+A view can also load scripts that are not in the repository but made when the firmware is built: `scripts=(("esphome",
+v3_script),)`, a name and a function that returns the bytes. The device serves each at
+`/zilloscope/tabs/<tab>/<name>.js`; the simulator does not. ESPHome’s own interface is the example
+(`components/zilloscope_web_original/`).
 
 A built view says which version of the page’s shared code it was made for. If that version changes, the
 configuration is refused until the view is built again.
@@ -362,6 +367,21 @@ A rule reads only its context: never the system’s clock, never `millis()`. A m
 device publishes (brightness, capabilities present). The brightness, the darkness and the running effect therefore
 reach the mirrors with nothing more.
 :::
+
+### Taking the screen
+
+In the effects mode, an extension may take the screen while it is busy with something an effect would slow down or hide.
+The effect stops, a screen of the project shows instead, and the effect starts again afterwards. `takeover()` returns a
+`ScreenTakeover` (`components/zilloscope/takeover.h`), which the extension owns:
+
+| Method | For |
+|---|---|
+| `slot()` | the screen it needs; a project without it never gives the screen |
+| `step(possible)` | at each step, what it shows, as a short text (38 bytes with the extension’s name, no `;`); empty: nothing, the effect has the screen |
+| `fill(text, ctx)` | on the device and its mirrors, what the screen gets from that text |
+
+The text is in the display state, so the mirrors draw the same. The memory card’s transfers are the example
+(`components/zilloscope_sd/card_transfer.h`, the `transfer` screen).
 
 ### Answering a route
 

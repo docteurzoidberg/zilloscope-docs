@@ -17,7 +17,7 @@ Le bloc du socle, dans le YAML partagé.
 | `display_id` | requis | l’affichage ESPHome où va l’image |
 | `width`, `height` | requis | la taille (1 à 1 024), vérifiée contre celle des types |
 | `time_id` | | la source de l’heure |
-| `screens` | requis | un type par emplacement : `splash`, `waiting`, `notification`, `ota`, `stream_waiting`, `stream_remote`, `offline`, **tous** ; et `transfer`, facultatif : un fichier reçu sur la carte mémoire |
+| `screens` | requis | un type par emplacement : `splash`, `waiting`, `notification`, `ota`, `stream_waiting`, `stream_remote`, `offline`, **tous** ; `transfer`, facultatif : un fichier reçu sur la carte mémoire ; `unavailable`, requis dès qu’un effet peut manquer de quelque chose (une capability obligatoire, `assets: sd`) |
 | `capabilities` | aucune | les capabilities activées et leurs options (plus bas) |
 | `default_mode` | le premier | le mode au démarrage |
 | `splash` | `true` | `false` : pas d’écran de démarrage (il reste déclaré) |
@@ -116,7 +116,7 @@ chiffres et `_`, 24 au plus ; ni `stream` ni `none`).
 | `zilloscope_mode_effects` | aucune |
 | `zilloscope_mode_paint` | aucune ; demande `zilloscope_paint:` |
 | `zilloscope_mode_tiles` | `view` (requis) : une vue `tiles` ; `items` (requis) : les valeurs montrées à tour de rôle (plus bas) ; `dwell` (`8s`), `transition` (`slide_left`), `transition_ms` (`400ms`), `show_on_change` (`false`), `reload_entity_id` : une entité dont le changement fait retélécharger les icônes |
-| `zilloscope_mode_media` | `view` (requis) : une vue `media` ; `players` (requis, 1 à 8) : les lecteurs montrés (plus bas) ; `dwell` (`8s`), `transition` (`slide_left`), `transition_ms` (`400ms`), `show_volume` (`true`), `cover` (`false` : `true` télécharge la pochette de chaque lecteur, `entity_picture`, à la taille de la vue ; une vue qui n’en dessine pas l’ignore) |
+| `zilloscope_mode_media` | `view` (requis) : une vue `media` ; `players` (requis, 1 à 8) : les lecteurs montrés (plus bas) ; `dwell` (`8s`), `transition` (`slide_left`), `transition_ms` (`400ms`), `show_volume` (`true`), `cover` (aucune) : `home_assistant`, la pochette de chaque lecteur demandée à Home Assistant (`entity_picture_local`, sinon `entity_picture`), à la taille de la vue ; une vue qui n’en dessine pas l’ignore |
 | `zilloscope_mode_flights` | `view` (requis) : une vue `flights` ; `entity_id` (`sensor.zilloscope_flights_display_feed`) : le capteur dont l’attribut `contract` donne les avions ; `cards` (`3`, 1 à 16), `dwell` (`6s`), `transition` (`slide_up`), `transition_ms` (`400ms`), `blend` (`1s`, `0s` : aucun) |
 
 Une vue avec des options s’écrit `view: { type: zillominee_clock, style: analog }`.
@@ -178,7 +178,7 @@ n’est jamais trouvée et rien n’est dessiné.
 
 **Icônes téléchargées.** Une icône peut aussi venir d’une adresse plutôt que du firmware : `source: url`, pour une
 icône ou pour toutes celles de l’afficheur (`zilloscope: icons: source: url`). L’appareil la télécharge (ESP32, http ou
-https), et chaque miroir aussi (la page du simulateur par son serveur, la carte depuis le navigateur) : le même fichier
+https ; TLS n’est compilé que pour une adresse en `https://`), et chaque miroir aussi (la page du simulateur par son serveur, la carte depuis le navigateur) : le même fichier
 décodé par le même code, donc les mêmes pixels que l’icône compilée (un GIF, un PNG ou un JPEG de base, mis à la taille de la vue s’il
 ne l’est pas : le journal de l’appareil et du simulateur avertit alors, `a 32 x 32 image, resized to 48 x 48`, car une
 icône redimensionnée perd la netteté de ses pixels). Elle est récupérée au démarrage, quand on entre dans son mode, et quand le `reload_entity_id` du mode
@@ -313,9 +313,14 @@ La page de l’afficheur ([Le canal web](/fr/dev/architecture/web-channel)).
 
 | Option | Défaut | Rôle |
 |---|---|---|
-| `esphome_ui` | `true` | l’interface d’ESPHome dans un onglet de la page |
+| `esphome_ui` | `true` | les onglets Logs et ESPHome de la page, sur le `web_server` d’ESPHome |
 | `ws_port` | 81 | le port de la WebSocket du canal web |
 | `brightness_light` | | la lumière dont la luminosité est celle de l’afficheur (sinon le nombre du socle) |
 | `mirror` | `false` | l’afficheur en direct dans l’onglet Home : le module miroir embarqué ; YAML du matériel seulement |
 | `gallery` | | l’adresse de la galerie de l’add-on pour cet afficheur |
 | `storage` | | des images gardées sur l’afficheur : la taille d’une partition LittleFS (`512KB`, `4MB`) ; une nouvelle table des partitions, flashée par USB une fois |
+
+## `zilloscope_web_original:`
+
+L’interface d’origine d’ESPHome (v3), dans un onglet de la page : environ 25 Ko de firmware. Pas d’option ; elle demande
+`esphome_ui: true`.

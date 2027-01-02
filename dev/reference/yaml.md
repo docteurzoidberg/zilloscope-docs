@@ -17,7 +17,7 @@ The core’s block, in the shared YAML.
 | `display_id` | required | the ESPHome display the frame goes to |
 | `width`, `height` | required | the size (1 to 1,024), checked against the types’ |
 | `time_id` | | the time source |
-| `screens` | required | a type per slot: `splash`, `waiting`, `notification`, `ota`, `stream_waiting`, `stream_remote`, `offline`, **all of them**; and `transfer`, optional: a file received on the memory card |
+| `screens` | required | a type per slot: `splash`, `waiting`, `notification`, `ota`, `stream_waiting`, `stream_remote`, `offline`, **all of them**; `transfer`, optional: a file received on the memory card; `unavailable`, required as soon as an effect may lack what it needs (a required capability, `assets: sd`) |
 | `capabilities` | none | the enabled capabilities and their options (below) |
 | `default_mode` | the first | the mode at start |
 | `splash` | `true` | `false`: no start screen (it stays declared) |
@@ -116,7 +116,7 @@ A list of modes, one platform each. All have `name` (required, seen by Home Assi
 | `zilloscope_mode_effects` | none |
 | `zilloscope_mode_paint` | none; needs `zilloscope_paint:` |
 | `zilloscope_mode_tiles` | `view` (required): a `tiles` view; `items` (required): the values shown in turn (below); `dwell` (`8s`), `transition` (`slide_left`), `transition_ms` (`400ms`), `show_on_change` (`false`), `reload_entity_id`: an entity whose change fetches the downloaded icons again |
-| `zilloscope_mode_media` | `view` (required): a `media` view; `players` (required, 1 to 8): the media players shown (below); `dwell` (`8s`), `transition` (`slide_left`), `transition_ms` (`400ms`), `show_volume` (`true`), `cover` (`false`: `true` downloads each player's cover, `entity_picture`, at the view's size; a view that draws none ignores it) |
+| `zilloscope_mode_media` | `view` (required): a `media` view; `players` (required, 1 to 8): the media players shown (below); `dwell` (`8s`), `transition` (`slide_left`), `transition_ms` (`400ms`), `show_volume` (`true`), `cover` (none): `home_assistant`, each player's cover asked of Home Assistant (`entity_picture_local`, else `entity_picture`), at the view's size; a view that draws none ignores it |
 | `zilloscope_mode_flights` | `view` (required): a `flights` view; `entity_id` (`sensor.zilloscope_flights_display_feed`): the sensor whose `contract` attribute gives the aircraft; `cards` (`3`, 1 to 16), `dwell` (`6s`), `transition` (`slide_up`), `transition_ms` (`400ms`), `blend` (`1s`, `0s`: none) |
 
 A view with options is written `view: { type: zillominee_clock, style: analog }`.
@@ -176,7 +176,7 @@ on the display without its page (`zilloscope_web:`). The page's `storage:` (for 
 (`zilloscope_sd:`, for `sd`) are in the hardware's YAML: without them, the icon is never found and nothing is drawn.
 
 **Downloaded icons.** An icon can also come from an address instead of the firmware: `source: url`, for one icon or
-for every icon of the display (`zilloscope: icons: source: url`). The device downloads it (ESP32, http or https), and
+for every icon of the display (`zilloscope: icons: source: url`). The device downloads it (ESP32, http or https; TLS is compiled only for an `https://` address), and
 so does each mirror (the simulator's page through its server, the card from the browser): the same file decoded by the
 same code, so the same pixels as the compiled icon (a GIF, a PNG or a baseline JPEG, resized to the view's size when it is not: the
 log of the device and of the simulator then warns, `a 32 x 32 image, resized to 48 x 48`, as a resized icon loses its
@@ -309,9 +309,13 @@ The display’s page ([The web channel](/dev/architecture/web-channel)).
 
 | Option | Default | Role |
 |---|---|---|
-| `esphome_ui` | `true` | ESPHome’s interface in a tab of the page |
+| `esphome_ui` | `true` | the page’s Logs and ESPHome tabs, on ESPHome’s `web_server` |
 | `ws_port` | 81 | the web channel’s WebSocket port |
 | `brightness_light` | | the light whose brightness is the display’s (otherwise the core’s number) |
 | `mirror` | `false` | the display live in the Home tab: the mirror module embedded; hardware YAML only |
 | `gallery` | | the address of the add-on’s gallery for this display |
 | `storage` | | images kept on the display: the size of a LittleFS partition (`512KB`, `4MB`); a new partition table, flashed over USB once |
+
+## `zilloscope_web_original:`
+
+ESPHome’s own interface (v3), in a tab of the page: about 25 KB of firmware. No option; it needs `esphome_ui: true`.

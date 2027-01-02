@@ -185,6 +185,7 @@ Leurs noms et leurs options dans le YAML. Un type sans option n’a qu’un dess
 | `megazillo_stream_remote` | `stream_remote` | |
 | `megazillo_offline` | `offline` | |
 | `megazillo_transfer` | `transfer` | |
+| `megazillo_unavailable` | `unavailable` | |
 | `megazillo_notification` | `notification` | |
 | `megazillo_clock` | vue du mode `clock` | |
 | `megazillo_weather` | vue du mode `weather` | |

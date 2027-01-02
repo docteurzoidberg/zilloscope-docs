@@ -27,6 +27,17 @@ zilloscope_web:
 | `gallery` | — | the address of the display's gallery in the [Cast add-on](../home-assistant/cast-addon), shared by every browser |
 | `storage` | — | images kept on the display: a partition of that size (`512KB`, `4MB`), taken from the two firmware partitions |
 
+## ESPHome's own interface
+
+The page draws the display's entities itself, in its **ESPHome** tab. To have ESPHome's own interface too, in a tab
+named **ESPHome v3**, add its block; it takes about 25 KB of the firmware:
+
+```yaml
+zilloscope_web_original:
+```
+
+It needs `esphome_ui: true` (the default). Without the block, none of it is in the firmware.
+
 ## The paint extension
 
 The page's [Paint](../web/paint) tab and the `paint` mode come with the **paint extension**, declared in the display's shared YAML by its block and its mode (the mode's

@@ -1,8 +1,8 @@
 # The display’s page
 
 The page the display serves is written in TypeScript and Lit in `web/embed/`, and built into a single file:
-`components/zilloscope_web/page.html`. The Paint and Files tabs are not in it: each is a file of its component, which only
-the displays that have the tab carry. How it talks to the display: [The web channel](/dev/architecture/web-channel).
+`components/zilloscope_web/page.html`. The Paint and Files tabs are not in this file: each is a file of its component,
+which `zilloscope_web` adds to the page when it builds the firmware of a display that has the tab. How it talks to the display: [The web channel](/dev/architecture/web-channel).
 
 ## Building it
 
@@ -11,7 +11,7 @@ cd web && npm run embed
 ```
 
 This also builds the views of the components’ tabs (`components/zilloscope_paint/paint.js`,
-`components/zilloscope_sd/files.js`): [Its view](/dev/custom/component-extension#its-view).
+`components/zilloscope_sd/files.js`, `components/zilloscope_web_original/original.js`): [Its view](/dev/custom/component-extension#its-view).
 
 These files are **committed**: building a firmware does not need Node. The page is minified end to end (Lit’s HTML and CSS
 templates, the scripts and styles inlined, the page itself), on the model of ESPHome’s `web_server` page, then

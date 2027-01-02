@@ -6,9 +6,10 @@ fait les mêmes appels au contrôleur.
 
 ## Ce que fait `zilloscope_esphome`
 
-`components/zilloscope/zilloscope_esphome.h` est la liaison du composant `zilloscope`. Trois fichiers la
-servent : `service_adapter_esphome.h` (une action Home Assistant faite d’après sa déclaration), `capability_esphome.h`
-(la base des liaisons des capabilities) et `icon_downloader_esphome.h` (les icônes et les images téléchargées). Ce fichier :
+`components/zilloscope/zilloscope_esphome.h` est la liaison du composant `zilloscope`. Deux fichiers la
+servent : `service_adapter_esphome.h` (une action Home Assistant faite d’après sa déclaration) et
+`capability_esphome.h` (la base des liaisons des capabilities). Le téléchargement des icônes et des images est dans
+[le composant des images](/fr/dev/architecture/screens-modes-views#le-composant-des-images). Ce fichier :
 
 | Rôle | Comment |
 |---|---|

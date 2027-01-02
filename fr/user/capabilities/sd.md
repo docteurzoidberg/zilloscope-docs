@@ -39,7 +39,8 @@ redémarrer. Relancez-le **après chaque mise à jour du firmware** : elle peut 
 manque, il n’envoie rien.
 
 Tant que ses images ne sont pas là, l’effet montre un écran d’**indisponibilité** qui dit pourquoi : `NO SD CARD`, ou
-`NO FILE` avec le nom du fichier manquant. Il démarre de lui-même quand elles sont arrivées.
+`NO FILE` avec le nom du fichier manquant. Il démarre de lui-même quand elles sont arrivées. Cet écran est celui de
+l’afficheur (`screens: unavailable:`, que Megazillo a) : sans lui, `assets: sd` est refusé à la compilation.
 
 Environ 4 Mo d’images sont chargés en mémoire dès que la carte est là, moins sur un afficheur qui a peu de mémoire ; les
 autres quand leur effet est demandé, pendant que l’effet affiché continue. Carte retirée, les images déjà en mémoire
