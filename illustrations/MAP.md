@@ -275,9 +275,9 @@ languages.
 |---|---|---|---|
 | `web/home-dark` | the Home tab, 760 px wide: the display live (the clock), the quick buttons, the Modes section open | `user/web/overview` | `web/embed/src/elements/home/`, `web/embed/src/elements/app.ts` |
 | `web/home-light` | the same, light theme | `user/web/overview` | the same |
-| `web/paint-dark` | the Paint tab, 1280 px wide: a drawing (a house, HELLO, the moon), the tools, the colours | `user/start/everyday-use`, `user/web/paint` | `web/embed/src/elements/paint/` |
+| `web/paint-dark` | the Paint tab, 1280 px wide: a drawing (a house, HELLO, the moon), the tools, the colours | `user/start/everyday-use`, `user/web/paint` | `components/zilloscope_paint/web/` |
 | `web/paint-light` | the same, light theme | `user/start/everyday-use`, `user/web/paint` | the same |
-| `web/paint-images-dark` | the same, with the images drawer open on the display's images, the drawing saved | `user/web/paint` | `web/embed/src/elements/paint/paint-files.ts` |
+| `web/paint-images-dark` | the same, with the images drawer open on the display's images, the drawing saved | `user/web/paint` | `components/zilloscope_paint/web/paint-files.ts` |
 | `web/paint-images-light` | the same, light theme | `user/web/paint` | the same |
 | `web/setup-dark` | the Setup tab, 760 px wide: Megazillo's five assistants, none set | `user/web/setup` | `web/embed/src/elements/setup/`, the capabilities of `megazillo.yaml` |
 | `web/setup-light` | the same, light theme | `user/web/setup` | the same |

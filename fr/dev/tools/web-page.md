@@ -1,7 +1,8 @@
 # La page de l’afficheur
 
 La page que sert l’afficheur est écrite en TypeScript et Lit dans `web/embed/`, et construite en un seul fichier :
-`components/zilloscope_web/page.html`. Comment elle parle à l’afficheur :
+`components/zilloscope_web/page.html`. Les onglets Paint et Files n’y sont pas : chacun est un fichier de son composant, que
+seuls les afficheurs qui ont l’onglet embarquent. Comment la page parle à l’afficheur :
 [Le canal web](/fr/dev/architecture/web-channel).
 
 ## La construire
@@ -10,16 +11,20 @@ La page que sert l’afficheur est écrite en TypeScript et Lit dans `web/embed/
 cd web && npm run embed
 ```
 
-Le fichier est **commité** : construire un firmware n’a pas besoin de Node. Il est minifié de bout en bout (les gabarits
+Cette commande construit aussi les vues des onglets des composants (`components/zilloscope_paint/paint.js`,
+`components/zilloscope_sd/files.js`) : [Sa vue](/fr/dev/custom/component-extension#sa-vue).
+
+Ces fichiers sont **commités** : construire un firmware n’a pas besoin de Node. La page est minifiée de bout en bout (les gabarits
 HTML et CSS de Lit, les scripts et les styles inclus, la page elle-même), sur le modèle de la page de `web_server`
-d’ESPHome, puis `zilloscope_web` le compresse dans le firmware. Un test (`embed.test.ts`) vérifie qu’il est bien la
-construction des sources : après un changement de `web/embed/`, relancez `npm run embed`.
+d’ESPHome, puis `zilloscope_web` le compresse dans le firmware. Un test (`embed.test.ts`) vérifie que chacun est bien la
+construction de ses sources : après un changement de `web/embed/` ou du dossier `web/` d’un composant, relancez `npm run embed`.
 
 | Dossier de `web/embed/src/` | Contenu |
 |---|---|
 | `channel.ts` | le canal web, WebSocket ou repli HTTP |
 | `tabs.ts`, `views.ts` | les onglets, lus dans `/zilloscope/info` |
-| `home/`, `paint/`, `setup/`, `esphome/` | les onglets Home, dessin, Setup, ESPHome |
+| `home/`, `setup/`, `esphome/` | les onglets Home, Setup, ESPHome |
+| `page.ts` | ce que la page partage avec les vues des autres onglets |
 | `elements/` | les éléments partagés |
 
 ## Le miroir embarqué

@@ -2,7 +2,7 @@
 
 Une **extension** est ce qu’un composant apporte au socle en plus des types (effets, modes, vues, écrans) : des
 entités et des services pour Home Assistant, des réglages, des règles appliquées à chaque pas, un onglet de la page
-de l’afficheur. Les **capabilities** (`light`, `mic`, `motion`, `presence`, `rtc`, `sd`, `speaker`) sont des
+de l’afficheur, des adresses de son serveur web. Les **capabilities** (`light`, `mic`, `motion`, `presence`, `rtc`, `sd`, `speaker`) sont des
 extensions liées à un matériel. Cette page suit l’écriture d’une extension avec des exemples réels :
 
 - `presence`, une capability : `components/zilloscope_presence/` ;
@@ -13,7 +13,7 @@ extensions liées à un matériel. Cette page suit l’écriture d’une extensi
 
 | Étape | Où | Ce qu’on obtient |
 |---|---|---|
-| 1. La déclaration | `__init__.py` du composant | le nom, les options, les entités, les services, les réglages, l’onglet |
+| 1. La déclaration | `__init__.py` du composant | le nom, les options, les entités, les services, les réglages, l’onglet, les routes |
 | 2. Le C++ de l’extension | `<nom>_extension.h`, `.cpp` | ce qu’elle fait, sans aucune plateforme |
 | 3. La liaison (capability) | `<nom>_esphome.h`, YAML du matériel | la présence et les valeurs du matériel |
 | 4. Le YAML | YAML partagé | l’extension compilée, ses entités nommées |
@@ -44,7 +44,8 @@ l’autre.
 | ses entités (`registry.Entity`) | des entités Home Assistant, faites par le socle, une classe générique par plateforme |
 | ses réglages déclarés (`Entity(setting=True)`) | des entités dont l’afficheur garde la valeur (NVS sur l’appareil) |
 | ses services (`registry.Service`) | des actions Home Assistant, par l’adaptateur générique de services |
-| son onglet (`registry.Tab`) | un onglet de la page de l’afficheur |
+| son onglet (`registry.Tab`) | un onglet de la page de l’afficheur, avec sa propre vue si elle en a une |
+| ses routes (`routes=`) | des adresses du serveur web de l’afficheur, `POST /zilloscope/<nom>` |
 | ses dépendances (`requires=`) | un YAML refusé s’il lui manque une extension obligatoire |
 
 Une **capability** est **compilée** quand elle est nommée dans `zilloscope: capabilities:`. Une extension **sans
@@ -105,7 +106,7 @@ liste suit les déclarations. Le simulateur fournit son propre matériel : la ca
 ### Une extension sans matériel
 
 `registry.register_extension` déclare tout le reste. L’extension d’essai a deux capteurs, un nombre, un réglage
-déclaré, un service et un onglet :
+déclaré, un service, un onglet et une route :
 
 ```python
 from esphome.components.zilloscope import registry
@@ -121,7 +122,9 @@ EXTENSION = registry.register_extension(
                         step=5, setting=True, initial=20),
     ),
     services=(registry.Service("test_echo", (("text", "string"),)),),
-    tab=registry.Tab("Test", "The test extension's tab: an extension brings a tab to the display's page."),
+    tab=registry.Tab("Test", "The test extension's tab: an extension brings a tab to the display's page.",
+                     module="test.js", view="zs-test"),
+    routes=("test_echo",),
 )
 
 CONFIG_SCHEMA = registry.extension_schema(EXTENSION)
@@ -183,8 +186,81 @@ la même façon, `CORE_SERVICES`, et le contrôleur les exécute). Home Assistan
 l’extension sauf si `name` en donne un autre (l’adresse de la page l’ouvre : `#<nom>`). `/zilloscope/info` liste les
 onglets de la page dans `tabs`, dans leur ordre, et la page montre ceux-là et aucun autre : **Home** du socle
 (`name="home"`), ceux des autres extensions par leur nom (**Paint** de paint), puis **Setup** quand une extension a
-un assistant. Si la page a une vue pour un onglet (`VIEWS` dans `web/embed/src/views.ts`), elle la montre ;
-sinon, elle montre une vue générique avec sa description.
+un assistant. Deux autres options lient l’onglet à l’afficheur : `volume="sd"` ne le montre que tant que ce volume est
+là, et `when=` est une fonction du bloc de l’extension qui dit si l’afficheur l’a.
+
+#### Sa vue
+
+Un onglet montre sa description, sauf s’il a une **vue** : un élément propre à l’extension, écrit avec Lit. Seuls les
+afficheurs dont le YAML a l’extension l’embarquent, et la page la charge à la première ouverture de l’onglet. Tout est
+dans le composant :
+
+| Fichier | Ce que c’est |
+|---|---|
+| `__init__.py` | la déclaration : `registry.Tab(…, module="test.js", view="zs-test")` |
+| `web/test-view.ts` | la source de la vue ; `web/` peut contenir d’autres fichiers, et leurs tests (`*.test.ts`) |
+| `test.js` | la vue construite, avec son CSS, **commitée** : construire un firmware n’a pas besoin de Node |
+
+```ts
+import { LitElement, css, html, theme, type Channel } from 'zilloscope/page';
+
+export class TestView extends LitElement {
+  static properties = {
+    active: { type: Boolean },  // si son onglet est celui qui est ouvert
+    answer: { state: true },
+  };
+  declare channel: Channel;  // celui de la page, avec l’afficheur
+  declare active: boolean;
+  declare answer: string;
+
+  private async send(): Promise<void> {
+    const text = this.renderRoot.querySelector('input')!.value;
+    const answer = await fetch('/zilloscope/test_echo', {
+      method: 'POST', body: new TextEncoder().encode(text), headers: { 'content-type': 'application/octet-stream' },
+    });
+    this.answer = `${answer.status}: ${await answer.text()}`;
+  }
+
+  static styles = [theme, css`:host { display: block; padding: 24px 16px; }`];
+
+  render() {
+    return html`<input value="hello"><button @click=${this.send}>Echo</button><output>${this.answer}</output>`;
+  }
+}
+
+customElements.define('zs-test', TestView);
+```
+
+- **Ce qu’elle importe.** `zilloscope/page` donne ce que partage la page : Lit (`LitElement`, `html`, `css`,
+  `nothing`), le style (`theme`), les icônes (`icons`), `emit`, le client des images de l’afficheur. Rien de tout cela
+  n’est copié dans le fichier construit. `zilloscope/common/…` est `web/common/` ; ce qu’on y prend est copié. N’importez jamais `lit` : la
+  construction le refuse.
+- **Ce qu’elle reçoit.** `channel`, le [canal web](/fr/dev/architecture/web-channel) de la page, et `active`. Une vue
+  qui dit `readonly drawer = 'Images'` a un bouton de ce nom dans la barre du haut, qui règle son `drawerOpen` ; elle
+  ferme le tiroir par l’événement `drawer-closed`. Celle de Paint en est l’exemple
+  (`components/zilloscope_paint/web/paint-view.ts`).
+- **La construire.** `web/<nom>-view.ts` donne `<nom>.js`, en même temps que la page, par :
+
+```sh
+cd web && npm run embed
+```
+
+Pour un composant d’un autre dépôt, donnez son dossier :
+
+```sh
+npm --prefix <zilloscope-sdk>/web run embed -- <dossier du composant>
+```
+
+Une vue construite dit pour quelle version du code partagé de la page elle est faite. Si cette version change, la
+configuration est refusée tant que la vue n’est pas reconstruite.
+
+### Les routes
+
+`routes=("test_echo",)` donne à l’extension une adresse du serveur web de l’afficheur : `POST /zilloscope/test_echo`.
+L’appareil et le simulateur la servent, sur les afficheurs qui ont l’extension et sur aucun autre. Le nom a des
+minuscules, des chiffres et `_` ; celui d’une autre extension, ou du serveur lui-même (`info`, `message`…), est refusé. Ce qui y répond
+est dans le C++ : [Répondre à une route](#repondre-a-une-route). Pour des commandes et des valeurs que Home
+Assistant doit voir aussi, préférez les entités et les services.
 
 ### Les dépendances
 
@@ -247,6 +323,7 @@ void presence_extension_register(Registry &registry) {
 | `on_step(contexte, demandes)` | au début de chaque pas | ses règles |
 | `on_display_power(allumé, contexte)` | l’interrupteur de Home Assistant | recompter après un allumage à la main |
 | `sounds(type, contexte)` | une notification s’affiche | `true` : elle sonne (événement `SOUND`) |
+| `web_route(nom)` | une requête sur une de ses routes | l’objet qui y répond |
 | `correct(valeurs)` | chaque fois que la plateforme donne ses mesures | les corriger avant les effets (la rotation de `motion`) |
 | `publish(clé, valeur)` | quand elle veut | l’état d’une de ses entités, en texte |
 
@@ -286,6 +363,32 @@ void PresenceExtension::on_step(const StepContext &context, StepRequests &reques
 Une règle ne lit que son contexte : jamais l’horloge du système, jamais `millis()`. Un miroir n’en joue aucune : il lit
 l’état que l’appareil publie (luminosité, capabilities présentes). La luminosité, l’extinction et l’effet en cours
 arrivent donc aux miroirs sans rien de plus.
+:::
+
+### Répondre à une route
+
+`web_route(nom)` rend une `WebRoute` (`components/zilloscope/web_route.h`), qui appartient à l’extension :
+
+| Méthode | Pour |
+|---|---|
+| `begin(taille)` | une requête commence, avec la taille de son corps ; ce qui restait d’une requête coupée est oublié |
+| `receive(données, longueur)` | le corps, à mesure qu’il arrive |
+| `finish()` | la réponse : `WebAnswer`, avec son code, son type et son texte |
+| `read(morceau)` | seulement si la réponse a dit `pieces` : ses octets suivants, 8 Ko au plus, aucun à la fin |
+| `full_speed()` | `true` : le corps arrive aussi vite que le réseau l’apporte ; sinon l’appareil le ralentit, pour continuer à dessiner |
+
+```cpp
+WebRoute *web_route(const std::string &name) override { return name == "test_echo" ? &route_ : nullptr; }
+```
+
+- **Déjà vérifié par le serveur** : les requêtes des pages d’autres sites (403), le mot de passe de `web_server` sur
+  l’appareil, un corps sans type ou envoyé par un formulaire (400).
+- **Codes** : 200, 400, 403, 404, 409, 422 ou 500. Le serveur d’ESPHome change tout autre code en 500.
+
+::: warning Pas dans la boucle de l’afficheur
+Une route tourne dans la tâche du serveur web, pendant que la boucle dessine. Elle ne doit pas toucher à ce dont la
+boucle se sert dans l’extension, sauf si c’est prévu des deux côtés. Les fichiers de la carte mémoire montrent comment
+faire un vrai travail : la demande passe à la tâche de la carte (`components/zilloscope_sd/card_http.h`).
 :::
 
 ### L’assistant de mise en place
@@ -420,6 +523,8 @@ zilloscope_presence:
   (`test_extensions`, les règles des capabilities ; `test_setup`, l’assistant) et `tests/settings_store_test.cpp` (les
   réglages déclarés, le résultat d’un assistant gardé dans le fichier du simulateur).
   `python3 tools/run_tests.py` les lance avec le reste.
+- **La vue** : ses tests, `web/*.test.ts` dans le composant, sont lancés par `npm test` dans `web/`, qui vérifie aussi
+  que le fichier construit est bien la construction de ses sources.
 - **Fonctions de réglage** : `tests/registry/test_extension_settings.py` appelle la fonction `settings` de chaque
   capability.
 - **Simulateur** : `python3 tools/simulator.py <projet> build`, puis la carte **Extensions** de sa page montre les
@@ -465,7 +570,7 @@ EXTENSION = registry.register_extension(
         registry.Entity("image_count_sensor", "sensor", icon="mdi:image-multiple"),
     ),
     services=(registry.Service("paint_clear", ()), registry.Service("paint_show", (("name", "string"),))),
-    tab=registry.Tab("Paint", "Draw on the display, keep and show images"),
+    tab=registry.Tab("Paint", "Draw on the display, keep and show images", module="paint.js", view="zs-paint"),
     component=__name__,
 )
 ```
@@ -484,6 +589,7 @@ EXTENSION = registry.register_extension(
   tard depuis une carte mémoire), remplace le dessin, passe dans le mode, envoie le nouveau dessin à toutes les pages.
 - **Sa liaison.** Sur l’appareil, `ZilloscopePaintComponent` (`paint_esphome.h`) attache la fonction au démarrage et
   appelle `update()` dans la boucle d’ESPHome ; dans le simulateur, `sim/port/sim.cpp` fait de même après chaque pas.
+- **Sa vue.** L’onglet Paint, dans `components/zilloscope_paint/web/`, construit en `paint.js`.
 - **Ses essais.** `tests/paint_mode_test.cpp` (`test_extension` : une image montrée par son nom, le dessin effacé par
   le service et le bouton, le nombre qui suit les images), `tests/paint/vectors.txt` pour les opérations de dessin.
 

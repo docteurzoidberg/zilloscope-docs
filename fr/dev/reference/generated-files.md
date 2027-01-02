@@ -11,6 +11,7 @@ la page et le relais ne divergent jamais. **On change la source, puis on régén
 | `web/common/protocol.ts` | `protocol.json` | `tools/gen_protocol.py` | oui |
 | `addon/relay/src/protocol.rs` | `protocol.json` | `tools/gen_protocol.py` | oui |
 | `components/zilloscope_web/page.html` | `web/embed/` | `npm run embed` | oui |
+| `components/zilloscope_paint/paint.js`, `components/zilloscope_sd/files.js` | `web/` du même composant | `npm run embed` | oui |
 | `components/zilloscope_fonts/font_*.h` | une police TTF, ou dessinée à la main (`assets/fonts/*.txt`) | `tools/make_font.py` | oui |
 
 ## Depuis le YAML

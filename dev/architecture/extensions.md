@@ -8,7 +8,7 @@ them: never an entity, a service or a tab written by hand, neither in a binding 
 
 | Side | Where | What it does |
 |---|---|---|
-| The declaration | Python, `registry.register_extension` | the name, the options, the entities (`registry.Entity`), the services (`registry.Service`), the settings, the tab (`registry.Tab`), the extensions required (`requires=`) |
+| The declaration | Python, `registry.register_extension` | the name, the options, the entities (`registry.Entity`), the services (`registry.Service`), the settings, the tab (`registry.Tab`), the web routes (`routes=`), the extensions required (`requires=`) |
 | The implementation | C++, a class derived from `zilloscope::Extension` (`extension.h`) | receives the commands, publishes the states, says what it wants of each step |
 | The entities and services | the platform | `extension.py` makes them on the device, the generated tables in the simulator; both identical |
 

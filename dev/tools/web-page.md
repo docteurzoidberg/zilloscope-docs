@@ -1,7 +1,8 @@
 # The display’s page
 
 The page the display serves is written in TypeScript and Lit in `web/embed/`, and built into a single file:
-`components/zilloscope_web/page.html`. How it talks to the display: [The web channel](/dev/architecture/web-channel).
+`components/zilloscope_web/page.html`. The Paint and Files tabs are not in it: each is a file of its component, which only
+the displays that have the tab carry. How it talks to the display: [The web channel](/dev/architecture/web-channel).
 
 ## Building it
 
@@ -9,16 +10,20 @@ The page the display serves is written in TypeScript and Lit in `web/embed/`, an
 cd web && npm run embed
 ```
 
-The file is **committed**: building a firmware does not need Node. It is minified end to end (Lit’s HTML and CSS
+This also builds the views of the components’ tabs (`components/zilloscope_paint/paint.js`,
+`components/zilloscope_sd/files.js`): [Its view](/dev/custom/component-extension#its-view).
+
+These files are **committed**: building a firmware does not need Node. The page is minified end to end (Lit’s HTML and CSS
 templates, the scripts and styles inlined, the page itself), on the model of ESPHome’s `web_server` page, then
-`zilloscope_web` compresses it into the firmware. A test (`embed.test.ts`) checks that it is the build of the
-sources: after a change in `web/embed/`, run `npm run embed` again.
+`zilloscope_web` compresses it into the firmware. A test (`embed.test.ts`) checks that each is the build of its
+sources: after a change in `web/embed/` or in a component’s `web/` folder, run `npm run embed` again.
 
 | Folder of `web/embed/src/` | Content |
 |---|---|
 | `channel.ts` | the web channel, WebSocket or HTTP fallback |
 | `tabs.ts`, `views.ts` | the tabs, read from `/zilloscope/info` |
-| `home/`, `paint/`, `setup/`, `esphome/` | the Home, drawing, Setup and ESPHome tabs |
+| `home/`, `setup/`, `esphome/` | the Home, Setup and ESPHome tabs |
+| `page.ts` | what the page shares with the views of the other tabs |
 | `elements/` | the shared elements |
 
 ## The embedded mirror

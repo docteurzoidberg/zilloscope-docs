@@ -1,7 +1,8 @@
 # An extension
 
 An **extension** is what a component brings to the core besides types (effects, modes, views, screens): entities and
-services for Home Assistant, settings, rules applied at each step, a tab of the display’s page. The **capabilities**
+services for Home Assistant, settings, rules applied at each step, a tab of the display’s page, addresses of its web
+server. The **capabilities**
 (`light`, `mic`, `motion`, `presence`, `rtc`, `sd`, `speaker`) are extensions bound to hardware. This page follows
 the writing of an extension with real examples:
 
@@ -13,7 +14,7 @@ the writing of an extension with real examples:
 
 | Step | Where | What you get |
 |---|---|---|
-| 1. The declaration | the component’s `__init__.py` | the name, the options, the entities, the services, the settings, the tab |
+| 1. The declaration | the component’s `__init__.py` | the name, the options, the entities, the services, the settings, the tab, the routes |
 | 2. The extension’s C++ | `<name>_extension.h`, `.cpp` | what it does, without any platform |
 | 3. The binding (capability) | `<name>_esphome.h`, hardware YAML | the hardware’s presence and values |
 | 4. The YAML | shared YAML | the extension compiled, its entities named |
@@ -44,7 +45,8 @@ to the other.
 | its entities (`registry.Entity`) | Home Assistant entities, made by the core, one generic class per platform |
 | its declared settings (`Entity(setting=True)`) | entities whose value the display keeps (NVS on the device) |
 | its services (`registry.Service`) | Home Assistant actions, through the generic service adapter |
-| its tab (`registry.Tab`) | a tab of the display’s page |
+| its tab (`registry.Tab`) | a tab of the display’s page, with a view of its own if it has one |
+| its routes (`routes=`) | addresses of the display’s web server, `POST /zilloscope/<name>` |
 | its dependencies (`requires=`) | a YAML refused when it lacks a required extension |
 
 A **capability** is **compiled** when it is named in `zilloscope: capabilities:`. An extension **without hardware**
@@ -105,7 +107,7 @@ list follows the declarations. The simulator brings its own hardware: the Capabi
 ### An extension without hardware
 
 `registry.register_extension` declares all the rest. The test extension has two sensors, a number, a declared setting,
-a service and a tab:
+a service, a tab and a route:
 
 ```python
 from esphome.components.zilloscope import registry
@@ -121,7 +123,9 @@ EXTENSION = registry.register_extension(
                         step=5, setting=True, initial=20),
     ),
     services=(registry.Service("test_echo", (("text", "string"),)),),
-    tab=registry.Tab("Test", "The test extension's tab: an extension brings a tab to the display's page."),
+    tab=registry.Tab("Test", "The test extension's tab: an extension brings a tab to the display's page.",
+                     module="test.js", view="zs-test"),
+    routes=("test_echo",),
 )
 
 CONFIG_SCHEMA = registry.extension_schema(EXTENSION)
@@ -182,9 +186,80 @@ same way, `CORE_SERVICES`, and the controller runs them). Home Assistant calls i
 `registry.Tab(label, description, name=…)` gives the extension a tab of the display’s page, named by the extension
 unless `name` says otherwise (the page’s address opens it: `#<name>`). `/zilloscope/info` lists the page’s tabs in
 `tabs`, in their order, and the page shows those and no other: the core’s **Home** (`name="home"`), the other
-extensions’ by name (paint’s **Paint**), then **Setup** when an extension has an assistant. If the
-page has a view for a tab (`VIEWS` in `web/embed/src/views.ts`), it shows that view; otherwise a generic one with its
-description.
+extensions’ by name (paint’s **Paint**), then **Setup** when an extension has an assistant. Two more options tie the tab to
+the display: `volume="sd"` shows it only while that volume is there, `when=` is a function of the extension’s block that
+says whether the display has it.
+
+#### Its view
+
+A tab shows its description, unless it has a **view**: an element of the extension’s own, written with Lit. Only the
+displays whose YAML has the extension carry it, and the page loads it when the tab is first opened. Everything is in
+the component:
+
+| File | What it is |
+|---|---|
+| `__init__.py` | the declaration: `registry.Tab(…, module="test.js", view="zs-test")` |
+| `web/test-view.ts` | the view’s source; `web/` may hold other files, and their tests (`*.test.ts`) |
+| `test.js` | the built view, its CSS inside, **committed**: building a firmware does not need Node |
+
+```ts
+import { LitElement, css, html, theme, type Channel } from 'zilloscope/page';
+
+export class TestView extends LitElement {
+  static properties = {
+    active: { type: Boolean },  // whether its tab is the open one
+    answer: { state: true },
+  };
+  declare channel: Channel;  // the page’s, with the display
+  declare active: boolean;
+  declare answer: string;
+
+  private async send(): Promise<void> {
+    const text = this.renderRoot.querySelector('input')!.value;
+    const answer = await fetch('/zilloscope/test_echo', {
+      method: 'POST', body: new TextEncoder().encode(text), headers: { 'content-type': 'application/octet-stream' },
+    });
+    this.answer = `${answer.status}: ${await answer.text()}`;
+  }
+
+  static styles = [theme, css`:host { display: block; padding: 24px 16px; }`];
+
+  render() {
+    return html`<input value="hello"><button @click=${this.send}>Echo</button><output>${this.answer}</output>`;
+  }
+}
+
+customElements.define('zs-test', TestView);
+```
+
+- **What it imports.** `zilloscope/page` gives what the page shares: Lit (`LitElement`, `html`, `css`, `nothing`), the
+  look (`theme`), the icons (`icons`), `emit`, the client of the display’s images. None of it is copied into the
+  built file. `zilloscope/common/…` is `web/common/`; what is taken from it is copied. Never import `lit`: the build refuses it.
+- **What it gets.** `channel`, the page’s [web channel](/dev/architecture/web-channel), and `active`. A view that says
+  `readonly drawer = 'Images'` gets a button of that name in the top bar, which sets its `drawerOpen`; it closes the drawer with the event
+  `drawer-closed`. Paint’s is the example (`components/zilloscope_paint/web/paint-view.ts`).
+- **Building it.** `web/<name>-view.ts` is built as `<name>.js`, with the page, by:
+
+```sh
+cd web && npm run embed
+```
+
+For a component of another repository, give its folder:
+
+```sh
+npm --prefix <zilloscope-sdk>/web run embed -- <component folder>
+```
+
+A built view says which version of the page’s shared code it was made for. If that version changes, the
+configuration is refused until the view is built again.
+
+### The routes
+
+`routes=("test_echo",)` gives the extension an address of the display’s web server: `POST /zilloscope/test_echo`. The
+device and the simulator serve it, in the displays that have the extension and in no other. The name has lowercase letters,
+digits and `_`; one taken by another extension, or the server’s own (`info`, `message`…), is refused. What answers it is in
+the C++: [Answering a route](#answering-a-route). For commands and values that Home Assistant should
+see too, prefer entities and services.
 
 ### The dependencies
 
@@ -247,6 +322,7 @@ void presence_extension_register(Registry &registry) {
 | `on_step(context, requests)` | at the start of each step | its rules |
 | `on_display_power(on, context)` | Home Assistant’s switch | counting again after a switch on by hand |
 | `sounds(type, context)` | a notification shows | `true`: it sounds (a `SOUND` event) |
+| `web_route(name)` | a request on one of its routes | the object that answers it |
 | `correct(values)` | each time the platform gives its measures | correcting them before the effects (`motion`’s rotation) |
 | `publish(key, value)` | whenever it wants | the state of one of its entities, as text |
 
@@ -285,6 +361,32 @@ void PresenceExtension::on_step(const StepContext &context, StepRequests &reques
 A rule reads only its context: never the system’s clock, never `millis()`. A mirror plays none: it reads the state the
 device publishes (brightness, capabilities present). The brightness, the darkness and the running effect therefore
 reach the mirrors with nothing more.
+:::
+
+### Answering a route
+
+`web_route(name)` returns a `WebRoute` (`components/zilloscope/web_route.h`), which the extension owns:
+
+| Method | For |
+|---|---|
+| `begin(size)` | a request starts, with its body’s size; what was left of a request that was cut is forgotten |
+| `receive(data, length)` | the body, as it comes |
+| `finish()` | the answer: `WebAnswer`, with its status, its type and its text |
+| `read(piece)` | only if the answer said `pieces`: its next bytes, 8 KB at most, none at the end |
+| `full_speed()` | `true`: the body comes as fast as the network brings it; otherwise the device slows it down, to keep drawing |
+
+```cpp
+WebRoute *web_route(const std::string &name) override { return name == "test_echo" ? &route_ : nullptr; }
+```
+
+- **Already checked by the server**: requests from other sites’ pages (403), the password of `web_server` on the device,
+  a body without a type or sent by a form (400).
+- **Statuses**: 200, 400, 403, 404, 409, 422 or 500. ESPHome’s server turns any other into 500.
+
+::: warning Not in the display’s loop
+A route runs in the web server’s task, while the loop draws. It must not touch what the loop uses in the extension,
+unless both are made for it. The memory card’s files show how to do real work: the request is handed to the card’s
+own task (`components/zilloscope_sd/card_http.h`).
 :::
 
 ### The setup assistant
@@ -418,6 +520,8 @@ zilloscope_presence:
   (`test_extensions`, the capabilities’ rules; `test_setup`, the assistant) and `tests/settings_store_test.cpp` (the
   declared settings, an assistant’s result kept in the simulator’s file).
   `python3 tools/run_tests.py` runs them with the rest.
+- **The view**: its tests, `web/*.test.ts` in the component, run with `npm test` in `web/`, which also checks that the
+  built file is the build of its sources.
 - **Setting functions**: `tests/registry/test_extension_settings.py` calls each capability’s `settings` function.
 - **Simulator**: `python3 tools/simulator.py <project> build`, then the **Extensions** card of its page shows the
   entities and their values, and sets the declared settings and the other writable entities.
@@ -462,7 +566,7 @@ EXTENSION = registry.register_extension(
         registry.Entity("image_count_sensor", "sensor", icon="mdi:image-multiple"),
     ),
     services=(registry.Service("paint_clear", ()), registry.Service("paint_show", (("name", "string"),))),
-    tab=registry.Tab("Paint", "Draw on the display, keep and show images"),
+    tab=registry.Tab("Paint", "Draw on the display, keep and show images", module="paint.js", view="zs-paint"),
     component=__name__,
 )
 ```
@@ -481,6 +585,7 @@ EXTENSION = registry.register_extension(
   later from a memory card), replaces the drawing, switches to the mode, sends the new drawing to every page.
 - **Its binding.** On the device, `ZilloscopePaintComponent` (`paint_esphome.h`) attaches the feature at setup and
   calls `update()` in ESPHome’s loop; in the simulator, `sim/port/sim.cpp` does the same after each tick.
+- **Its view.** The Paint tab, in `components/zilloscope_paint/web/`, built as `paint.js`.
 - **Its tests.** `tests/paint_mode_test.cpp` (`test_extension`: an image shown by its name, the drawing cleared by the
   service and the button, the count that follows the images), `tests/paint/vectors.txt` for the drawing operations.
 

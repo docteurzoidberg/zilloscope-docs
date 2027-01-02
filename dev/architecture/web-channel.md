@@ -13,6 +13,8 @@ The `zilloscope_web` component builds on ESPHome’s `web_server_base`, **withou
 | `/` | our page (`page.html`, compressed into the firmware), before `web_server`’s handler |
 | `/zilloscope/info` | the display’s description: its size, its features, its tabs, the channel’s version |
 | `/zilloscope/mirror.js`, `/zilloscope/assets/<name>-<digest>` | with `mirror: true`: the mirror module, and the packs of assets it asks for; sent by slices of 8 KB with a pause after each, not to freeze the animation |
+| `/zilloscope/tabs/<name>.js` | the view of an extension’s tab ([Its view](/dev/custom/component-extension#its-view)) |
+| `POST /zilloscope/<name>` | what an extension answers, such as the memory card’s files (`files`): [The routes](/dev/custom/component-extension#the-routes) |
 | a second ESP-IDF HTTP server, port 81 (`ws_port`) | the web channel’s **WebSocket** |
 | an HTTP fallback | the same channel over HTTP requests, when the WebSocket does not get through |
 

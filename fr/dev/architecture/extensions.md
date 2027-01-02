@@ -9,7 +9,7 @@ ni dans une liaison, ni dans le simulateur.
 
 | Côté | Où | Ce qu’il fait |
 |---|---|---|
-| La déclaration | Python, `registry.register_extension` | le nom, les options, les entités (`registry.Entity`), les services (`registry.Service`), les réglages, l’onglet (`registry.Tab`), les extensions requises (`requires=`) |
+| La déclaration | Python, `registry.register_extension` | le nom, les options, les entités (`registry.Entity`), les services (`registry.Service`), les réglages, l’onglet (`registry.Tab`), les routes web (`routes=`), les extensions requises (`requires=`) |
 | L’implémentation | C++, une classe dérivée de `zilloscope::Extension` (`extension.h`) | reçoit les commandes, publie les états, dit ce qu’elle veut de chaque pas |
 | Les entités et services | la plateforme | `extension.py` les fait sur l’appareil, les tables générées dans le simulateur ; les deux identiques |
 
